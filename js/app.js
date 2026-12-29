@@ -100,7 +100,7 @@ function enterRoom(name) {
   rooms.enter(name, (room) => {
     if (!room) { $('badge').textContent = 'Salle indisponible'; return; }
     $('badge').textContent = ROOMS[name].label;
-    if ($('bRoom')) $('bRoom').querySelector('span').textContent = name === 'bal' ? 'Aller au café-bar' : 'Retour à la salle de bal';
+    if ($('bRoom')) $('bRoom').querySelector('span').textContent = { bal: 'Aller au café-bar', cafe: 'Aller à la salle de jeux', jeux: 'Retour à la salle de bal' }[name];
     const e = room.anchors.Ancre_entree || room.centre, c = room.centre, oy = interior.position.y;
     camera.position.set(e.x, oy + 1.6, e.z);
     const dir = new THREE.Vector3(c.x - e.x, 0, c.z - e.z).normalize();
@@ -193,5 +193,5 @@ loadCasinoGLB(casino, 'models/casino.glb', renderer, (st, f) => {
   if (st === 'ready') { casino.setDomes(state.domes); casino.setNight(state.night); casino.setDay(state.day ?? 1); window.__casinoReady = true; }
   if (st === 'error') { window.__casinoReady = 'error'; }
 });
-if ($('bRoom')) $('bRoom').onclick = () => enterRoom(state.room === 'bal' ? 'cafe' : 'bal');
+if ($('bRoom')) $('bRoom').onclick = () => enterRoom({ bal: 'cafe', cafe: 'jeux', jeux: 'bal' }[state.room] || 'bal');
 window.__casino = { setMode, enterRoom, setTime(h, mo) { $('hour').value = h; if (mo != null) $('month').value = mo; setClock(false); }, state, camera, orbit };
