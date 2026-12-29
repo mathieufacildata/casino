@@ -1,0 +1,1815 @@
+{
+ "version": 2,
+ "date": "2026-12-29",
+ "repere": "mètres ; origine au sol entre les pieds ; le personnage regarde +Z en glTF (-Y Blender)",
+ "principe": "Chaque personnage ne contient que l'action « Attente » (sécurité : ne jamais afficher la pose de repos en A). Toutes les autres actions sont dans animations_homme.glb / animations_femme.glb : mêmes noms d'os, même pose de repos pour tous les personnages d'un sexe ; un clip s'applique donc à n'importe quel personnage du même squelette (AnimationMixer sur l'instance, clip pris dans le fichier d'animations).",
+ "integration_three_js": "const lib = {homme: (await loader.loadAsync('animations_homme.glb')).animations, femme: ...}; const clip = lib[p.squelette].find(c => c.name === action) || gl.animations[0]; mixer.clipAction(clip).play(); puis masquer tous les noeuds 'Accessoire_*' sauf ceux de accessoires_par_action[action].",
+ "mobilier": {
+  "assise_m": 0.45,
+  "table_m": 0.74,
+  "comptoir_m": 1.1,
+  "billard_et_table_de_jeu_debout_m": 0.8,
+  "assis": "origine au sol à l'aplomb du centre de l'assise, chant de table 0,30 m devant",
+  "Debout_bar": "comptoir à gauche du personnage, chant à 0,25 m",
+  "Croupier_Billard": "chant de la table 0,30 m devant l'origine",
+  "Pianiste": "tabouret 0,45 m ; clavier à 0,72-0,75 m de haut, bord du clavier 0,35 m devant l'origine"
+ },
+ "accessoires_par_action": {
+  "Marche_ombrelle": [
+   "Accessoire_ombrelle"
+  ],
+  "Attente_ombrelle": [
+   "Accessoire_ombrelle"
+  ],
+  "Boit": [
+   "Accessoire_verre"
+  ],
+  "Assis_cafe": [
+   "Accessoire_verre"
+  ],
+  "Debout_bar": [
+   "Accessoire_verre"
+  ],
+  "Fumeur": [
+   "Accessoire_cigare"
+  ],
+  "Joue_cartes": [
+   "Accessoire_carte"
+  ],
+  "Mange": [
+   "Accessoire_fourchette"
+  ],
+  "Sert": [
+   "Accessoire_plateau",
+   "Accessoire_gateaux"
+  ],
+  "Croupier": [
+   "Accessoire_rateau"
+  ],
+  "Violoniste": [
+   "Accessoire_violon",
+   "Accessoire_archet"
+  ],
+  "Billard": [
+   "Accessoire_queue"
+  ],
+  "Attente": [
+   "Accessoire_eventail"
+  ],
+  "Discute": [
+   "Accessoire_eventail"
+  ]
+ },
+ "squelettes": {
+  "homme": {
+   "fichier_animations": "animations_homme.glb",
+   "octets": 895556,
+   "os": 25,
+   "images_par_seconde_echantillonnage": 12,
+   "actions": {
+    "Attente": {
+     "duree_s": 6.0,
+     "boucle": true
+    },
+    "Marche_lente": {
+     "duree_s": 1.667,
+     "boucle": true,
+     "vitesse_m_s": 0.6,
+     "foulee_m": 1.0
+    },
+    "Marche": {
+     "duree_s": 1.333,
+     "boucle": true,
+     "vitesse_m_s": 0.9,
+     "foulee_m": 1.2
+    },
+    "Marche_pressee": {
+     "duree_s": 1.0,
+     "boucle": true,
+     "vitesse_m_s": 1.44,
+     "foulee_m": 1.44
+    },
+    "Marche_naturelle": {
+     "duree_s": 1.083,
+     "boucle": true,
+     "vitesse_m_s": 1.514,
+     "foulee_m": 1.64,
+     "note": "marche reciblée d'une capture de mouvement (CMU 07_01), pieds verrouillés au sol ; glissement résiduel mesuré : 2.2 mm par image"
+    },
+    "Demi_tour": {
+     "duree_s": 2.0,
+     "boucle": true,
+     "note": "piétinement sur place ; la page fait pivoter le personnage de 180° pendant la durée du clip"
+    },
+    "Arret": {
+     "duree_s": 1.25,
+     "boucle": false,
+     "deplacement_total_m": 0.562,
+     "note": "à jouer une fois en sortie de Marche ; la vitesse décroît de celle de Marche à 0 (profil en S) ; enchaîner sur Attente"
+    },
+    "Discute": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Rit": {
+     "duree_s": 6.0,
+     "boucle": true
+    },
+    "Applaudit": {
+     "duree_s": 7.0,
+     "boucle": true
+    },
+    "Boit": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Assis_cafe": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Assis_discute": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Mange": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Joue_cartes": {
+     "duree_s": 7.0,
+     "boucle": true
+    },
+    "Pianiste": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Debout_bar": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Fumeur": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Sert": {
+     "duree_s": 1.333,
+     "boucle": true,
+     "vitesse_m_s": 0.9,
+     "foulee_m": 1.2
+    },
+    "Violoniste": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Croupier": {
+     "duree_s": 7.0,
+     "boucle": true
+    },
+    "Billard": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Pousse": {
+     "duree_s": 1.667,
+     "boucle": true,
+     "vitesse_m_s": 0.6,
+     "foulee_m": 1.0
+    },
+    "Promene_chien": {
+     "duree_s": 1.333,
+     "boucle": true,
+     "vitesse_m_s": 0.9,
+     "foulee_m": 1.2
+    },
+    "Cocher": {
+     "duree_s": 8.0,
+     "boucle": true,
+     "note": "assis sur le siège de objets/caleche.glb (ancrage cocher_assis), tient les rênes"
+    },
+    "Pedale": {
+     "duree_s": 1.5,
+     "boucle": true,
+     "vitesse_m_s": 2.932,
+     "note": "cycliste sur objets/bicyclette.glb (même origine, action « Roule » lancée au même instant)"
+    },
+    "Valse_lente": {
+     "duree_s": 10.5,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    },
+    "Valse": {
+     "duree_s": 8.0,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    },
+    "Valse_vive": {
+     "duree_s": 6.25,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    }
+   }
+  },
+  "femme": {
+   "fichier_animations": "animations_femme.glb",
+   "octets": 699416,
+   "os": 25,
+   "images_par_seconde_echantillonnage": 12,
+   "actions": {
+    "Attente": {
+     "duree_s": 6.0,
+     "boucle": true
+    },
+    "Marche_lente": {
+     "duree_s": 1.417,
+     "boucle": true,
+     "vitesse_m_s": 0.593,
+     "foulee_m": 0.84
+    },
+    "Marche": {
+     "duree_s": 1.083,
+     "boucle": true,
+     "vitesse_m_s": 0.886,
+     "foulee_m": 0.96
+    },
+    "Marche_pressee": {
+     "duree_s": 0.833,
+     "boucle": true,
+     "vitesse_m_s": 1.368,
+     "foulee_m": 1.14
+    },
+    "Marche_naturelle": {
+     "duree_s": 1.083,
+     "boucle": true,
+     "vitesse_m_s": 1.35,
+     "foulee_m": 1.462,
+     "note": "marche reciblée d'une capture de mouvement (CMU 07_01), pieds verrouillés au sol ; glissement résiduel mesuré : 0.8 mm par image"
+    },
+    "Demi_tour": {
+     "duree_s": 2.0,
+     "boucle": true,
+     "note": "piétinement sur place ; la page fait pivoter le personnage de 180° pendant la durée du clip"
+    },
+    "Arret": {
+     "duree_s": 1.25,
+     "boucle": false,
+     "deplacement_total_m": 0.554,
+     "note": "à jouer une fois en sortie de Marche ; la vitesse décroît de celle de Marche à 0 (profil en S) ; enchaîner sur Attente"
+    },
+    "Discute": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Rit": {
+     "duree_s": 6.0,
+     "boucle": true
+    },
+    "Applaudit": {
+     "duree_s": 7.0,
+     "boucle": true
+    },
+    "Boit": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Assis_cafe": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Assis_discute": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Mange": {
+     "duree_s": 9.0,
+     "boucle": true
+    },
+    "Joue_cartes": {
+     "duree_s": 7.0,
+     "boucle": true
+    },
+    "Pianiste": {
+     "duree_s": 8.0,
+     "boucle": true
+    },
+    "Sert": {
+     "duree_s": 1.083,
+     "boucle": true,
+     "vitesse_m_s": 0.886,
+     "foulee_m": 0.96
+    },
+    "Pousse": {
+     "duree_s": 1.417,
+     "boucle": true,
+     "vitesse_m_s": 0.593,
+     "foulee_m": 0.84
+    },
+    "Promene_chien": {
+     "duree_s": 1.083,
+     "boucle": true,
+     "vitesse_m_s": 0.886,
+     "foulee_m": 0.96
+    },
+    "Marche_ombrelle": {
+     "duree_s": 1.417,
+     "boucle": true,
+     "vitesse_m_s": 0.593,
+     "foulee_m": 0.84
+    },
+    "Attente_ombrelle": {
+     "duree_s": 6.0,
+     "boucle": true
+    },
+    "Valse_lente": {
+     "duree_s": 10.5,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    },
+    "Valse": {
+     "duree_s": 8.0,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    },
+    "Valse_vive": {
+     "duree_s": 6.25,
+     "boucle": true,
+     "note": "lancer homme et dame au même instant, tous deux posés sur la même ancre avec la même orientation"
+    }
+   }
+  }
+ },
+ "personnages": [
+  {
+   "id": "h_canotier",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "h_canotier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Jeune homme en canotier, moustache en crocs ; complet-veston gris clair, gilet, souliers fauves (peut promener le chien).",
+   "role": "figurant",
+   "salles": [
+    "parc",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Promene_chien"
+   ],
+   "accessoires": [],
+   "triangles": 13878,
+   "octets": 1172888,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_melon",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "h_melon.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Notable local en chapeau melon, barbe en pointe ; complet sombre de confection, gilet, chaîne de montre.",
+   "role": "figurant",
+   "salles": [
+    "parc",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Fumeur"
+   ],
+   "accessoires": [
+    "Accessoire_cigare"
+   ],
+   "triangles": 14149,
+   "octets": 1148056,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_ombrelle",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "f_ombrelle.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Dame en toilette de promenade ivoire, corsage à col montant, grand chapeau fleuri à plume, gants, ombrelle ouverte.",
+   "role": "figurant",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Marche_ombrelle",
+    "Attente_ombrelle"
+   ],
+   "accessoires": [
+    "Accessoire_ombrelle"
+   ],
+   "triangles": 11659,
+   "octets": 890776,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_nourrice",
+   "certitude": "evocation",
+   "source": "landaus d'enfants et nourrices non vus dans le parc [vie-de-rue.md] ; tenue d'usage général [costumes.md B.4]",
+   "fichier": "f_nourrice.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Bonne d'enfants : robe bleu-gris, grand tablier blanc à bavette, bonnet blanc ; pousse le landau.",
+   "role": "nourrice / bonne d'enfants",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Pousse"
+   ],
+   "accessoires": [],
+   "triangles": 10826,
+   "octets": 793776,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_cocher",
+   "certitude": "atteste",
+   "source": "fiacres et cochers attestés (stations place Thiers et place de la Mairie) [vie-de-rue.md § 1] ; tenue d'usage général [costumes.md B.4]",
+   "fichier": "h_cocher.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Cocher de fiacre : long paletot sombre boutonné, haut-de-forme, favoris ; assis sur le siège de la calèche, rênes en main.",
+   "role": "cocher de fiacre",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Cocher"
+   ],
+   "accessoires": [],
+   "triangles": 12799,
+   "octets": 1023492,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_cycliste",
+   "certitude": "probable",
+   "source": "bicyclettes probables vers 1900, attestées vers 1910-1915 : en mettre très peu [vie-de-rue.md § 4]",
+   "fichier": "h_cycliste.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Jeune cycliste en veston gris et casquette, sur une bicyclette de sécurité.",
+   "role": "cycliste",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Pedale"
+   ],
+   "accessoires": [],
+   "triangles": 13738,
+   "octets": 1137736,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_jardinier",
+   "certitude": "atteste",
+   "source": "un jardinier du Casino est nommé vers 1900 (J. A. Claveranne) [vie-de-rue.md, AN-Khedive] ; tenue d'usage général",
+   "fichier": "h_jardinier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Jardinier du casino : veste de toile brune, gilet, tablier bleu de travail, chapeau de paille.",
+   "role": "jardinier du casino",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute"
+   ],
+   "accessoires": [],
+   "triangles": 13961,
+   "octets": 1118020,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_patissier",
+   "certitude": "atteste",
+   "source": "pâtissiers ambulants (maisons Foulon, Royère) jusqu'au Casino Mauresque [vie-de-rue.md § métiers] ; tenue d'usage général",
+   "fichier": "h_patissier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Pâtissier ambulant : veste et tablier blancs, toque, plateau de gâteaux (« Voilà les gâteaux ! »).",
+   "role": "pâtissier ambulant",
+   "salles": [
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Sert"
+   ],
+   "accessoires": [
+    "Accessoire_gateaux"
+   ],
+   "triangles": 14143,
+   "octets": 1179872,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_habit_age",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "h_habit_age.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Notable âgé et corpulent, crâne dégarni, favoris et moustache blancs ; habit noir, gilet et nœud blancs.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare",
+    "Accessoire_carte",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 13731,
+   "octets": 1184684,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_smoking_barbu",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "h_smoking_barbu.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Homme mûr, barbe en pointe et moustache brunes ; smoking noir à revers de satin, gilet et nœud noirs.",
+   "role": "figurant",
+   "salles": [
+    "jeux",
+    "cafe",
+    "bal"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur",
+    "Joue_cartes",
+    "Billard"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare",
+    "Accessoire_carte",
+    "Accessoire_queue"
+   ],
+   "triangles": 13861,
+   "octets": 1093756,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_officier",
+   "certitude": "probable",
+   "source": "réceptions d'officiers de marine au casino, 1898-1903 [vie-de-rue.md, H] ; uniforme d'usage général, à vérifier",
+   "fichier": "h_officier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Jeune officier de marine, moustache en crocs ; tenue bleu marine à boutons, épaulettes et galons dorés.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare"
+   ],
+   "triangles": 12319,
+   "octets": 951952,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_ville_gris",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "h_ville_gris.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Homme âgé, sec et grand, cheveux et moustache gris ; complet-veston gris foncé, gilet, chaîne de montre.",
+   "role": "figurant",
+   "salles": [
+    "jeux",
+    "cafe",
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur",
+    "Joue_cartes",
+    "Billard",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare",
+    "Accessoire_carte",
+    "Accessoire_queue",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 13673,
+   "octets": 1117088,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_croupier",
+   "certitude": "probable",
+   "source": "croupiers hommes : usage général ; tenue d'après « Au bac », A. Guillaume, 1897 [img/jeux]",
+   "fichier": "h_croupier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Croupier mince, cheveux noirs gominés, fine moustache ; habit noir, plastron blanc, gilet et cravate noirs, râteau.",
+   "role": "croupier",
+   "salles": [
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Croupier",
+    "Joue_cartes"
+   ],
+   "accessoires": [
+    "Accessoire_rateau",
+    "Accessoire_carte"
+   ],
+   "triangles": 13453,
+   "octets": 1102124,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_employe_chevaux",
+   "certitude": "probable",
+   "source": "uniforme et casquette d'après la carte postale de Pau vers 1905 [img/jeux] ; non documenté pour Arcachon",
+   "fichier": "h_employe_chevaux.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Employé des jeux (petits chevaux) en uniforme bleu sombre à boutons dorés et casquette, d'après la carte postale de Pau vers 1905.",
+   "role": "employé des petits chevaux",
+   "salles": [
+    "jeux",
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute"
+   ],
+   "accessoires": [],
+   "triangles": 12373,
+   "octets": 1009216,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_barman",
+   "certitude": "probable",
+   "source": "service par des garçons : usage général, sans liste du personnel retrouvée [vie-de-rue.md § personnel]",
+   "fichier": "h_barman.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Barman trapu, moustache ; veste courte blanche, gilet blanc, nœud noir, pantalon noir [usage général].",
+   "role": "barman",
+   "salles": [
+    "cafe",
+    "bal"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Sert"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_plateau"
+   ],
+   "triangles": 13849,
+   "octets": 1176212,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_portier",
+   "certitude": "evocation",
+   "source": "non documenté pour le casino ; usage général de l'époque",
+   "fichier": "h_portier.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Portier en livrée : long habit vert bouteille à collet rouge, boutons et galons dorés, casquette [usage général].",
+   "role": "portier en livrée",
+   "salles": [
+    "bal",
+    "parc",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute"
+   ],
+   "accessoires": [],
+   "triangles": 12551,
+   "octets": 1042080,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_serveuse",
+   "certitude": "evocation",
+   "source": "aucune source sur des femmes employées au casino [vie-de-rue.md] : à présenter comme évocation",
+   "fichier": "f_serveuse.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Serveuse jeune : robe noire à col montant, grand tablier blanc à bavette, coiffe blanche, plateau.",
+   "role": "serveuse",
+   "salles": [
+    "cafe",
+    "bal"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Sert"
+   ],
+   "accessoires": [
+    "Accessoire_plateau"
+   ],
+   "triangles": 11226,
+   "octets": 791460,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_femme_de_chambre",
+   "certitude": "evocation",
+   "source": "aucune source sur des femmes employées au casino [vie-de-rue.md] : à présenter comme évocation",
+   "fichier": "f_femme_de_chambre.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Femme de chambre ou dame du vestiaire, mûre : robe gris ardoise, tablier blanc noué à la taille, bonnet blanc.",
+   "role": "femme de chambre / vestiaire",
+   "salles": [
+    "bal",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute"
+   ],
+   "accessoires": [],
+   "triangles": 10825,
+   "octets": 786992,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_pianiste",
+   "certitude": "probable",
+   "source": "concerts et bals attestés au casino ; tenue d'usage général [costumes.md B.4]",
+   "fichier": "h_pianiste.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Pianiste jeune et mince, cheveux châtains un peu longs, rasé ; habit noir.",
+   "role": "musicien (piano)",
+   "salles": [
+    "bal",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Pianiste"
+   ],
+   "accessoires": [],
+   "triangles": 13255,
+   "octets": 1071580,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_violoniste",
+   "certitude": "probable",
+   "source": "concerts et bals attestés au casino ; tenue d'usage général [costumes.md B.4]",
+   "fichier": "h_violoniste.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Violoniste barbu, cheveux noirs ; habit noir, violon et archet.",
+   "role": "musicien (violon)",
+   "salles": [
+    "bal",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Violoniste"
+   ],
+   "accessoires": [
+    "Accessoire_violon",
+    "Accessoire_archet"
+   ],
+   "triangles": 13813,
+   "octets": 1137160,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_violoniste_age",
+   "certitude": "probable",
+   "source": "concerts et bals attestés au casino ; tenue d'usage général [costumes.md B.4]",
+   "fichier": "h_violoniste_age.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Vieux violoniste à cheveux blancs et moustache ; habit noir, violon et archet.",
+   "role": "musicien (violon)",
+   "salles": [
+    "bal",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Violoniste"
+   ],
+   "accessoires": [
+    "Accessoire_violon",
+    "Accessoire_archet"
+   ],
+   "triangles": 13351,
+   "octets": 1134900,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_vert",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_vert.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Jeune femme rousse, large chignon fleuri ; robe du soir vert bouteille, gants longs, collier, éventail.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette",
+    "Accessoire_eventail"
+   ],
+   "triangles": 12242,
+   "octets": 827332,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_ivoire",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_ivoire.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Très jeune femme blonde et mince, chignon haut à aigrette ; robe du soir ivoire à ceinture rose, gants longs.",
+   "role": "figurant",
+   "salles": [
+    "bal"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Pianiste"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_eventail"
+   ],
+   "triangles": 11988,
+   "octets": 808400,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_mauve_agee",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_mauve_agee.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Dame âgée à cheveux gris, chignon bas ; robe montante mauve à galons, col et plastron de dentelle, éventail.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette",
+    "Accessoire_eventail"
+   ],
+   "triangles": 10814,
+   "octets": 810008,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_noire_agee",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_noire_agee.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Vieille dame mince à cheveux blancs ; robe noire montante, col et plastron de dentelle (deuil ou demi-deuil).",
+   "role": "figurant",
+   "salles": [
+    "jeux",
+    "cafe",
+    "bal"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 10825,
+   "octets": 781808,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_habit_jeune",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "h_habit_jeune.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Jeune homme mince, cheveux bruns, fine moustache ; habit noir, gilet et nœud blancs.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux",
+    "cafe"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare",
+    "Accessoire_carte",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 13515,
+   "octets": 1102884,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_ville_roux",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "h_ville_roux.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Homme mûr et corpulent, roux, grosse moustache ; complet-veston de ville beige, gilet, chaîne de montre, souliers fauves.",
+   "role": "figurant",
+   "salles": [
+    "cafe",
+    "parc",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Debout_bar",
+    "Fumeur",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_cigare",
+    "Accessoire_carte",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 13649,
+   "octets": 1173836,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "h_garcon_cafe",
+   "certitude": "probable",
+   "source": "service par des garçons : usage général, sans liste du personnel retrouvée [vie-de-rue.md § personnel]",
+   "fichier": "h_garcon_cafe.glb",
+   "sexe": "homme",
+   "squelette": "homme",
+   "animations_dans": "animations_homme.glb",
+   "description": "Garçon de café rasé de près, cheveux noirs ; veste courte noire (rondin), gilet et nœud noirs, long tablier blanc, plateau.",
+   "role": "garçon de café",
+   "salles": [
+    "cafe",
+    "bal",
+    "jeux",
+    "parc"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Sert"
+   ],
+   "accessoires": [
+    "Accessoire_plateau"
+   ],
+   "triangles": 14082,
+   "octets": 1096492,
+   "taille_m": 1.72,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_bordeaux",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_bordeaux.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Jeune femme châtain, chignon haut à aigrette ; robe du soir bordeaux décolletée, gants longs ivoire, collier, éventail.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette",
+    "Accessoire_eventail"
+   ],
+   "triangles": 12260,
+   "octets": 832820,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_bleu_nuit",
+   "certitude": "probable",
+   "source": "bals, galas et banquets attestés au casino [vie-de-rue.md, H] ; tenues d'usage général [costumes.md B.1]",
+   "fichier": "f_bleu_nuit.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Femme mûre, forte, cheveux noirs en chignon bas fleuri ; robe du soir bleu nuit, gants longs, collier, éventail.",
+   "role": "figurant",
+   "salles": [
+    "bal",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette",
+    "Accessoire_eventail"
+   ],
+   "triangles": 12138,
+   "octets": 839244,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  },
+  {
+   "id": "f_ville_grise",
+   "certitude": "atteste",
+   "source": "promeneurs en tenue de ville sur les cartes postales vers 1900-1908 [casino/img/archives, doc-rue] ; détail des tenues d'usage général",
+   "fichier": "f_ville_grise.glb",
+   "sexe": "femme",
+   "squelette": "femme",
+   "animations_dans": "animations_femme.glb",
+   "description": "Jeune femme blonde ; chemisier blanc à col montant, jupe gris tourterelle, ceinture sombre, canotier (tenue de ville).",
+   "role": "figurant",
+   "salles": [
+    "cafe",
+    "parc",
+    "jeux"
+   ],
+   "animations": [
+    "Attente",
+    "Marche_lente",
+    "Marche",
+    "Marche_pressee",
+    "Marche_naturelle",
+    "Demi_tour",
+    "Arret",
+    "Discute",
+    "Rit",
+    "Applaudit",
+    "Assis_discute",
+    "Valse_lente",
+    "Valse",
+    "Valse_vive",
+    "Boit",
+    "Assis_cafe",
+    "Joue_cartes",
+    "Mange"
+   ],
+   "accessoires": [
+    "Accessoire_verre",
+    "Accessoire_carte",
+    "Accessoire_fourchette"
+   ],
+   "triangles": 11148,
+   "octets": 841788,
+   "taille_m": 1.6,
+   "echelle_conseillee": 1.0
+  }
+ ],
+ "enfants_autonomes": [
+  {
+   "id": "fillette",
+   "fichier": "fillette.glb",
+   "certitude": "probable",
+   "source": "enfants sur les cartes postales (bal d'enfants 1907 [img/jeux]) ; cerceau : évocation",
+   "description": "Fillette en robe rose à nœud, chapeau de paille, cerceau (squelette propre, 1,20 m).",
+   "animations": [
+    "Marche",
+    "Attente"
+   ],
+   "vitesse_marche_m_s": 0.9,
+   "salles": [
+    "parc"
+   ]
+  },
+  {
+   "id": "garcon_marin",
+   "fichier": "garcon_marin.glb",
+   "certitude": "probable",
+   "source": "costume marin : uniforme des enfants de la bourgeoisie vers 1900 [costumes.md B.1]",
+   "description": "Garçon en costume marin, bachi à pompon (squelette propre, 1,26 m).",
+   "animations": [
+    "Marche",
+    "Attente"
+   ],
+   "vitesse_marche_m_s": 0.9,
+   "salles": [
+    "parc"
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "certitude": "evocation",
+   "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+   "description": "Petit voilier de bassin (0,42 m), coque rouge, voiles blanches.",
+   "usage": [
+    "parc"
+   ],
+   "animations": {},
+   "id": "bateau",
+   "fichier": "objets/bateau.glb",
+   "octets": 4348,
+   "triangles": 72
+  },
+  {
+   "description": "Bicyclette de sécurité vers 1900 : cadre en losange noir, roues de 0,70 m à rayons, guidon relevé, selle de cuir, garde-boue arrière.",
+   "certitude": "probable",
+   "source": "bicyclettes probables vers 1900 mais non vues ; attestées vers 1910-1915 : en mettre très peu [vie-de-rue.md § 4]",
+   "animations": {
+    "Roule": {
+     "duree_s": 1.5,
+     "distance_m": 4.398,
+     "vitesse_m_s": 2.932,
+     "boucle": true,
+     "note": "synchrone avec l'action « Pedale » du cycliste (même durée, même instant de départ, même origine)"
+    }
+   },
+   "ancrages": {
+    "cycliste": "même origine et même orientation que la bicyclette"
+   },
+   "usage": [
+    "rue",
+    "parc"
+   ],
+   "id": "bicyclette",
+   "fichier": "objets/bicyclette.glb",
+   "octets": 40868,
+   "triangles": 1584
+  },
+  {
+   "description": "Voiture de louage découverte à quatre roues (type victoria : caisse noire, cuir, capote repliée, lanternes, siège de cocher), brancards pour un cheval. Longueur 4,5 m avec brancards, voie 1,44 m. Avant vers +Z glTF.",
+   "certitude": "atteste",
+   "source": "voitures de louage (landaus, coupés, victorias) et stations de fiacres [vie-de-rue.md § 1] ; forme : type général, non relevée sur photo",
+   "animations": {
+    "Roule": {
+     "duree_s": 34.5,
+     "distance_m": 80.93,
+     "vitesse_m_s": 2.346,
+     "boucle": true,
+     "note": "timeScale = vitesse voulue / vitesse_m_s"
+    }
+   },
+   "ancrages_gltf_xyz": {
+    "cocher_assis": [
+     0,
+     0.85,
+     0.85
+    ],
+    "passager_1": [
+     0.25,
+     0.48,
+     -0.7
+    ],
+    "passager_2": [
+     -0.25,
+     0.48,
+     -0.7
+    ],
+    "cheval": [
+     0,
+     0,
+     2.55
+    ],
+    "note": "y = hauteur du sol fictif des poses assises (assise - 0,45 m) ; z positif = avant"
+   },
+   "usage": [
+    "parc",
+    "rue"
+   ],
+   "id": "caleche",
+   "fichier": "objets/caleche.glb",
+   "octets": 74784,
+   "triangles": 2400
+  },
+  {
+   "certitude": "evocation",
+   "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+   "description": "Cerceau de bois (0,60 m) et sa baguette.",
+   "usage": [
+    "parc"
+   ],
+   "animations": {
+    "Roule": {
+     "duree_s": 2.083,
+     "vitesse_m_s": 0.905,
+     "boucle": true
+    }
+   },
+   "id": "cerceau",
+   "fichier": "objets/cerceau.glb",
+   "octets": 10028,
+   "triangles": 404
+  },
+  {
+   "certitude": "evocation",
+   "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+   "description": "Cerf-volant losange de papier (0,90 m) à queue de rubans ; à suspendre à 6-10 m (fil non fourni).",
+   "usage": [
+    "parc"
+   ],
+   "animations": {},
+   "id": "cerf_volant",
+   "fichier": "objets/cerf_volant.glb",
+   "octets": 2756,
+   "triangles": 36
+  },
+  {
+   "description": "Cheval carrossier bai, collier d'attelage, 1,58 m au garrot. Regarde +Z glTF, origine au sol sous le centre du tronc.",
+   "certitude": "atteste",
+   "source": "fiacres et voitures de louage attestés [vie-de-rue.md § 1]",
+   "animations": {
+    "Pas": {
+     "duree_s": 1.167,
+     "vitesse_m_s": 0.73,
+     "boucle": true
+    },
+    "Trot": {
+     "duree_s": 0.667,
+     "vitesse_m_s": 1.86,
+     "boucle": true
+    },
+    "Attente": {
+     "duree_s": 6.0,
+     "boucle": true
+    }
+   },
+   "note": "pattes en cinématique directe : léger glissement des sabots, vitesses indicatives ; à atteler 2,55 m devant l'origine de la calèche",
+   "usage": [
+    "parc",
+    "rue"
+   ],
+   "id": "cheval",
+   "fichier": "objets/cheval.glb",
+   "octets": 293772,
+   "triangles": 5072
+  },
+  {
+   "description": "Fox-terrier blanc à oreilles fauves, 0,40 m au garrot, collier et laisse (maillage « Laisse », masquable).",
+   "certitude": "probable",
+   "source": "chiens attestés dans les rues (rémouleurs, voiture à chiens) [vie-de-rue.md § 2] ; race : mode générale vers 1900 [costumes.md § E.2]",
+   "animations": {
+    "Marche": {
+     "duree_s": 0.583,
+     "vitesse_m_s": 0.9,
+     "boucle": true,
+     "note": "trottine à côté d'un promeneur à 0,9 m/s ; léger glissement"
+    },
+    "Attente": {
+     "duree_s": 4.0,
+     "boucle": true
+    }
+   },
+   "ancrages": {
+    "promeneur": "placer le chien 1,03 m devant et 0,62 m à gauche du promeneur (action Promene_chien), même orientation : la laisse aboutit à sa main gauche, à 0,80 m du sol"
+   },
+   "usage": [
+    "parc",
+    "rue"
+   ],
+   "id": "chien",
+   "fichier": "objets/chien.glb",
+   "octets": 149048,
+   "triangles": 2004
+  },
+  {
+   "description": "Landau d'enfant vers 1900 : nacelle d'osier, capote de toile bleu sombre, grandes roues arrière (0,60 m), petites roues avant, barre de poussée à 0,95 m.",
+   "certitude": "evocation",
+   "source": "landaus d'enfants et nourrices non vus dans le parc [vie-de-rue.md, ligne « Landaus d'enfants »] ; forme d'usage général",
+   "animations": {
+    "Roule": {
+     "duree_s": 4.167,
+     "distance_m": 3.77,
+     "vitesse_m_s": 0.905,
+     "boucle": true
+    }
+   },
+   "ancrages": {
+    "pousseur": "origine du landau 1,10 m devant l'origine de la nourrice (action Pousse), même orientation"
+   },
+   "usage": [
+    "parc",
+    "rue"
+   ],
+   "id": "landau",
+   "fichier": "objets/landau.glb",
+   "octets": 46180,
+   "triangles": 2052
+  }
+ ]
+}

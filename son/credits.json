@@ -1,0 +1,316 @@
+{
+ "projet": "Casino Mauresque d'Arcachon — ambiance sonore",
+ "date": "2026-12-29",
+ "regle": "Œuvres du domaine public interprétées par synthèse, sons fabriqués pour le projet ou échantillons CC0. Seule exception : la voix off (CC BY 4.0, voir réserve).",
+ "ecartes_pour_doute_de_licence": [
+  {
+   "quoi": "TimGM6mb.sf2 (banque de sons livrée avec pretty_midi)",
+   "raison": "licence GPL, pas CC0 : non utilisée"
+  },
+  {
+   "quoi": "corpus de partitions de music21",
+   "raison": "sa licence dit que certains encodages ont des restrictions (usage commercial) : non utilisé"
+  },
+  {
+   "quoi": "« The Blue Danube Waltz » du projet Mutopia (GitHub)",
+   "raison": "arrangement sous CC BY-SA 4.0 : non utilisé, le thème a été noté de mémoire"
+  },
+  {
+   "quoi": "transcriptions ABC des « Patineurs » de Waldteufel trouvées sur le web",
+   "raison": "CC BY-SA ou sans licence : non utilisées"
+  },
+  {
+   "quoi": "voix Piper fr_FR-tom (AGPL) et fr_FR-upmc (CC BY-SA)",
+   "raison": "licences à partage obligatoire : non utilisées"
+  }
+ ],
+ "mention_a_afficher": "Musique : Johann Strauss fils, Le Beau Danube bleu (1867), et pièces originales ; instruments VSCO-2 CE (Versilian Studios, CC0). Ambiances de synthèse. Voix de synthèse Piper, d'après la base SIWIS (CC BY 4.0).",
+ "fichiers": {
+  "bal_musique.mp3": {
+   "contenu": "Valse du bal, piano et cordes, boucle de 99,6 s",
+   "oeuvre": [
+    {
+     "partie": "mesures 1-32 et 65-96",
+     "titre": "Le Beau Danube bleu (An der schönen blauen Donau) op. 314, valse n° 1, premier thème",
+     "compositeur": "Johann Strauss fils (1825-1899)",
+     "annee": 1867,
+     "droits": "domaine public (mort en 1899)",
+     "source_des_notes": "notées de mémoire et harmonisées pour ce projet ; aucune édition ni fichier tiers copié"
+    },
+    {
+     "partie": "mesures 33-64",
+     "titre": "intermède en sol majeur",
+     "compositeur": "écrit pour ce projet (pastiche de valse de salon)",
+     "droits": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)"
+    }
+   ],
+   "interpretation": "rendu par programme (src/make_music.py) : rubato, nuances, réverbération synthétique",
+   "instruments": {
+    "nom": "VSCO-2 Community Edition, Versilian Studios (piano droit échantillonné par Simon Dalzell / Ivy Audio)",
+    "licence": "CC0 1.0 (fichier LICENSE du dépôt)",
+    "url": "https://github.com/sgossner/VSCO-2-CE",
+    "dossiers": [
+     "Keys/Upright Piano",
+     "Strings/Violin Section/susVib",
+     "Strings/Viola Section/susvib",
+     "Strings/Cello Section/susvib",
+     "Strings/Solo Contrabass/Pizz"
+    ]
+   },
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0) ; œuvre du domaine public ; échantillons CC0",
+   "octets": 1202200
+  },
+  "cafe_piano.mp3": {
+   "contenu": "Piano de salon, valse lente en fa majeur, boucle de 54,7 s",
+   "oeuvre": [
+    {
+     "titre": "valse lente",
+     "compositeur": "écrite pour ce projet (pastiche)",
+     "droits": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)"
+    }
+   ],
+   "interpretation": "rendu par programme (src/make_music.py)",
+   "instruments": {
+    "nom": "VSCO-2 Community Edition, Versilian Studios (piano droit échantillonné par Simon Dalzell / Ivy Audio)",
+    "licence": "CC0 1.0 (fichier LICENSE du dépôt)",
+    "url": "https://github.com/sgossner/VSCO-2-CE",
+    "dossiers": [
+     "Keys/Upright Piano",
+     "Strings/Violin Section/susVib",
+     "Strings/Viola Section/susvib",
+     "Strings/Cello Section/susvib",
+     "Strings/Solo Contrabass/Pizz"
+    ]
+   },
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0) ; échantillons CC0",
+   "octets": 663032
+  },
+  "bal_foule.mp3": {
+   "contenu": "Foule élégante : brouhaha, pas glissés sur parquet, froufrou (boucle 26 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 318843
+  },
+  "cafe_ambiance.mp3": {
+   "contenu": "Café : conversations indistinctes, vaisselle discrète (boucle 26 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 318843
+  },
+  "jeux_ambiance.mp3": {
+   "contenu": "Salle de jeux : murmures, jetons et cartes à bas niveau (boucle 26 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 318843
+  },
+  "parc_vent_mer.mp3": {
+   "contenu": "Parc : vent dans les pins et mer lointaine (boucle 24 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 294706
+  },
+  "parc_oiseaux.mp3": {
+   "contenu": "Parc, le jour : chants d'oiseaux synthétiques (boucle 18 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 222921
+  },
+  "parc_grillons.mp3": {
+   "contenu": "Parc, la nuit : grillons (boucle 9 s)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 114774
+  },
+  "rire_dame.mp3": {
+   "contenu": "Rire de femme (synthétique)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 21674
+  },
+  "rire_monsieur.mp3": {
+   "contenu": "Rire d'homme (synthétique)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 25749
+  },
+  "applaudissements.mp3": {
+   "contenu": "Applaudissements épars",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 48005
+  },
+  "pas.mp3": {
+   "contenu": "Quatre pas sur parquet",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 36094
+  },
+  "verre.mp3": {
+   "contenu": "Deux verres qui tintent",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 16658
+  },
+  "tasse.mp3": {
+   "contenu": "Tasse reposée sur sa soucoupe",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 10389
+  },
+  "couverts.mp3": {
+   "contenu": "Couverts sur une assiette",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 11643
+  },
+  "bouchon.mp3": {
+   "contenu": "Bouchon qui saute, pétillement",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 13210
+  },
+  "chaise.mp3": {
+   "contenu": "Chaise tirée",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 16031
+  },
+  "jeton.mp3": {
+   "contenu": "Jetons posés",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 9449
+  },
+  "jetons_pile.mp3": {
+   "contenu": "Pile de jetons égrenée",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 13524
+  },
+  "cartes_battues.mp3": {
+   "contenu": "Cartes battues",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 23241
+  },
+  "cartes_donnees.mp3": {
+   "contenu": "Cartes distribuées",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 18853
+  },
+  "billard.mp3": {
+   "contenu": "Billes de billard qui s'entrechoquent",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 18853
+  },
+  "petits_chevaux.mp3": {
+   "contenu": "Appareil des petits chevaux : roulement qui ralentit",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 78098
+  },
+  "annonce.mp3": {
+   "contenu": "Annonce indistincte d'un croupier (voix synthétique sans mots)",
+   "provenance": "Synthèse numérique originale (numpy/scipy), script src/make_ambience.py écrit pour ce projet. Aucun enregistrement, aucune voix réelle : les « voix » sont des impulsions filtrées par des formants tirés au hasard, sans mots.",
+   "licence_du_fichier": "Création originale pour le projet ; cédée sans réserve (équivalent CC0)",
+   "octets": 39542
+  },
+  "voix_arrivee.mp3": {
+   "contenu": "Voix off, chapitre « arrivee »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 225950
+  },
+  "voix_facade.mp3": {
+   "contenu": "Voix off, chapitre « facade »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 238698
+  },
+  "voix_bal.mp3": {
+   "contenu": "Voix off, chapitre « bal »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 237026
+  },
+  "voix_cafe.mp3": {
+   "contenu": "Voix off, chapitre « cafe »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 208187
+  },
+  "voix_jeux.mp3": {
+   "contenu": "Voix off, chapitre « jeux »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 286555
+  },
+  "voix_incendie.mp3": {
+   "contenu": "Voix off, chapitre « incendie »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 234937
+  },
+  "voix_conclusion.mp3": {
+   "contenu": "Voix off, chapitre « conclusion »",
+   "provenance": {
+    "moteur": "Piper (piper-tts 1.9.3, GPL-3.0 : outil de fabrication, non distribué)",
+    "voix": "fr_FR-siwis-medium",
+    "modele_telecharge_depuis": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-fr_FR-siwis-medium.tar.bz2",
+    "licence_indiquee_par_la_fiche_du_modele": "jeu de données SIWIS French Speech Synthesis Database, CC BY 4.0 (attribution obligatoire) — https://datashare.is.ed.ac.uk/handle/10283/2353",
+    "reserve": "La fiche précise que la voix a été affinée à partir de la voix anglaise « lessac », dont le jeu de données a sa propre licence, que je n'ai pas pu lire d'ici. Ce n'est donc ni du domaine public ni du CC0 : à faire valider avant un usage commercial, ou remplacer par un comédien.",
+    "texte": "écrit pour ce projet (narration.md)"
+   },
+   "licence_du_fichier": "CC BY 4.0 pour la voix (créditer SIWIS), sous la réserve ci-dessus",
+   "octets": 223025
+  }
+ },
+ "poids": {
+  "ambiance_octets": 3855175,
+  "voix_octets": 1654378
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "description": "Fox-terrier blanc à oreilles fauves, 0,40 m au garrot, collier et laisse (maillage « Laisse », masquable).",
+ "certitude": "probable",
+ "source": "chiens attestés dans les rues (rémouleurs, voiture à chiens) [vie-de-rue.md § 2] ; race : mode générale vers 1900 [costumes.md § E.2]",
+ "animations": {
+  "Marche": {
+   "duree_s": 0.583,
+   "vitesse_m_s": 0.9,
+   "boucle": true,
+   "note": "trottine à côté d'un promeneur à 0,9 m/s ; léger glissement"
+  },
+  "Attente": {
+   "duree_s": 4.0,
+   "boucle": true
+  }
+ },
+ "ancrages": {
+  "promeneur": "placer le chien 1,03 m devant et 0,62 m à gauche du promeneur (action Promene_chien), même orientation : la laisse aboutit à sa main gauche, à 0,80 m du sol"
+ },
+ "usage": [
+  "parc",
+  "rue"
+ ],
+ "id": "chien",
+ "fichier": "objets/chien.glb",
+ "octets": 149048,
+ "triangles": 2004
+}

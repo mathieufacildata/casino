@@ -1,0 +1,13 @@
+{
+ "certitude": "evocation",
+ "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+ "description": "Cerf-volant losange de papier (0,90 m) à queue de rubans ; à suspendre à 6-10 m (fil non fourni).",
+ "usage": [
+  "parc"
+ ],
+ "animations": {},
+ "id": "cerf_volant",
+ "fichier": "objets/cerf_volant.glb",
+ "octets": 2756,
+ "triangles": 36
+}

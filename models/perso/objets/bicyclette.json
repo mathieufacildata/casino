@@ -1,0 +1,25 @@
+{
+ "description": "Bicyclette de sécurité vers 1900 : cadre en losange noir, roues de 0,70 m à rayons, guidon relevé, selle de cuir, garde-boue arrière.",
+ "certitude": "probable",
+ "source": "bicyclettes probables vers 1900 mais non vues ; attestées vers 1910-1915 : en mettre très peu [vie-de-rue.md § 4]",
+ "animations": {
+  "Roule": {
+   "duree_s": 1.5,
+   "distance_m": 4.398,
+   "vitesse_m_s": 2.932,
+   "boucle": true,
+   "note": "synchrone avec l'action « Pedale » du cycliste (même durée, même instant de départ, même origine)"
+  }
+ },
+ "ancrages": {
+  "cycliste": "même origine et même orientation que la bicyclette"
+ },
+ "usage": [
+  "rue",
+  "parc"
+ ],
+ "id": "bicyclette",
+ "fichier": "objets/bicyclette.glb",
+ "octets": 40868,
+ "triangles": 1584
+}

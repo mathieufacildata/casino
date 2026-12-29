@@ -1,0 +1,13 @@
+{
+ "certitude": "evocation",
+ "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+ "description": "Petit voilier de bassin (0,42 m), coque rouge, voiles blanches.",
+ "usage": [
+  "parc"
+ ],
+ "animations": {},
+ "id": "bateau",
+ "fichier": "objets/bateau.glb",
+ "octets": 4348,
+ "triangles": 72
+}

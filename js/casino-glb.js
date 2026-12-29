@@ -15,6 +15,15 @@ export function loadCasinoGLB(casino, url, renderer, onState) {
         (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m && m.name) mats[m.name] = m; });
       }
     });
+    // Grilles au pied des perrons : modélisées fermées. Le casino est ouvert au public, on les retire pour que le promeneur
+    // puisse monter (écart signalé au lot bâtiment : à modéliser ouvertes, rabattues contre les piles).
+    root.traverse((o) => {
+      if (!o.isMesh || !o.material || o.material.name !== 'Fer' || !o.geometry.index) return;
+      const pos = o.geometry.attributes.position, idx = o.geometry.index, keep = [];
+      const gate = (i) => pos.getY(i) < 1.7 && Math.abs(Math.abs(pos.getX(i)) - 15.4) < 0.2;
+      for (let t = 0; t < idx.count; t += 3) { const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2); if (!(gate(a) && gate(b) && gate(c))) keep.push(a, b, c); }
+      if (keep.length !== idx.count) o.geometry.setIndex(keep);
+    });
     const find = (n) => byName[n] || root.getObjectByName(n);
     const domesGlass = [find('Coupole_N'), find('Coupole_S')].filter(Boolean);
     const domesZinc = [find('Coupole_N_zinc'), find('Coupole_S_zinc')].filter(Boolean);

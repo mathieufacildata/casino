@@ -1,0 +1,30 @@
+{
+ "description": "Cheval carrossier bai, collier d'attelage, 1,58 m au garrot. Regarde +Z glTF, origine au sol sous le centre du tronc.",
+ "certitude": "atteste",
+ "source": "fiacres et voitures de louage attestés [vie-de-rue.md § 1]",
+ "animations": {
+  "Pas": {
+   "duree_s": 1.167,
+   "vitesse_m_s": 0.73,
+   "boucle": true
+  },
+  "Trot": {
+   "duree_s": 0.667,
+   "vitesse_m_s": 1.86,
+   "boucle": true
+  },
+  "Attente": {
+   "duree_s": 6.0,
+   "boucle": true
+  }
+ },
+ "note": "pattes en cinématique directe : léger glissement des sabots, vitesses indicatives ; à atteler 2,55 m devant l'origine de la calèche",
+ "usage": [
+  "parc",
+  "rue"
+ ],
+ "id": "cheval",
+ "fichier": "objets/cheval.glb",
+ "octets": 293772,
+ "triangles": 5072
+}

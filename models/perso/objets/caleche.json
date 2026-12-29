@@ -1,0 +1,45 @@
+{
+ "description": "Voiture de louage découverte à quatre roues (type victoria : caisse noire, cuir, capote repliée, lanternes, siège de cocher), brancards pour un cheval. Longueur 4,5 m avec brancards, voie 1,44 m. Avant vers +Z glTF.",
+ "certitude": "atteste",
+ "source": "voitures de louage (landaus, coupés, victorias) et stations de fiacres [vie-de-rue.md § 1] ; forme : type général, non relevée sur photo",
+ "animations": {
+  "Roule": {
+   "duree_s": 34.5,
+   "distance_m": 80.93,
+   "vitesse_m_s": 2.346,
+   "boucle": true,
+   "note": "timeScale = vitesse voulue / vitesse_m_s"
+  }
+ },
+ "ancrages_gltf_xyz": {
+  "cocher_assis": [
+   0,
+   0.85,
+   0.85
+  ],
+  "passager_1": [
+   0.25,
+   0.48,
+   -0.7
+  ],
+  "passager_2": [
+   -0.25,
+   0.48,
+   -0.7
+  ],
+  "cheval": [
+   0,
+   0,
+   2.55
+  ],
+  "note": "y = hauteur du sol fictif des poses assises (assise - 0,45 m) ; z positif = avant"
+ },
+ "usage": [
+  "parc",
+  "rue"
+ ],
+ "id": "caleche",
+ "fichier": "objets/caleche.glb",
+ "octets": 74784,
+ "triangles": 2400
+}

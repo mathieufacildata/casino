@@ -1,0 +1,328 @@
+{
+ "voix": "Piper fr_FR-siwis-medium (synthèse)",
+ "chapitres": [
+  {
+   "id": "arrivee",
+   "lieu": "parc",
+   "titre": "L'arrivée dans le parc",
+   "fichier": "voix_arrivee.mp3",
+   "duree": 28.18,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 1.88,
+     "texte": "Bienvenue au sommet de la dune."
+    },
+    {
+     "t0": 2.63,
+     "t1": 4.68,
+     "texte": "Nous sommes à l'été 1863."
+    },
+    {
+     "t0": 5.1,
+     "t1": 9.63,
+     "texte": "Deux banquiers, les frères Pereire, ont amené le chemin de fer jusqu'à Arcachon."
+    },
+    {
+     "t0": 10.05,
+     "t1": 15.45,
+     "texte": "Pour remplir leurs trains hors saison, ils fondent une ville dans la forêt : la Ville d'Hiver."
+    },
+    {
+     "t0": 15.87,
+     "t1": 20.52,
+     "texte": "Et pour distraire les malades qui y séjournent, comme leurs familles, il fallait un palais."
+    },
+    {
+     "t0": 21.27,
+     "t1": 22.02,
+     "texte": "Le voici."
+    },
+    {
+     "t0": 22.44,
+     "t1": 24.64,
+     "texte": "On l'appelle d'abord le Casino de la Forêt."
+    },
+    {
+     "t0": 25.06,
+     "t1": 27.76,
+     "texte": "Un rêve d'Orient, posé en pleine pinède."
+    }
+   ]
+  },
+  {
+   "id": "facade",
+   "lieu": "parc",
+   "titre": "La façade et les coupoles",
+   "fichier": "voix_facade.mp3",
+   "duree": 29.77,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 1.78,
+     "texte": "Regardez cette façade."
+    },
+    {
+     "t0": 2.53,
+     "t1": 4.28,
+     "texte": "Son auteur n'est pas architecte."
+    },
+    {
+     "t0": 4.7,
+     "t1": 8.26,
+     "texte": "Paul Régnauld est ingénieur des chemins de fer, et neveu d'Émile Pereire."
+    },
+    {
+     "t0": 8.68,
+     "t1": 16.53,
+     "texte": "Le guide de 1864 y voit un monument « moitié temple et moitié palais », inspiré de l'Alhambra de Grenade et de la mosquée de Cordoue."
+    },
+    {
+     "t0": 16.95,
+     "t1": 21.18,
+     "texte": "Des bandes de brique et de pierre, l'arc en fer à cheval, quatre minarets…"
+    },
+    {
+     "t0": 21.6,
+     "t1": 25.61,
+     "texte": "Et deux coupoles d'environ sept mètres, vitrées de bandes jaunes et rouges."
+    },
+    {
+     "t0": 26.03,
+     "t1": 29.35,
+     "texte": "Le jour, elles baignent la grande salle d'une lumière chaude."
+    }
+   ]
+  },
+  {
+   "id": "bal",
+   "lieu": "bal",
+   "titre": "La salle de bal",
+   "fichier": "voix_bal.mp3",
+   "duree": 29.55,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 3.99,
+     "texte": "Vous voici dans la grande salle mauresque, celle des bals et des concerts."
+    },
+    {
+     "t0": 4.74,
+     "t1": 10.43,
+     "texte": "Aucune photographie de la salle n'a été retrouvée : ce que vous voyez est une évocation, d'après les descriptions."
+    },
+    {
+     "t0": 10.85,
+     "t1": 13.35,
+     "texte": "Elles parlent de rouge, de jaune et d'or."
+    },
+    {
+     "t0": 13.77,
+     "t1": 18.2,
+     "texte": "D'arabesques peintes par le fils Salesses, décorateur du Grand-Théâtre de Bordeaux."
+    },
+    {
+     "t0": 18.62,
+     "t1": 21.22,
+     "texte": "De stalactites de bois, de lourdes draperies."
+    },
+    {
+     "t0": 21.64,
+     "t1": 25.94,
+     "texte": "Et, le soir, de quatre-vingts lustres de cristal, éclairés au gaz."
+    },
+    {
+     "t0": 26.69,
+     "t1": 27.89,
+     "texte": "Écoutez l'orchestre."
+    },
+    {
+     "t0": 28.31,
+     "t1": 29.13,
+     "texte": "On valse."
+    }
+   ]
+  },
+  {
+   "id": "cafe",
+   "lieu": "cafe",
+   "titre": "Le café",
+   "fichier": "voix_cafe.mp3",
+   "duree": 25.96,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 3.43,
+     "texte": "Descendons au rez-de-chaussée, derrière les arcades."
+    },
+    {
+     "t0": 4.18,
+     "t1": 7.92,
+     "texte": "Ici, pas de valse : des salles de café, des divans, des billards."
+    },
+    {
+     "t0": 8.34,
+     "t1": 13.06,
+     "texte": "Le casino a été pensé comme un lieu de distraction calme, plus que comme une maison de jeu."
+    },
+    {
+     "t0": 13.48,
+     "t1": 16.19,
+     "texte": "On y vient causer, et retrouver ses habitudes."
+    },
+    {
+     "t0": 16.94,
+     "t1": 19.92,
+     "texte": "Le décor que vous voyez est, là encore, une évocation."
+    },
+    {
+     "t0": 20.34,
+     "t1": 25.54,
+     "texte": "Les textes citent les cafés, les divans et les billards, mais aucune image ne nous est parvenue."
+    }
+   ]
+  },
+  {
+   "id": "jeux",
+   "lieu": "jeux",
+   "titre": "La salle de jeux",
+   "fichier": "voix_jeux.mp3",
+   "duree": 35.75,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 1.61,
+     "texte": "Et l'on jouait, bien sûr."
+    },
+    {
+     "t0": 2.36,
+     "t1": 7.89,
+     "texte": "Mais oubliez la roulette : vers 1900, ce n'est pas le jeu des casinos français de bains de mer."
+    },
+    {
+     "t0": 8.31,
+     "t1": 14.04,
+     "texte": "Ce qui est établi ici, ce sont des jeux de cercle tranquilles : le whist, et le billard."
+    },
+    {
+     "t0": 14.46,
+     "t1": 19.58,
+     "texte": "Les petits chevaux, cette course mécanique où l'on mise deux francs au plus, sont probables."
+    },
+    {
+     "t0": 20.0,
+     "t1": 27.48,
+     "texte": "Une circulaire les autorise dans les casinos dès 1885, et un chroniqueur les cite au Mauresque en 1926."
+    },
+    {
+     "t0": 27.9,
+     "t1": 32.87,
+     "texte": "Le baccara, lui, est attesté au casino voisin de la Plage, vers 1911."
+    },
+    {
+     "t0": 33.29,
+     "t1": 35.33,
+     "texte": "Ici, il reste une hypothèse."
+    }
+   ]
+  },
+  {
+   "id": "incendie",
+   "lieu": "parc",
+   "titre": "L'incendie de 1977",
+   "fichier": "voix_incendie.mp3",
+   "duree": 29.29,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 3.53,
+     "texte": "Nuit du 17 au 18 janvier 1977."
+    },
+    {
+     "t0": 4.28,
+     "t1": 6.98,
+     "texte": "Le casino est fermé depuis deux ans environ."
+    },
+    {
+     "t0": 7.4,
+     "t1": 11.68,
+     "texte": "À 2 h 59, un ambulancier aperçoit des flammes et donne l'alerte."
+    },
+    {
+     "t0": 12.1,
+     "t1": 14.87,
+     "texte": "Cinquante-deux pompiers d'Arcachon et de La Teste interviennent."
+    },
+    {
+     "t0": 15.29,
+     "t1": 18.53,
+     "texte": "Mais l'étage, largement en bois, brûle très vite."
+    },
+    {
+     "t0": 18.95,
+     "t1": 22.3,
+     "texte": "Au matin, il ne reste que des murs et des poutres calcinées."
+    },
+    {
+     "t0": 23.05,
+     "t1": 26.34,
+     "texte": "L'enquête conclut à un échauffement électrique dans les combles."
+    },
+    {
+     "t0": 26.76,
+     "t1": 28.87,
+     "texte": "En juin, les murs sont arasés."
+    }
+   ]
+  },
+  {
+   "id": "conclusion",
+   "lieu": "parc",
+   "titre": "Conclusion",
+   "fichier": "voix_conclusion.mp3",
+   "duree": 27.81,
+   "sous_titres": [
+    {
+     "t0": 0.25,
+     "t1": 4.83,
+     "texte": "Du Casino Mauresque, il reste aujourd'hui le parc, qui porte son nom."
+    },
+    {
+     "t0": 5.25,
+     "t1": 10.42,
+     "texte": "Et l'ascenseur, qui a remplacé l'ancien funiculaire à la fin des années 1940."
+    },
+    {
+     "t0": 11.17,
+     "t1": 15.24,
+     "texte": "Il reste aussi des cartes postales, des photographies, des descriptions."
+    },
+    {
+     "t0": 15.66,
+     "t1": 18.28,
+     "texte": "C'est à partir d'elles que ce palais renaît sous vos yeux."
+    },
+    {
+     "t0": 18.7,
+     "t1": 20.79,
+     "texte": "Ce qui est documenté, nous l'avons suivi."
+    },
+    {
+     "t0": 21.21,
+     "t1": 23.09,
+     "texte": "Ce qui ne l'est pas, nous vous le disons."
+    },
+    {
+     "t0": 23.84,
+     "t1": 25.92,
+     "texte": "À vous, maintenant, de vous y promener."
+    },
+    {
+     "t0": 26.34,
+     "t1": 27.39,
+     "texte": "Bonne visite."
+    }
+   ]
+  }
+ ]
+}

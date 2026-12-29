@@ -1,0 +1,24 @@
+{
+ "description": "Landau d'enfant vers 1900 : nacelle d'osier, capote de toile bleu sombre, grandes roues arrière (0,60 m), petites roues avant, barre de poussée à 0,95 m.",
+ "certitude": "evocation",
+ "source": "landaus d'enfants et nourrices non vus dans le parc [vie-de-rue.md, ligne « Landaus d'enfants »] ; forme d'usage général",
+ "animations": {
+  "Roule": {
+   "duree_s": 4.167,
+   "distance_m": 3.77,
+   "vitesse_m_s": 0.905,
+   "boucle": true
+  }
+ },
+ "ancrages": {
+  "pousseur": "origine du landau 1,10 m devant l'origine de la nourrice (action Pousse), même orientation"
+ },
+ "usage": [
+  "parc",
+  "rue"
+ ],
+ "id": "landau",
+ "fichier": "objets/landau.glb",
+ "octets": 46180,
+ "triangles": 2052
+}

@@ -1,0 +1,19 @@
+{
+ "certitude": "evocation",
+ "source": "jeux d'enfants non documentés dans le parc [vie-de-rue.md] ; jouets d'usage général vers 1900",
+ "description": "Cerceau de bois (0,60 m) et sa baguette.",
+ "usage": [
+  "parc"
+ ],
+ "animations": {
+  "Roule": {
+   "duree_s": 2.083,
+   "vitesse_m_s": 0.905,
+   "boucle": true
+  }
+ },
+ "id": "cerceau",
+ "fichier": "objets/cerceau.glb",
+ "octets": 10028,
+ "triangles": 404
+}
