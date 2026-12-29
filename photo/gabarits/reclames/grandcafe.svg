@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 1200" width="800" height="1200" role="img" aria-label="Réclame fictive : Grand Café">
+<title>Réclame fictive : Grand Café</title>
+<!-- Réclame FICTIVE de démonstration. Illustration originale créée par IA (img/reclames/grandcafe.jpg) ; lettrage modifiable ci-dessous. -->
+<style>@font-face{font-family:"Abril Fatface";src:url(../../polices/AbrilFatface-Regular.ttf)}@font-face{font-family:"Federo";src:url(../../polices/Federo-Regular.ttf)}@font-face{font-family:"Kalnia";src:url(../../polices/Kalnia-Medium.ttf)}@font-face{font-family:"Playfair Display";font-style:italic;src:url(../../polices/Playfair-MediumItalic.ttf)}@font-face{font-family:"Bodoni Moda";font-style:italic;src:url(../../polices/BodoniModa-MediumItalic.ttf)}@font-face{font-family:"Cinzel Decorative";src:url(../../polices/CinzelDecorative-Bold.ttf)}text{text-anchor:middle}</style>
+<image xlink:href="../../img/reclames/grandcafe.jpg" href="../../img/reclames/grandcafe.jpg" width="800" height="1200"/>
+<text x="400" y="62" font-family="Federo" font-size="17" letter-spacing="9" fill="#E7C25F">ARCACHON · VILLE D’ÉTÉ</text>
+<text x="400" y="134" font-family="Abril Fatface" font-size="82" letter-spacing="2" fill="#E7C25F">Grand Café</text>
+<text x="400" y="1092" font-family="Kalnia" font-size="32" letter-spacing="1" fill="#F0E2B8">Apéritifs · Absinthes · Billards</text>
+<text x="400" y="1136" font-family="Bodoni Moda" font-style="italic" font-size="31" fill="#E7C25F">Concert tous les soirs</text>
+</svg>

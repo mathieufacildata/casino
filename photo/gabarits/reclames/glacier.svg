@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 1200" width="800" height="1200" role="img" aria-label="Réclame fictive : Glacier de la Plage">
+<title>Réclame fictive : Glacier de la Plage</title>
+<!-- Réclame FICTIVE de démonstration. Illustration originale créée par IA (img/reclames/glacier.jpg) ; lettrage modifiable ci-dessous. -->
+<style>@font-face{font-family:"Abril Fatface";src:url(../../polices/AbrilFatface-Regular.ttf)}@font-face{font-family:"Federo";src:url(../../polices/Federo-Regular.ttf)}@font-face{font-family:"Kalnia";src:url(../../polices/Kalnia-Medium.ttf)}@font-face{font-family:"Playfair Display";font-style:italic;src:url(../../polices/Playfair-MediumItalic.ttf)}@font-face{font-family:"Bodoni Moda";font-style:italic;src:url(../../polices/BodoniModa-MediumItalic.ttf)}@font-face{font-family:"Cinzel Decorative";src:url(../../polices/CinzelDecorative-Bold.ttf)}text{text-anchor:middle}</style>
+<image xlink:href="../../img/reclames/glacier.jpg" href="../../img/reclames/glacier.jpg" width="800" height="1200"/>
+<text x="400" y="74" font-family="Federo" font-size="18" letter-spacing="9" fill="#6F521A">ARCACHON · SUR LA PROMENADE</text>
+<text x="400" y="132" font-family="Abril Fatface" font-size="60" fill="#7A241D">Glacier de la Plage</text>
+<text x="400" y="1098" font-family="Kalnia" font-size="31" letter-spacing="1" fill="#3F4A2E">Glaces · Sorbets · Boissons fraîches</text>
+<text x="400" y="1137" font-family="Playfair Display" font-style="italic" font-size="25" fill="#6F521A">La halte des après-midi d’été</text>
+</svg>

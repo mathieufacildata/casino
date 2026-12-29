@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gabarits de carte postale — Photo Belle Époque</title>
+<link rel="stylesheet" href="../css/polices.css">
+<style>
+ body{margin:0;background:#241812;color:#EFE6D2;font:18px/1.45 'Crimson Text',Georgia,serif;padding:28px}
+ h1{font:italic 500 34px 'Playfair Display',serif;margin:0 0 4px} p{margin:0 0 22px;color:#cdbfa3;max-width:70ch}
+ h2{font:400 15px 'Federo',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#D9B66A;margin:34px 0 12px}
+ .rang{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start} .rang>div{flex:0 0 auto} .rang svg{display:block;height:auto;box-shadow:0 10px 30px #0008}
+ .pay svg{width:560px}.por svg{width:330px} small{display:block;margin-top:6px;color:#bfae8e}
+</style></head><body>
+<h1>Gabarits de carte postale</h1>
+<p>Trois styles de recto, deux orientations, bord blanc ou dentelé, et le verso. Les images sont des illustrations d'ambiance créées par IA (aucune personne réelle). Le fichier <code>js/gabarits.js</code> produit ces SVG ; l'export JPEG de 1600 px passe par un canvas.</p>
+<div id="galerie"></div>
+<script src="../js/config.js"></script><script src="../js/polices-data.js"></script><script src="../js/gabarits.js"></script>
+<script>
+(function(){
+  var G=PBE.gabarits, date=new Date(), box=document.getElementById('galerie');
+  var cas=[
+   ['Colorisée, vers 1905',[{s:'colorisee',o:'paysage',img:'plage',w:1400,h:933,l:"La Plage à l'heure du bain",n:12},{s:'colorisee',o:'portrait',img:'rue',w:933,h:1400,l:"Une Rue de la Ville d'Été",n:27},{s:'colorisee',o:'paysage',img:'parc',w:1400,h:933,l:'Parc du Casino Mauresque',n:53,b:'dentele'}]],
+   ['Sépia, vers 1899',[{s:'sepia',o:'paysage',img:'jetee',w:1400,h:933,l:'La Jetée-Promenade',n:34},{s:'sepia',o:'paysage',img:'casino',w:1400,h:933,l:'Casino Mauresque. — La Salle des Fêtes',n:55,b:'dentele'}]],
+   ['Autochrome, 1920',[{s:'autochrome',o:'portrait',img:'villehiver',w:933,h:1400,l:"La Ville d'Hiver",n:61},{s:'autochrome',o:'paysage',img:'parc',w:1400,h:933,l:'Parc du Casino Mauresque',n:53}]]
+  ];
+  cas.forEach(function(c){
+    var h=document.createElement('h2');h.textContent=c[0];box.appendChild(h);var r=document.createElement('div');r.className='rang';box.appendChild(r);
+    c[1].forEach(function(k){var d=document.createElement('div');d.className=k.o==='portrait'?'por':'pay';
+      d.innerHTML=G.recto({style:k.s,orientation:k.o,bord:k.b||'blanc',photo:{href:'../img/ambiance/'+k.img+'.jpg',w:k.w,h:k.h},legende:k.l,numero:k.n,date:date,estDemonstration:false})+'<small>'+k.o+' · bord '+(k.b||'blanc')+'</small>';r.appendChild(d);});
+  });
+  var h=document.createElement('h2');h.textContent='Verso';box.appendChild(h);var r=document.createElement('div');r.className='rang';box.appendChild(r);
+  [{p:'Glacier de la Plage',m:"Chère Madeleine, nous voici à Arcachon comme en 1905 : ombrelles, calèches et sorbets. Il ne manque que toi.",sg:'Louise'},{p:null,m:''}].forEach(function(k){var d=document.createElement('div');d.className='pay';
+    d.innerHTML=G.verso({style:'colorisee',numero:12,legende:"La Plage à l'heure du bain",date:date,message:k.m,signature:k.sg,partenaire:k.p,estDemonstration:false})+'<small>'+(k.p?'avec partenaire et message':'vierge')+'</small>';r.appendChild(d);});
+})();
+</script></body></html>

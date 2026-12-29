@@ -1,0 +1,32 @@
+/* Polices libres (SIL OFL 1.1, sauf Chorus : GUST Font License) — fichiers dans polices/, licences jointes. */
+@font-face{font-family:'Playfair Display';src:url(../polices/Playfair-Medium.ttf);font-weight:400 500;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(../polices/Playfair-Bold.ttf);font-weight:600 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(../polices/Playfair-MediumItalic.ttf);font-weight:400 500;font-style:italic;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(../polices/Playfair-BoldItalic.ttf);font-weight:600 800;font-style:italic;font-display:swap}
+@font-face{font-family:'Federo';src:url(../polices/Federo-Regular.ttf);font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(../polices/CrimsonText-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(../polices/CrimsonText-Italic.ttf);font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Crimson Text';src:url(../polices/CrimsonText-SemiBold.ttf);font-weight:600 700;font-display:swap}
+@font-face{font-family:'Abril Fatface';src:url(../polices/AbrilFatface-Regular.ttf);font-display:swap}
+@font-face{font-family:'Limelight';src:url(../polices/Limelight-Regular.ttf);font-display:swap}
+@font-face{font-family:'Poiret One';src:url(../polices/PoiretOne-Regular.ttf);font-display:swap}
+@font-face{font-family:'Rye';src:url(../polices/Rye-Regular.ttf);font-display:swap}
+@font-face{font-family:'Cinzel Decorative';src:url(../polices/CinzelDecorative-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:'Kalnia';src:url(../polices/Kalnia-Medium.ttf);font-display:swap}
+@font-face{font-family:'Bodoni Moda';src:url(../polices/BodoniModa-MediumItalic.ttf);font-style:italic;font-display:swap}
+@font-face{font-family:'Eagle Lake';src:url(../polices/EagleLake-Regular.ttf);font-display:swap}
+@font-face{font-family:'Almendra Display';src:url(../polices/AlmendraDisplay-Regular.ttf);font-display:swap}
+@font-face{font-family:'Grenze Gotisch';src:url(../polices/GrenzeGotisch-Medium.ttf);font-display:swap}
+@font-face{font-family:'Chorus';src:url(../polices/Chorus-MediumItalic.otf);font-display:swap}
+/* Noms utilisés par les gabarits de carte postale (identiques aux polices embarquées à l'export). */
+@font-face{font-family:'PBE Legende';src:url(../polices/Playfair-BoldItalic.ttf)}
+@font-face{font-family:'PBE Texte';src:url(../polices/Playfair-Medium.ttf)}
+@font-face{font-family:'PBE Titre';src:url(../polices/Federo-Regular.ttf)}
+@font-face{font-family:'PBE Plume';src:url(../polices/Chorus-MediumItalic.otf)}
+/* Identité « Riviera pastel » (Fraunces + Poppins) et thème « soir » (Limelight + Josefin Sans). */
+@font-face{font-family:'Fraunces';src:url(../polices/Fraunces-Variable.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(../polices/Fraunces-Italic-Variable.ttf);font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:'Poppins';src:url(../polices/Poppins-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url(../polices/Poppins-Medium.ttf);font-weight:500 600;font-display:swap}
+@font-face{font-family:'Poppins';src:url(../polices/Poppins-Bold.ttf);font-weight:700 900;font-display:swap}
+@font-face{font-family:'Josefin Sans';src:url(../polices/JosefinSans-Variable.ttf);font-weight:100 700;font-display:swap}

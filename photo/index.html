@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFF6E8">
+<title>Photo Belle Époque — Arcachon en 1900</title>
+<meta name="description" content="Ta photo d'Arcachon transformée en carte postale de la Belle Époque.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF6E8'/%3E%3Cpath d='M10 28V19C6 15 6.5 9 11 6.5 13 5.3 15 5 16 4c1 1 3 1.3 5 2.5 4.5 2.5 5 8.5 1 12.5v9' fill='none' stroke='%23125F7A' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/polices.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="bandeau" id="bandeau">
+  <button class="bouton-rond" id="btn-retour" type="button" aria-label="Revenir à l'écran précédent" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <a class="marque" href="#accueil" aria-label="Photo Belle Époque, accueil">
+    <svg class="marque-arc" viewBox="0 0 28 32" aria-hidden="true"><path d="M7 30V18C2.5 13.5 3 6.5 8 3.6 10.5 2.2 12.6 2 14 1c1.4 1 3.5 1.2 6 2.6 5 2.9 5.5 9.9 1 14.4V30"/><path d="M14 9.5l1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3-2.2-2.1 3-.4z" class="plein"/></svg>
+    <span>Photo Belle Époque</span>
+  </a>
+  <a class="jeton" id="btn-album" href="#album" aria-label="Mon album des lieux">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M8 5v15M11.5 10h5M11.5 13.5h5"/></svg>
+    <span id="album-compte">0/6</span>
+  </a>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+<!-- ====================== ACCUEIL ====================== -->
+<section class="ecran" data-ecran="accueil" aria-labelledby="t-accueil">
+  <div class="heros">
+    <div class="rayures"></div>
+    <svg class="feston" viewBox="0 0 390 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0,28 H390 V14 A13,13 0 0 0 364,14 A13,13 0 0 0 338,14 A13,13 0 0 0 312,14 A13,13 0 0 0 286,14 A13,13 0 0 0 260,14 A13,13 0 0 0 234,14 A13,13 0 0 0 208,14 A13,13 0 0 0 182,14 A13,13 0 0 0 156,14 A13,13 0 0 0 130,14 A13,13 0 0 0 104,14 A13,13 0 0 0 78,14 A13,13 0 0 0 52,14 A13,13 0 0 0 26,14 A13,13 0 0 0 0,14 Z" fill="currentColor"/></svg>
+    <span class="astre"></span>
+    <p class="surtitre">Arcachon · Belle Époque</p>
+    <h1 id="t-accueil">Arcachon en 1900, <em>et toi dedans.</em></h1>
+    <p class="chapo">Une photo, un lieu, et hop : ta carte postale d'époque.</p>
+    <div class="pile" aria-label="Exemples de cartes postales">
+      <figure class="carte-ex c1"><img src="img/exemples/carte-plage.jpg" alt="Carte postale colorisée : la plage d'Arcachon vers 1905, dames en robe blanche et cabines de bain" width="800" height="514"><figcaption>La plage, 1905</figcaption></figure>
+      <figure class="carte-ex c2"><img src="img/scenes/parc.jpg" alt="Le parc du Casino Mauresque vers 1905" width="360" height="360"><figcaption>Le parc</figcaption></figure>
+      <span class="pastille" id="accueil-pastille" aria-hidden="true"><span>1<sup>re</sup> carte<br>offerte</span></span>
+    </div>
+    <p class="mention-heros">Illustrations créées par IA, sans personne réelle</p>
+  </div>
+  <div class="appel">
+    <a class="bouton principal clair" href="#photo" data-action="commencer">Prendre la pose</a>
+    <p class="sous-bouton sombre" id="accueil-credit">Première carte offerte</p>
+  </div>
+
+  <div class="bloc">
+    <p class="surtitre sombre">Avant, après</p>
+    <h2>Même endroit, <em>cent ans plus tôt</em></h2>
+    <div class="comparateur" id="cmp-accueil" style="--ratio:1.5">
+      <img class="cmp-apres" src="img/exemples/parc-esplanade-apres.jpg" alt="Le parc Mauresque transformé : allée de sable, dame à l'ombrelle et monsieur au canotier, bec de gaz">
+      <img class="cmp-avant" src="img/exemples/parc-esplanade-avant.jpg" alt="Le parc Mauresque aujourd'hui : esplanade goudronnée, deux promeneurs de dos">
+      <span class="cmp-etiquette g">Aujourd'hui</span><span class="cmp-etiquette d">1905</span>
+      <span class="cmp-poignee" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparer la photo d'aujourd'hui et la vue de 1905">
+    </div>
+    <p class="legende-fig">Transformation réelle par IA d'une photo du parc Mauresque (essai du 29 décembre 2026).</p>
+  </div>
+
+  <div class="bloc etapes">
+    <p class="surtitre sombre">En trois gestes</p>
+    <h2>Comment ça marche</h2>
+    <ul class="gestes">
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="15" width="34" height="24" rx="2"/><path d="M17 15l3-5h8l3 5"/><circle cx="24" cy="27" r="7"/><circle cx="24" cy="27" r="2.5" class="plein"/></svg><div><h3>Tu prends la photo</h3><p>Une rue, la plage, la jetée, ta petite bande. En plein jour, c'est plus joli.</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s13-12.5 13-23a13 13 0 10-26 0c0 10.5 13 23 13 23z"/><path d="M19.5 26v-6c-1.8-1.8-1.6-4.7.6-6 1.5-.9 3-.8 3.9-1.8.9 1 2.4.9 3.9 1.8 2.2 1.3 2.4 4.2.6 6v6"/></svg><div><h3>Tu choisis le lieu</h3><p>À chaque lieu son décor : tentes rayées sur le sable, enseignes peintes dans la rue.</p></div></li>
+      <li><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="25" rx="1.5"/><path d="M6 14l18 13 18-13"/><rect x="30" y="16" width="8" height="9" class="plein-doux"/></svg><div><h3>Tu repars avec ta carte</h3><p>Colorisée, sépia ou autochrome. Légende, cachet de la poste et ton petit mot au verso.</p></div></li>
+    </ul>
+  </div>
+
+  <div class="bloc">
+    <p class="surtitre sombre">Six lieux à collectionner</p>
+    <h2>Complète <em>ton album</em></h2>
+    <ul class="lieux-ruban" id="accueil-lieux"></ul>
+    <a class="lien-fleche" href="#album">Voir mon album</a>
+  </div>
+
+  <div class="bloc partenaires">
+    <p class="surtitre sombre">Les maisons d'Arcachon</p>
+    <h2>Un bon chez un commerçant, <em>trois cartes de plus</em></h2>
+    <p>La première carte, c'est cadeau. Ensuite, chaque bon remis par un commerçant partenaire t'en offre trois.</p>
+    <div class="reclames">
+      <img src="img/reclames/reclame-glacier.jpg" alt="Réclame fictive : Glacier de la Plage" width="400" height="600">
+      <img src="img/reclames/reclame-grandcafe.jpg" alt="Réclame fictive : Grand Café" width="400" height="600">
+      <img src="img/reclames/reclame-bains.jpg" alt="Réclame fictive : Bains de mer" width="400" height="600">
+    </div>
+    <p class="legende-fig">Réclames de démonstration : commerces fictifs, illustrations créées par IA.</p>
+  </div>
+
+  <footer class="pied">
+    <svg class="cabines" viewBox="0 0 390 124" aria-hidden="true"><circle cx="330" cy="38" r="20" fill="#FFD166"/><g transform="translate(34 30)"><path d="M0,26 L27,0 L54,26Z" fill="#0E3A4B"/><rect y="26" width="54" height="52" fill="#FFF6E8"/><path d="M0,26h9v52h-9zM18,26h9v52h-9zM36,26h9v52h-9z" fill="#FF7A62"/><rect x="18" y="42" width="18" height="36" rx="9" fill="#0E3A4B"/><circle cx="27" cy="16" r="4" fill="#FFD166"/></g><g transform="translate(112 30)"><path d="M0,26 L27,0 L54,26Z" fill="#0E3A4B"/><rect y="26" width="54" height="52" fill="#FFF6E8"/><path d="M0,26h9v52h-9zM18,26h9v52h-9zM36,26h9v52h-9z" fill="#A8E6CF"/><rect x="18" y="42" width="18" height="36" rx="9" fill="#0E3A4B"/><circle cx="27" cy="16" r="4" fill="#FFD166"/></g><g transform="translate(190 30)"><path d="M0,26 L27,0 L54,26Z" fill="#0E3A4B"/><rect y="26" width="54" height="52" fill="#FFF6E8"/><path d="M0,26h9v52h-9zM18,26h9v52h-9zM36,26h9v52h-9z" fill="#FF7A62"/><rect x="18" y="42" width="18" height="36" rx="9" fill="#0E3A4B"/><circle cx="27" cy="16" r="4" fill="#FFD166"/></g><path d="M0,104 q24,-18 49,0 t49,0 t49,0 t49,0 t49,0 t49,0 t49,0 t49,0 V124 H0Z" fill="#A8E6CF"/><path d="M0,114 q24,-14 49,0 t49,0 t49,0 t49,0 t49,0 t49,0 t49,0 t49,0 V124 H0Z" fill="#125F7A"/></svg>
+    <p>Les images sont créées par intelligence artificielle et le portent en filigrane. Elles évoquent la Belle Époque ; elles ne sont pas des documents d'archives.</p>
+    <p class="petit">Prototype FacilHeritage · Casino Mauresque d'Arcachon</p>
+  </footer>
+</section>
+
+<!-- ====================== PHOTO ====================== -->
+<section class="ecran" data-ecran="photo" aria-labelledby="t-photo" hidden>
+  <div class="tete"><p class="surtitre sombre">Premier geste</p><h1 id="t-photo">Ta photo</h1></div>
+  <div class="cadre-photo" id="zone-photo">
+    <div class="vide" id="photo-vide">
+      <svg viewBox="0 0 120 150" aria-hidden="true" class="arc-vide"><path d="M26 146V86C4 64 6 30 30 15 42 8 53 7 60 2c7 5 18 6 30 13 24 15 26 49 4 71v60"/><path d="M38 146V90C22 70 24 44 40 32c8-6 14-7 20-11 6 4 12 5 20 11 16 12 18 38 2 58v56" class="fin"/></svg>
+      <p>Prends une photo, ou pioche dans les tiennes.</p>
+    </div>
+    <img id="photo-apercu" alt="Ta photo" hidden>
+  </div>
+  <div class="boutons-photo">
+    <label class="bouton principal" for="champ-capture"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1.5"/><path d="M8 7l1.5-3h5L16 7"/><circle cx="12" cy="13.5" r="3.5"/></svg>Prendre une photo</label>
+    <input class="champ-fichier" id="champ-capture" type="file" accept="image/*" capture="environment">
+    <label class="bouton secondaire" for="champ-galerie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 16l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8.5" r="1.5"/></svg>Piocher dans mes photos</label>
+    <input class="champ-fichier" id="champ-galerie" type="file" accept="image/*">
+  </div>
+  <ul class="conseils">
+    <li>Cadre large : le décor compte autant que toi.</li>
+    <li>Ne photographie que des personnes qui sont d'accord.</li>
+  </ul>
+  <p class="note-vie-privee" id="note-photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>Dans cet aperçu, ta photo ne quitte pas ton téléphone.</span></p>
+  <div class="barre-action"><button class="bouton principal" id="btn-photo-suite" type="button" disabled>On continue</button></div>
+</section>
+
+<!-- ====================== SCÈNE ====================== -->
+<section class="ecran" data-ecran="scene" aria-labelledby="t-scene" hidden>
+  <div class="tete"><p class="surtitre sombre">Deuxième geste</p><h1 id="t-scene">Tu es où ?</h1><p class="chapo-sombre">Le lieu décide du décor d'époque.</p></div>
+  <p class="suggestion" id="scene-suggestion" hidden></p>
+  <fieldset class="grille-scenes"><legend class="masque">Choisir le lieu</legend><div id="liste-scenes" class="grille"></div></fieldset>
+  <button class="bouton discret" id="btn-localiser" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Proposer d'après ma position</button>
+  <p class="etat" id="scene-etat" role="status" aria-live="polite"></p>
+  <div class="barre-action"><button class="bouton principal" id="btn-transformer" type="button" disabled>Transformer ma photo</button><p class="sous-bouton sombre" id="scene-credit"></p></div>
+</section>
+
+<!-- ====================== ATTENTE ====================== -->
+<section class="ecran sombre-plein" data-ecran="attente" aria-labelledby="t-attente" hidden>
+  <div class="attente">
+    <p class="surtitre">Deux secondes</p>
+    <h1 id="t-attente">On remonte le temps</h1>
+    <div class="plaque" id="plaque"><img id="attente-photo" alt=""><span class="voile"></span><span class="balai"></span>
+      <svg class="coins" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 14V2h12M86 2h12v12M98 86v12H86M14 98H2V86"/></svg></div>
+    <p class="replique" id="attente-replique" role="status" aria-live="polite">On prépare la plaque de verre…</p>
+    <div class="jauge" role="progressbar" aria-label="Avancement" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="jauge"><span></span></div>
+    <p class="mention-attente">Aperçu sans IA : quelques secondes.</p>
+  </div>
+</section>
+
+<!-- ====================== RÉSULTAT ====================== -->
+<section class="ecran" data-ecran="resultat" aria-labelledby="t-resultat" hidden>
+  <div class="tete"><p class="surtitre sombre" id="res-surtitre">Arcachon</p><h1 id="t-resultat">Ta carte <em>est prête</em></h1></div>
+  <p class="bandeau-demo" id="bandeau-demo"><strong>Aperçu sans IA</strong> Simple effet photo, pour la démonstration. Avec le moteur IA, les tenues, les attelages et les enseignes d'époque seront dessinés dans l'image.</p>
+
+  <div class="comparateur" id="cmp-resultat">
+    <img class="cmp-apres" id="cmp-apres" alt="Ta photo, version Belle Époque">
+    <img class="cmp-avant" id="cmp-avant" alt="Ta photo d'aujourd'hui">
+    <span class="cmp-etiquette g">Aujourd'hui</span><span class="cmp-etiquette d" id="cmp-annee">1905</span>
+    <span class="cmp-poignee" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparer ta photo et sa version Belle Époque">
+  </div>
+
+  <fieldset class="styles"><legend>Le style de la carte</legend><div class="puces" id="puces-styles"></div></fieldset>
+
+  <div class="carte-zone">
+    <div class="carte-vue" id="carte-vue" aria-live="polite"></div>
+    <div class="carte-outils">
+      <button class="bouton discret" id="btn-retourner" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a8 8 0 0114-3l2 2M20 15a8 8 0 01-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg><span>Voir le verso</span></button>
+      <button class="bouton discret" id="btn-bord" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6q2 1.5 4 0t4 0 4 0 4 0v12q-2-1.5-4 0t-4 0-4 0-4 0z"/></svg><span>Bord dentelé</span></button>
+    </div>
+  </div>
+
+  <details class="reglages" id="reglages">
+    <summary>Personnaliser la carte</summary>
+    <div class="champ" id="champ-cadrage"><label for="cadrage">Cadrage de la photo</label><input type="range" id="cadrage" min="0" max="100" value="50"></div>
+    <div class="champ"><label for="message">Ton petit mot au verso <span class="aide">(160 signes)</span></label><textarea id="message" rows="3" maxlength="160" placeholder="Un souvenir d'Arcachon…"></textarea></div>
+    <div class="champ"><label for="signature">Signature</label><input type="text" id="signature" maxlength="24" autocomplete="given-name" placeholder="Ton prénom"></div>
+  </details>
+
+  <section class="partage" aria-labelledby="t-partage">
+    <h2 id="t-partage">Partager</h2>
+    <p class="chapo-sombre">Prête pour tes réseaux, lieu compris.</p>
+    <div class="tuiles">
+      <button class="tuile" type="button" data-partage="story"><span class="forme f916" aria-hidden="true"></span><strong>Story</strong><small>9:16 · 1080 × 1920</small></button>
+      <button class="tuile" type="button" data-partage="publication"><span class="forme f45" aria-hidden="true"></span><strong>Publication</strong><small>4:5 · 1080 × 1350</small></button>
+      <button class="tuile" type="button" data-partage="animation"><span class="forme anim" aria-hidden="true"></span><strong>Avant, après</strong><small>Animation en boucle</small></button>
+      <div class="tuile a-venir" aria-disabled="true"><span class="forme ia" aria-hidden="true"></span><strong>La carte s'anime</strong><small>Courte vidéo par IA</small><em>À venir</em></div>
+    </div>
+    <div class="partage-apercu" id="partage-apercu" hidden tabindex="-1">
+      <div class="partage-media" id="partage-media"></div>
+      <p class="partage-info" id="partage-info" role="status" aria-live="polite"></p>
+      <div class="duo"><button class="bouton principal" type="button" id="partage-envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 11l7.6-4M8.2 13l7.6 4"/></svg><span>Partager</span></button>
+      <button class="bouton secondaire" type="button" id="partage-enregistrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Enregistrer</span></button></div>
+    </div>
+  </section>
+
+  <p class="offert" id="res-offert" hidden></p>
+  <div class="actions">
+    <p class="verrou" id="res-verrou"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 018 0v3"/></svg><span>Cette première carte est offerte contre ton adresse e-mail.</span></p>
+    <div class="duo">
+      <button class="bouton secondaire" id="btn-telecharger" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>La carte seule</span></button>
+      <button class="bouton secondaire" id="btn-courriel" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="M3 7.5l9 6.5 9-6.5"/></svg><span>Par e-mail</span></button>
+    </div>
+    <button class="bouton poste" id="btn-poste" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><rect x="14.5" y="8" width="3.5" height="4.5"/><path d="M6 10h5M6 13h5M6 16h3"/></svg><span><strong>L'envoyer par la poste</strong><small>Une vraie carte, imprimée et timbrée · option payante</small></span></button>
+    <button class="bouton lien" id="btn-autre" type="button">Créer une autre carte</button>
+  </div>
+</section>
+
+<!-- ====================== E-MAIL ====================== -->
+<section class="ecran" data-ecran="email" aria-labelledby="t-email" hidden>
+  <div class="tete"><p class="surtitre sombre">Poste restante</p><h1 id="t-email">Je reçois <em>ma carte</em></h1><p class="chapo-sombre">On te l'envoie en haute définition, recto et verso.</p></div>
+  <form id="form-email" novalidate>
+    <div class="champ"><label for="email">Ton adresse e-mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" required placeholder="prenom@exemple.fr" aria-describedby="email-erreur"><p class="erreur" id="email-erreur" role="alert" hidden></p></div>
+    <div class="coche"><input type="checkbox" id="c-carte" name="c-carte" required aria-describedby="c-carte-erreur"><label for="c-carte">J'accepte que mon adresse serve à m'envoyer ma carte postale.<span class="aide">Nécessaire pour la recevoir.</span></label></div>
+    <p class="erreur" id="c-carte-erreur" role="alert" hidden></p>
+    <div class="coche"><input type="checkbox" id="c-offres" name="c-offres"><label for="c-offres">Je souhaite aussi recevoir les offres des commerçants partenaires d'Arcachon.<span class="aide">Facultatif. Désinscription en un geste dans chaque message.</span></label></div>
+    <p class="note-vie-privee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>Ton adresse n'est ni vendue ni cédée. Tu peux la faire effacer quand tu veux.</span></p>
+    <div class="barre-action"><button class="bouton principal" type="submit">Envoyer ma carte</button></div>
+  </form>
+  <div class="confirmation" id="email-ok" hidden tabindex="-1">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="21" class="fin"/><path d="M22 33l7 7 14-15"/></svg>
+    <h2>Ta carte est en route</h2>
+    <p id="email-ok-texte"></p>
+    <p class="simulation">Prototype : aucun message n'est réellement envoyé.</p>
+    <button class="bouton principal" type="button" id="btn-email-retour">Revenir à ma carte</button>
+  </div>
+</section>
+
+<!-- ====================== DÉBLOCAGE ====================== -->
+<section class="ecran" data-ecran="deblocage" aria-labelledby="t-deblocage" hidden>
+  <div class="tete"><p class="surtitre sombre">Bon partenaire</p><h1 id="t-deblocage">Encore <em>des cartes ?</em></h1><p class="chapo-sombre">Ta carte offerte est utilisée. Un bon remis par un commerçant partenaire t'en ouvre trois autres.</p></div>
+  <form id="form-code" novalidate>
+    <div class="champ"><label for="code">Le code inscrit sur ton bon</label><input type="text" id="code" name="code" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="GLACIER-1900" aria-describedby="code-erreur"><p class="erreur" id="code-erreur" role="alert" hidden></p></div>
+    <button class="bouton principal" type="submit">Valider mon bon</button>
+  </form>
+  <div class="confirmation" id="code-ok" hidden tabindex="-1">
+    <img id="code-reclame" alt="" width="400" height="600">
+    <h2 id="code-ok-titre"></h2>
+    <p id="code-ok-texte"></p>
+    <button class="bouton principal" type="button" id="btn-code-suite">Continuer</button>
+  </div>
+  <div class="ou-trouver" id="ou-trouver">
+    <h2>Où trouver un bon ?</h2>
+    <p>Chez les commerçants qui affichent la réclame « Photo Belle Époque », pour tout achat.</p>
+    <p class="simulation">Prototype : essaie GLACIER-1900, GRANDCAFE-1900 ou BAINS-1900 (commerces fictifs).</p>
+  </div>
+</section>
+
+<!-- ====================== ENVOI PAR LA POSTE ====================== -->
+<section class="ecran" data-ecran="poste" aria-labelledby="t-poste" hidden>
+  <div class="tete"><p class="surtitre sombre">Par la poste</p><h1 id="t-poste">Une vraie <em>carte postale</em></h1><p class="chapo-sombre" id="poste-chapo"></p></div>
+  <ol class="fil-poste" id="fil-poste" aria-label="Étapes de l'envoi">
+    <li data-pas="message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-5L16 4.5l3.5 3.5L9 18.5z"/><path d="M13.5 7l3.5 3.5"/></svg><span>Message</span></li>
+    <li data-pas="adresse"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-5h4v5"/></svg><span>Adresse</span></li>
+    <li data-pas="apercu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Aperçu</span></li>
+    <li data-pas="recap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Commande</span></li>
+  </ol>
+
+  <form class="pas" data-pas="message" novalidate>
+    <div class="champ"><label for="poste-message">Ton petit mot <span class="aide">(160 signes)</span></label><textarea id="poste-message" rows="4" maxlength="160" placeholder="Un souvenir d'Arcachon…" aria-describedby="poste-message-erreur"></textarea><p class="erreur" id="poste-message-erreur" role="alert" hidden></p></div>
+    <div class="champ"><label for="poste-signature">Signature</label><input type="text" id="poste-signature" maxlength="24" placeholder="Ton prénom"></div>
+    <p class="aide-pas">Il sera imprimé au verso, à gauche, d'une écriture à la plume.</p>
+    <div class="barre-action"><button class="bouton principal" type="submit">Continuer</button></div>
+  </form>
+
+  <form class="pas" data-pas="adresse" novalidate hidden>
+    <div class="champ"><label for="d-nom">Prénom et nom du destinataire</label><input type="text" id="d-nom" maxlength="38" autocomplete="off" aria-describedby="d-nom-erreur"><p class="erreur" id="d-nom-erreur" role="alert" hidden></p></div>
+    <div class="champ"><label for="d-rue">Numéro et rue</label><input type="text" id="d-rue" maxlength="38" autocomplete="off" aria-describedby="d-rue-erreur"><p class="erreur" id="d-rue-erreur" role="alert" hidden></p></div>
+    <div class="champ"><label for="d-compl">Complément <span class="aide">(facultatif : appartement, lieu-dit)</span></label><input type="text" id="d-compl" maxlength="38" autocomplete="off"></div>
+    <div class="deux-champs">
+      <div class="champ"><label for="d-cp">Code postal</label><input type="text" id="d-cp" inputmode="numeric" maxlength="5" autocomplete="off" aria-describedby="d-cp-erreur"><p class="erreur" id="d-cp-erreur" role="alert" hidden></p></div>
+      <div class="champ"><label for="d-ville">Ville</label><input type="text" id="d-ville" maxlength="32" autocomplete="off" aria-describedby="d-ville-erreur"><p class="erreur" id="d-ville-erreur" role="alert" hidden></p></div>
+    </div>
+    <p class="pays-fixe">Pays : <strong id="d-pays">France</strong> <span class="aide">Envoi en France pour le moment.</span></p>
+    <p class="note-vie-privee"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg><span>L'adresse de ton destinataire ne sert qu'à cet envoi. Elle n'est gardée que le temps de poster la carte, puis effacée.</span></p>
+    <div class="barre-action"><button class="bouton principal" type="submit">Voir l'aperçu</button></div>
+  </form>
+
+  <div class="pas" data-pas="apercu" hidden>
+    <div class="carte-zone poste-apercu">
+      <p class="face-nom">Recto</p><div class="carte-vue" id="poste-recto"></div>
+      <p class="face-nom">Verso</p><div class="carte-vue" id="poste-verso"></div>
+    </div>
+    <p class="aide-pas">Format 10 × 15 cm, imprimé sur carton. À droite du verso, l'adresse et le timbre sont posés par l'imprimeur.</p>
+    <div class="barre-action"><button class="bouton principal" type="button" id="poste-vers-recap">Ça me va</button></div>
+  </div>
+
+  <div class="pas" data-pas="recap" hidden>
+    <dl class="recap">
+      <div><dt>Destinataire</dt><dd id="recap-adresse"></dd></div>
+      <div><dt>Carte</dt><dd id="recap-carte"></dd></div>
+      <div><dt>Quantité</dt><dd>1 carte postale, 10 × 15 cm</dd></div>
+      <div class="prix"><dt>Prix</dt><dd id="recap-prix"></dd></div>
+    </dl>
+    <p class="simulation" id="recap-simulation">Prototype : le paiement est simulé, aucune somme n'est prélevée et aucune carte n'est imprimée.</p>
+    <div class="barre-action"><button class="bouton principal" type="button" id="poste-commander">Payer et envoyer</button><button class="bouton lien" type="button" id="poste-modifier">Modifier l'adresse</button></div>
+  </div>
+
+  <div class="pas confirmation" data-pas="confirmation" hidden tabindex="-1">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="21" class="fin"/><path d="M22 33l7 7 14-15"/></svg>
+    <h2>Ta carte part à l'impression</h2>
+    <p id="conf-texte"></p>
+    <p class="numero-commande">Commande <strong id="conf-numero"></strong></p>
+    <p class="simulation">Prototype : rien n'est envoyé à l'imprimeur. Les pièces qu'il recevrait sont consultables ci-dessous.</p>
+    <button class="bouton secondaire" type="button" id="poste-pieces"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span>Pièces pour l'imprimeur</span></button>
+    <button class="bouton principal" type="button" id="poste-fin">Revenir à ma carte</button>
+  </div>
+</section>
+
+<!-- ====================== ALBUM ====================== -->
+<section class="ecran" data-ecran="album" aria-labelledby="t-album" hidden>
+  <div class="tete"><p class="surtitre sombre">Collection</p><h1 id="t-album">Mon album <em>d'Arcachon</em></h1><p class="chapo-sombre" id="album-resume"></p></div>
+  <div class="jauge album" aria-hidden="true"><span id="album-jauge"></span></div>
+  <ul class="album-grille" id="album-grille"></ul>
+  <p class="note-album">L'album est gardé sur cet appareil.</p>
+  <div class="barre-action"><a class="bouton principal" href="#photo" data-action="commencer">Créer une carte</a></div>
+</section>
+
+</main>
+<div class="annonce" id="annonce" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/prompts-data.js"></script>
+<script src="js/polices-data.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/gabarits.js"></script>
+<script src="js/partage.js"></script>
+<script src="js/poste.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
