@@ -11,12 +11,13 @@ const LIEUX = {
   galerie: { rt: 0.45, wet: 0.08, amorti: 5000, dehors: true }, cafe_est: { rt: 0.75, wet: 0.24, amorti: 3000, fond: ['brouhaha_cafe', 0.5] }, cafe_ouest: { rt: 0.75, wet: 0.24, amorti: 2800, fond: ['brouhaha_cafe', 0.36] },
   cercle: { rt: 0.45, wet: 0.16, amorti: 2200, fond: ['brouhaha_jeux', 0.5] }, passages: { rt: 1.1, wet: 0.3, amorti: 3200 }, musique: { rt: 0.8, wet: 0.26, amorti: 3000 }, lecture: { rt: 0.5, wet: 0.14, amorti: 2000 }, bal: { rt: 1.9, wet: 0.42, amorti: 3800, fond: ['brouhaha_bal', 0.4] },
 };
-const OUVERT = [['cafe_est', 'passages'], ['cafe_ouest', 'passages'], ['cafe_ouest', 'cercle'], ['cercle', 'passages'], ['musique', 'bal'], ['lecture', 'bal'], ['musique', 'passages']].map((p) => p.sort().join());
+const OUVERT = [['cafe_est', 'passages'], ['cafe_ouest', 'passages'], ['cafe_ouest', 'cercle'], ['cercle', 'passages'], ['musique', 'passages']].map((p) => p.sort().join());
 const FUITE = { bal: [1000, 0.55], cafe_est: [1700, 0.45], cafe_ouest: [1700, 0.45], musique: [700, 0.25] };          // d'une pièce vers le plein air, et retour
 export function cloison(de, vers) {
   const dehors = (l) => l === 'dehors' || l === 'parc' || l === 'rue' || l === 'galerie';
   if (dehors(de) || dehors(vers)) { const f = FUITE[dehors(de) ? vers : de] || [450, 0.16]; return { cut: f[0], gain: f[1] }; }
   if (OUVERT.includes([de, vers].sort().join())) return { cut: 1900, gain: 0.5 };
+  const paire = [de, vers].sort().join(); if (paire === 'bal,musique' || paire === 'bal,lecture') return { cut: 520, gain: 0.07 };          // portes fermées par des tentures : on devine la fête, sans plus
   return de === 'bal' || vers === 'bal' ? { cut: 420, gain: 0.3 } : { cut: 420, gain: 0.14 };          // l'orchestre traverse un peu le plancher
 }
 const TYPES = {
@@ -148,7 +149,7 @@ export function brancherSon(monde, opt = {}) {
       passeS.opts.gain = o.attente > 0 ? 0 : borne((Math.hypot(p.x - walker.pos.x, p.z - walker.pos.z) - 35) / 15, 0, 1) * borne((T[2] - p.z) / 15, 0, 1) * borne((p.z - T[3]) / 15, 0, 1); }
     if (a) { rouler(dt, true); bob = st.bob; yp = walker.pos.y; } else { rouler(dt, false); marcher(); }
     const chez = etat.lieu.startsWith('cafe') ? 'cafe_est' : etat.lieu, e = chez === 'cafe_est' && etat.lieu === 'cafe_est' ? null : cloison('cafe_est', walker.pos.y < -12 ? 'rue' : etat.lieu === 'cafe_ouest' ? 'passages' : etat.lieu);
-    for (const s of musiciens) if (s.place !== etat.lieu) s.opts.gain = phono.actif ? 0.0001 : 0.8; else s.opts.gain = 0.8;
+    const chezMusique = etat.lieu === 'musique' || etat.lieu === 'bal'; for (const s of musiciens) { const g = s.place === etat.lieu ? 0.8 : phono.actif || chezMusique ? 0.0001 : 0.8; s.opts.gain += (g - s.opts.gain) * Math.min(1, dt * 2.5); } // une seule musique à la fois : dans une salle où l'on joue, on n'entend qu'elle
     phono.maj(dt); cafe.maj(dt, { proche: !phono.actif && walker.pos.y > -12 && walker.pos.y < 3 && walker.pos.distanceTo(cafe.position) < 26, ecran: e });
     S.update(dt);
   } };
