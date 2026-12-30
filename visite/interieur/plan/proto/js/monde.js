@@ -1,0 +1,96 @@
+// Prototype « un seul bâtiment » : le parc, les perrons, la galerie et toutes les salles dans un même repère, sans téléportation.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { buildCollider, createWalker, WALK } from '../../../../casino/js/walk.js';
+import { createRendu } from './rendu-piece.js';
+import { decouper } from './decoupe.js';
+import { assembler } from './collisions.js';
+import { PIECES, LIEUX, visibles, NON_SOLIDES, SOUS } from './pieces.js';
+import { creerPlan } from './plan.js';
+
+const QS = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), canvas = $('gl'), stage = $('stage');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+THREE.Cache.enabled = true; // les matières photographiques, demandées par chaque pièce, ne sont lues qu'une fois
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(66, 1, 0.06, 900);
+const principal = createRendu(renderer, QS); renderer.setPixelRatio(Math.min(devicePixelRatio, principal.qualite.pixel));
+const loader = new GLTFLoader(), charger = (u) => new Promise((ok, ko) => loader.load(u, ok, undefined, ko));
+const pm = new THREE.PMREMGenerator(renderer), envDehors = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose();
+const soir = QS.get('moment') === 'soir', EXPO = { dehors: soir ? 0.95 : 0.62, dedans: 1.08 };
+
+// --- dehors : lumière du jour, sol provisoire (le vrai parc se branche avec ?parc=1)
+scene.background = new THREE.Color(soir ? 0x26304a : 0xb9cfe6); scene.fog = new THREE.Fog(scene.background, 90, 420);
+const soleil = new THREE.DirectionalLight(soir ? 0xffa86a : 0xfff0d8, soir ? 0.9 : 3.4), ciel = new THREE.HemisphereLight(soir ? 0x5c6f9c : 0xdce9ff, 0x9a8660, soir ? 0.8 : 1.5);
+soleil.position.set(-46, 52, 60); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 10, far: 190 }); soleil.shadow.bias = -0.0006; soleil.shadow.normalBias = 0.05; soleil.shadow.autoUpdate = false; scene.add(soleil, ciel);
+// Version d'essai : lumière d'appoint tant que la lumière des salles n'est pas calculée (cuisson).
+const appoint = new THREE.HemisphereLight(0xe6eeff, 0xc9b38c, 1.6), lampe = new THREE.PointLight(0xffd9a0, 0, 26, 1.2), JOUR = new THREE.Color(0xe6eeff), GAZ = new THREE.Color(0xffe2b8); scene.add(appoint, lampe); let forceSoleil = null;
+const AMB = { bal: 2.3, cafe_est: 1.7, cafe_ouest: 1.7, cercle: 1.6, passages: 1.9, galerie: 1.8, parc: 1.7 }, LAMPE = { bal: [0, 9, 0, 60], cafe_est: [11, 2.7, -13, 14], cafe_ouest: [-11, 2.7, -13, 14], cercle: [-11, 2.7, -3, 14] };
+const sol = new THREE.Mesh(new THREE.PlaneGeometry(500, 500, 40, 40), new THREE.MeshStandardMaterial({ color: 0xcdb98f, roughness: 1 })); sol.rotation.x = -Math.PI / 2; sol.name = 'Sol'; sol.receiveShadow = true; sol.position.y = -0.004;
+
+const collisions = assembler(), pieces = {}, etat = { lieu: 'parc', pret: false, erreurs: [], expo: EXPO.dehors, marche: 0, chargees: 0, total: Object.keys(PIECES).length };
+const walker = createWalker(camera, canvas, { pad: $('pad'), knob: $('knob') });
+
+// Bouchon : tant qu'une pièce n'est pas prête, on ne peut pas y entrer (jamais d'écran noir ni de vide).
+function bouchon(nom, on) {
+  const cle = 'bouchon-' + nom; if (!on) return collisions.retirer(cle);
+  const g = new THREE.Group(); LIEUX.filter((l) => l[0] === nom).forEach(([, b]) => { const s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3()), m = new THREE.Mesh(new THREE.BoxGeometry(s.x, Math.min(s.y, 3.4), s.z)); m.position.set(c.x, b.min.y + 0.6 + Math.min(s.y, 3.4) / 2, c.z); g.add(m); }); g.updateMatrixWorld(true); collisions.ajouter(cle, buildCollider([g], null));
+}
+const transparent = (m, o) => { m.transparent = true; m.opacity = o; m.depthWrite = false; m.side = THREE.DoubleSide; m.needsUpdate = true; };
+async function batiment() {
+  const b = await charger('../batiment/batiment_visite.glb'), R = [b.scene]; R.forEach((r) => { r.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; m.envMap = envDehors; m.envMapIntensity = 0.35;
+    if (m.name === 'Vitrage_clair') { transparent(m, 0.2); o.castShadow = false; } if (m.name === 'Lanterne') m.emissiveIntensity = soir ? 3 : 0.3; if (/^Coupole_[NS]$/.test(m.name)) { m.emissive.set(0xffffff); m.emissiveIntensity = soir ? 0.5 : 0; }
+    if (/_zinc$/.test(o.name) || /_zinc$/.test(m.name)) o.visible = false; }); scene.add(r); });
+  scene.updateMatrixWorld(true); collisions.ajouter('batiment', buildCollider(R, null, { skip: /^(Coupole)/ })); soleil.shadow.needsUpdate = true;
+}
+async function piece(nom) {
+  const D = PIECES[nom], rendu = createRendu(renderer, QS, { base: 'rendu/', mat: '../../../casino/models/rendu/mat/', tour: !!D.tour });
+  const [gl, B] = await Promise.all([charger(D.url), rendu.chargerCuisson(D.cuisson, 'soir')]), g = new THREE.Group(), root = gl.scene; g.name = 'Piece_' + nom; root.updateMatrixWorld(true);
+  const cuit = !!(B && rendu.habiller(root, gl.parser, B)); g.add(root); g.position.fromArray(D.pos); if (D.tour) g.rotation.y = Math.PI; scene.add(g); g.updateMatrixWorld(true);
+  for (const q of D.objets || []) try { const a = root.getObjectByName(q.ancre), o = (await charger(q.url)).scene; o.name = 'Objet_' + q.ancre.slice(13); o.position.copy(a.position); o.quaternion.copy(a.quaternion); root.add(o); o.traverse((m) => { if (m.isMesh) { m.userData.objet = true; m.material.envMap = envDehors; } }); } catch (e) { etat.erreurs.push(q.url + ' : ' + e.message); }
+  g.updateMatrixWorld(true); const aCacher = []; root.traverse((o) => { if (D.cacher && D.cacher.test(o.name)) aCacher.push(o); }); aCacher.forEach((o) => o.removeFromParent());
+  const mailles = []; root.traverse((o) => { if (o.isMesh) mailles.push(o); });
+  for (const p of D.percer || []) for (const m of mailles) { let n = m; if (p.si) { while (n && !p.si.test(n.name)) n = n.parent; if (!n) continue; } decouper(m, p.b); }
+  mailles.forEach((m) => (Array.isArray(m.material) ? m.material : [m.material]).forEach((q) => { if (/^Vitrage/.test(q.name)) transparent(q, 0.22); if (!cuit) { q.envMap = envDehors; q.envMapIntensity = 0.5; q.emissive && q.emissiveIntensity > 6 && (q.emissiveIntensity = 6); } }));
+  if (B) rendu.activer(B, g.position); g.visible = false; const c = buildCollider([g], null, { skip: NON_SOLIDES, posts: /^Palmier/ });
+  pieces[nom] = { nom, D, g, root, rendu, B, cuit, collider: c }; collisions.ajouter(nom, c); bouchon(nom, false); etat.chargees++; $('charge').textContent = etat.chargees < etat.total ? 'Les salles arrivent : ' + etat.chargees + ' sur ' + etat.total : ''; return pieces[nom];
+}
+const lieuDe = (p) => { for (const [n, b] of LIEUX) if (b.containsPoint({ x: p.x, y: p.y + 0.4, z: p.z })) return n; return 'parc'; };
+const NOMS = { parc: ['Parc du casino', ''], galerie: ['Galerie et terrasse', 'attesté'] };
+function majLieu() {
+  const n = lieuDe(walker.pos); if (n !== etat.lieu) { etat.lieu = n; dispatchEvent(new CustomEvent('casino:place', { detail: n })); }
+  const D = PIECES[n], ss = SOUS({ x: walker.pos.x, y: walker.pos.y + 0.4, z: walker.pos.z }), [t, c] = D ? [ss || D.nom, D.certitude] : NOMS[n]; if ($('ou').dataset.n !== n + ss) { $('ou').dataset.n = n + ss; $('ou').querySelector('b').textContent = t; $('ou').querySelector('small').textContent = c; }
+  const V = visibles(n, walker.pos.x, -walker.pos.z, ss); for (const k in pieces) pieces[k].g.visible = V.includes(k);
+}
+function aller(nom) { // raccourci : seul déplacement qui ne se fait pas en marchant
+  const D = PIECES[nom], P = { parc: [-9, -30, -0.35, 0.5], galerie: [-13, 14.6, 0.6, 3.8] }[nom] || D.depart; if (D && !pieces[nom]) return; walker.pos.y = P[3]; walker.teleport(P[0], -P[1], P[2], P[3]); walker.state.pitch = 0; majLieu();
+}
+const plan = creerPlan($('plan'), { aller, pret: (n) => n === 'parc' || n === 'galerie' || !!pieces[n] });
+$('bPlan').onclick = () => plan.basculer();
+
+function taille() { const w = stage.clientWidth, h = stage.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 74 : 62; camera.updateProjectionMatrix(); }
+addEventListener('resize', taille); taille();
+let avant = performance.now(), images = 0; const perf = { ms: 0 };
+function image(now = performance.now(), dtForce, sansDessin) {
+  const dt = dtForce ?? Math.min(0.1, (now - avant) / 1000); perf.ms += ((now - avant) - perf.ms) * 0.1; avant = now; if (!etat.pret) return;
+  walker.update(dt); majLieu(); const dedans = !!PIECES[etat.lieu]; { if (forceSoleil == null) forceSoleil = soleil.intensity; const k = Math.min(1, dt * 3); appoint.intensity += ((AMB[etat.lieu] ?? 1.7) * (QS.get('amb') || 1) - appoint.intensity) * k; appoint.color.lerp(dedans ? GAZ : JOUR, k); soleil.intensity += ((dedans ? forceSoleil * 0.12 : forceSoleil) - soleil.intensity) * k; const l = LAMPE[etat.lieu]; if (l) { lampe.position.set(l[0], l[1], l[2]); } if (!dedans && etat.lieu === 'parc' && walker.pos.z < -8) appoint.intensity = Math.min(3, appoint.intensity + k * 2.2); lampe.intensity += ((l ? l[3] : 0) - lampe.intensity) * k; } etat.expo += ((dedans ? EXPO.dedans : EXPO.dehors) - etat.expo) * Math.min(1, dt * 2.6); renderer.toneMappingExposure = etat.expo; // l'oeil s'habitue en une demi-seconde
+  plan.maj(walker.pos.x, -walker.pos.z, walker.pos.y > 2 ? 1 : 0, walker.state.yaw); if (etat.parc) etat.parc.update(camera); images++;
+  if (!sansDessin) principal.dessiner(scene, camera, true, dt); if (dtForce == null) regler(now);
+}
+// Finesse automatique : baisse la résolution si le téléphone peine, la remonte doucement s'il est à l'aise.
+const PR = Math.min(devicePixelRatio, principal.qualite.pixel); let pr = PR, tF = 0, nF = 0, aise = 0;
+function regler(now) { nF++; if (!tF) { tF = now; nF = 0; return; } if (now - tF < 2000) return; const f = nF * 1000 / (now - tF); tF = now; nF = 0; $('ips').textContent = Math.round(f) + ' images/s'; if (!etat.complet || document.hidden) return; let n = pr; if (f < 27) { n = Math.max(0.6, pr * 0.85); aise = 0; } else if (f > 50 && ++aise > 3) { n = Math.min(PR, pr * 1.1); aise = 0; } if (Math.abs(n - pr) > 0.02) { pr = n; renderer.setPixelRatio(pr); taille(); } }
+async function lancer() {
+  $('etatc').textContent = 'Le casino ouvre ses portes…'; scene.add(sol); sol.updateMatrixWorld(true); Object.keys(PIECES).forEach((n) => bouchon(n, true));
+  if (QS.get('parc') === '1') try { // le vrai parc de l'équipe paysage, lu dans casino/ (jamais modifié)
+    const { loadLandscape } = await import('../../../../casino/js/landscape.js'), L = await loadLandscape('../../../casino/models/paysage/', renderer);
+    if (L) { const lune = new THREE.DirectionalLight(0x9fb4ff, 0); scene.add(lune, L.root); const h = 34, S = new THREE.Vector3(-0.52, 0.56, 0.64).normalize(); EXPO.dehors = 0.32 * L.regler({ sun: soleil, moonL: lune, hemi: ciel, dirSoleil: S, dirLune: S, h, phase: 0.5, lune: 0, couvert: 0.1, brume: 0, mois: 6, fog: null }); scene.environment = L.env; scene.fog = null; scene.background = null; L.root.updateMatrixWorld(true); collisions.ajouter('parc', buildCollider(L.colliders, null, { skip: /^(Coupole|Figurant|Nappes|Lumiere|Arbres)/ })); scene.remove(sol); etat.parc = L; }
+  } catch (e) { etat.erreurs.push('parc : ' + e.message); }
+  if (!etat.parc) collisions.ajouter('parc', buildCollider([sol], null));
+  await batiment(); walker.setPlace(collisions, null, null); walker.enable(true); etat.pret = true; aller('parc'); $('etatc').textContent = ''; stage.dataset.pret = '1';
+  for (const n of Object.keys(PIECES)) { try { await piece(n); } catch (e) { etat.erreurs.push(n + ' : ' + e.message); console.error(n, e); } plan.rafraichir(); }
+  // la mise en route du post-traitement demande une cuisson active : on prend celle de la première pièce
+  const B = Object.values(pieces).map((p) => p.B).find(Boolean); if (B) principal.activer(B, new THREE.Vector3()); etat.complet = true; window.__complet = true;
+}
+renderer.setAnimationLoop((t) => { if (!etat.manuel) image(performance.now()); });
+window.__monde = { THREE, scene, camera, renderer, walker, etat, pieces, collisions, PIECES, LIEUX, aller, image, lieuDe, buildCollider, WALK, plan, perf, principal };
+lancer().catch((e) => { $('etatc').textContent = 'Chargement impossible.'; etat.erreurs.push(e.message); console.error(e); });
