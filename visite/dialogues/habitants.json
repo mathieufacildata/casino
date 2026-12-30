@@ -642,7 +642,8 @@
    "objet": "grand panier de pains, farine jusqu’aux sourcils",
    "statut": "évocation — une boulangerie est citée au n° 4 de la rue ; le boulanger est inventé",
    "presences": [
-    "rue.haut boulanger"
+    "rue.haut boulanger",
+    "bal.fete_boulanger"
    ],
    "fiction": true,
    "genre": "h"
@@ -900,7 +901,8 @@
    "statut": "évocation — sans nom, pour ne ressembler à aucun médecin réel",
    "presences": [
     "rue.haut medecin",
-    "cafe.8"
+    "cafe.8",
+    "salon.musique.medecin"
    ],
    "fiction": true,
    "genre": "h",
@@ -1344,7 +1346,8 @@
    "statut": "évocation — la menace sur les concessions est attestée (décembre 1903, avril 1904)",
    "presences": [
     "rue.haut ostreiculteur",
-    "rue.bas ostreiculteur"
+    "rue.bas ostreiculteur",
+    "plage.ferdinand"
    ],
    "fiction": true,
    "genre": "h"
@@ -1898,7 +1901,9 @@
    ],
    "objet": "râteau de bois, sécateur",
    "statut": "évocation — le jardinier en titre a existé ; Anselme, son aide, est inventé",
-   "presences": [],
+   "presences": [
+    "place.anselme"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "jardinier"
@@ -2276,7 +2281,9 @@
    ],
    "objet": "truelle, fil à plomb, miche sous le bras",
    "statut": "évocation — un repas offert à 58 ouvriers du bâtiment est attesté le 30 juillet 1905 ; Antonin est inventé",
-   "presences": [],
+   "presences": [
+    "place.antonin"
+   ],
    "fiction": true,
    "genre": "h"
   },
@@ -2430,7 +2437,8 @@
    "presences": [
     "rue.haut causeur_b",
     "parc.12",
-    "cafe.0"
+    "cafe.0",
+    "salon.lecture.sal_lecteur_a"
    ],
    "fiction": true,
    "genre": "h"
@@ -2577,7 +2585,9 @@
    ],
    "objet": "clé d’accord, diapason, chiffon",
    "statut": "évocation — un magasin de pianos est attesté à l’angle du cours Tartas, vente et location",
-   "presences": [],
+   "presences": [
+    "salon.musique.dame_mure"
+   ],
    "fiction": true,
    "genre": "f"
   },
@@ -2976,7 +2986,8 @@
    "objet": "ficelle à nœuds, coquillages",
    "statut": "évocation",
    "presences": [
-    "rue.bas garcon_marin 2"
+    "rue.bas garcon_marin 2",
+    "plage.titin"
    ],
    "fiction": true,
    "genre": "h"
@@ -3352,7 +3363,9 @@
    "statut": "évocation",
    "presences": [
     "parc.13",
-    "cafe.7"
+    "cafe.7",
+    "bal.bal_habit_age",
+    "salon.cercle.bal_habit_e"
    ],
    "fiction": true,
    "genre": "h"
@@ -3485,7 +3498,9 @@
    ],
    "objet": "marionnette sur la main gauche, foulard pour la voix",
    "statut": "évocation — la séance de Guignol au parc est attestée par une carte ; Sosthène est inventé",
-   "presences": [],
+   "presences": [
+    "place.sosthene"
+   ],
    "fiction": true,
    "genre": "h"
   },
@@ -3553,7 +3568,9 @@
    ],
    "objet": "grand plateau couvert d’un linge",
    "statut": "évocation — pâtissiers ambulants attestés jusqu’au casino ; Joseph est inventé",
-   "presences": [],
+   "presences": [
+    "place.joseph"
+   ],
    "fiction": true,
    "genre": "h"
   },
@@ -3615,7 +3632,9 @@
    ],
    "objet": "petite hache, pot de terre",
    "statut": "évocation — gemmage de mars à novembre attesté",
-   "presences": [],
+   "presences": [
+    "place.arnaud"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "resinier"
@@ -3690,7 +3709,9 @@
    ],
    "objet": "bourriche de poisson, pipe éteinte",
    "statut": "évocation — le sauvetage du 3 janvier 1904 est attesté",
-   "presences": [],
+   "presences": [
+    "plage.justin"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "marin_pecheur"
@@ -3765,7 +3786,9 @@
    ],
    "objet": "longue perche, boîte d’allumettes",
    "statut": "évocation — ville encore éclairée au gaz en 1905, attesté",
-   "presences": [],
+   "presences": [
+    "place.achille"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "allumeur"
@@ -3846,7 +3869,9 @@
    ],
    "objet": "gants blancs, trousseau, sifflet",
    "statut": "évocation",
-   "presences": [],
+   "presences": [
+    "place.honore"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "portier"
@@ -3919,7 +3944,8 @@
    "objet": "plateau, serviette pliée en trois",
    "statut": "évocation — deux cafés attestés au rez-de-chaussée",
    "presences": [
-    "cafe.garcon"
+    "cafe.garcon",
+    "bal.garcon_cafe"
    ],
    "fiction": true,
    "genre": "h",
@@ -4046,7 +4072,9 @@
    ],
    "objet": "râteau, manchettes blanches",
    "statut": "évocation",
-   "presences": [],
+   "presences": [
+    "salon.cercle.croupier"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "croupier"
@@ -4109,7 +4137,9 @@
    ],
    "objet": "burette d’huile, petit cheval de métal",
    "statut": "évocation — petits chevaux probables au Mauresque vers 1905",
-   "presences": [],
+   "presences": [
+    "salon.cercle.bal_habit_f"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "employe_chevaux"
@@ -4174,7 +4204,9 @@
    ],
    "objet": "baguette, partitions",
    "statut": "évocation — sans nom : celui du chef réel n’a pas été trouvé",
-   "presences": [],
+   "presences": [
+    "bal.croupier"
+   ],
    "fiction": true,
    "genre": "h",
    "ancien_id": "chef_orchestre"
@@ -4249,7 +4281,8 @@
    "objet": "réticule mauve, liste d’invités",
    "statut": "évocation",
    "presences": [
-    "parc.9"
+    "parc.9",
+    "bal.bal_noire"
    ],
    "fiction": true,
    "genre": "f",
@@ -4326,7 +4359,8 @@
    "statut": "évocation",
    "presences": [
     "cafe.1",
-    "parc.7"
+    "parc.7",
+    "bal.bal_ciel"
    ],
    "fiction": true,
    "genre": "f",
@@ -4401,7 +4435,8 @@
    "presences": [
     "rue.haut officier",
     "cafe.3",
-    "parc.6"
+    "parc.6",
+    "bal.fete_officier_c"
    ],
    "fiction": true,
    "genre": "h",
@@ -4471,7 +4506,9 @@
    "statut": "évocation",
    "presences": [
     "parc.4",
-    "cafe.6"
+    "cafe.6",
+    "bal.bal_habit_d",
+    "salon.cercle.bal_habit_d"
    ],
    "fiction": true,
    "genre": "h",
@@ -4539,7 +4576,9 @@
    ],
    "objet": "jetons numérotés, brosse",
    "statut": "évocation — vestiaire attesté par le plan ; son personnel est inconnu",
-   "presences": [],
+   "presences": [
+    "salon.lecture.sal_preposee"
+   ],
    "fiction": true,
    "genre": "f"
   }

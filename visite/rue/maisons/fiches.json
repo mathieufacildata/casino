@@ -216,17 +216,17 @@
    104.4
   ],
   "H": 7.75,
-  "forme": "maison à glycine : balcon de fer envahi par la plante, comme à gauche de la carte 04",
+  "forme": "maison à glycine, comme à gauche de la carte 04, et magasin de jouets au rez-de-chaussée (placé d'après le commerce actuel)",
   "certitude": "évocation",
   "source": "carte 04",
   "lot": 2,
   "portes": [
-   3.7
+   3.87
   ],
   "tri": [
-   6267,
-   2388,
-   594
+   5661,
+   2340,
+   632
   ]
  },
  {
@@ -418,18 +418,18 @@
    96.9
   ],
   "H": 4.75,
-  "forme": "deux maisons basses de bourg sous un même toit canal, charcuterie et logis",
+  "forme": "deux maisons basses de bourg sous un même toit canal, charcuterie et marchand de glaces (placé d'après le commerce actuel)",
   "certitude": "évocation",
   "source": "carte 41",
   "lot": 3,
   "portes": [
    3.03,
-   7.9
+   8.7
   ],
   "tri": [
-   9501,
-   2531,
-   643
+   8781,
+   2433,
+   659
   ]
  },
  {
@@ -572,9 +572,9 @@
    6.25
   ],
   "tri": [
-   10374,
-   4851,
-   1147
+   10376,
+   4853,
+   1149
   ]
  },
  {
@@ -597,12 +597,13 @@
   "source": "carte 05",
   "lot": 4,
   "portes": [
+   3.84,
    5.8
   ],
   "tri": [
-   12777,
-   5425,
-   1059
+   11757,
+   5077,
+   1057
   ]
  },
  {
@@ -967,17 +968,19 @@
    -98.1
   ],
   "H": 8.0,
-  "forme": "maison à galerie et pignon latéral, escalier de pierre, logis de saison",
+  "forme": "maison à galerie et pignon latéral, deux petits magasins (n° 46 : épicerie de quartier citée vers 1900-1910)",
   "certitude": "évocation",
   "source": "cartes 04, 44",
   "lot": 6,
   "portes": [
-   5.6
+   3.08,
+   5.55,
+   8.98
   ],
   "tri": [
-   15240,
-   7326,
-   1548
+   13828,
+   6980,
+   1610
   ]
  },
  {
@@ -1054,7 +1057,7 @@
    -108.0
   ],
   "H": 10.95,
-  "forme": "chalet étroit à deux pignons jumeaux, boucherie",
+  "forme": "chalet étroit à deux pignons jumeaux, mercerie (placée d'après le commerce actuel)",
   "certitude": "évocation",
   "source": "cartes 04, 15",
   "lot": 7,
@@ -1063,9 +1066,9 @@
    8.9
   ],
   "tri": [
-   7708,
-   3265,
-   1041
+   7710,
+   3267,
+   1043
   ]
  },
  {

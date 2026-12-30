@@ -202,6 +202,66 @@
   "boulanger": [
    "Chaud devant !",
    "Les derniers de la fournée."
+  ],
+  "ecailler": [
+   "Ne regardez pas le couteau, regardez l’huître : elle, elle se méfie.",
+   "Douze à la minute. Enfin, douze quand on ne me parle pas."
+  ],
+  "musicien": [
+   "Chut… je compte. Cinq mesures encore, et j’éternue.",
+   "Le deuxième violon, c’est comme le deuxième service : tout le monde en mange, personne ne le dit."
+  ],
+  "invite": [
+   "Il fait chaud, et mon col est un ennemi.",
+   "On m’a promis une polka. J’espère qu’on l’oubliera.",
+   "Belle fête. J’ai déjà perdu mes gants, mais pas mon verre."
+  ],
+  "invitee": [
+   "On me fait signe, là-bas, ou bien l’on chasse une mouche ?",
+   "Trois danses de suite. Mes souliers demandent grâce.",
+   "Regardez la dentelle, pas la reprise."
+  ],
+  "lecteur": [
+   "Même journal que ce matin. Il se bonifie.",
+   "Page quatre, on se dispute encore. Je garde la page cinq pour le dessert."
+  ],
+  "dormeur": [
+   "Je ne dors pas. Je lis… les yeux… fermés."
+  ],
+  "cuisinier": [
+   "Du sel, du feu, et qu’on ne m’appelle pas !",
+   "Goûter, remuer, gronder. C’est tout le métier."
+  ],
+  "commis": [
+   "Des carottes. Hier, des carottes. J’ai vu demain : carottes."
+  ],
+  "plongeuse": [
+   "Une assiette propre ne dit jamais merci.",
+   "Encore quarante, et je m’assois."
+  ],
+  "plage:Petite sœur": [
+   "J’ai trouvé un coquillage rose ! Il est pour la tour du milieu."
+  ],
+  "plage:Le cousin": [
+   "Pas mouillé ! … Presque pas mouillé !"
+  ],
+  "plage:La cousine": [
+   "J’y suis avant toi ! J’y étais déjà hier !"
+  ],
+  "plage:Bonne d’enfants": [
+   "Quatre têtes. Tant que j’en compte quatre, je peux respirer."
+  ],
+  "plage:Dame à l’ombrelle": [
+   "Jusqu’aux Grands Bains et retour. Le médecin a dit « sans s’arrêter ». Il n’a pas parlé de ralentir."
+  ],
+  "plage:Monsieur au journal": [
+   "Le vent lit plus vite que moi, c’est très impoli."
+  ],
+  "plage:Pêcheuse à pied": [
+   "Des coques, il y en a pour qui se baisse. C’est bien là l’ennui."
+  ],
+  "plage:Garçon de cabine": [
+   "Onze tentes… douze… Il en manque une. Il en manque toujours une."
   ]
  },
  "dialogues": {
@@ -377,7 +437,10 @@
    "sources": [
     "COM",
     "VIE"
-   ]
+   ],
+   "ouvertures": {
+    "pour.jeune": "Vous arrivez par le train de Bordeaux ? Alors respirez : c’est du café frais. L’odeur est gratuite, je ne sais pas la peser."
+   }
   },
   "basile": {
    "passant": [
@@ -413,7 +476,10 @@
    "sources": [
     "PAIN",
     "COM"
-   ]
+   ],
+   "ouvertures": {
+    "chez.bal": "Moi, au bal ! On m’a prêté l’habit. Dites, il me reste de la farine dans les sourcils ?"
+   }
   },
   "blanche": {
    "passant": [
@@ -444,7 +510,11 @@
    "sources": [
     "LOYER",
     "VIE"
-   ]
+   ],
+   "ouvertures": {
+    "pour.jeune": "Vous êtes de Bordeaux ? Nous aussi ! On nous demande partout si nous sommes « tout à fait bien portants ».",
+    "pour.dame": "Vous venez voir quelqu’un en cure, madame ? On nous demande partout si nous sommes « tout à fait bien portants »."
+   }
   },
   "emile": {
    "passant": [
@@ -523,7 +593,10 @@
    "sources": [
     "LOYER",
     "HIST0411"
-   ]
+   ],
+   "ouvertures": {
+    "pour.gentilhomme": "On vous a prescrit l’air des pins, à Paris ? Alors marchez avec moi. Vous dormez ? Vous mangez ? Pardon, c’est l’habitude."
+   }
   },
   "aurelie": {
    "passant": [
@@ -741,7 +814,7 @@
     "À la trois, on est pour. À la quatre, on est contre. Moi, je suis pour qu’ils paient.",
     "Un repos par semaine ! Et pourquoi pas la mer à boire ?"
    ],
-   "ouverture": "Table au soleil, table à l’ombre, ou table politique ? La troisième est bancale.",
+   "ouverture": "Table au soleil, {titre}, table à l’ombre, ou table politique ? La troisième est bancale.",
    "choix": [
     {
      "vous": "Au soleil, sans opinion.",
@@ -829,7 +902,7 @@
     "Doucement, Mistral. On n’est pas une automobile, nous : on sait où on va.",
     "« Je descends tout de suite. » Tout de suite, au Grand Hôtel, c’est cinquante minutes."
    ],
-   "ouverture": "Montez voir Mistral de près. Il a mené des ducs. Il a préféré les confitures.",
+   "ouverture": "Venez voir Mistral de près, {titre}. Il a mené des ducs. Il a préféré les confitures.",
    "choix": [
     {
      "vous": "Les automobiles vous inquiètent ?",
@@ -866,7 +939,7 @@
     "C’est à qui, ce sable ? Au maire ? Alors qu’il vienne le chercher !",
     "Il y a quelque chose, dans ma réserve, qui sent la marée. Et ce n’est pas la morue."
    ],
-   "ouverture": "Levez le pied. Non, l’autre. Merci. Voilà, vous êtes au propre.",
+   "ouverture": "Levez le pied. Non, l’autre. Merci, {titre}. Voilà, vous êtes au propre.",
    "choix": [
     {
      "vous": "Et si c’était une bourriche d’huîtres ?",
@@ -938,7 +1011,7 @@
     "Une roue, deux roues, un genou… Le petit est encore tombé ici.",
     "Vingt et un orangers. Et ils pèsent un an de plus chaque année."
    ],
-   "ouverture": "Marchez sur le bord, je vous prie. Le milieu, je le garde pour l’orchestre.",
+   "ouverture": "Marchez sur le bord, {titre}, je vous prie. Le milieu, je le garde pour l’orchestre.",
    "choix": [
     {
      "vous": "Ce sillon, c’est le petit cycliste.",
@@ -1006,14 +1079,17 @@
    "sources": [
     "LOYER",
     "VIE"
-   ]
+   ],
+   "ouvertures": {
+    "pour.gentilhomme": "Parisien, vous aussi ? Cela se voit : vous marchez trop vite. Dites-moi plutôt ce qu’on raconte en ville."
+   }
   },
   "edith": {
    "passant": [
     "« Gouttière. » « Bourriche. » « Sacrebleu. » Le troisième, Rosalie n’a pas voulu expliquer.",
     "The tea here is… very brave."
    ],
-   "ouverture": "Bonjour. Je cherche mon dixième mot du jour. Vous en avez un ?",
+   "ouverture": "Bonjour, {titre}. Je cherche mon dixième mot du jour. Vous en avez un ?",
    "choix": [
     {
      "vous": "« Dimanche ».",
@@ -1043,7 +1119,7 @@
     "Ne bougeons plus ! Je parlais au chien, madame.",
     "Un sourire de quatre secondes, c’est long. À la troisième, il devient vrai ou il tombe."
    ],
-   "ouverture": "Restez là. Un pas à gauche. Vous avez justement l’air de quelqu’un qui n’a rien demandé. C’est rare.",
+   "ouverture": "Restez là, {titre}. Un pas à gauche. Vous avez justement l’air de quelqu’un qui n’a rien demandé. C’est rare.",
    "choix": [
     {
      "vous": "Je prends la pose.",
@@ -1122,7 +1198,7 @@
      "vous": "C’est elle.",
      "reponse": "Merci ! Vingt ans que je le dis. L’architecte prétend que c’est le quartier qui n’est pas droit.",
      "cle": null,
-     "consequence": "Antonin te considère comme un expert."
+     "consequence": "Antonin se fie désormais à ton œil."
     },
     {
      "vous": "Et si vous tombiez malade, vous ?",
@@ -1147,7 +1223,7 @@
     "Plein midi, abri des vents, calme absolu. Le voisin est sourd, c’est réciproque.",
     "On ne dit pas « malade », monsieur. On dit « une personne qui aime l’air »."
    ],
-   "ouverture": "Vous cherchez un hiver ? J’en ai de très beaux, meublés, à partir de cent francs par mois.",
+   "ouverture": "Vous cherchez un hiver, {titre} ? J’en ai de très beaux, meublés, à partir de cent francs par mois.",
    "choix": [
     {
      "vous": "Et la vue sur mer ?",
@@ -1612,14 +1688,17 @@
    "sources": [
     "LOYER",
     "VIE"
-   ]
+   ],
+   "ouvertures": {
+    "pour.dame": "Vous rejoignez quelqu’un, là-haut ? Alors apportez-nous une nouvelle. Fausse, si possible drôle."
+   }
   },
   "roche": {
    "passant": [
     "Allée numéro trois, ratissée. Allée numéro quatre… passable.",
     "J’ai commandé cent vingt hommes. Ce matin, j’ai commandé un café. Il est arrivé froid."
    ],
-   "ouverture": "Repos ! Pardon. Trente ans d’habitude. Asseyez-vous, je vous prie. Ce n’est pas un ordre.",
+   "ouverture": "Repos ! Pardon, {titre}. Trente ans d’habitude. Asseyez-vous, je vous prie. Ce n’est pas un ordre.",
    "choix": [
     {
      "vous": "Que pensez-vous des deux ans ?",
@@ -1664,7 +1743,7 @@
      "consequence": "Un secret qui ne tiendra pas."
     }
    ],
-   "fin": "Vous êtes bien assis, là ? Alors tout peut commencer. C’était ça, mon métier.",
+   "fin": "Vous êtes bien {assis|assise}, là ? Alors tout peut commencer. C’était ça, mon métier.",
    "echos": [],
    "sujets": [
     "les deux casinos",
@@ -1715,7 +1794,7 @@
     "Voilà les gâteaux ! Voilà, voilà ! … Ma voix aussi, elle est feuilletée.",
     "Deux brioches et un tapage. Le tapage est pour la maison."
    ],
-   "ouverture": "Regardez avec les yeux. Bon, avec le nez aussi, je ne peux pas l’empêcher.",
+   "ouverture": "Regardez avec les yeux, {titre}. Bon, avec le nez aussi, je ne peux pas l’empêcher.",
    "choix": [
     {
      "vous": "Une brioche, s’il vous plaît.",
@@ -1799,7 +1878,7 @@
    "echos": [
     {
      "si": "equipe_titin",
-     "texte": "Le petit dit qu’il a une équipe. Il vous a nommé matelot. Méfiez-vous, il vous fera chercher la roue."
+     "texte": "Le petit dit qu’il a une équipe. Il vous a {nommé|nommée} matelot. Méfiez-vous, il vous fera chercher la roue."
     }
    ],
    "sujets": [
@@ -1808,14 +1887,17 @@
    ],
    "sources": [
     "HIST0411"
-   ]
+   ],
+   "ouvertures": {
+    "chez.plage": "Tenez ce bout de ficelle, le temps que je pose mon poisson. Tirez. Voilà, vous venez d’amarrer une barque."
+   }
   },
   "achille": {
    "passant": [
     "Vingt-six, vingt-sept… Celui-là fait la tête, il n’aime pas le vent d’ouest.",
     "En bas, au casino de la plage, ils tournent un bouton. Et qui leur dit bonsoir ?"
    ],
-   "ouverture": "Restez là, dans le rond. Voilà. Vous êtes la première personne éclairée de la soirée.",
+   "ouverture": "Restez là, sous le bec. Ce soir, dans ce rond-là, on vous verrait de la plage.",
    "choix": [
     {
      "vous": "L’électricité viendra, vous savez.",
@@ -1824,13 +1906,13 @@
      "consequence": "Le bec du numéro huit, d’abord."
     },
     {
-     "vous": "Laissez-moi en allumer un.",
-     "reponse": "Tenez la perche. Doucement. Là ! Regardez-moi cette tête que vous faites. C’est la même que la mienne, il y a trente ans.",
+     "vous": "Laissez-moi essayer la perche.",
+     "reponse": "Tenez. On lève, on vise, on tourne. Là ! Regardez-moi cette tête que vous faites. C’est la mienne, il y a trente ans.",
      "cle": null,
-     "consequence": "Tu as allumé un bec de gaz."
+     "consequence": "Tu as le geste. Il ne manque que la nuit."
     }
    ],
-   "fin": "On me connaît par mes lumières, pas par mon visage. Bonsoir, quand même.",
+   "fin": "On me connaît par mes lumières, pas par mon visage. À ce soir, donc, sans me voir.",
    "echos": [
     {
      "si": "sidonie_gaz",
@@ -1853,7 +1935,7 @@
     "Après vous. Non, après vous. Un jour, on y passera la nuit.",
     "Quarante parapluies. Et personne ne vient jamais quand il pleut."
    ],
-   "ouverture": "Entrez, entrez. C’est grand, c’est chauffé, et l’on ne vous demandera pas pourquoi vous êtes là.",
+   "ouverture": "Entrez, {titre}, entrez. C’est grand, c’est chauffé, et l’on ne vous demandera pas pourquoi vous êtes là.",
    "choix": [
     {
      "vous": "Il y a moins de monde qu’avant ?",
@@ -1892,7 +1974,7 @@
     "Un orgeat, un thé, un vermouth… et un sourire, c’est moi qui l’offre.",
     "Onze francs. Il me manque les murs, le toit et les clients."
    ],
-   "ouverture": "Une table ? Celle-ci voit la porte, celle-là voit les gens qui regardent la porte.",
+   "ouverture": "Une table, {titre} ? Celle-ci voit la porte, celle-là voit les gens qui regardent la porte.",
    "choix": [
     {
      "vous": "Comment s’appellera votre café ?",
@@ -1920,14 +2002,17 @@
    "sources": [
     "REPOS",
     "JEUX"
-   ]
+   ],
+   "ouvertures": {
+    "chez.bal": "Un rafraîchissement, {titre} ? Attention au plateau, il valse mieux que moi."
+   }
   },
   "prosper": {
    "passant": [
     "Je n’ai rien entendu. C’était très intéressant.",
     "Une absinthe se verse lentement. Sinon, elle vous le rend plus tard."
    ],
-   "ouverture": "Qu’est-ce que ce sera ? Ne vous pressez pas : ceux qui savent tout de suite ont un chagrin.",
+   "ouverture": "Qu’est-ce que ce sera, {titre} ? Ne vous pressez pas : ceux qui savent tout de suite ont un chagrin.",
    "choix": [
     {
      "vous": "Un secret, sans glace.",
@@ -1962,7 +2047,7 @@
     "Les jeux sont faits. Et la soupe refroidit, chez vous, mon cher.",
     "Ce monsieur-là a gagné. Il va revenir. Quel dommage."
    ],
-   "ouverture": "Vous venez jouer, ou vous venez regarder ? Regarder est la seule martingale qui fonctionne.",
+   "ouverture": "Vous venez jouer, {titre}, ou vous venez regarder ? Regarder est la seule martingale qui fonctionne.",
    "choix": [
     {
      "vous": "Vous ne jouez jamais ?",
@@ -2053,7 +2138,10 @@
    ],
    "sources": [
     "ELEC"
-   ]
+   ],
+   "ouvertures": {
+    "chez.bal": "Un, deux, trois… Parlez, {titre}. Une oreille est à vous, l’autre surveille le violon."
+   }
   },
   "vauclair": {
    "passant": [
@@ -2168,7 +2256,10 @@
    ],
    "sources": [
     "HIST9603"
-   ]
+   ],
+   "ouvertures": {
+    "chez.bal": "Cachez-moi un instant : ma tante a une liste de danseuses, et j’ai deux pieds gauches."
+   }
   },
   "fonteneau": {
    "passant": [
@@ -2209,7 +2300,7 @@
     "Une fourrure, trois kilos. Il y a des soirs où je porte tout Bordeaux.",
     "Un gant, gauche, chevreau, taille six. Depuis juin. Il commence à me connaître."
    ],
-   "ouverture": "Votre numéro ? Pas encore ? Alors vous êtes une personne libre. Profitez.",
+   "ouverture": "Votre numéro, {titre} ? Pas encore ? Alors vous êtes une personne libre. Profitez.",
    "choix": [
     {
      "vous": "Ce gant attend peut-être quelqu’un.",

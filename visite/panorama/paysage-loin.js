@@ -1,8 +1,8 @@
 // paysage-loin.js — sol peint d'après les voies, pins en images, forêt, bassin et rives lointaines.
 // ATTESTÉ : voies (BD TOPO, plan de 1896), altitudes (RGE ALTI, © IGN). PROBABLE : tracé simplifié des rives. ÉVOCATION : chaque arbre, chaque jardin, bancs de sable.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12302011';
-import { BRUIT, BRUME } from './ville-loin.js?v=12302011';
+import { hasard } from './kit.js?v=12302051';
+import { BRUIT, BRUME } from './ville-loin.js?v=12302051';
 export const MER = -24.4;
 const dans = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
 const ss = THREE.MathUtils.smoothstep;
@@ -30,7 +30,7 @@ export function creerSol({ D, R, U, q, S }) {
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(I); geo.computeVertexNormals();
   const m = new THREE.MeshStandardMaterial({ name: 'Sol_lointain', map: t, roughness: 1, envMapIntensity: .6 }); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vPm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPm = (modelMatrix * vec4(position, 1.)).xyz;'); sh.fragmentShader = 'varying vec3 vPm;\n' + BRUIT + BRUME + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= .74 + .22 * vl_b(vPm.xz * .9) + .30 * vl_b(vPm.xz * .13); if (vMapUv.x < 0. || vMapUv.x > 1. || vMapUv.y > 1.) diffuseColor.rgb = vec3(.085, .10, .045);').replace('#include <opaque_fragment>', 'outgoingLight = vl_brume(outgoingLight, length(vPm - cameraPosition));\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'sol-loin';
   // vu d'en haut, le sol peint couvre tout ; quand le visiteur est dans la rue ou sur la plage, il passe sous leurs sols modelés
-  const haut = geo.attributes.position, A = haut.array.slice(); for (let i = 0; i < haut.count; i++) A[i * 3 + 1] = R.sol(A[i * 3], A[i * 3 + 2]) - R.creux(A[i * 3], A[i * 3 + 2], true) - .12; const enBas = new THREE.BufferAttribute(A, 3); let etat = false;
+  const haut = geo.attributes.position, A = haut.array.slice(); for (let i = 0; i < haut.count; i++) A[i * 3 + 1] = R.sol(A[i * 3], A[i * 3 + 2]) - R.creux(A[i * 3], A[i * 3 + 2], true) - .12 - (Math.abs(A[i * 3]) < 125 && A[i * 3 + 2] < -52 && A[i * 3 + 2] > -540 ? .9 : 0); /* il dépassait de 20 cm au départ de la rue */ const enBas = new THREE.BufferAttribute(A, 3); let etat = false;
   const o = new THREE.Mesh(geo, m); o.name = 'Sol_lointain'; o.userData.abaisser = (v) => { if (v !== etat) { etat = v; geo.setAttribute('position', v ? enBas : haut); } }; return o; }
 
 // ---- arbres : images prises des vrais arbres du parc, au chargement

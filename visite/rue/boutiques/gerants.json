@@ -1,0 +1,524 @@
+{
+ "meta": {
+  "note": "gérants inventés, évocation ; format de dialogues/dialogues.json et habitants.json"
+ },
+ "fiches": {
+  "NE5": {
+   "id": "celestine",
+   "modele": "fleuriste",
+   "genre": "f"
+  },
+  "NO4a": {
+   "id": "barnabe",
+   "modele": "garcon_cafe",
+   "genre": "h"
+  },
+  "SE5b": {
+   "id": "onesime",
+   "modele": "epicier",
+   "genre": "h"
+  },
+  "E3": {
+   "id": "apolline",
+   "modele": "dame_mure",
+   "genre": "f"
+  },
+  "E4": {
+   "id": "hermance",
+   "modele": "dame_jeune",
+   "genre": "f"
+  },
+  "O2": {
+   "id": "ambroise",
+   "modele": "medecin",
+   "genre": "h"
+  },
+  "SO7b": {
+   "id": "leocadie",
+   "modele": "vieille_dame_noir",
+   "genre": "f"
+  },
+  "SE5a": {
+   "id": "fulgence",
+   "modele": "officier",
+   "genre": "h"
+  },
+  "SO6": {
+   "id": "zelie",
+   "modele": "bonne_enfants",
+   "genre": "f"
+  }
+ },
+ "habitants": [
+  {
+   "id": "celestine",
+   "modele": "fleuriste",
+   "prenom": "Célestine",
+   "surnom": "",
+   "age": 41,
+   "enfant": false,
+   "metier": "marchande de jouets",
+   "presences": [
+    "magasin.NE5"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "barnabe",
+   "modele": "garcon_cafe",
+   "prenom": "Barnabé",
+   "surnom": "",
+   "age": 33,
+   "enfant": false,
+   "metier": "glacier",
+   "presences": [
+    "magasin.NO4a"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "onesime",
+   "modele": "epicier",
+   "prenom": "Onésime",
+   "surnom": "",
+   "age": 52,
+   "enfant": false,
+   "metier": "épicier et brûleur de café",
+   "presences": [
+    "magasin.SE5b"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "apolline",
+   "modele": "dame_mure",
+   "prenom": "Apolline",
+   "surnom": "",
+   "age": 46,
+   "enfant": false,
+   "metier": "marchande de chaussures",
+   "presences": [
+    "magasin.E3"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "hermance",
+   "modele": "dame_jeune",
+   "prenom": "Hermance",
+   "surnom": "",
+   "age": 29,
+   "enfant": false,
+   "metier": "modiste",
+   "presences": [
+    "magasin.E4"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "ambroise",
+   "modele": "medecin",
+   "prenom": "Ambroise",
+   "surnom": "",
+   "age": 57,
+   "enfant": false,
+   "metier": "tailleur pour hommes",
+   "presences": [
+    "magasin.O2"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "leocadie",
+   "modele": "vieille_dame_noir",
+   "prenom": "Léocadie",
+   "surnom": "",
+   "age": 66,
+   "enfant": false,
+   "metier": "mercière",
+   "presences": [
+    "magasin.SO7b"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "fulgence",
+   "modele": "officier",
+   "prenom": "Fulgence",
+   "surnom": "",
+   "age": 61,
+   "enfant": false,
+   "metier": "marchand d’antiquités",
+   "presences": [
+    "magasin.SE5a"
+   ],
+   "certitude": "évocation : personne inventée"
+  },
+  {
+   "id": "zelie",
+   "modele": "bonne_enfants",
+   "prenom": "Zélie",
+   "surnom": "",
+   "age": 35,
+   "enfant": false,
+   "metier": "pâtissière",
+   "presences": [
+    "magasin.SO6"
+   ],
+   "certitude": "évocation : personne inventée"
+  }
+ ],
+ "dialogues": {
+  "celestine": {
+   "passant": [
+    "Tournez la clé trois tours, pas quatre. Au quatrième, la locomotive visite la cuisine.",
+    "On regarde avec les yeux, et la poupée ne se vexe pas."
+   ],
+   "ouverture": "Entrez, entrez ! Ici, ce sont les grandes personnes qui touchent à tout. Les enfants, eux, demandent.",
+   "choix": [
+    {
+     "vous": "Que vendez-vous le plus, l’été ?",
+     "reponse": "Le seau et la pelle. Le vent d’ouest m’en emporte autant que j’en vends : je ne lui fais pas de reproche.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le cheval à bascule est-il solide ?",
+     "reponse": "Mon père s’est assis dessus pour me prouver que oui. Il a ri, le cheval aussi, et le plancher a grincé.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Qu’est-ce que cette bête en peluche ?",
+     "reponse": "Un ours de mohair, bourré de paille de bois. La mode vient d’arriver d’Allemagne ; moi, je le trouve déjà vieux et sage.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Et ces petits soldats ?",
+     "reponse": "Du plomb, peints un par un. Ils montent la garde la nuit. Au matin, il y en a toujours un de couché : je ne demande rien.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Revenez jeudi, il n’y a pas classe : vous verrez ce que c’est qu’une vraie foule.",
+   "echos": [],
+   "sujets": [
+    "marchande de jouets"
+   ],
+   "sources": []
+  },
+  "barnabe": {
+   "passant": [
+    "Vanille, framboise, citron ! Et dépêchons, le soleil en veut aussi.",
+    "La manivelle, c’est mon régime : une glace, deux cents tours."
+   ],
+   "ouverture": "Asseyez-vous à l’ombre. La glace, c’est comme la politesse : il faut la prendre à temps.",
+   "choix": [
+    {
+     "vous": "D’où vient la glace pilée ?",
+     "reponse": "D’une glacière, en pains, sous la paille. On la casse au maillet, on la sale, et le froid se met au travail.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Comment fait-on un sorbet ?",
+     "reponse": "Du fruit, du sucre, un cylindre d’étain au milieu de la glace et du sel. Puis vous tournez. Puis vous tournez encore.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Quel est votre parfum préféré ?",
+     "reponse": "Le citron. Il ne cache rien. La vanille, elle, plaît à tout le monde, je m’en méfie.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Mangez-vous vos invendus ?",
+     "reponse": "Je les offre aux enfants du quartier. Ils appellent cela de la charité, moi de l’économie de torchons.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Marchez doucement avec le cornet. Il fond moins vite quand on ne lui fait pas peur.",
+   "echos": [],
+   "sujets": [
+    "glacier"
+   ],
+   "sources": []
+  },
+  "onesime": {
+   "passant": [
+    "Sentez-vous ? Encore deux minutes. À trois, c’est du charbon.",
+    "Moulu gros pour la chaussette, fin pour les impatients."
+   ],
+   "ouverture": "Vous êtes venu par le nez, comme tout le monde. C’est la seule enseigne que le vent ne décroche pas.",
+   "choix": [
+    {
+     "vous": "Comment savez-vous que le café est prêt ?",
+     "reponse": "Il chante deux fois. La première, il s’éveille. La seconde, on ouvre la boule et on ne discute plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Pourquoi tourner à la main ?",
+     "reponse": "Parce que ma main sait ce que le feu pense. Et parce que mon neveu coûte moins cher qu’un moteur.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Vendez-vous de la chicorée ?",
+     "reponse": "Bien sûr. Chez beaucoup, elle fait durer le paquet jusqu’à samedi. Il n’y a pas de honte à cela.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que mettent les malades de la Ville d’Hiver ?",
+     "reponse": "Du lait, sur ordre du docteur, et une goutte de café, sur ordre d’eux-mêmes.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Gardez-le dans une boîte fermée. Le café a la mémoire de tout ce qui l’entoure.",
+   "echos": [],
+   "sujets": [
+    "épicier et brûleur de café"
+   ],
+   "sources": []
+  },
+  "apolline": {
+   "passant": [
+    "Du trente-huit, madame ? Le pied dit trente-neuf, mais il sait garder un secret.",
+    "Le sable use plus de semelles que la route."
+   ],
+   "ouverture": "Posez le pied là, sur le tabouret. Il est honnête, lui : il ne ment jamais sur sa pointure.",
+   "choix": [
+    {
+     "vous": "Comment ferme-t-on ces bottines ?",
+     "reponse": "Bouton par bouton, avec un petit crochet. Comptez un quart d’heure, ou une bonne, ou une grande patience.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que conseillez-vous pour la plage ?",
+     "reponse": "Des espadrilles, et du courage. Le vernis n’a jamais aimé le sel.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Réparez-vous les semelles ?",
+     "reponse": "Pas moi. J’envoie au cordonnier, un peu plus loin. Il grogne, mais il coud droit.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "À quoi sert cette forme en bois ?",
+     "reponse": "À garder la place du pied quand il est parti. J’en connais qui devraient en mettre dans leur fauteuil.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Marchez un peu devant la porte. Un soulier se juge dehors.",
+   "echos": [],
+   "sujets": [
+    "marchande de chaussures"
+   ],
+   "sources": []
+  },
+  "hermance": {
+   "passant": [
+    "Une plume de plus et il s’envole. Une de moins et c’est vous qui restez au sol.",
+    "Trois épingles suffisent. Avec le vent d’ici, disons sept."
+   ],
+   "ouverture": "Ne regardez pas l’étiquette, regardez le miroir. Ils sont rarement d’accord.",
+   "choix": [
+    {
+     "vous": "Comment tient un chapeau pareil ?",
+     "reponse": "Par de longues épingles, piquées dans le chignon. Et par la fierté, les jours de grand vent.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Combien de temps pour en garnir un ?",
+     "reponse": "Une journée pour les fleurs, une nuit pour regretter la couleur du ruban.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Ces perles sont-elles vraies ?",
+     "reponse": "Elles sont belles, c’est écrit sur le carton. Pour le reste, je n’ai jamais menti à une cliente qui demandait.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que porte-t-on pour le casino ?",
+     "reponse": "Le soir, on ôte le chapeau et l’on montre la coiffure. C’est bien la seule heure où je me repose.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Tenez la tête droite. C’est la moitié du chapeau.",
+   "echos": [],
+   "sujets": [
+    "modiste"
+   ],
+   "sources": []
+  },
+  "ambroise": {
+   "passant": [
+    "Ne respirez pas. Voilà. Maintenant, respirez pour les dix ans qui viennent.",
+    "Le pli tombe droit quand le client se tient droit."
+   ],
+   "ouverture": "Bras le long du corps. Je prends vos mesures en silence : c’est là que les hommes racontent leur vie.",
+   "choix": [
+    {
+     "vous": "Combien d’essayages pour un veston ?",
+     "reponse": "Trois. Au premier, vous doutez de moi. Au deuxième, je doute de vous. Au troisième, il va.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Quel drap pour le bord de mer ?",
+     "reponse": "Une flanelle claire le matin, un chevron léger le soir. Le noir, gardez-le pour les notaires.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le haut-de-forme se porte-t-il encore ?",
+     "reponse": "Pour les mariages et les enterrements. Entre les deux, le melon fait très bien l’affaire.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que contiennent vos coupons ?",
+     "reponse": "Des vestons qui ne le savent pas encore.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Si un bouton saute, ne le jetez pas : c’est lui qui avait raison.",
+   "echos": [],
+   "sujets": [
+    "tailleur pour hommes"
+   ],
+   "sources": []
+  },
+  "leocadie": {
+   "passant": [
+    "Bleu ciel ou bleu de mer ? Ce n’est pas la même eau, ma petite.",
+    "Un bouton perdu en cache toujours deux."
+   ],
+   "ouverture": "Si vous cherchez un fil, je l’ai. Si vous cherchez la couleur exacte, asseyez-vous, nous en avons pour l’après-midi.",
+   "choix": [
+    {
+     "vous": "Combien de boutons avez-vous ?",
+     "reponse": "Mon mari a commencé à compter en 1889. Il en était à onze mille quand il a trouvé plus utile à faire.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "D’où vient cette dentelle ?",
+     "reponse": "Du Puy, par le train. On la mesure au bras tendu : j’ai le bras généreux.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que brode-t-on en ce moment ?",
+     "reponse": "Des initiales. Tout le monde veut être sûr de retrouver son mouchoir, et quelquefois son mari.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Est-ce que l’on vous demande de l’aide ?",
+     "reponse": "Toujours pour les talons de chaussettes. J’ai sauvé plus de ménages qu’un curé.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Laissez un bout de fil au fond de votre poche. Cela sert toujours.",
+   "echos": [],
+   "sujets": [
+    "mercière"
+   ],
+   "sources": []
+  },
+  "fulgence": {
+   "passant": [
+    "Elle retarde de dix minutes depuis le Second Empire. C’est une habitude, pas un défaut.",
+    "Tout est ancien ici, sauf la poussière. Celle-là, elle est fraîche."
+   ],
+   "ouverture": "Regardez sans vous presser. Rien, ici, n’a de train à prendre.",
+   "choix": [
+    {
+     "vous": "Cette pendule marche-t-elle ?",
+     "reponse": "Elle marche quand on la regarde. Beaucoup de gens sont ainsi.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "D’où viennent ces meubles ?",
+     "reponse": "Des villas qu’on revend, des héritiers qui se fâchent. Le fauteuil, lui, est resté neutre.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Qui a peint ces marines ?",
+     "reponse": "Quelqu’un qui avait le mal de mer : voyez comme l’horizon penche.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Achetez-vous aussi ?",
+     "reponse": "J’achète les choses et j’écoute les histoires. Les histoires valent plus cher, alors je les garde.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Prenez votre temps. J’en ai de toutes les époques.",
+   "echos": [],
+   "sujets": [
+    "marchand d’antiquités"
+   ],
+   "sources": []
+  },
+  "zelie": {
+   "passant": [
+    "Attention, c’est chaud. Et si vous attendez, ce n’est plus là.",
+    "Les cerises du dessus sont pour les yeux, celles du dessous pour la conscience."
+   ],
+   "ouverture": "Vous avez l’air de quelqu’un qui dit « juste un ». Je mets une grande boîte ?",
+   "choix": [
+    {
+     "vous": "Qu’est-ce qui sort du four ?",
+     "reponse": "Des brioches, à six heures et à quatre heures. Entre les deux, ce sont les clients qui cuisent.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "La pièce montée, c’est pour qui ?",
+     "reponse": "Un mariage de samedi. Le marié est venu trois fois vérifier. La mariée, pas une.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le meilleur gâteau, selon vous ?",
+     "reponse": "Celui qu’on partage mal : chacun croit avoir la petite part.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Vos croissants viennent de Paris ?",
+     "reponse": "La recette, peut-être. Le beurre, non, et c’est lui qui parle.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Tenez la boîte à plat. Et ne l’ouvrez pas avant le coin de la rue.",
+   "echos": [],
+   "sujets": [
+    "pâtissière"
+   ],
+   "sources": []
+  }
+ }
+}

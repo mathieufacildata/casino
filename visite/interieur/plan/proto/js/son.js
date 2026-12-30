@@ -1,15 +1,15 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js?v=12302011').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12302051').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12302011';
-import { creerPhonographe } from './phonographe.js?v=12302011';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12302051';
+import { creerPhonographe } from './phonographe.js?v=12302051';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers
 const LIEUX = {
-  galerie: { rt: 0.45, wet: 0.08, amorti: 5000, dehors: true }, cafe_est: { rt: 0.75, wet: 0.24, amorti: 3000, fond: ['brouhaha_cafe', 0.5] }, cafe_ouest: { rt: 0.75, wet: 0.24, amorti: 2800, fond: ['brouhaha_cafe', 0.36] },
-  cercle: { rt: 0.45, wet: 0.16, amorti: 2200, fond: ['brouhaha_jeux', 0.5] }, passages: { rt: 1.1, wet: 0.3, amorti: 3200 }, musique: { rt: 0.8, wet: 0.26, amorti: 3000 }, lecture: { rt: 0.5, wet: 0.14, amorti: 2000 }, bal: { rt: 1.9, wet: 0.42, amorti: 3800, fond: ['brouhaha_bal', 0.4] },
+  galerie: { rt: 0.45, wet: 0.08, amorti: 5000, dehors: true }, cafe_est: { rt: 0.75, wet: 0.24, amorti: 3000, fond: ['brouhaha_cafe', 0.07] }, cafe_ouest: { rt: 0.75, wet: 0.24, amorti: 2800, fond: ['brouhaha_cafe', 0.06] },
+  cercle: { rt: 0.45, wet: 0.16, amorti: 2200, fond: ['brouhaha_jeux', 0.06] }, passages: { rt: 1.1, wet: 0.3, amorti: 3200 }, musique: { rt: 0.8, wet: 0.26, amorti: 3000 }, lecture: { rt: 0.5, wet: 0.14, amorti: 2000 }, bal: { rt: 1.9, wet: 0.42, amorti: 3800, fond: ['brouhaha_bal', 0.06] },
 };
 const OUVERT = [['cafe_est', 'passages'], ['cafe_ouest', 'passages'], ['cafe_ouest', 'cercle'], ['cercle', 'passages'], ['musique', 'passages']].map((p) => p.sort().join());
 const FUITE = { bal: [1000, 0.55], cafe_est: [1700, 0.45], cafe_ouest: [1700, 0.45], musique: [700, 0.25] };          // d'une pièce vers le plein air, et retour
@@ -25,8 +25,8 @@ const TYPES = {
   oiseau: { genre: 'aleatoire', sons: ['oiseau'], tous: [5, 16], jour: true, farouche: 7, ref: 5, max: 65, gain: 1.0, prio: 1.1, salle: 0.3 },
   caleche: { genre: 'boucle', son: 'fiacre', roulant: true, hasard: ['cheval', 60], ref: 5, max: 45, gain: 0.5, prio: 2.4, salle: 0.3 },
   charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 60], ref: 5, max: 45, gain: 0.34, prio: 2.4, salle: 0.3 },
-  causeurs: { genre: 'boucle', son: 'murmure', ref: 1.5, max: 12, gain: 0.5, prio: 1.2, salle: 0.6 },          // aucune phrase reconnaissable : les vraies répliques passeront par playAt, près du personnage qui parle
-  rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 0.8, prio: 1.4, salle: 0.5 },
+  // Plus aucun « causeur » en boucle (client, 30/12 : « du blabla ») : on entend une vraie réplique (dialogues/voix.js) ou rien.
+  rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 0.16, prio: 1.0, salle: 0.5 },
   comptoir: { genre: 'aleatoire', sons: ['verre', 'trinquer', 'verre_servi', 'verre', 'couverts', 'verre', 'tasse', 'bouchon'], tous: [1.2, 4.2], ref: 1.6, max: 20, gain: 0.48, prio: 1.3 },
   table: { genre: 'aleatoire', sons: ['trinquer', 'tasse', 'verre', 'couverts', 'chaise'], tous: [3, 9], ref: 1.4, max: 16, gain: 0.5, prio: 1.1 },
   cuisine: { genre: 'aleatoire', sons: ['couverts', 'tasse', 'couverts', 'verre'], tous: [1.2, 5], ref: 1.8, max: 16, gain: 0.55, prio: 1.1 },
@@ -87,7 +87,7 @@ export function brancherSon(monde, opt = {}) {
     // oiseaux : perchés dans de vrais arbres du parc, répartis ; ils se taisent quand on passe dessous
     const A = [...cellules.feuillus, ...cellules.pins].filter((p) => Math.hypot((p.x - 20) / 110, (p.z - 25) / 100) < 1), pris = []; for (let i = 0; i < 400 && pris.length < 22 && A.length; i++) { const p = A[Math.floor(alea() * A.length)]; if (pris.every((q) => q.distanceTo(p) > 15)) pris.push(p); }
     for (const p of pris) R(p, 'oiseau', { ...deh, def: { tous: [6, 19] } }); if (soir) for (const p of pris.slice(0, 8)) R(V(p.x, 0.2, p.z), 'grillons', deh);
-    const g = L.ancres && L.ancres.Ancre_guignol_castelet; if (g) { const p = V(g.pos[0] - 1.5, 1.2, g.pos[2] + 3); const la = () => (etat.vie && etat.vie.enScene ? 1 : 0); temoin(R(p, 'enfants', deh), 1, la); temoin(R(V(p.x - 1.5, 1.5, p.z + 1.5), 'causeurs', deh), 0.8, la); }
+    const g = L.ancres && L.ancres.Ancre_guignol_castelet; if (g) { const p = V(g.pos[0] - 1.5, 1.2, g.pos[2] + 3); const la = () => (etat.vie && etat.vie.enScene ? 1 : 0); temoin(R(p, 'enfants', deh), 1, la); }
   }
   const viser = (o, dt, pris) => { const L = cellules[o.t], p = walker.pos; if ((o.age = (o.age ?? 9) + dt) > 0.7 || !o.but) { o.age = 0; let m = null, md = 80; for (const c of L) { const d = Math.hypot(c.x - p.x, c.z - p.z); if (d >= md) continue; if (pris.some((q) => { const a = Math.atan2(c.x - p.x, c.z - p.z) - Math.atan2(q.x - p.x, q.z - p.z); return Math.cos(a) > 0.35; })) continue; m = c; md = d; } o.but = m; }
     if (o.but) { pris.push(o.but); if (o.position.distanceTo(o.but) > 60) o.position.copy(o.but); else o.position.lerp(o.but, 1 - Math.exp(-dt * 0.9)); } };          // le vent glisse d'un arbre à l'autre, sans saut
@@ -100,13 +100,12 @@ export function brancherSon(monde, opt = {}) {
   const attelage = (o, type = 'caleche') => { if (tenus.has(o)) return tenus.get(o); const m = suivre((v) => { if (affiche(o)) { o.getWorldPosition(v); v.y += 0.5; } else v.y = -999; }, type, deh); tenus.set(o, m); return m; };
   const presents = (x, z, d) => { const F = etat.rue && etat.rue.foules; let n = 0; if (F) for (const f of [F.haut, F.bas]) if (f && !f.dort && f.acteurs) for (const A of f.acteurs) if (A.a.visible && !A.a.voiture && Math.hypot(A.a.t - x, RUE.z - A.a.s - z) < d) n++; return n; };
   const temoin = (s, base, f) => { let v = 0, t = 0; s.opts.gain = 0; temoins.push({ s, base, f: () => { if (performance.now() - t > 1000) { t = performance.now(); v = f(); } return v; } }); };
-  const vus = new Set(), duos = []; let sceneFaite = false; const PAS = { ref: 1.1, max: 9, gain: 0.34, prio: 0.9 }, COUPLES = [['parc_if_sara', 'parc_im_nicola'], ['parc_pf_dora', 'parc_bm_george'], ['parc_pf_dora', 'parc_im_nicola'], ['parc_if_sara', 'parc_bm_george']];
+  const vus = new Set(); let sceneFaite = false; const PAS = { ref: 1.1, max: 9, gain: 0.34, prio: 0.9 };
   function accueillir() {
     const vie = etat.vie; if (vie && vie.caleche && vie.caleche.Vo) attelage(vie.caleche.Vo.g); if (vie) { if (!sceneFaite) { sceneFaite = true; for (const q of [vie.SC, vie.SG]) q && q.surEffet((e) => { const n = e.effet === 'son' && SCENES[e.id]; if (!n || !marche || !e.pos || e.pos.distanceTo(walker.pos) > 55) return; const p = e.pos.clone(), l = monde.lieuDe ? monde.lieuDe(p) : 'parc', dedans = !!DEDANS[l]; if (/^public/.test(e.id)) { p.x -= 1.5; p.z += 2.5; } if (!dedans) p.y += 0.9; S.playAt(p, n[0], { gain: n[1], rate: n[2] || 1, ref: dedans ? 1.4 : 2.5, prio: 2.6, place: dedans ? l : 'dehors' }); }); }
-      vie.gens.forEach((p, i) => { if (vus.has(p)) return; vus.add(p); const lire = (v) => v.set(p.A.x, p.A.y, p.A.z); suivre(lire, 'pas', { ...deh, surface: solDehors, def: PAS }); const q = vie.gens[i - 1]; if (p.duo && q && q.duo && !duos.includes(q)) { duos.push(p, q); suivre((v) => v.set((p.A.x + q.A.x) / 2, p.A.y + 1.5, (p.A.z + q.A.z) / 2), 'causeurs', { ...deh, voix: COUPLES[(duos.length / 2 - 1) % 4] }); } }); }
+      vie.gens.forEach((p, i) => { if (vus.has(p)) return; vus.add(p); const lire = (v) => v.set(p.A.x, p.A.y, p.A.z); suivre(lire, 'pas', { ...deh, surface: solDehors, def: PAS });  }); }
     const F = etat.rue && etat.rue.foules; if (F) for (const k of ['haut', 'bas']) { const f = F[k]; if (!f || !f.acteurs) continue; f.acteurs.forEach((A) => { if (vus.has(A) || A.a.voiture) return; vus.add(A); const lire = (v) => { if (!f.dort && A.a.visible) v.set(A.a.t, RUE.y + 0.1, RUE.z - A.a.s); }; suivre(lire, 'pas', { ...deh, surface: solDehors, def: PAS }); });
-      if (!f.sonne && f.acteurs.length > 3) { f.sonne = true; const COU = [['rue_ef_dora', 'rue_em_alex'], ['rue_bf_emma', 'rue_bm_daniel']]; for (let i = 0; i < 2; i++) { let cible = null, age = 9; suivre((v, dt = 0) => { if ((age += dt) > 1.5) { age = 0; const L = f.acteurs.filter((A) => A.a.visible && !A.a.voiture && /Discute|Rit|Assis/.test(A.a.geste || '')).map((A) => [Math.hypot(A.a.t - walker.pos.x, RUE.z - A.a.s - walker.pos.z), A]).sort((a, b) => a[0] - b[0]); const c = (L[i * 2] || [])[1]; if (c) cible = c; } if (cible && !f.dort) v.set(cible.a.t, RUE.y + 1.5, RUE.z - cible.a.s); else v.y = -999; }, 'causeurs', { ...deh, voix: COU[i] }); }
-        } if (k === 'haut' && f.voiture && f.voiture.pret) attelage(f.voiture.g, 'charrette'); }
+        if (k === 'haut' && f.voiture && f.voiture.pret) attelage(f.voiture.g, 'charrette'); }
   }
 
   // ================================================================ rue et salles : sources fixes
@@ -114,15 +113,15 @@ export function brancherSon(monde, opt = {}) {
     { const m = R(V(-7.5, RUE.y + 1.4, RUE.z + 59), 'piano', { ...deh, gain: 0.4, def: { max: 26 } }); m.base = 0.4; musiciens.push(m); }          // le magasin de pianos, attesté : on y essaie un instrument
     for (const [x, z] of [[9, -196], [-9, -236], [8, -292]]) R(V(x, RUE.y + 9, z), 'oiseau', { ...deh, def: { tous: [9, 24] } }); };
   const SALLES = {
-    cafe_est: [['comptoir', 11.4, 1.15, -10.15], ['table', 7.14, 0.8, -13.9], ['table', 12.6, 0.8, -15.7], ['causeurs', 11.5, 1.2, -13.3, ['cafe_pf_dora', 'cafe_pm_alex']], ['causeurs', 7.5, 1.2, -11.7, ['cafe_if_sara', 'cafe_em_alex']], ['causeurs', 15.6, 1.2, -16.1, ['cafe_pm_alex', 'cafe_if_sara']]],
-    cafe_ouest: [['billard', -11.5, 0.9, -10.35], ['cartes', -11.5, 0.8, -13.9], ['table', -7.17, 0.8, -13.5], ['causeurs', -10.15, 1.2, -15.7, ['cafe_em_alex', 'cafe_pf_dora']], ['causeurs', -11.5, 1.2, -13.9, ['cafe_pm_alex', 'cafe_em_alex']]],
-    cercle: [['jetons', -9, 0.8, -2.35], ['cartes', -9, 0.8, -2.0], ['petits_chevaux', -12.55, 1, -5.25], ['cartes', -9, 0.8, -5.45], ['causeurs', -9, 1.3, -5.6, ['bm_daniel', 'em_alex']]],
+    cafe_est: [['comptoir', 11.4, 1.15, -10.15], ['table', 7.14, 0.8, -13.9], ['table', 12.6, 0.8, -15.7]],
+    cafe_ouest: [['billard', -11.5, 0.9, -10.35], ['cartes', -11.5, 0.8, -13.9], ['table', -7.17, 0.8, -13.5]],
+    cercle: [['jetons', -9, 0.8, -2.35], ['cartes', -9, 0.8, -2.0], ['cartes', -9, 0.8, -5.45]],
     passages: [['cuisine', 10.9, 1, -1.5]],
     musique: [['piano', 12.2, ETAGE + 1.1, -2.9], ['public', 9.2, ETAGE + 1, -2.3]],
     lecture: [['pages', -11, ETAGE + 0.9, -3.35], ['horloge', -14.2, ETAGE + 1.3, -3], ['pages', -10.7, ETAGE + 0.8, -0.5]],
-    bal: [['orchestre', -1.8, ETAGE + 1.8, 7], ['public', 4.4, ETAGE + 1, 1.6], ['public', -4.4, ETAGE + 1, -1.4], ['causeurs', 4.3, ETAGE + 1.3, -1.7, ['ef_dora', 'em_alex']], ['causeurs', -4.3, ETAGE + 1.3, 1.7, ['if_sara', 'pm_alex']], ['causeurs', -2.6, ETAGE + 1.5, -6.4, ['pf_dora', 'im_nicola']]],
+    bal: [['orchestre', -1.8, ETAGE + 1.8, 7], ['public', 4.4, ETAGE + 1, 1.6], ['public', -4.4, ETAGE + 1, -1.4]],
   }, musiciens = []; let salon = null, orchestre = null; // lu par fete.js : la valse se danse sur la mesure entendue
-  for (const [l, L] of Object.entries(SALLES)) for (const [t, x, y, z, voix] of L) { const poignee = S.addSource(V(x, y, z), t, { place: l, voix, ...(t === 'causeurs' && l.startsWith('cafe') ? { gain: 0.9 } : {}), ...(t === 'orchestre' ? { gain: 0.8 } : {}), ...(l === 'musique' && t === 'piano' ? { pistes: ['piano_brahms', 'valse'], gain: 0.8 } : {}) }); const s = poignee.source; if (t === 'orchestre') orchestre = poignee; if (t === 'orchestre' || t === 'piano') { s.base = 0.8; musiciens.push(s); } if (l === 'musique' && t === 'piano') salon = poignee; }
+  for (const [l, L] of Object.entries(SALLES)) for (const [t, x, y, z, voix] of L) { const poignee = S.addSource(V(x, y, z), t, { place: l, voix, ...(t === 'orchestre' ? { gain: 0.8 } : {}), ...(l === 'musique' && t === 'piano' ? { pistes: ['piano_brahms', 'valse'], gain: 0.8 } : {}) }); const s = poignee.source; if (t === 'orchestre') orchestre = poignee; if (t === 'orchestre' || t === 'piano') { s.base = 0.8; musiciens.push(s); } if (l === 'musique' && t === 'piano') salon = poignee; }
 
   // ================================================================ phonographes : celui du visiteur, et celui du café (posé sur le comptoir)
   const phono = creerPhonographe(S, { gain: 0.17, depart: true }), cafe = creerPhonographe(S, { gain: 0.3, position: V(13.1, 1.45, -10.0), ordre: ['polka', 'piano_brahms', 'valse'], pause: 14, hrtf: !tel });

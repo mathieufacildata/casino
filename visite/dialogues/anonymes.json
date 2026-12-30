@@ -1,0 +1,989 @@
+{
+ "note": "Gens sans fiche : personnages et phrases inventés (évocation).",
+ "fiches": {
+  "garcon_marin": {
+   "prenom": "un petit garçon",
+   "genre": "h",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "jouer",
+   "age": 9,
+   "ouverture": "Bonjour ! Vous venez voir Guignol aussi ?",
+   "choix": [
+    {
+     "vous": "Tu joues à quoi ?",
+     "reponse": "Aux billes. J’en ai onze. J’en avais douze, mais on ne parle pas de la douzième.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu es en vacances ?",
+     "reponse": "Oui, jusqu’à samedi. Après, il y a l’école et les souliers qui serrent.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Maman m’appelle. Je fais celui qui n’entend pas encore."
+  },
+  "fillette": {
+   "prenom": "une petite fille",
+   "genre": "f",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "tout voir",
+   "age": 9,
+   "ouverture": "Chut ! Ma poupée dort. Enfin, elle fait semblant.",
+   "choix": [
+    {
+     "vous": "Comment s’appelle ta poupée ?",
+     "reponse": "Comtesse. Elle a perdu un bras, mais elle reste très polie.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu as vu les marionnettes ?",
+     "reponse": "Trois fois ! Je connais tout par cœur, et je crie quand même.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Il faut que je rentre avant que mes chaussettes sèchent."
+  },
+  "dame_jeune": {
+   "prenom": "une promeneuse",
+   "genre": "f",
+   "enfant": false,
+   "metier": "en séjour à Arcachon",
+   "veut": "prendre l’air",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. On m’a prescrit l’air des pins : je le respire avec application.",
+   "choix": [
+    {
+     "vous": "Vous restez longtemps ?",
+     "reponse": "Jusqu’à la fin du mois. Mon mari vient le samedi, par le train ; il repart le lundi, tout rose.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que faut-il voir ici ?",
+     "reponse": "La Salle mauresque, le soir, au gaz. Et Guignol, si vous avez gardé un peu d’enfance.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Je reprends ma promenade. Le médecin compte mes pas, dit-il."
+  },
+  "dame_mure": {
+   "prenom": "une promeneuse",
+   "genre": "f",
+   "enfant": false,
+   "metier": "en villégiature",
+   "veut": "faire son tour de parc",
+   "age": 40,
+   "ouverture": "Vous {êtes nouveau|êtes nouvelle}, {titre} ? Je connais tous les chapeaux de cette allée.",
+   "choix": [
+    {
+     "vous": "Vous venez chaque année ?",
+     "reponse": "Depuis neuf saisons. Même villa, même banc, et toujours pas la même chaise au concert.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Il y a un bal, ce soir ?",
+     "reponse": "On danse souvent dans la grande salle. Arrivez tôt : les bonnes chaises partent avant les bons danseurs.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allons. Un tour encore, et j’aurai mérité mon chocolat."
+  },
+  "vieille_dame_noir": {
+   "prenom": "une vieille dame",
+   "genre": "f",
+   "enfant": false,
+   "metier": "habituée du parc",
+   "veut": "atteindre son banc",
+   "age": 40,
+   "ouverture": "Offrez-moi une minute, {titre}. À mon âge, on ne refuse pas une halte.",
+   "choix": [
+    {
+     "vous": "Vous avez connu le casino à ses débuts ?",
+     "reponse": "J’étais jeune mariée. Il sentait la peinture fraîche et les beaux projets. Il sent encore les deux.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Il a beaucoup changé ?",
+     "reponse": "Lui, non. C’est nous qui montons plus lentement.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Mon banc m’attend. C’est le plus fidèle de mes amis."
+  },
+  "monsieur_canotier": {
+   "prenom": "un promeneur",
+   "genre": "h",
+   "enfant": false,
+   "metier": "Bordelais en congé",
+   "veut": "profiter de sa journée",
+   "age": 40,
+   "ouverture": "Beau temps, n’est-ce pas, {titre} ? Je le dis à tout le monde, et c’est vrai une fois sur deux.",
+   "choix": [
+    {
+     "vous": "Vous êtes d’ici ?",
+     "reponse": "De Bordeaux. Le train le matin, la mer à midi, et du sable dans les souliers toute la semaine.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où peut-on boire quelque chose ?",
+     "reponse": "Au café du casino, au rez-de-chaussée. Le garçon vient si on l’appelle ; il court si on lui sourit.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allons, le train de six heures ne m’attendra pas."
+  },
+  "officier": {
+   "prenom": "un officier",
+   "genre": "h",
+   "enfant": false,
+   "metier": "officier en permission",
+   "veut": "oublier la caserne",
+   "age": 40,
+   "ouverture": "Repos, {titre}. C’est ma permission : je ne salue que les dames et le soleil.",
+   "choix": [
+    {
+     "vous": "Vous êtes marin ?",
+     "reponse": "Les fêtes de la Marine m’ont appris le nom de trois navires. J’en retiens un par soir.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Vous dansez, ce soir ?",
+     "reponse": "La valse, oui. La polka, seulement sur ordre.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Je file. On ne fait pas attendre une permission."
+  },
+  "curiste": {
+   "prenom": "un monsieur en cure",
+   "genre": "h",
+   "enfant": false,
+   "metier": "en cure à la Ville d’Hiver",
+   "veut": "respirer",
+   "age": 40,
+   "ouverture": "Vingt pas, un arrêt, vingt pas. Vous êtes mon arrêt, {titre}.",
+   "choix": [
+    {
+     "vous": "La cure vous réussit ?",
+     "reponse": "Je dors, je mange, je m’ennuie : le docteur est enchanté.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que faites-vous de vos journées ?",
+     "reponse": "Je lis au salon de lecture, à l’étage. Le journal d’hier y a encore l’air neuf.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Vingt pas. C’est reparti."
+  },
+  "medecin": {
+   "prenom": "un monsieur en haut-de-forme",
+   "genre": "h",
+   "enfant": false,
+   "metier": "médecin",
+   "veut": "finir ses visites",
+   "age": 40,
+   "ouverture": "Vous avez bonne mine, {titre}. C’est gratuit, profitez-en.",
+   "choix": [
+    {
+     "vous": "Que conseillez-vous ici ?",
+     "reponse": "L’air des pins le matin, le balcon l’après-midi, et le moins de médecins possible.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le casino, est-ce bon pour la santé ?",
+     "reponse": "La musique, oui. Les cartes, cela dépend de votre sœur, si elle tient les comptes.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "On m’attend. On m’attend toujours."
+  },
+  "habitue": {
+   "prenom": "un habitué",
+   "genre": "h",
+   "enfant": false,
+   "metier": "habitué du café",
+   "veut": "garder sa table",
+   "age": 40,
+   "ouverture": "Asseyez-vous si vous voulez. Pas là : c’est la place de mon chapeau.",
+   "choix": [
+    {
+     "vous": "Vous venez tous les jours ?",
+     "reponse": "Non. Le jour où je ne viens pas, on s’inquiète ; alors je viens.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Que buvez-vous ?",
+     "reponse": "Un café, long. C’est surtout la conversation que je fais durer.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "À demain. Même table, même heure."
+  },
+  "client_comptoir": {
+   "prenom": "un client",
+   "genre": "h",
+   "enfant": false,
+   "metier": "client du café",
+   "veut": "boire un café et repartir",
+   "age": 40,
+   "ouverture": "Debout au comptoir, on est toujours sur le point de partir. J’y suis depuis une heure.",
+   "choix": [
+    {
+     "vous": "Que se dit-on, ici ?",
+     "reponse": "Que la saison fut bonne. On le dit chaque année, surtout quand elle fut mauvaise.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le garçon est rapide ?",
+     "reponse": "Très. C’est l’addition qui est lente, et je l’en remercie.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Un petit, et je retourne à mes affaires."
+  },
+  "garcon_cafe": {
+   "prenom": "un garçon de café",
+   "genre": "h",
+   "enfant": false,
+   "metier": "garçon de café",
+   "veut": "servir sans rien renverser",
+   "age": 40,
+   "ouverture": "Oui, {titre} ? Je vous écoute, mais mon plateau, lui, n’écoute personne.",
+   "choix": [
+    {
+     "vous": "Il est lourd, ce plateau ?",
+     "reponse": "Le matin, non. À minuit, il pèse un âne mort.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Vous avez beaucoup de monde ?",
+     "reponse": "Assez pour courir. Pas assez pour s’asseoir après.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Voilà, voilà, j’arrive ! Ce n’était pas pour vous."
+  },
+  "barman": {
+   "prenom": "le barman",
+   "genre": "h",
+   "enfant": false,
+   "metier": "barman",
+   "veut": "faire briller ses verres",
+   "age": 40,
+   "ouverture": "Bonsoir, {titre}. Le zinc est propre : posez vos coudes et vos soucis.",
+   "choix": [
+    {
+     "vous": "Vous entendez beaucoup d’histoires ?",
+     "reponse": "Toutes. Je n’en répète aucune. C’est ce qui se vend le mieux.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Votre plus vieux client ?",
+     "reponse": "Le courant d’air. Il entre sans dire bonjour et ne consomme jamais.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Un verre propre, c’est la moitié du métier."
+  },
+  "bonne_enfants": {
+   "prenom": "une bonne d’enfants",
+   "genre": "f",
+   "enfant": false,
+   "metier": "bonne d’enfants",
+   "veut": "garder tout son monde",
+   "age": 40,
+   "ouverture": "Pardon, {titre}, je compte. Un, deux… et le troisième est derrière l’arbre.",
+   "choix": [
+    {
+     "vous": "Ils sont sages ?",
+     "reponse": "Quand ils dorment. Et encore, l’aîné donne des coups de pied à ses rêves.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Guignol les tient tranquilles ?",
+     "reponse": "Dix minutes par jour. C’est mon dimanche à moi.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, la main ! Non, l’autre, celle qui ne colle pas."
+  },
+  "ecailler": {
+   "prenom": "l’écailler",
+   "genre": "h",
+   "enfant": false,
+   "metier": "écailler",
+   "veut": "ouvrir ses douzaines",
+   "age": 40,
+   "ouverture": "Approchez, {titre}. L’huître ne mord pas ; elle boude.",
+   "choix": [
+    {
+     "vous": "Comment les ouvre-t-on ?",
+     "reponse": "La lame à la charnière, un quart de tour, et l’on coupe le muscle. Le reste, c’est de la politesse.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "D’où viennent-elles ?",
+     "reponse": "Du Bassin. Ce matin elles étaient chez elles ; ce soir, elles sont au bal.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "La suivante ! Pas vous : l’huître."
+  },
+  "musicien": {
+   "prenom": "un musicien",
+   "genre": "h",
+   "enfant": false,
+   "metier": "musicien de l’orchestre",
+   "veut": "finir avec les autres",
+   "age": 40,
+   "ouverture": "Vite, alors : j’ai huit mesures de silence.",
+   "choix": [
+    {
+     "vous": "Que jouez-vous ?",
+     "reponse": "Une valse. Trois temps : un pour la dame, un pour le monsieur, un pour ses pieds.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "C’est difficile ?",
+     "reponse": "Commencer ensemble, non. Finir ensemble, voilà l’art.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Cinq, six, sept… pardon !"
+  },
+  "invite": {
+   "prenom": "un invité",
+   "genre": "h",
+   "enfant": false,
+   "metier": "invité de la fête",
+   "veut": "trouver une cavalière",
+   "age": 40,
+   "ouverture": "Belle soirée, {titre}. Mon col m’étrangle, mais avec élégance.",
+   "choix": [
+    {
+     "vous": "Vous dansez ?",
+     "reponse": "La valse me connaît. Nous nous marchons dessus depuis dix ans.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "En l’honneur de qui, cette fête ?",
+     "reponse": "De la Marine. Des navires sont devant Arcachon, et leurs officiers devant le buffet.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "L’orchestre reprend. Je vais être courageux."
+  },
+  "invitee": {
+   "prenom": "une invitée",
+   "genre": "f",
+   "enfant": false,
+   "metier": "invitée de la fête",
+   "veut": "danser",
+   "age": 40,
+   "ouverture": "Vous cherchez une chaise, {titre} ? Moi aussi. Mes souliers votent pour.",
+   "choix": [
+    {
+     "vous": "La musique vous plaît ?",
+     "reponse": "Une valse, on ne l’écoute pas : on la suit, comme un monsieur bien élevé.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Votre robe est très belle.",
+     "reponse": "Merci ! Trois essayages, deux fâcheries, et ma couturière qui me parle encore.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "On m’a promis la prochaine valse. Je vérifie qu’on s’en souvient."
+  },
+  "lecteur": {
+   "prenom": "un lecteur",
+   "genre": "h",
+   "enfant": false,
+   "metier": "abonné du salon de lecture",
+   "veut": "finir son article",
+   "age": 40,
+   "ouverture": "Tout bas, {titre} : au salon de lecture, même les virgules chuchotent.",
+   "choix": [
+    {
+     "vous": "Quelles nouvelles ?",
+     "reponse": "À la Chambre, on parle fort. Ici, on tourne la page tout doucement.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le journal est d’aujourd’hui ?",
+     "reponse": "De ce matin, par le train. Les nouvelles arrivent un peu décoiffées.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Je reprends ma colonne. J’en étais à la météo."
+  },
+  "dormeur": {
+   "prenom": "un monsieur qui somnole",
+   "genre": "h",
+   "enfant": false,
+   "metier": "lecteur, en principe",
+   "veut": "fermer les yeux",
+   "age": 40,
+   "ouverture": "Hein ? Je ne dormais pas. Je vérifiais mes paupières.",
+   "choix": [
+    {
+     "vous": "C’est un bon journal ?",
+     "reponse": "Excellent. Il tient chaud.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Je vous laisse dormir ?",
+     "reponse": "Lire, {titre}. Je vous laisse me laisser lire.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Mmm… Bonne page. Très… bonne…"
+  },
+  "cuisinier": {
+   "prenom": "le cuisinier",
+   "genre": "h",
+   "enfant": false,
+   "metier": "chef de cuisine",
+   "veut": "servir chaud",
+   "age": 40,
+   "ouverture": "Attention, c’est brûlant ! La marmite aussi.",
+   "choix": [
+    {
+     "vous": "Que préparez-vous ?",
+     "reponse": "Un bouillon. Il était prêt il y a une heure ; il sera meilleur dans deux.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "C’est pour le banquet ?",
+     "reponse": "Tout est pour le banquet. Même mes nerfs.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Qui a touché à mon sel ?"
+  },
+  "commis": {
+   "prenom": "le commis",
+   "genre": "h",
+   "enfant": false,
+   "metier": "commis de cuisine",
+   "veut": "finir ses carottes",
+   "age": 40,
+   "ouverture": "Je coupe et je parle : comptez mes doigts à la fin.",
+   "choix": [
+    {
+     "vous": "Tu apprends le métier ?",
+     "reponse": "Première année : les carottes. Deuxième année : on m’a promis les navets.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Le chef est sévère ?",
+     "reponse": "Juste. Il crie sur tout le monde pareil.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Encore douze. Bonjour, carotte."
+  },
+  "plongeuse": {
+   "prenom": "la plongeuse",
+   "genre": "f",
+   "enfant": false,
+   "metier": "plongeuse",
+   "veut": "voir le fond du baquet",
+   "age": 40,
+   "ouverture": "Ne me serrez pas la main, {titre} : elle a cent ans depuis midi.",
+   "choix": [
+    {
+     "vous": "Combien d’assiettes par soir ?",
+     "reponse": "Trois cents. Je le sais, elles me le disent une par une.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Vous entendez la musique ?",
+     "reponse": "Par l’escalier. Je lave en mesure : la valse, c’est pour les soupières.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Au suivant ! Une saucière. Elles sont prétentieuses."
+  },
+  "joueur": {
+   "prenom": "un joueur de cartes",
+   "genre": "h",
+   "enfant": false,
+   "metier": "membre du cercle",
+   "veut": "gagner la levée",
+   "age": 40,
+   "ouverture": "Chut, {titre} : mon partenaire réfléchit. C’est rare, respectons-le.",
+   "choix": [
+    {
+     "vous": "Vous jouez de l’argent ?",
+     "reponse": "Des jetons de carton, et notre réputation. C’est le carton qui a le plus de valeur.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Quelles sont les règles du whist ?",
+     "reponse": "Quatre joueurs, deux camps, treize cartes chacun. On suit la couleur ; la plus forte ramasse la levée.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "À moi de jouer. Ne regardez pas mes cartes, elles sont timides."
+  },
+  "croupier": {
+   "prenom": "le croupier",
+   "genre": "h",
+   "enfant": false,
+   "metier": "croupier",
+   "veut": "tenir la table",
+   "age": 40,
+   "ouverture": "Approchez, {titre}. Les jetons sont en carton, et l’honneur est sauf.",
+   "choix": [
+    {
+     "vous": "Vous jouez aussi ?",
+     "reponse": "Jamais. Je connais trop bien les chevaux.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Qui gagne, d’habitude ?",
+     "reponse": "Celui qui s’arrête. Il est rare, on le salue bas.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Les jeux sont faits."
+  },
+  "guignol_enfant": {
+   "prenom": "un enfant du public",
+   "genre": "h",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "voir la suite",
+   "age": 9,
+   "ouverture": "Chut ! C’est le moment où il se retourne !",
+   "choix": [
+    {
+     "vous": "Qui est caché derrière ?",
+     "reponse": "Gnafron ! Il a pris la bourriche ! Nous, on le dit, mais Guignol n’écoute jamais.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu cries avec les autres ?",
+     "reponse": "Le plus fort possible. Demain je n’aurai plus de voix, et maman sera contente.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Regardez, regardez ! Il revient !"
+  },
+  "guignol_parent": {
+   "prenom": "une personne du public",
+   "genre": "f",
+   "enfant": false,
+   "metier": "dans le public de Guignol",
+   "veut": "rire un peu",
+   "age": 40,
+   "ouverture": "On vient pour les petits, {titre}. Et l’on reste pour soi.",
+   "choix": [
+    {
+     "vous": "Quelle est l’histoire ?",
+     "reponse": "Une bourriche d’huîtres, un voleur, un gendarme. Le gendarme perd toujours : c’est très reposant.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Cela dure longtemps ?",
+     "reponse": "Une petite minute de bruit, puis on recommence. Les enfants en redemandent.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Chut, le rideau bouge."
+  },
+  "gamin_cerceau": {
+   "prenom": "un petit garçon",
+   "genre": "h",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "jouer",
+   "age": 9,
+   "ouverture": "Bonjour ! Vous venez voir Guignol aussi ?",
+   "choix": [
+    {
+     "vous": "Tu joues à quoi ?",
+     "reponse": "Aux billes. J’en ai onze. J’en avais douze, mais on ne parle pas de la douzième.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu es en vacances ?",
+     "reponse": "Oui, jusqu’à samedi. Après, il y a l’école et les souliers qui serrent.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Maman m’appelle. Je fais celui qui n’entend pas encore."
+  },
+  "ami_cerceau": {
+   "prenom": "une petite fille",
+   "genre": "f",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "tout voir",
+   "age": 9,
+   "ouverture": "Chut ! Ma poupée dort. Enfin, elle fait semblant.",
+   "choix": [
+    {
+     "vous": "Comment s’appelle ta poupée ?",
+     "reponse": "Comtesse. Elle a perdu un bras, mais elle reste très polie.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu as vu les marionnettes ?",
+     "reponse": "Trois fois ! Je connais tout par cœur, et je crie quand même.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Il faut que je rentre avant que mes chaussettes sèchent."
+  },
+  "fillette_5": {
+   "prenom": "une petite fille",
+   "genre": "f",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "tout voir",
+   "age": 9,
+   "ouverture": "Chut ! Ma poupée dort. Enfin, elle fait semblant.",
+   "choix": [
+    {
+     "vous": "Comment s’appelle ta poupée ?",
+     "reponse": "Comtesse. Elle a perdu un bras, mais elle reste très polie.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu as vu les marionnettes ?",
+     "reponse": "Trois fois ! Je connais tout par cœur, et je crie quand même.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Il faut que je rentre avant que mes chaussettes sèchent."
+  },
+  "fillette_11": {
+   "prenom": "une petite fille",
+   "genre": "f",
+   "enfant": true,
+   "metier": "enfant",
+   "veut": "tout voir",
+   "age": 9,
+   "ouverture": "Chut ! Ma poupée dort. Enfin, elle fait semblant.",
+   "choix": [
+    {
+     "vous": "Comment s’appelle ta poupée ?",
+     "reponse": "Comtesse. Elle a perdu un bras, mais elle reste très polie.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Tu as vu les marionnettes ?",
+     "reponse": "Trois fois ! Je connais tout par cœur, et je crie quand même.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Il faut que je rentre avant que mes chaussettes sèchent."
+  },
+  "ostreiculteur": {
+   "prenom": "un ostréiculteur",
+   "genre": "h",
+   "enfant": false,
+   "metier": "ostréiculteur",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "parqueuse": {
+   "prenom": "une parqueuse",
+   "genre": "f",
+   "enfant": false,
+   "metier": "parqueuse d’huîtres",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "facteur": {
+   "prenom": "le facteur",
+   "genre": "h",
+   "enfant": false,
+   "metier": "facteur",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "boucher": {
+   "prenom": "un boucher",
+   "genre": "h",
+   "enfant": false,
+   "metier": "boucher",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "epicier": {
+   "prenom": "un épicier",
+   "genre": "h",
+   "enfant": false,
+   "metier": "épicier",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "boulanger": {
+   "prenom": "un boulanger",
+   "genre": "h",
+   "enfant": false,
+   "metier": "boulanger",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "cocher": {
+   "prenom": "un cocher",
+   "genre": "h",
+   "enfant": false,
+   "metier": "cocher",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "fleuriste": {
+   "prenom": "une fleuriste",
+   "genre": "f",
+   "enfant": false,
+   "metier": "fleuriste",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "passant_h": {
+   "prenom": "un passant",
+   "genre": "h",
+   "enfant": false,
+   "metier": "passant",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  },
+  "passant_f": {
+   "prenom": "une passante",
+   "genre": "f",
+   "enfant": false,
+   "metier": "passante",
+   "veut": "finir sa journée",
+   "age": 40,
+   "ouverture": "Bonjour, {titre}. Vite, alors : j’ai de l’ouvrage jusqu’au soir.",
+   "choix": [
+    {
+     "vous": "Le travail va bien ?",
+     "reponse": "Tant qu’il y a des baigneurs, oui. L’hiver, il y a les malades : ils achètent moins, mais ils restent plus.",
+     "cle": null,
+     "consequence": ""
+    },
+    {
+     "vous": "Où mène cette rue ?",
+     "reponse": "D’un côté à la mer, de l’autre au casino. Entre les deux, il y a nous.",
+     "cle": null,
+     "consequence": ""
+    }
+   ],
+   "fin": "Allez, bonne journée. La mienne n’est pas finie."
+  }
+ }
+}
