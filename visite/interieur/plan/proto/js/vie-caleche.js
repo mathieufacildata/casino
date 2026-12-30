@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { V, wrap, borne, doux, creerKit } from './kit-rue.js?v=12301741';
+import { V, wrap, borne, doux, creerKit } from './kit-rue.js?v=12301746';
 const VOIE = -83.7, DEPART = -56, ARRET = -3.4, FIN = 74, TROT = 1.95;
 // du portail (Ancre_promenade_64) à la terrasse du pavillon (Ancre_promenade_50)
 const LACETS = [[-7.5, -82.2], [-2.86, -78.02], [4.24, -76.82], [10.99, -76.1], [18, -74.34], [20.51, -71.9], [13.49, -70.1], [6.38, -69.2], [-0.77, -69.2], [-7.92, -69.19], [-15, -67.92], [-21.51, -66.24], [-16.74, -65.03], [-9.47, -64.53]];
@@ -13,7 +13,7 @@ const POSE = { bassin: [0, 0.9, 0], mg: { e: [0.05, -0.46, 0.12], F: [0, -1, 0.3
 export async function donnerCaleche(monde, { troupe, tel, dire, relais, racine }) {
   const { scene, walker, etat } = monde, G = new THREE.Group(); G.name = 'Caleche_du_pied_de_dune'; scene.add(G); const L = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), glb = (n) => L.loadAsync(new URL(`../../objets/glb/${n}.glb`, racine + 'modeles/').href);
   const { Y0: SOL, hauteur, attendre, ensemble, marcher, cadrer, champ } = creerKit(monde);
-  const [ca, ch] = await Promise.all([glb('caleche' + (tel ? '_lod1' : '')), glb('cheval')]); try { const m = await import('../../../../matieres/matieres.js?v=12301741'); m.adopter(ca.scene); m.adopter(ch.scene); } catch (e) { void e; } // matières communes (COORDINATION § 31)
+  const [ca, ch] = await Promise.all([glb('caleche' + (tel ? '_lod1' : '')), glb('cheval')]); try { const m = await import('../../../../matieres/matieres.js?v=12301746'); m.adopter(ca.scene); m.adopter(ch.scene); } catch (e) { void e; } // matières communes (COORDINATION § 31)
   const Vo = { g: new THREE.Group(), x: DEPART, v: 0, y: SOL, visible: false }; Vo.g.add(ca.scene, ch.scene); ch.scene.position.z = 2.55; Vo.g.rotation.y = Math.PI / 2; Vo.g.traverse((m) => { if (m.isMesh) { m.castShadow = !tel; m.receiveShadow = true; m.frustumCulled = false; } }); G.add(Vo.g);
   const m1 = new THREE.AnimationMixer(ca.scene), m2 = new THREE.AnimationMixer(ch.scene), roule = m1.clipAction(ca.animations[0]).play(), pas = Object.fromEntries(ch.animations.map((c) => [c.name, m2.clipAction(c).play()]));
   const engager = (id, o) => troupe.engager(id, o), cocher = await engager('loin_cocher', {}), dame = await engager('loin_dame_jeune', { teinte: '#efe3cf' }), monsieur = await engager('loin_monsieur_canotier', { teinte: '#d9d2c4', echelle: 1.02 }), tous = [cocher, dame, monsieur]; tous.forEach((A) => { A.holder.visible = false; G.add(A.holder); });

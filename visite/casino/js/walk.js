@@ -2,7 +2,7 @@
 // manette virtuelle tactile, clavier (touches physiques : ZQSD sur AZERTY = WASD sur QWERTY) et souris.
 // Contient aussi la grille de navigation (A*) utilisée par la foule (js/crowd.js).
 import * as THREE from 'three';
-import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12301741';
+import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12301746';
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _box = new THREE.Box3(), _seg = new THREE.Line3(), _ray = new THREE.Ray();
 const _tp = new THREE.Vector3(), _cp = new THREE.Vector3(), _m = new THREE.Matrix4(), _I = new THREE.Matrix4();

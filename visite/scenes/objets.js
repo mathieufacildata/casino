@@ -3,7 +3,7 @@
 // Repère : mètres, origine au sol ou sous l'objet, avant = +Z.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { V, borne } from './acteurs.js?v=12301741';
+import { V, borne } from './acteurs.js?v=12301746';
 
 const Y = V(0, 1, 0), M = (c, r = 0.6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
 const verreMat = () => new THREE.MeshPhysicalMaterial({ color: 0xf2fbf6, roughness: 0.05, metalness: 0, transparent: true, opacity: 0.2, envMapIntensity: 1.0, side: THREE.DoubleSide, depthWrite: false });
