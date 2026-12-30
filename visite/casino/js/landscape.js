@@ -7,9 +7,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { choisirQualite } from './rendu.js?v=12301624';
-import { creerCiel } from './ciel-parc.js?v=12301624';
-import { creerFeuilles, GLSL_CEL, GLSL_FONDU } from './feuilles3d.js?v=12301624';
+import { choisirQualite } from './rendu.js?v=12301637';
+import { creerCiel } from './ciel-parc.js?v=12301637';
+import { creerFeuilles, GLSL_CEL, GLSL_FONDU } from './feuilles3d.js?v=12301637';
 
 const NIVEAU = choisirQualite(new URLSearchParams(location.search));
 const REG = {

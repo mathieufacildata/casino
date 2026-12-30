@@ -2,9 +2,10 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCycliste } from './cycliste.js?v=12301624';
-const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -330, x1: 330, z0: -545, z1: 215 }, E = 1.7;
+import { creerCycliste } from './cycliste.js?v=12301637';
+const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -400, x1: 330, z0: -545, z1: 440 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
+const PORTES_VILLE = (c, u, v, r) => { c.fillStyle = '#1f4d3a'; c.beginPath(); c.arc(u, v, r, 0, 7); c.fill(); c.lineWidth = r * 0.14; c.strokeStyle = '#fff4df'; c.stroke(); c.lineWidth = r * 0.2; c.beginPath(); c.moveTo(u - r * 0.45, v + r * 0.5); c.lineTo(u - r * 0.45, v - r * 0.1); c.arc(u, v - r * 0.1, r * 0.45, Math.PI, 0); c.lineTo(u + r * 0.45, v + r * 0.5); c.stroke(); }; /* repère « porte » du parc, carte et radar */
 const VITESSES = { pied: [2.1, 4], velo: [5.2, 7] };
 export function brancherDeplacements(monde, WALK) {
   const { scene, camera, walker, collisions, etat, aller } = monde, stage = document.getElementById('stage'), $ = (i) => document.getElementById(i);
@@ -14,7 +15,7 @@ export function brancherDeplacements(monde, WALK) {
   const radar = document.createElement('button'); radar.id = 'radar'; radar.type = 'button'; radar.setAttribute('aria-label', 'Ouvrir le plan de la ville'); const rc = document.createElement('canvas'); rc.width = rc.height = 224; radar.append(rc);
   const bV = document.createElement('button'); bV.id = 'bVelo'; bV.type = 'button'; bV.textContent = 'À vélo';
   const carte = document.createElement('section'); carte.id = 'carte'; carte.hidden = true; carte.innerHTML = '<header><b>Touche l’endroit où tu veux aller</b><button type="button">Fermer</button></header><div id="vue"></div><div id="msgC" role="status"></div>';
-  stage.append(radar, bV, carte); const vue = carte.querySelector('#vue'), msg = carte.querySelector('#msgC'), AIDE = 'Plan de 1896, domaine public. C : casino, G : Guignol, O : observatoire, R : rue, P : plage. En couleur : ce qu’on peut visiter. Plus clair : pas encore construit.';
+  stage.append(radar, bV, carte); const vue = carte.querySelector('#vue'), msg = carte.querySelector('#msgC'), AIDE = 'Plan de 1896, domaine public. C : casino, G : Guignol, O : observatoire, R : rue, P : plage. Arche verte : porte du parc vers la Ville d’Hiver, touche-la pour t’y rendre. En couleur : ce qu’on peut visiter. Plus clair : pas encore construit.';
   // ---- fond de plan
   const W = (Z.x1 - Z.x0) * E, H = (Z.z1 - Z.z0) * E, fond = document.createElement('canvas'); fond.width = W; fond.height = H; const f = fond.getContext('2d'), X = (x) => (x - Z.x0) * E, Y = (z) => (z - Z.z0) * E;
   function peindre(img) {
@@ -25,7 +26,7 @@ export function brancherDeplacements(monde, WALK) {
     f.fillStyle = '#2a211c'; f.font = `600 ${8 * E}px system-ui`; f.textAlign = 'center'; f.save(); f.translate(X(24), Y(-210)); f.rotate(Math.PI / 2); f.fillText('Rue du Casino', 0, 0); f.restore(); f.fillStyle = '#e9d3a4'; f.fillRect(X(-5), Y(-414), 10 * E, 90 * E); f.fillRect(X(-60), Y(-422), 170 * E, 11 * E); f.fillStyle = '#b4705a'; f.fillRect(X(-15), Y(-408), 9 * E, 78 * E); f.fillRect(X(6), Y(-408), 9 * E, 78 * E); f.fillStyle = '#6f7f8f'; f.fillRect(X(14), Y(-470), 62 * E, 24 * E);
     f.fillStyle = '#f2e2b0'; f.fillRect(X(-330), Y(-516), 660 * E, 34 * E); f.fillStyle = '#8fbfd2'; f.fillRect(X(-330), Y(-545), 660 * E, 31 * E); f.fillStyle = '#2a211c'; f.fillText('Grand Hôtel', X(45), Y(-436)); f.fillText('La plage', X(0), Y(-496)); f.fillText('Boulevard de la Plage', X(62), Y(-405)); f.fillText('Guignol', X(38), Y(30)); f.fillText('Observatoire', X(-201), Y(-66)); f.beginPath(); f.arc(X(-201.5), Y(-51.8), 12 * E, 0, 7); f.lineWidth = 5; f.strokeStyle = '#1f7a55'; f.stroke();
   }
-  let plan = null; const peindreVille = () => { const v = etat.ville; if (!v || !v.contour) return; const q = new Path2D(), poly = (P) => { P.forEach(([x, z], i) => (i ? q.lineTo(X(x), Y(z)) : q.moveTo(X(x), Y(z)))); q.closePath(); }; poly(v.contour); (v.trous || []).forEach(poly); f.fillStyle = 'rgba(214,170,92,.42)'; f.fill(q, 'evenodd'); f.strokeStyle = '#a3341f'; f.lineWidth = 2; f.stroke(q); f.fillStyle = '#2a211c'; f.textAlign = 'center'; f.fillText('Ville d’Hiver', X(-150), Y(150)); };
+  let plan = null; const peindreVille = () => { const v = etat.ville; if (!v || !v.contour) return; const q = new Path2D(), poly = (P) => { P.forEach(([x, z], i) => (i ? q.lineTo(X(x), Y(z)) : q.moveTo(X(x), Y(z)))); q.closePath(); }; poly(v.contour); (v.trous || []).forEach(poly); f.fillStyle = 'rgba(214,170,92,.42)'; f.fill(q, 'evenodd'); f.strokeStyle = '#a3341f'; f.lineWidth = 2; f.stroke(q); f.fillStyle = '#2a211c'; f.textAlign = 'center'; if (v.dessinerCarte) v.dessinerCarte(f, X, Y, E); f.fillStyle = '#2a211c'; for (const q of v.portes || []) PORTES_VILLE(f, X(q.seuil[0]), Y(q.seuil[1]), 6.5 * E); };
   peindre(null); const im = new Image(); im.onload = () => { plan = im; peindre(im); peindreVille(); }; im.src = new URL('../img/plan-1896.webp', import.meta.url).href;
   // ---- grand plan
   const g = document.createElement('canvas'); g.width = W; g.height = H; vue.append(g); const gx = g.getContext('2d'); let ouvert = false, tailleCss = 1;
@@ -38,6 +39,7 @@ export function brancherDeplacements(monde, WALK) {
   function sol(x, z) { const rue = z < -88 && Math.abs(x) < 16; if (rue) return -21.7; const L = etat.parc; return L ? L.height(x, z) : 0; }
   function libre(x, z) { const h = sol(x, z), y = collisions.floor(x, h + 1.4, z, 6); if (y == null) return null; p.set(x, y, z); return collisions.free(p, WALK.radius + 0.05, 0.25 + WALK.radius + 0.1, 1.5) ? y : null; }
   function allerA(x, z) {
+    for (const q of (etat.ville && etat.ville.portes) || []) if (Math.hypot(x - q.seuil[0], z - q.seuil[1]) < 8) { const y = libre(q.x, q.z); if (y != null) { walker.pos.y = y + 0.02; walker.teleport(q.x, q.z, q.cap, y + 0.02); walker.state.pitch = 0.05; dire(q.nom); return true; } }
     if (Math.abs(x) < 17 && z > -18 && z < 15) { aller('passages'); return true; }
     const ob = etat.parc && etat.parc.observatoire; if (ob && (Math.hypot(x - ob.x, z - ob.z) < 32 || Math.hypot(x + 201.5, z + 51.8) < 32)) { walker.pos.y = ob.y + 0.2; walker.teleport(ob.x, ob.z, -0.5, ob.y + 0.2); if (aVelo) monter(false); walker.state.pitch = -0.1; return true; }
     const mer = z < -326; if (mer) { if (x < -62 || x > 112 || z < -512) return false; 
@@ -93,6 +95,7 @@ export function brancherDeplacements(monde, WALK) {
       const cy = Math.cos(walker.state.yaw), sy = Math.sin(walker.state.yaw), e2 = E * 2 / E, place = (x, z, bord) => { const dx = (x - walker.pos.x) * e2, dz = (z - walker.pos.z) * e2; let u = dx * cy - dz * sy, v = dx * sy + dz * cy; const d = Math.hypot(u, v); if (d > 92) { if (!bord) return null; u *= 92 / d; v *= 92 / d; } return [112 + u, 112 + v]; };
       for (const g of (etat.vie && etat.vie.gens) || []) { const q = place(g.x, g.z); if (q) { r.fillStyle = '#fff'; r.beginPath(); r.arc(q[0], q[1], 3.5, 0, 7); r.fill(); } }
       for (const [x, z, l, c] of REPERES) { const q = place(x, z, true); r.fillStyle = c; r.beginPath(); r.arc(q[0], q[1], 12, 0, 7); r.fill(); r.fillStyle = '#fff'; r.font = '700 15px system-ui'; r.textAlign = 'center'; r.textBaseline = 'middle'; r.fillText(l, q[0], q[1] + 1); }
+      { const L = ((etat.ville && etat.ville.portes) || []).map((q) => [Math.hypot(q.seuil[0] - walker.pos.x, q.seuil[1] - walker.pos.z), q]).sort((a, b) => a[0] - b[0]); L.forEach(([, q], i) => { const t = place(q.seuil[0], q.seuil[1], i === 0 && walker.pos.y > -12); if (t) PORTES_VILLE(r, t[0], t[1], 12); }); }
       const nd = [112 + sy * 98, 112 - cy * 98]; r.fillStyle = '#17110c'; r.beginPath(); r.arc(nd[0], nd[1], 11, 0, 7); r.fill(); r.fillStyle = '#ffd9a0'; r.font = '700 15px system-ui'; r.textAlign = 'center'; r.textBaseline = 'middle'; r.fillText('N', nd[0], nd[1] + 1);
       fleche(r, 112, 112, 0, 15); } // la carte tourne : ce qui est devant est en haut
   } };

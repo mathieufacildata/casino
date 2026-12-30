@@ -1,7 +1,7 @@
 // ville-loin.js — la ville vue d'en haut : maisons générées d'après leurs emprises. Une seule matière.
 // Attributs : uv (façade : travées, niveaux ; toit : mètres), aF = (genre, hasard, fenêtres). genres : 0 mur, 1 tuile, 2 ardoise, 3 uni, 4 zinc.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301624';
+import { hasard } from './kit.js?v=12301637';
 const c8 = (r, g, b) => [r, g, b].map((v) => Math.pow(v / 255, 2.2));
 const MURS = [[212, 202, 182], [204, 190, 164], [218, 210, 194], [200, 178, 146], [194, 162, 134], [188, 174, 152], [208, 194, 174], [166, 110, 86], [176, 128, 102], [206, 200, 186], [190, 182, 168], [196, 170, 156]].map((c) => c8(...c));
 const TUILES = [[150, 92, 70], [160, 106, 82], [138, 86, 68], [168, 124, 98], [122, 80, 66], [150, 116, 98], [132, 108, 92], [158, 98, 72]].map((c) => c8(...c)), ARDOISES = [[82, 86, 90], [94, 96, 98], [74, 77, 82]].map((c) => c8(...c)), BOIS = [[238, 232, 218], [120, 72, 48], [92, 110, 92], [214, 206, 190], [150, 60, 48]].map((c) => c8(...c));
@@ -84,7 +84,9 @@ export function matiereVille(U) {
 export function creerVilleLoin({ D, U, q, exclure, zoneRue, zoneFront, monuments }) {
   const G = new THREE.Group(); G.name = 'Ville_lointaine'; const mat = matiereVille(U), T = 420, S = new Map(), cheminees = [], reg = q === 'bas' ? [-1, 240] : [150, 520]; let exclues = 0;
   const secteur = (cl) => { if (!S.has(cl)) S.set(cl, { cl, L: [], b: new Bati(), k: 0 }); return S.get(cl); };
-  for (const m of D.maisons) { if (m[9] && exclure.has(m[9])) { exclues++; continue; } const s = secteur(zoneRue(m[0], m[1]) ? 'rue' : zoneFront(m[0], m[1]) ? 'front' : Math.floor(m[0] / T) + '_' + Math.floor(m[1] / T)), o = { x: m[0], z: m[1], r: Math.hypot(m[3], m[4]), l: -1, n: [null, null, null] };
+  // rues de traverse du lot « rue » et du front de mer : leur tracé, droit, diffère un peu de l'axe réel ; on laisse le passage libre près de l'axe
+  const genante = (m) => Math.abs(m[0]) < 130 && [-150, -262.4, -342, -403.5].some((z) => Math.abs(m[1] - z) < 5.5 + Math.max(m[4], Math.abs(Math.sin(m[5])) * m[3]));
+  for (const m of D.maisons) { if (m[9] && exclure.has(m[9])) { exclues++; continue; } if (genante(m)) continue; const s = secteur(zoneRue(m[0], m[1]) ? 'rue' : zoneFront(m[0], m[1]) ? 'front' : Math.floor(m[0] / T) + '_' + Math.floor(m[1] / T)), o = { x: m[0], z: m[1], r: Math.hypot(m[3], m[4]), l: -1, n: [null, null, null] };
     for (let n = reg[0] < 0 ? 1 : 0; n < 3; n++) { const a = s.b.i.length; maison(s.b, m, n, n === 2 ? cheminees : null); o.n[n] = [a, s.b.i.length]; } s.L.push(o); }
   for (const [cl, f] of monuments) { const s = secteur(cl), a = s.b.i.length, c = f(s.b), e = [a, s.b.i.length]; s.L.push({ x: c[0], z: c[1], r: 0, l: -1, n: [e, e, e] }); }
   for (const s of S.values()) { const g = s.b.geometrie(); s.src = new Uint32Array(s.b.i); s.b = null; const mx = s.L.reduce((t, o) => t + Math.max(...o.n.map((e) => (e ? e[1] - e[0] : 0))), 0); g.setIndex(new THREE.BufferAttribute(new Uint32Array(mx), 1)); g.index.setUsage(THREE.DynamicDrawUsage); g.computeBoundingSphere(); s.o = new THREE.Mesh(g, mat); s.o.name = 'Ville_loin_' + s.cl; G.add(s.o); }

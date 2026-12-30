@@ -1,19 +1,19 @@
 // La fête dans la Salle Mauresque : bal (concert et banquet à la suite). Module séparé (lot « intégration humains », /home/claude/fete).
 // Branché par deux lignes de monde.js :
-//   import('./fete.js?v=12301624').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
+//   import('./fete.js?v=12301637').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
 //   if (etat.fete) etat.fete.maj(dt);                                                      // à chaque image, après etat.vie
 // Personnages : casino/js/humains.js et casino/models/humains/ (niveaux a, b, c). Rien n'est chargé tant que la salle et la vie du parc ne sont pas prêtes.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { buildCollider } from '../../../../casino/js/walk.js?v=12301624';
-import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12301624';
-import { fusionner } from './fusion.js?v=12301624';
-import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12301624';
-import { creerDanse } from './fete-danse.js?v=12301624';
-import { PERSONNAGES } from './personnage.js?v=12301624';
-import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12301624';
+import { buildCollider } from '../../../../casino/js/walk.js?v=12301637';
+import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12301637';
+import { fusionner } from './fusion.js?v=12301637';
+import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12301637';
+import { creerDanse } from './fete-danse.js?v=12301637';
+import { PERSONNAGES } from './personnage.js?v=12301637';
+import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12301637';
 
 const ICI = import.meta.url, HUM = new URL('../../../../casino/models/humains/', ICI).href, MOB = new URL('../../../fete/', ICI).href;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y0 = 3.714;
@@ -116,7 +116,7 @@ export function brancherFete(monde) {
   // ---- la danse. u : temps de valse écoulés (3 par mesure). Avec le son, u suit la mesure entendue ; sans, il avance au même tempo.
   let u = 0, allure = 1, fin = 0, silence = false, t = 0; const DUREE = 101.7;
   const cheminDe = (P, i, n) => { const M = [6, 3.5, 4, 3, 4.5, 3.5, 4][i % 7] * (calme ? 2.5 : 1), w = 2 * PI / (3 * M * TEMPS); return (s) => { const yaw = i * 1.3 - s * w; const a = -s * 0.115 + i / n * 2 * PI, f = 0.94 + 0.06 * Math.sin(s * (0.05 + 0.013 * i) + i * 2.4); return { x: P.cx + Math.cos(a) * P.rx * f, z: P.cz + Math.sin(a) * P.rz * f, yaw }; }; };
-  function musique() { const o = etat.son && etat.son.marche && etat.son.orchestre; if (!o) return null; const s = o.source; const veut = (prog && prog.piste) || 'valse'; if (s.def.pistes.length !== 1 || s.def.pistes[0] !== veut) { s.def.pistes = [veut]; s.ti = 0; } const p = o.position(); if (!p) return null; if (p.piste !== 'valse') return { silence: true }; const m = etat.son.moteur.info('valse')?.mesures; if (!m) return null; const k = borne(p.mesure - 1, 0, m.length - 1), a = m[k], b = m[k + 1] ?? DUREE; return { u: 3 * (k + borne((p.t - a) / (b - a), 0, 1)), reste: DUREE - p.t }; }
+  function musique() { const o = etat.son && etat.son.marche && etat.son.orchestre; if (!o) return null; const s = o.source; const veut = (prog && typeof prog.piste === 'string' && prog.piste) || 'valse'; if (s.def.pistes.length !== 1 || s.def.pistes[0] !== veut) { s.def.pistes = [veut]; s.ti = 0; } const p = o.position(); if (!p) return null; if (p.piste !== 'valse') return { silence: true }; const m = etat.son.moteur.info('valse')?.mesures; if (!m) return null; const k = borne(p.mesure - 1, 0, m.length - 1), a = m[k], b = m[k + 1] ?? DUREE; return { u: 3 * (k + borne((p.t - a) / (b - a), 0, 1)), reste: DUREE - p.t }; }
   function battre(dt) {
     const m = musique(); let vise = 1; fin += dt;
     if (m) { silence = !!m.silence || m.reste < 1.2; fin = silence ? DUREE : 0; } else { if (fin > DUREE + 9) fin = 0; silence = fin > DUREE; }
