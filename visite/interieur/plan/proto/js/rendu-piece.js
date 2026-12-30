@@ -29,6 +29,13 @@ const REGLAGES = {
   jour: { exposition: 1.0, balance: 0.5, gain: 1.0, reflets: 1.0, flamme: 0, tulipe: 0.2, bloom: 0.25, seuil: 0.95 },
 };
 
+// Un seul point invalide (NaN, infini) serait étalé en grand rectangle noir par le halo : on le remplace par ses voisins avant le halo.
+const SAIN = { uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }',
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+bool mauvais( vec4 c ) { uvec4 b = floatBitsToUint( c ) & uvec4( 0x7f800000u ); return any( equal( b, uvec4( 0x7f800000u ) ) ); }
+void main() { ivec2 p = ivec2( gl_FragCoord.xy ), t = textureSize( tDiffuse, 0 ) - 1; vec4 c = texelFetch( tDiffuse, clamp( p, ivec2( 0 ), t ), 0 );
+  if ( mauvais( c ) ) { vec4 s = vec4( 0.0 ); float n = 0.0; for ( int y = -2; y <= 2; y ++ ) for ( int x = -2; x <= 2; x ++ ) { vec4 v = texelFetch( tDiffuse, clamp( p + ivec2( x, y ), ivec2( 0 ), t ), 0 ); if ( ! mauvais( v ) ) { s += v; n += 1.0; } } c = n > 0.0 ? s / n : vec4( 0.0, 0.0, 0.0, 1.0 ); }
+  gl_FragColor = clamp( c, vec4( 0.0 ), vec4( 400.0 ) ); }` };
 const VIGNETTE = { uniforms: { tDiffuse: { value: null }, uForce: { value: 0.22 } },
   vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; uniform float uForce; varying vec2 vUv; void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 d = vUv - 0.5; float v = smoothstep(0.25, 0.95, dot(d, d) * 2.0); gl_FragColor = vec4(c.rgb * (1.0 - uForce * v), c.a); }' };
@@ -232,7 +239,7 @@ export function createRendu(renderer, qs, opt = {}) { // opt.base : dossier des 
     const rt = new THREE.WebGLRenderTarget(sz.x, sz.y, { type: THREE.HalfFloatType, samples: q.msaa });
     composer = new EffectComposer(renderer, rt); composer.setPixelRatio(1); composer.setSize(sz.x, sz.y);
     const rp = new RenderPass(scene, camera), bloom = new UnrealBloomPass(new THREE.Vector2(sz.x * q.bloom, sz.y * q.bloom), 0.4, 0.5, 0.92), vig = new ShaderPass(VIGNETTE), out = new OutputPass();
-    composer.addPass(rp); composer.addPass(bloom); composer.addPass(out); composer.addPass(vig);
+    composer.addPass(rp); composer.addPass(new ShaderPass(SAIN)); composer.addPass(bloom); composer.addPass(out); composer.addPass(vig);
     passes = { rp, bloom, vig, out, gtao: null }; tailleC = [sz.x, sz.y];
     if (q.gtao && !gtaoPret) gtaoPret = import('three/addons/postprocessing/GTAOPass.js').then((M) => { if (!composer) return; const g = new M.GTAOPass(scene, camera, sz.x, sz.y); g.updateGtaoMaterial({ radius: 0.35, distanceExponent: 1.5, thickness: 1.2, scale: 1.1, samples: 12 }); g.blendIntensity = 0.9; composer.insertPass(g, 1); passes.gtao = g; }).catch(() => {});
   }

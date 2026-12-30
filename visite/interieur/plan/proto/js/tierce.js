@@ -34,7 +34,7 @@ export function brancherTierce(monde) {
   const touche = (ax, ay, az, bx, by, bz) => collisions.blocked(ax, ay, az, bx, by, bz);
   // Plus long recul libre de la tête vers la caméra, à 4 cm près ; un rayon central et quatre rayons voisins.
   function libre(o, dx, dy, dz, max) { let m = max; const rx = -dz, rz = dx, l = Math.hypot(rx, rz) || 1; for (const [c, h] of [[0, 0], [0.17, 0], [-0.17, 0], [0, 0.14], [0, -0.14]]) { const ox = rx / l * c, oz = rz / l * c, t = (d) => touche(o.x, o.y, o.z, o.x + dx * d + ox, o.y + dy * d + h, o.z + dz * d + oz); if (!t(m + 0.12)) continue; let a = 0, b_ = m; for (let i = 0; i < 6; i++) { const q = (a + b_) / 2; if (t(q + 0.12)) b_ = q; else a = q; } m = a; } return m; }
-  function maj(dt) {
+  function maj(dt) { if (etat.fete && etat.fete.corps) return; // pendant la danse, fete-danse.js tient le personnage et la caméra (lot « fête »)
     dt = Math.min(dt, 0.1); const st = walker.state, p = walker.pos, aVelo = !!(etat.depl && etat.depl.aVelo), pret = P && P.nom === qui; const v3 = actif && pret; if (actif && !pret && !charge && !accueil()) choisir(qui); if (!aVelo) WALK.eye = PERSONNAGES[qui].yeux;
     if (!pret || (!v3 && k <= 0)) { if (P) P.holder.visible = false; { const c = etat.depl && etat.depl.cycliste; if (c && c.racine && !c.racine.visible) c.racine.visible = true; } dist = 0; cy = null; if (!aVelo && velo && velo.cadre.scale.x !== 1) velo.cadre.scale.setScalar(1); return; }
     // le corps : il se tourne vers où il va ; à l'arrêt il garde son cap
