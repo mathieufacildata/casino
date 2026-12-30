@@ -1,6 +1,7 @@
 // brins.js — cheveux, barbe, moustache, sourcils en vraie geometrie (rubans effiles tournes vers l'oeil), attaches a l'os de tete.
 // const d = await chargerBrins(url); const g = poserBrins(racine, d, 'film'); g.niveau('pres') ; aucune texture, aucune transparence.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // distances conseillees : film < 1,5 m ; pres < 4 m ; moyen de 4 a 12 m (au-dela : _lod2, sans brins). « moyen » ne doit pas etre montre de pres.
 export const NIVEAUX = { film: { part: 1, saut: 1, larg: 1.0 }, pres: { part: 0.40, saut: 2, larg: 1.75 }, moyen: { part: 0.12, saut: 3, larg: 3.6 } };
 export async function chargerBrins(url) {
@@ -42,9 +43,12 @@ function geometrie(d, c, niv) {
   const u = new Uint8Array(V * 4); for (let i = 0; i < V; i++) { u[4 * i] = Math.round(255 * Math.sqrt(lin.getX(i))); u[4 * i + 1] = Math.round(255 * Math.sqrt(lin.getY(i))); u[4 * i + 2] = Math.round(255 * Math.sqrt(lin.getZ(i))); u[4 * i + 3] = 255; }
   g.setAttribute('color', new THREE.BufferAttribute(u, 4, true)); g.setAttribute('cl', new THREE.BufferAttribute(cl, 2)); g.setIndex(new THREE.BufferAttribute(I, 1)); g.computeBoundingSphere(); g.userData = { tris: I.length / 3, octets: pos.byteLength + nor.byteLength * 2 + u.byteLength + cl.byteLength + I.byteLength }; return d.cache[cle] = g;
 }
-export function poserBrins(racine, d, niveau = 'pres', seulement = null) {
+export function poserBrins(racine, d, niveau = 'pres', seulement = null, gerer = true) {
   let sk = null; racine.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; }); const i = sk.skeleton.bones.findIndex(b => b.name === 'head'), g = new THREE.Group(); g.name = 'Brins'; g.matrixAutoUpdate = false; g.matrix.copy(sk.skeleton.boneInverses[i]).multiply(sk.bindMatrix); sk.skeleton.bones[i].add(g);
-  if (d.cats.sourcils) d.cats.sourcils.mini = 1; if (d.cats.barbe && niveau !== 'moyen') d.cats.barbe.mini = 0.62;
-  g.niveau = n => { racine.traverse(o => { const m = o.material && o.material.name || ''; if (m.startsWith('Pileux_')) o.visible = n !== 'film'; }); for (const m of [...g.children]) g.remove(m); g.userData = { tris: 0, octets: 0 }; const L = NIVEAUX[n]; if (!L) return g; for (const [nom, c] of Object.entries(d.cats)) { if (seulement && !seulement.includes(nom)) continue; const m = new THREE.Mesh(geometrie(d, c, L), mat(nom === 'cheveux' ? 0.5 : 0.65)); m.name = 'Brins_' + nom; m.frustumCulled = false; m.receiveShadow = false; g.add(m); g.userData.tris += m.geometry.userData.tris; g.userData.octets += m.geometry.userData.octets; } return g; };
+  // un seul appel de dessin par personnage : toutes les categories sont fusionnees, et la geometrie est partagee entre personnages identiques
+  g.niveau = n => { if (gerer) racine.traverse(o => { const m = o.material && o.material.name || ''; if (m.startsWith('Pileux_')) o.visible = n !== 'film'; });
+    for (const m of [...g.children]) g.remove(m); g.userData = { tris: 0, octets: 0 }; const L = NIVEAUX[n]; if (!L) return g; d.fus = d.fus || {}; const cle = n + (seulement || ''); let G = d.fus[cle];
+    if (!G) { const E = Object.entries(d.cats).filter(([k]) => !seulement || seulement.includes(k)).map(([k, c]) => geometrie(d, { ...c, mini: k === 'sourcils' ? (n === 'moyen' ? 0 : 1) : k === 'barbe' && n !== 'moyen' ? 0.62 : 0 }, L)); G = mergeGeometries(E, false); G.userData = { tris: E.reduce((a, x) => a + x.userData.tris, 0), octets: E.reduce((a, x) => a + x.userData.octets, 0) }; d.cache = {}; d.fus[cle] = G; }
+    const m = new THREE.Mesh(G, mat(0.55)); m.name = 'Brins'; m.frustumCulled = false; g.add(m); g.userData = { ...G.userData }; return g; };
   return g.niveau(niveau);
 }
