@@ -22,7 +22,7 @@ export function cloison(de, vers) {
 const TYPES = {
   pins: { genre: 'boucle', son: 'pins', vent: true, ref: 6, max: 75, gain: 1.25, prio: 1.2, salle: 0 }, feuillus: { genre: 'boucle', son: 'feuillus', vent: true, ref: 5, max: 60, gain: 1.25, prio: 1.2, salle: 0 },
   oiseau: { genre: 'aleatoire', sons: ['oiseau'], tous: [5, 16], jour: true, farouche: 7, ref: 5, max: 65, gain: 1.0, prio: 1.1, salle: 0.3 },
-  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5, max: 75, gain: 0.9, prio: 2.4, salle: 0.3 },
+  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5, max: 75, gain: 0.72, prio: 2.4, salle: 0.3 },
   rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 1.3, prio: 1.4, salle: 0.5 },
   garcon: { genre: 'aleatoire', sons: ['bribes_garcon_bm_daniel', 'bribes_garcon_im_nicola'], tous: [8, 20], ref: 1.6, max: 18, gain: 0.8, prio: 1.9, voix: true },
   croupier: { genre: 'aleatoire', sons: ['bribes_croupier_bm_george'], tous: [11, 24], ref: 1.5, max: 14, gain: 0.7, prio: 1.8, voix: true },
@@ -36,7 +36,7 @@ const TYPES = {
 const SCENES = { sonnette: ['sonnette', 0.5, 1.18], velo_tombe: ['velo_tombe', 0.8], trois_coups: ['trois_coups', 0.9], rideau: ['rideau', 0.4], baton: ['baton', 0.8], public_rire: ['public_rire', 0.75], public_bras: ['public_bras', 0.75], public_cri: ['public_cri', 0.8], public_peur: ['public_peur', 0.7], public_applaudir: ['public_applaudir', 0.8],
   verse: ['verre_servi', 0.5], goutte: ['goutte', 0.35], gorgee: null, verre_pose: ['verre', 0.35, 0.92], soucoupe: ['tasse', 0.3], carafe: ['verre', 0.4, 0.78], cuillere: ['couverts', 0.3, 1.15], sucre: ['jeton_poser', 0.25, 1.35], piece: ['pieces', 0.4], torchon: ['froufrou', 0.3] };
 const ICO = (d) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const HP = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>', MARCHE = ICO(HP + '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'), COUPE = ICO(HP + '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'), PAVILLON = ICO('<path d="M3 20h11v-4H3zM8.5 16v-3.5c0-2 1.500-3 3-3.5"/><path d="M11.5 9l8.5-6v11z" fill="currentColor"/>'), CLOCHE = ICO('<path d="M5 15a7 7 0 0 1 14 0zM3.5 15h17M12 8V5.5M9.5 18.5h5"/>');
+const HP = '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/>', MARCHE = ICO(HP + '<path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>'), COUPE = ICO(HP + '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'), PAVILLON = ICO('<path d="M3 21h11v-5H3zM8 16v-3.5c0-1.5 1-2.5 2.5-2.5"/><path d="M10 11.200c4-.7 6.5-3.200 7.5-8.200 1.800 2.800 3.5 6.800 3.5 10-3.5-1.800-7-2-11 .2z" fill="currentColor"/>'), CLOCHE = ICO('<path d="M5 15a7 7 0 0 1 14 0zM3.5 15h17M12 8V5.5M9.5 18.5h5"/>');
 
 export function brancherSon(monde, opt = {}) {
   const { camera, walker, etat, pieces } = monde, QS = new URLSearchParams(location.search), tel = opt.tel ?? (matchMedia('(pointer:coarse)').matches || /bas/.test(QS.get('qualite') || '')), soir = QS.get('moment') === 'soir', alea = opt.random || Math.random;
@@ -117,8 +117,8 @@ export function brancherSon(monde, opt = {}) {
     musique: [['piano', 12.45, ETAGE + 1, -2.15], ['public', 9.2, ETAGE + 1, -2.3]],
     lecture: [['pages', -11, ETAGE + 0.9, -3.35], ['horloge', -14.2, ETAGE + 1.3, -3], ['pages', -10.7, ETAGE + 0.8, -0.5]],
     bal: [['orchestre', -1.8, ETAGE + 1.8, 7], ['public', 4.4, ETAGE + 1, 1.6], ['public', -4.4, ETAGE + 1, -1.4], ['causeurs', 4.3, ETAGE + 1.3, -1.7, ['ef_dora', 'em_alex']], ['causeurs', -4.3, ETAGE + 1.3, 1.7, ['if_sara', 'pm_alex']], ['causeurs', -2.6, ETAGE + 1.5, -6.4, ['pf_dora', 'im_nicola']]],
-  }, musiciens = [];
-  for (const [l, L] of Object.entries(SALLES)) for (const [t, x, y, z, voix] of L) { const s = R(V(x, y, z), t, { place: l, voix, ...(t === 'causeurs' && l.startsWith('cafe') ? { gain: 0.9 } : {}), ...(t === 'orchestre' ? { gain: 0.8 } : {}) }); if (t === 'orchestre' || t === 'piano') musiciens.push(s); }
+  }, musiciens = []; let orchestre = null; // lu par fete.js : la valse se danse sur la mesure entendue
+  for (const [l, L] of Object.entries(SALLES)) for (const [t, x, y, z, voix] of L) { const poignee = S.addSource(V(x, y, z), t, { place: l, voix, ...(t === 'causeurs' && l.startsWith('cafe') ? { gain: 0.9 } : {}), ...(t === 'orchestre' ? { gain: 0.8 } : {}) }); const s = poignee.source; if (t === 'orchestre') orchestre = poignee; if (t === 'orchestre' || t === 'piano') musiciens.push(s); }
 
   // ================================================================ phonographes : celui du visiteur, et celui du café (posé sur le comptoir)
   const phono = creerPhonographe(S, { gain: 0.17, depart: true }), cafe = creerPhonographe(S, { gain: 0.3, position: V(13.1, 1.45, -10.0), ordre: ['polka', 'piano_brahms', 'valse'], pause: 14, hrtf: !tel });
@@ -138,7 +138,7 @@ export function brancherSon(monde, opt = {}) {
 
   // ================================================================ à chaque image
   let tL = 9, tV = 0, tU = 9, h = 0; const posMer = () => { const p = walker.pos, l = etat.lieu; if (p.y < -12) return 0.35 + 1.2 * borne((-p.z - 200) / 130, 0, 1); if (p.y > 9 && l === 'parc') return 2.4; return l === 'galerie' ? (p.z < 0 ? 1.7 : 0.6) : p.z < -30 ? 0.7 : 0.18; };
-  const api = { moteur: S, pas: 0, dernierSol: '', allumer, phono, cafe, sonner, sol, solDehors, get marche() { return marche; }, maj(dt) {
+  const api = { moteur: S, get orchestre() { return orchestre; }, pas: 0, dernierSol: '', allumer, phono, cafe, sonner, sol, solDehors, get marche() { return marche; }, maj(dt) {
     const a = !!(etat.depl && etat.depl.aVelo); if ((tU += dt) > 0.5 && bs.clo) { tU = 0; bs.clo.hidden = !a; const v = document.getElementById('vieB'), b = v && !v.hidden ? v.offsetTop + v.offsetHeight + 8 : 0; boite.style.top = Math.max(b, 122) + 'px'; }
     if (!marche) { bob = st.bob; yp = walker.pos.y; return; }
     if (etat.parc && !parcFait) semerParc(); if (!rueFaite && etat.rue) meubler(); if ((tL += dt) > 1) { tL = 0; accueillir(); }
