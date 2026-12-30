@@ -3,8 +3,8 @@
 // Évocation : visages, couleurs des vêtements, et le jeu lui-même (illisible sur PP 17).
 import * as THREE from 'three';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import * as OBJETS from '../objets/pose.js?v=12302226'; // charrette, bicyclette, cheval (lot « objets »)
-import { creerJeu } from './jeu.js?v=12302226';
+import * as OBJETS from '../objets/pose.js?v=12302234'; // charrette, bicyclette, cheval (lot « objets »)
+import { creerJeu } from './jeu.js?v=12302234';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 
 // ---- poses : appliquées par-dessus le clip d'attente, donc la respiration et les petits balancements restent

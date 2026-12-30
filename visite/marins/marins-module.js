@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerGens, FICHES_THIERS } from './marins-gens.js?v=12302226';
+import { creerGens, FICHES_THIERS } from './marins-gens.js?v=12302234';
 const O = { x: -676.6, y: -21.7, z: -262.4 - 195.0 }, ANG = -3.915 * Math.PI / 180;   // départ de la jetée (IGN) ; l'axe jetée-église est tourné de 3,9° par rapport à la rue du Casino
 const CA = Math.cos(ANG), SA = Math.sin(ANG), mondeDe = (x, y) => [O.x + x * CA - y * SA, O.z - x * SA - y * CA], localDe = (X, Z) => { const a = X - O.x, b = Z - O.z; return [a * CA - b * SA, -(a * SA + b * CA)]; };
 const THIERS = { t: 289, s0: 231, L: 170, w: 3, h: 1.0 };
@@ -87,7 +87,7 @@ export function creerMarins({ scene, renderer, camera, q = 'bas', base = '', bas
   const ici = (p) => { const [x, y] = localDe(p.x, p.z); return Math.abs(x) < 260 && y > -360 && y < 260 ? [x, y] : null; };
   M.ici = (p) => !!ici(p); const presT = (p) => p.y < -14 && Math.abs(p.x - 289) < 130 && -(p.z + 262.4) > 120;
   M.lieu = (p) => { const l = ici(p); if (!l) { if (M.pretThiers && Math.abs(p.x - 289) < 7.2 && -(p.z + 262.4) > 231 && p.y > -21.5) return { nom: 'Jetée Thiers', note: 'Ouverte en 1903' }; return null; } if (!M.pret) return null; const [x, y] = l;
-    if (y < -253 && y > -261.5 && x > 9 && x < 29) return { nom: 'Chapelle des Marins', note: 'Bâtie vers 1722' }; if (y < -252.2 && y > -302 && Math.abs(x) < 15) return { nom: 'Notre-Dame', note: 'Église de 1861' }; if (y > 0 && Math.abs(x) < 12.2 && p.y > -21.6) return { nom: 'Jetée des Marins', note: 'État d\u2019octobre 1905' }; if (y > 0) return { nom: 'La grève', note: 'Basse mer' }; if (y > -14) return { nom: 'Croix des Marins', note: 'Reposée en 1905' }; if (y < -241) return { nom: 'Notre-Dame', note: 'Église de 1861' }; return { nom: 'Allée de la Chapelle', note: 'Relief IGN' }; };
+    if (y < -253 && y > -261.5 && x > 9 && x < 29) return { nom: 'Chapelle des Marins', note: 'Bâtie vers 1722' }; if (y < -252.2 && y > -302 && Math.abs(x) < 15) return { nom: 'Notre-Dame', note: 'Église de 1861' }; if (y > 0 && Math.abs(x) < 12.2 && p.y > -21.6) return { nom: 'Jetée des Marins', note: 'État d\u2019octobre 1905' }; if (y > 0) return { nom: 'La grève', note: 'Basse mer' }; if (y > -14) return { nom: 'Croix des Marins', note: 'Date discutée' }; if (y < -241) return { nom: 'Notre-Dame', note: 'Église de 1861' }; return { nom: 'Allée de la Chapelle', note: 'Relief IGN' }; };
   M.obstacles = () => J.visible && M.gensT ? M.gensT.acteurs.map((F) => ({ x: F.x + J.position.x, y: J.position.y + THIERS.h, z: J.position.z - F.y, r: 0.32 })) : (M.gens && G.visible ? M.gens.acteurs.map((F) => { const [x, z] = mondeDe(F.x, F.y); return { x, y: O.y + M.gens.haut(F), z, r: 0.32 }; }) : []);
   M.presents = (p, r = 4) => (M.gens ? M.gens.acteurs : []).filter((F) => { const [x, z] = mondeDe(F.x, F.y); return Math.hypot(x - p.x, z - p.z) < r; }).map((F) => ({ nom: F.g.nom, fiche: null, role: F.g.role, but: F.g.but }));
   const pB = new THREE.Vector3(), vL = new THREE.Vector3(); const PORTEE = [camera.near, camera.far], caches = new Map();

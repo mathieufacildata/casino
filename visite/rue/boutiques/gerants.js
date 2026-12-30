@@ -1,6 +1,6 @@
 // gerants.js : la personne qui tient le magasin. Modèles et gestes du lot « humains » (rue/gens, rue/humains), non modifiés. ÉVOCATION : aucun visage réel.
 import * as THREE from 'three';
-import { creerHumains, basques } from '../humains/humains_v2.js?v=12302226';
+import { creerHumains, basques } from '../humains/humains_v2.js?v=12302234';
 const PI = Math.PI, tourner = (y, v, p) => { const e = Math.atan2(Math.sin(v - y), Math.cos(v - y)); return y + Math.max(-p, Math.min(p, e)); };
 export function creerGerants({ magasins, groupe, base, tel, fiches }) {
   const U = creerHumains({ base, niveau: tel ? 'bas' : 'haut', greffe: (m) => { m.envMapIntensity = (m.envMapIntensity ?? 1) * 0.45; } }), G = [], c = new THREE.Vector3(), w = new THREE.Vector3(); let enCours = false;

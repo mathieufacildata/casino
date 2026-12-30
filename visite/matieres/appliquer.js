@@ -1,5 +1,5 @@
 // appliquer.js — les matières communes posées sur le décor de la visite, par nom de matière. Deux appels dans monde.js : parc(L.mats) et piece(groupe, renderer, cuit).
-import { greffer, vitrer, habiller, environnement } from './matieres.js?v=12302226';
+import { greffer, vitrer, habiller, environnement } from './matieres.js?v=12302234';
 
 // Mobilier du parc (matières de parc.glb, partagées : tout le parc en profite). Le sol, les arbres et le feuillage ne sont pas touchés.
 const PARC = {
