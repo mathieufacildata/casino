@@ -7,13 +7,13 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { creerGens } from './gens.js?v=12301637';
-import { creerMaisons } from './maisons/maisons.js?v=12301637';
-import { creerPatch, vitre } from './matiere.js?v=12301637';
-import { planter } from './arbres.js?v=12301637';
-import { poserVelos, poserBacs } from './figurants.js?v=12301637';
-import { sol } from './ballet.js?v=12301637';
-import { dz } from './pente.js?v=12301637';
+import { creerGens } from './gens.js?v=12301643';
+import { creerMaisons } from './maisons/maisons.js?v=12301643';
+import { creerPatch, vitre } from './matiere.js?v=12301643';
+import { planter } from './arbres.js?v=12301643';
+import { poserVelos, poserBacs } from './figurants.js?v=12301643';
+import { sol } from './ballet.js?v=12301643';
+import { dz } from './pente.js?v=12301643';
 window.__dz = dz;
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
@@ -153,7 +153,7 @@ let gens = null;
 if (P.get('gens') !== '0' && !VISITE) { gens = await creerGens({ scene, profil: P.get('q') || 'film', libreJson: await fetch('libre.json').then((r) => r.json()), debut: +(P.get('t') || 40), moment: P.get('moment'), cameras: sc.cameras }); const ch = gens.charger(camera.position); if (P.has('fixe')) await ch; }
 // ---- visite à pied (visite.html) : foule du haut de la rue d'abord, moment du bas de la rue quand on en approche
 if (VISITE) {
-  const { brancherVisite } = await import('./visite.js?v=12301637'), $ = (i) => document.getElementById(i), lib = await fetch('libre.json').then((r) => r.json()), tel = P.get('q') === 'bas', Fo = { haut: null, bas: null }, en = {};
+  const { brancherVisite } = await import('./visite.js?v=12301643'), $ = (i) => document.getElementById(i), lib = await fetch('libre.json').then((r) => r.json()), tel = P.get('q') === 'bas', Fo = { haut: null, bas: null }, en = {};
   const naitre = (k) => { if (en[k]) return; en[k] = true; creerGens({ scene, profil: P.get('q'), libreJson: lib, debut: 40, moment: k === 'bas' ? 'pp17' : null, cameras: sc.cameras }).then((g) => { Fo[k] = g; g.charger(camera.position).catch((e) => console.error('gens', k, e)); }).catch((e) => console.error('gens', k, e)); };
   const ombre = (c) => { cibleOmbre(c, tel ? 32 : 40); renderer.shadowMap.needsUpdate = true; };
   const V = await brancherVisite({ scene, camera, renderer, composer, foules: () => [Fo.haut, Fo.bas], ombre, tel, pad: $('pad'), knob: $('knob'), depart: P.get('depart'), encombrants: sc.encombrants, lieu: (l) => { if ($('lieu')) { $('lieu').textContent = l.nom; $('note').textContent = l.note; } },

@@ -8,7 +8,7 @@ export function creerKit({ walker, collisions, camera, etat }) {
   let voisins = [], tV = -1; const autres = () => { const n = performance.now(); if (n - tV > 90) { tV = n; const R = etat.rue && etat.rue.obstacles ? etat.rue.obstacles() || [] : []; voisins = R.filter((o) => (o.r || 0.3) < 0.7); } return voisins; };
   function* attendre(s) { while (s > 0) s -= yield; }
   function* ensemble(...F) { F = F.map((f) => [f, f.next().done]); while (F.some((f) => !f[1])) { const dt = yield; for (const f of F) if (!f[1]) f[1] = f[0].next(dt).done; } }
-  const sol = (A, dt) => { A.tSol = (A.tSol || 0) - dt; if (A.tSol <= 0) { A.tSol = 0.12; const y = collisions.floor(A.x, A.y + 0.55, A.z, 1.6); if (y != null) A.ySol = y; } if (A.ySol != null) A.y += borne(A.ySol - A.y, -0.9 * dt, 0.9 * dt); };
+  const sol = (A, dt) => { A.tSol = (A.tSol || 0) - dt; if (A.tSol <= 0) { A.tSol = 0.12; const y = collisions.floor(A.x, A.y + 0.55, A.z, 1.6); if (y != null) A.ySol = y; } if (A.ySol != null) A.y += borne(A.ySol - A.y, -1.6 * dt, 1.6 * dt); };
   const genant = (A, x, z) => { const p = walker.pos; return Math.abs(p.y - A.y) < 1.5 && Math.hypot(p.x - x, p.z - z) < 0.75 && Math.hypot(p.x - x, p.z - z) < Math.hypot(p.x - A.x, p.z - A.z); };
   // marche le long de points [x, z], ralentie à la fin, arrêtée si le visiteur barre le chemin
   function* marcher(A, P, { v = 1, cote = 0, face = null, avance = () => 0 } = {}) { const vit = (A.vitesses.Marche || 0.9) * A.echelle, C = [[A.x, A.z], ...P].filter((p, i, T) => !i || Math.hypot(p[0] - T[i - 1][0], p[1] - T[i - 1][1]) > 0.05), U = [0]; for (let i = 1; i < C.length; i++) U.push(U[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1])); const T = U[U.length - 1]; let u = 0, i = 1, bl = 0, dev = 0;

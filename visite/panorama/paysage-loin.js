@@ -1,19 +1,19 @@
 // paysage-loin.js — sol peint d'après les voies, pins en images, forêt, bassin et rives lointaines.
 // ATTESTÉ : voies (BD TOPO, plan de 1896), altitudes (RGE ALTI, © IGN). PROBABLE : tracé simplifié des rives. ÉVOCATION : chaque arbre, chaque jardin, bancs de sable.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301637';
-import { BRUIT, BRUME } from './ville-loin.js?v=12301637';
+import { hasard } from './kit.js?v=12301643';
+import { BRUIT, BRUME } from './ville-loin.js?v=12301643';
 export const MER = -24.4;
 const dans = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
 const ss = THREE.MathUtils.smoothstep;
 export function creerRelief(D, H) { const r = D.relief, sol = (x, z) => { const u = Math.min(Math.max((x - r.x0) / r.pas, 0), r.nx - 1.001), v = Math.min(Math.max((z - r.z0) / r.pas, 0), r.nz - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((H[j * r.nx + i] * (1 - a) + H[j * r.nx + i + 1] * a) * (1 - b) + (H[(j + 1) * r.nx + i] * (1 - a) + H[(j + 1) * r.nx + i + 1] * a) * b) / 100; };
   const terre = [...D.rivage, [9000, 9000], [-3000, 9000]], sud = [...D.pied, [9000, 9000], [-6000, 9000], [-6000, 3000]];
   // sous les terrains déjà modélisés (parc et Ville d'Hiver, rue, front de mer), notre sol passe dessous
-  const creux = (x, z) => { const b = (x0, z0, x1, z1, m) => Math.min(ss(x, x0, x0 + m), ss(-x, -x1, m - x1), ss(z, z0, z0 + m), ss(-z, -z1, m - z1)); return Math.max(3 * b(-392, -104, 236, 424, 24), 2 * b(-141, -640, 141, -84, 16)); };
+  const creux = (x, z, bas) => { const b = (x0, z0, x1, z1, m) => Math.min(ss(x, x0, x0 + m), ss(-x, -x1, m - x1), ss(z, z0, z0 + m), ss(-z, -z1, m - z1)); return Math.max(3 * b(-392, -104, 236, 424, 24), bas ? 2 * b(-141, -640, 141, -84, 16) : 0); };
   return { sol, terre: (x, z) => dans(terre, x, z), dune: (x, z) => dans(sud, x, z), creux }; }
 
 // ---- sol : une image peinte au chargement, portée par un maillage à pas variable
-export function creerSol({ D, R, U, q, S, exclure }) {
+export function creerSol({ D, R, U, q, S }) {
   const X0 = -1500, Z0 = -760, LX = 3600, LZ = 1800, W = q === 'bas' ? 2048 : 4096, E = W / LX, H = LZ * E, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'), X = (x) => (x - X0) * E, Y = (z) => (z - Z0) * E, r = hasard(1863), trace = (P) => { g.beginPath(); P.forEach(([x, z], i) => (i ? g.lineTo(X(x), Y(z)) : g.moveTo(X(x), Y(z)))); };
   g.fillStyle = '#5d6240'; g.fillRect(0, 0, W, H); // sous-bois
   g.save(); trace([...D.rivage, [9000, 9000], [-3000, 9000]]); g.closePath(); g.clip(); trace([[-6000, -3000], ...D.pied, [9000, 3000], [9000, -3000]]); g.closePath(); g.fillStyle = '#a89a72'; g.fill(); g.clip(); // plaine : sable et jardins
@@ -29,7 +29,9 @@ export function creerSol({ D, R, U, q, S, exclure }) {
   for (const z of zs) for (const x of xs) { V.push(x, R.sol(x, z) - R.creux(x, z) - .12, z); uv.push((x - X0) / LX, (z - Z0) / LZ); } for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < N - 1; i++) { const k = j * N + i; I.push(k, k + N, k + 1, k + 1, k + N, k + N + 1); }
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(V, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(I); geo.computeVertexNormals();
   const m = new THREE.MeshStandardMaterial({ name: 'Sol_lointain', map: t, roughness: 1 }); m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U); sh.vertexShader = 'varying vec3 vPm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vPm = (modelMatrix * vec4(position, 1.)).xyz;'); sh.fragmentShader = 'varying vec3 vPm;\n' + BRUIT + BRUME + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= .74 + .22 * vl_b(vPm.xz * .9) + .30 * vl_b(vPm.xz * .13); if (vMapUv.x < 0. || vMapUv.x > 1. || vMapUv.y > 1.) diffuseColor.rgb = vec3(.085, .10, .045);').replace('#include <opaque_fragment>', 'outgoingLight = vl_brume(outgoingLight, length(vPm - cameraPosition));\n#include <opaque_fragment>'); }; m.customProgramCacheKey = () => 'sol-loin';
-  void exclure; const o = new THREE.Mesh(geo, m); o.name = 'Sol_lointain'; return o; }
+  // vu d'en haut, le sol peint couvre tout ; quand le visiteur est dans la rue ou sur la plage, il passe sous leurs sols modelés
+  const haut = geo.attributes.position, A = haut.array.slice(); for (let i = 0; i < haut.count; i++) A[i * 3 + 1] = R.sol(A[i * 3], A[i * 3 + 2]) - R.creux(A[i * 3], A[i * 3 + 2], true) - .12; const enBas = new THREE.BufferAttribute(A, 3); let etat = false;
+  const o = new THREE.Mesh(geo, m); o.name = 'Sol_lointain'; o.userData.abaisser = (v) => { if (v !== etat) { etat = v; geo.setAttribute('position', v ? enBas : haut); } }; return o; }
 
 // ---- arbres : images prises des vrais arbres du parc, au chargement
 export function creerArbres({ D, R, U, q, renderer, scene, parc, soleil, occupe }) {

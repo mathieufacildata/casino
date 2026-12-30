@@ -3,10 +3,10 @@
 //   pano.collisions.forEach((m, i) => collisions.ajouter('observatoire' + i, buildCollider([m], null)));
 //   pano.maj(dt, camera, walker);   // à chaque image, après walker.update
 import * as THREE from 'three';
-import { creerObservatoire, COTES } from './observatoire.js?v=12301637';
-import { creerVilleLoin } from './ville-loin.js?v=12301637';
-import { monuments } from './monuments.js?v=12301637';
-import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301637';
+import { creerObservatoire, COTES } from './observatoire.js?v=12301643';
+import { creerVilleLoin } from './ville-loin.js?v=12301643';
+import { monuments } from './monuments.js?v=12301643';
+import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301643';
 export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', parc = null, ville = null, front = null }) {
   const R = { erreurs: [], q }; parc?.root.updateMatrixWorld(true);
   const terrains = []; parc?.root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && (o.name === 'Terrain' || o.parent?.name === 'Terrain')) terrains.push(o); });
@@ -17,6 +17,8 @@ export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', p
   if (parc) parc.observatoire = Object.assign(new THREE.Vector3(O.arrivee.x, O.arrivee.y, O.arrivee.z), { cap: O.arrivee.cap });
   // Dans la vis, le regard suit le tour de l'escalier : avancer suffit pour monter.
   let a0 = null; const guider = (w) => { const p = w.pos, dx = p.x - O.tour.position.x, dz = p.z - O.tour.position.z, r = Math.hypot(dx, dz), y = p.y - O.base; if (r > COTES.RM || r < .2 || y < .15 || y > COTES.H - .1) { a0 = null; return; } const a = Math.atan2(dz, dx); if (a0 != null && !w.state.external) { let d = a - a0; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; if (Math.abs(d) < .6) w.state.yaw -= d; } a0 = a; };
+  // Échappée de la plate-forme vers le casino : les pins du parc qui la coupent sont ramenés à une taille plus jeune (au chargement, avant les collisions ; fichiers du parc intacts).
+  { const A = O.arrivee, ox = A.x, oz = A.z, oy = A.y + 1.6, L = Math.hypot(ox, oz), ux = -ox / L, uz = -oz / L; R.baisses = 0; for (const s of parc?.jeux || []) if (s.H > 4) for (let i = 0; i < s.n; i++) { const c = s.c, dx = c[i * 4] - ox, dz = c[i * 4 + 2] - oz, t = dx * ux + dz * uz, d = Math.abs(dx * uz - dz * ux); if (t < 14 || t > L - 14 || d > 15 + s.R * .5 || c[i * 4 + 1] < -100) continue; const lim = oy + (7 - oy) * t / L - 1.5, h = s.H * c[i * 4 + 3], k = Math.max(.3, (lim - c[i * 4 + 1]) / h); if (k < 1) { for (let j = 0; j < 11; j++) s.m[i * 16 + j] *= k; c[i * 4 + 3] *= k; R.baisses++; } } }
   // ---------------------------------------------------------------- lot 2 : ce qu'on voit d'en haut
   const U = { uBr: { value: new THREE.Color(.62, .74, .88) }, uBd: { value: 10500 }, uNuit: { value: 0 }, uT: { value: 0 } }, G = R.groupe = new THREE.Group(); G.name = 'Panorama'; scene.add(G); R.uniformes = U;
   const soleil = scene.children.find((o) => o.isDirectionalLight && o.castShadow), S = soleil ? soleil.position.clone().sub(soleil.target.position).normalize() : new THREE.Vector3(-.52, .56, .64).normalize();
@@ -38,7 +40,9 @@ export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', p
     // en haut seulement : plan de coupe lointain ; en bas, le front de mer règle le sien
     if (!bas && !coupe) { coupe = [cam.near, cam.far]; cam.far = 14000; cam.near = .09; cam.updateProjectionMatrix(); } else if (bas && coupe) { [cam.near, cam.far] = coupe; coupe = null; cam.updateProjectionMatrix(); }
     if (coupe) { const n = y > 24 ? .16 : .09; if (cam.near !== n) { cam.near = n; cam.updateProjectionMatrix(); } }
-    R.ville.maj(cam.position); const s = R.ville.secteurs; if (s.has('rue')) s.get('rue').o.visible = !rv; if (s.has('front')) s.get('front').o.visible = !fv; R.bassin.visible = !fv;
+    R.ville.maj(cam.position); const s = R.ville.secteurs; if (s.has('rue')) s.get('rue').o.visible = !rv; if (s.has('front')) s.get('front').o.visible = !fv; R.bassin.visible = !fv; R.sol.userData.abaisser(y < -8);
+    // lointains provisoires du module « rue » (eau, rive, quartiers) : cachés tant qu'on est en haut, rendus en bas
+    if (rv) { if (!R.fondsRue) { R.fondsRue = []; autres.rue.groupe.traverse((o) => { if (/^(Nord|Quartier_est|Quartier_ouest)$/.test(o.name) || (o.isMesh && /^(Eau|Rive)$/.test(o.material.name))) R.fondsRue.push([o, o.visible]); }); } const h = y > -8; for (const [o, v] of R.fondsRue) o.visible = v && !h; }
     if (R.bateaux) { const v = !bas && y > 0; R.bateaux.setVisible(v); if (v) R.bateaux.update(dt, { date: new Date(1905, 6, 14, 15, 0), heure: 15, mois: 7, jour: 1 - U.uNuit.value, maree: .5, meteo: { ventKmh: 14, ventDir: 270, pluie: 0, visibilite: 30000, temperature: 12 } }); } };
   return R;
 }

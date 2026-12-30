@@ -1,7 +1,7 @@
 // ville-loin.js — la ville vue d'en haut : maisons générées d'après leurs emprises. Une seule matière.
 // Attributs : uv (façade : travées, niveaux ; toit : mètres), aF = (genre, hasard, fenêtres). genres : 0 mur, 1 tuile, 2 ardoise, 3 uni, 4 zinc.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301637';
+import { hasard } from './kit.js?v=12301643';
 const c8 = (r, g, b) => [r, g, b].map((v) => Math.pow(v / 255, 2.2));
 const MURS = [[212, 202, 182], [204, 190, 164], [218, 210, 194], [200, 178, 146], [194, 162, 134], [188, 174, 152], [208, 194, 174], [166, 110, 86], [176, 128, 102], [206, 200, 186], [190, 182, 168], [196, 170, 156]].map((c) => c8(...c));
 const TUILES = [[150, 92, 70], [160, 106, 82], [138, 86, 68], [168, 124, 98], [122, 80, 66], [150, 116, 98], [132, 108, 92], [158, 98, 72]].map((c) => c8(...c)), ARDOISES = [[82, 86, 90], [94, 96, 98], [74, 77, 82]].map((c) => c8(...c)), BOIS = [[238, 232, 218], [120, 72, 48], [92, 110, 92], [214, 206, 190], [150, 60, 48]].map((c) => c8(...c));
