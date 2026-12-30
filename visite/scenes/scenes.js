@@ -2,9 +2,9 @@
 // Dépendances : three, acteurs.js, objets.js. L'ancien ordonnanceur (heures solaires, allumeur, 64 scènes) est gardé dans ancien/.
 // Mode d'emploi, format des données et branchement : SCENES.md, partie B.
 import * as THREE from 'three';
-import { V, wrap, borne, doux, Acteur } from './acteurs.js?v=12301703';
-import { castelet, GESTES } from './marionnettes.js?v=12301703';
-import { FABRIQUES, CHAPEAUX, Filet, duLot, VELO, CERCEAU } from './objets.js?v=12301703';
+import { V, wrap, borne, doux, Acteur } from './acteurs.js?v=12301721';
+import { castelet, GESTES } from './marionnettes.js?v=12301721';
+import { FABRIQUES, CHAPEAUX, Filet, duLot, VELO, CERCEAU } from './objets.js?v=12301721';
 
 export const DEFAUTS = {
   portee: 28,          // m : une scène ne démarre que si son foyer est à moins de `portee` du visiteur…
