@@ -1,0 +1,107 @@
+// peau.js — materiaux cote page pour les personnages de /home/claude/humains (three 0.160).
+// await chargerDetails('/chemin/tissus/') une fois, puis habiller(racine) pour chaque personnage charge.
+//  - Peau : MeshPhysicalMaterial, lumiere enveloppante rougie (diffusion approchee), pores repetes
+//  - Tissu_* : detail de tissage repete (material.userData.tissu / echelle / force, ecrits par fabrique.py)
+//  - Cornee additive ; cils, sourcils, dentelle en fondu ; cheveux et barbes en alpha decoupe + alphaToCoverage
+import * as THREE from 'three';
+const details = {};
+export const NOMS = ['toile', 'lin', 'drap', 'soie', 'satin', 'velours', 'feutre', 'coton', 'cuir', 'chevreau', 'tricot', 'paille', 'pores'];
+export async function chargerDetails(base, aniso = 8, noms = NOMS) {
+  const L = new THREE.TextureLoader();
+  await Promise.all(noms.map(async n => {
+    const [c, m] = await Promise.all([L.loadAsync(base + n + '_c.jpg'), L.loadAsync(base + n + '_n.jpg')]);
+    for (const t of [c, m]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; }
+    c.colorSpace = THREE.SRGBColorSpace; details[n] = { c, m };
+  }));
+}
+const enveloppe = THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+  'vec3 irradiance = dotNL * directLight.color;',
+  `vec3 irradiance = dotNL * directLight.color;
+   #ifdef PEAU
+     vec3 wrapP = vec3( 0.36, 0.16, 0.09 );
+     vec3 nlP = clamp( ( dot( geometryNormal, directLight.direction ) + wrapP ) / ( 1.0 + wrapP ), 0.0, 1.0 );
+     irradiance = mix( nlP * nlP, vec3( dotNL ), 0.4 ) * directLight.color;
+   #endif`);
+if (enveloppe === THREE.ShaderChunk.lights_physical_pars_fragment) console.error('peau.js : point d\'injection introuvable');
+function detailler(mat, nom, echelle, force, peau) {
+  const d = details[nom];
+  mat.onBeforeCompile = sh => {
+    if (peau) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>', enveloppe).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directSpecular = min( reflectedLight.directSpecular * 1.0, vec3( 0.30 ) );');
+    if (!d) return;
+    Object.assign(sh.uniforms, { dC: { value: d.c }, dN: { value: d.m }, dE: { value: echelle }, dF: { value: force } });
+    sh.vertexShader = 'varying vec2 vDet;\n' + sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n vDet = uv;');
+    sh.fragmentShader = 'varying vec2 vDet; uniform sampler2D dC, dN; uniform float dE, dF;\n' + sh.fragmentShader
+      .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= texture2D( dC, vDet * dE ).rgb;')
+      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { vec3 q0 = dFdx( - vViewPosition ), q1 = dFdy( - vViewPosition ); vec2 s0 = dFdx( vDet ), s1 = dFdy( vDet );
+          vec3 a1 = cross( q1, normal ), a0 = cross( normal, q0 ); vec3 T = a1 * s0.x + a0 * s1.x, B = a1 * s0.y + a0 * s1.y;
+          float det = max( dot( T, T ), dot( B, B ) ); float sc = det == 0.0 ? 0.0 : inversesqrt( det );
+          vec3 nD = texture2D( dN, vDet * dE ).xyz * 2.0 - 1.0; nD.xy *= dF;
+          normal = normalize( T * sc * nD.x + B * sc * nD.y + normal * nD.z ); }`);
+  };
+  mat.customProgramCacheKey = () => (peau ? 'peau' : 'tissu') + (d ? 'D' : '');
+}
+// poils : la normale vient du volume (tete, joue), pas de la carte : on ne l'inverse jamais au dos ; lumiere un peu traversante
+function poilShader(mat) {
+  mat.onBeforeCompile = sh => {
+    const a = THREE.ShaderChunk.normal_fragment_begin, b = a.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
+    if (a === b) console.error('peau.js : normale des poils, point d\'injection introuvable');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', b).replace('#include <lights_physical_pars_fragment>',
+      THREE.ShaderChunk.lights_physical_pars_fragment.replace('vec3 irradiance = dotNL * directLight.color;', 'float nlW = clamp( ( dot( geometryNormal, directLight.direction ) + 0.35 ) / 1.35, 0.0, 1.0 ); vec3 irradiance = nlW * directLight.color;')).replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directSpecular = min( reflectedLight.directSpecular * 0.30, vec3( 0.035 ) );');
+  };
+  mat.customProgramCacheKey = () => 'poil';
+}
+// ombre portee de la paupiere superieure : couleur de sommet assombrie vers le haut de chaque globe
+function ombrePaupiere(m) {
+  const P = m.geometry.attributes.position, n = P.count, c = new Float32Array(n * 3), R = { a: [1e9, -1e9], b: [1e9, -1e9] };
+  for (let i = 0; i < n; i++) { const r = P.getX(i) > 0 ? R.a : R.b, y = P.getY(i); r[0] = Math.min(r[0], y); r[1] = Math.max(r[1], y); }
+  for (let i = 0; i < n; i++) { const r = P.getX(i) > 0 ? R.a : R.b, t = (P.getY(i) - (r[0] + r[1]) / 2) / ((r[1] - r[0]) / 2), k = THREE.MathUtils.smoothstep(t, 0.14, 0.55), v = 1 - 0.45 * k; c[3 * i] = c[3 * i + 1] = c[3 * i + 2] = v; }
+  m.geometry.setAttribute('color', new THREE.BufferAttribute(c, 3));
+}
+export function habiller(racine, opts = {}) {
+  const doublures = [];
+  racine.traverse(m => {
+    if (!m.isMesh) return;
+    const src = m.material, n = src.name || '';
+    if (n === 'Peau') {
+      const p = new THREE.MeshPhysicalMaterial({ map: src.map, normalMap: src.normalMap, roughnessMap: src.roughnessMap, metalness: 0, roughness: 1.0,
+        vertexColors: src.vertexColors, sheen: 0.18, sheenRoughness: 0.5, sheenColor: new THREE.Color(1.0, 0.66, 0.55), specularIntensity: 0.55 });
+      p.name = 'Peau'; if (src.normalScale) p.normalScale.copy(src.normalScale); p.defines.PEAU = '';
+      detailler(p, 'pores', opts.pores || 26, 0.45, true); m.material = p;
+    } else if (n === 'Cornee') {
+      m.material = new THREE.MeshPhysicalMaterial({ color: 0x000000, roughness: 0.03, metalness: 0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, envMapIntensity: 0.55 });
+      m.material.name = 'Cornee'; m.castShadow = false; m.receiveShadow = false; m.renderOrder = 2;
+    } else if (n === 'Oeil') {
+      src.roughness = 0.35; src.envMapIntensity = 0.3; src.color.setScalar(0.95); ombrePaupiere(m); src.vertexColors = true; src.needsUpdate = true;
+    } else if (n === 'Poil_Cils' || n === 'Poil_Sourcils' || n === 'Poil_Lisiere') {
+      src.transparent = true; src.alphaTest = 0.02; src.depthWrite = false; src.side = THREE.DoubleSide; src.roughness = 0.7; m.castShadow = false; m.renderOrder = 1; poilShader(src);
+    } else if (n.startsWith('Dentelle')) {
+      src.transparent = true; src.alphaTest = 0.12; src.depthWrite = true; src.side = THREE.DoubleSide; m.renderOrder = 1;
+    } else if (n.startsWith('Poil_')) {
+      src.transparent = false; src.alphaTest = n === 'Poil_Barbe' ? 0.16 : 0.30; src.alphaToCoverage = true; src.side = THREE.DoubleSide; src.roughness = 0.7; src.envMapIntensity = 0.35; src.depthWrite = true;
+      if (src.map) src.map.anisotropy = 8;
+      poilShader(src); m.receiveShadow = false;      // pas d'ombre dure entre les meches
+      if (opts.doux !== false) {      // seconde passe fondue : supprime l'escalier de l'alpha decoupe au bord des meches
+        src.alphaTest = 0.5; const d = src.clone(); d.name = 'Fondu'; d.transparent = true; d.alphaToCoverage = false; d.alphaTest = 0.03; d.depthWrite = false; poilShader(d); doublures.push([m, d]);
+      }
+    } else if (src.userData.tissu) {
+      src.side = THREE.DoubleSide; src.shadowSide = THREE.DoubleSide; detailler(src, src.userData.tissu, src.userData.echelle, src.userData.force, false);
+    }
+  });
+  for (const [m, mat] of doublures) {
+    const f = new THREE.SkinnedMesh(m.geometry, mat); f.name = m.name + '_fondu'; f.bind(m.skeleton, m.bindMatrix); f.position.copy(m.position); f.quaternion.copy(m.quaternion); f.scale.copy(m.scale);
+    f.renderOrder = 1; f.castShadow = false; f.receiveShadow = m.receiveShadow; f.frustumCulled = m.frustumCulled; m.parent.add(f);
+  }
+}
+
+// adapterClip(clip, racine, hancheClip) : applique un clip des fichiers animations_*.glb existants a un nouveau personnage.
+// Memes noms d'os ; on retire les pistes de position (sauf Root/pelvis) pour garder les proportions de chacun, et on met la hauteur de bassin a l'echelle.
+export function adapterClip(clip, racine, hancheClip) {
+  const bassin = racine.getObjectByName('pelvis'), h = bassin.position.length(), pistes = [];
+  for (const t of clip.tracks) {
+    const [os, prop] = [t.name.slice(0, t.name.lastIndexOf('.')), t.name.slice(t.name.lastIndexOf('.') + 1)];
+    if (prop === 'quaternion') { pistes.push(t); continue; }
+    if (prop === 'position' && (os === 'pelvis' || os === 'Root')) { const c = t.clone(), q = h / hancheClip; for (let i = 0; i < c.values.length; i++) c.values[i] *= q; pistes.push(c); }
+  }
+  return new THREE.AnimationClip(clip.name, clip.duration, pistes);
+}

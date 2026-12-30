@@ -1,0 +1,20 @@
+{
+ "source": "kloofendal_48d_partly_cloudy_puresky",
+ "azimut": 232.0,
+ "hauteur_deg": 47.0,
+ "soleil_dir": [
+  -0.5374220416713981,
+  -0.4198801165257572,
+  0.7313537016191705
+ ],
+ "couleur_soleil": [
+  1.0,
+  0.89,
+  0.74
+ ],
+ "force_soleil": 10.0,
+ "force_ciel": 1.0,
+ "exposition": 0.0,
+ "pic_hdr": 214528.0,
+ "gi_echelle": 0.7719556257724762
+}

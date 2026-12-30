@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>La rue du Casino vers 1905</title>
+<style>
+html,body{margin:0;height:100%;background:#cfd6dd;overflow:hidden;font:15px/1.35 system-ui,sans-serif;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+#haut{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));right:12px;pointer-events:none;text-shadow:0 1px 3px #000}
+#lieu{font-weight:700;font-size:18px}#note{font-size:13px;opacity:.92}
+#aller{position:fixed;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:end}
+button{font:600 14px system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid #fff6;background:#0009;color:#fff}
+#pad{position:fixed;left:24px;bottom:calc(66px + env(safe-area-inset-bottom));width:120px;height:120px;border-radius:50%;border:2px solid #fff8;background:#0003;opacity:.45;pointer-events:none;display:none}
+#knob{position:absolute;left:36px;top:36px;width:48px;height:48px;border-radius:50%;background:#fffb}
+@media (pointer:coarse){#pad{display:block}#clavier{display:none}}
+#cred{position:fixed;left:12px;bottom:max(6px,env(safe-area-inset-bottom));right:12px;font-size:11px;opacity:.85;text-shadow:0 1px 2px #000}#cred a{color:#fff}
+#attente{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#2b2f33;transition:opacity .6s;padding:24px}#attente.fini{opacity:0;pointer-events:none}#attente p{margin:6px 0}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+<script>
+// Téléphone : version légère, réglée ensuite d'après les images par seconde mesurées. ?q=haut force la version ordinateur.
+const u = new URLSearchParams(location.search), tel = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth, innerHeight) < 600;
+window.RUE = { visite: '1', q: u.get('q') || (tel ? 'bas' : 'haut'), casino: 'fond_tel/casino.glb', fond: 'fond_tel/', depart: u.get('depart') || 'dune', t: '40' };
+</script>
+</head><body>
+<div id="haut"><div id="lieu">La rue du Casino</div><div id="note"></div></div>
+<div id="pad"><div id="knob"></div></div>
+<div id="aller"><button onclick="location.href='../'" style="background:#7a2a1e">Monter au casino</button><button data-va="cours">Cours Lamarque</button><button data-va="pianos">Magasin de pianos</button><button data-va="dune">Pied de la dune</button></div>
+<div id="cred">Version d’essai, avec l’aide de l’IA. Évocation, vers 1905. Emprises © <a href="https://www.openstreetmap.org/copyright">les contributeurs OpenStreetMap</a> · matières et ciel : Poly Haven (CC0) · corps et vêtements : MakeHuman (CC0)<span id="clavier"> · Marcher : flèches ou ZQSD, regarder : glisser</span></div>
+<div id="attente"><p style="font-size:22px;font-weight:700">La rue du Casino vers 1905</p><p id="etat">Chargement de la rue…</p></div>
+<script type="module">
+addEventListener('error', (e) => { document.getElementById('etat').textContent = 'La page n’a pas pu s’ouvrir : ' + e.message; }); addEventListener('unhandledrejection', (e) => { document.getElementById('etat').textContent = 'La page n’a pas pu s’ouvrir : ' + (e.reason && e.reason.message || e.reason); });
+import('./rue.js');
+</script>
+</body></html>
