@@ -2,7 +2,7 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCycliste } from './cycliste.js?v=12301654';
+import { creerCycliste } from './cycliste.js?v=12301703';
 const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -400, x1: 330, z0: -545, z1: 440 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const PORTES_VILLE = (c, u, v, r) => { c.fillStyle = '#1f4d3a'; c.beginPath(); c.arc(u, v, r, 0, 7); c.fill(); c.lineWidth = r * 0.14; c.strokeStyle = '#fff4df'; c.stroke(); c.lineWidth = r * 0.2; c.beginPath(); c.moveTo(u - r * 0.45, v + r * 0.5); c.lineTo(u - r * 0.45, v - r * 0.1); c.arc(u, v - r * 0.1, r * 0.45, Math.PI, 0); c.lineTo(u + r * 0.45, v + r * 0.5); c.stroke(); }; /* repère « porte » du parc, carte et radar */
@@ -70,7 +70,7 @@ export function brancherDeplacements(monde, WALK) {
     document.addEventListener('mousemove', (e) => { if (!tenue() || !walker.state.enabled) return; const S = walker.state, b = (v) => Math.max(-120, Math.min(120, v)); S.yaw -= b(e.movementX) * 0.0022; S.pitch = Math.max(-1.35, Math.min(1.35, S.pitch - b(e.movementY) * 0.0022)); });
     document.addEventListener('pointerlockchange', () => dire(tenue() ? 'La souris tourne la tête. Échap pour la libérer. M : plan, V : vélo, B : sonnette.' : 'Clique dans l’image pour regarder avec la souris.')); }
   // crédits repliés : l'image d'abord
-  setTimeout(() => { const b = $('bas'); if (!b || $('credB')) return; const cv = document.createElement('div'); cv.textContent = 'Relief : © IGN, RGE ALTI. Plan de la ville : Marcel Ormières, 1896.'; b.append(cv); const c = document.createElement('div'), q = document.createElement('button'); [...b.childNodes].forEach((x) => { if (x.id !== 'ips' && x.id !== 'charge') c.append(x); }); c.hidden = true; q.id = 'credB'; q.type = 'button'; q.textContent = 'Version d’essai, avec l’IA. Crédits'; q.style.cssText = 'border:0;background:none;color:#fff4df;font:11px system-ui;text-decoration:underline;padding:8px 0;min-height:32px;cursor:pointer'; q.onclick = () => { c.hidden = !c.hidden; }; b.append(q, c); }, 9000);
+  setTimeout(() => { const b = $('bas'); if (!b || $('credB')) return; const cv = document.createElement('div'); cv.textContent = 'Relief et bâti daté : BD TOPO et RGE ALTI, © IGN, Licence Ouverte 2.0. Centre-ville : © les contributeurs OpenStreetMap, ODbL. Plan de la ville : Marcel Ormières, 1896.'; b.append(cv); const c = document.createElement('div'), q = document.createElement('button'); [...b.childNodes].forEach((x) => { if (x.id !== 'ips' && x.id !== 'charge') c.append(x); }); c.hidden = true; q.id = 'credB'; q.type = 'button'; q.textContent = 'Version d’essai, avec l’IA. Crédits'; q.style.cssText = 'border:0;background:none;color:#fff4df;font:11px system-ui;text-decoration:underline;padding:8px 0;min-height:32px;cursor:pointer'; q.onclick = () => { c.hidden = !c.hidden; }; b.append(q, c); }, 9000);
   const r = rc.getContext('2d'); let n = 0;
   const api = { ouvrir, allerA, monter, cycliste, get aVelo() { return aVelo; }, maj(dt) {
     if (finNote && performance.now() > finNote) { note.style.opacity = 0; finNote = 0; }

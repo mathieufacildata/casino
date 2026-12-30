@@ -1,7 +1,7 @@
 // fete-table.js — tables du banquet (évocation) : nappes, couverts, trois verres, pain, bouteilles, hortensias, chandeliers. Lot « fête ».
 import * as THREE from 'three';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { matiere, verre } from '../../../../matieres/matieres.js?v=12301654';
+import { matiere, verre } from '../../../../matieres/matieres.js?v=12301703';
 const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), H = 0.76, P = 0.80;
 // U ouvert au nord, vers la porte. couverts : [x, z, cap du convive]
 export const TABLES = [{ x: 0, z: 2.72, l: 5.3, sens: 0 }, { x: -2.25, z: -0.55, l: 5.1, sens: 1 }, { x: 2.25, z: -0.55, l: 5.1, sens: 1 }];
@@ -9,8 +9,8 @@ export const COUVERTS = { honneur: [-2.1, -1.4, -0.7, 0, 0.7, 1.4, 2.1].map((x) 
 const tour = (L, n) => new THREE.LatheGeometry(L.map(([a, b]) => new THREE.Vector2(a, b)), n);
 export const profilVerre = (k = 1) => [[0, 0.002], [0.032, 0], [0.032, 0.003], [0.005, 0.008], [0.004, 0.062], [0.018, 0.078], [0.031, 0.102], [0.031, 0.125], [0.027, 0.148], [0.026, 0.148], [0.030, 0.125], [0.030, 0.103], [0.016, 0.080], [0, 0.074]].map(([a, b]) => [a * k, b * k]);
 export function unVerre(lumiere) { const g = new THREE.Group(), c = new THREE.Mesh(tour(profilVerre(), 18), lumiere(verre({ corps: 0.12, bord: 0.7 }))), v = new THREE.Mesh(tour([[0, 0.079], [0.015, 0.081], [0.0285, 0.103], [0.0285, 0.114], [0, 0.114]], 16), lumiere(new THREE.MeshStandardMaterial({ color: 0xd9c46a, roughness: 0.1, transparent: true, opacity: 0.75 }))); g.add(v, c); return g; }
-export function tablesBanquet({ lumiere, tel }) {
-  const G = new THREE.Group(); G.name = 'Tables_banquet'; let s0 = 7; const r = () => (s0 = (s0 * 16807) % 2147483647) / 2147483647, lin = lumiere(matiere('toile', { teinte: '#efeadd', relief: 0.35 })), nappes = [], solides = []; lin.side = THREE.DoubleSide;
+export function tablesBanquet({ lumiere, tel, clair = 1 }) {
+  const G = new THREE.Group(); G.name = 'Tables_banquet'; let s0 = 7; const r = () => (s0 = (s0 * 16807) % 2147483647) / 2147483647, lin = lumiere(matiere('toile', { teinte: '#efeadd', relief: 0.35 })), nappes = [], solides = []; lin.side = THREE.DoubleSide; lin.color.multiplyScalar(clair);
   for (const T of TABLES) { const lx = T.sens ? P : T.l, lz = T.sens ? T.l : P, n = 150, per = 2 * (lx + lz), v = [], ix = [], uv = [], pt = (s) => { s = (s % per + per) % per; if (s < lx) return [s - lx / 2, -lz / 2, 0, -1]; s -= lx; if (s < lz) return [lx / 2, s - lz / 2, 1, 0]; s -= lz; if (s < lx) return [lx / 2 - s, lz / 2, 0, 1]; s -= lx; return [-lx / 2, lz / 2 - s, -1, 0]; };
     for (let j = 0; j < 6; j++) for (let i = 0; i <= n; i++) { const s = i / n * per, [x, z, a, b] = pt(s), t = j / 5, pli = t * (0.018 * Math.sin(s * 19 + Math.sin(s * 5) * 2) + 0.010 * Math.sin(s * 43)) + 0.02 * t; v.push(T.x + x + a * pli, H + 0.004 - t * 0.44, T.z + z + b * pli); uv.push(s, t * 0.44); } for (let j = 0; j < 5; j++) for (let i = 0; i < n; i++) { const a = j * (n + 1) + i, b = a + n + 1; ix.push(a, a + 1, b, b, a + 1, b + 1); }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals(); const d = new THREE.BoxGeometry(lx, 0.014, lz); d.translate(T.x, H, T.z); nappes.push(g, d); solides.push(new THREE.BoxGeometry(lx, H, lz).translate(T.x, H / 2, T.z)); }

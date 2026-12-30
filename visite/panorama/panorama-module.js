@@ -3,10 +3,10 @@
 //   pano.collisions.forEach((m, i) => collisions.ajouter('observatoire' + i, buildCollider([m], null)));
 //   pano.maj(dt, camera, walker);   // à chaque image, après walker.update
 import * as THREE from 'three';
-import { creerObservatoire, COTES } from './observatoire.js?v=12301654';
-import { creerVilleLoin } from './ville-loin.js?v=12301654';
-import { monuments } from './monuments.js?v=12301654';
-import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301654';
+import { creerObservatoire, COTES } from './observatoire.js?v=12301703';
+import { creerVilleLoin } from './ville-loin.js?v=12301703';
+import { monuments } from './monuments.js?v=12301703';
+import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301703';
 export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', parc = null, ville = null, front = null }) {
   const R = { erreurs: [], q }; parc?.root.updateMatrixWorld(true);
   const terrains = []; parc?.root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && (o.name === 'Terrain' || o.parent?.name === 'Terrain')) terrains.push(o); });
@@ -35,14 +35,15 @@ export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', p
     retirer(); G.traverse((o) => { o.castShadow = o.receiveShadow = false; }); G.updateMatrixWorld(true); R.pret = true;
     import(new URL('../front/lointains.js', import.meta.url).href).then((m) => { R.bateaux = m.createLointains(scene, { niveauMer: MER, zRivage: -640, nbVoiles: q === 'bas' ? 6 : 9, nbRames: q === 'bas' ? 2 : 4, nbChalands: q === 'bas' ? 1 : 3, faune: '1900', cheminees: V.cheminees.filter((_, i) => i % 8 === 0).slice(0, 48), pixelRatio: renderer.getPixelRatio() }); }).catch((e) => R.erreurs.push('bateaux : ' + e.message)); }
   charger().catch((e) => { R.erreurs.push(e.message); console.error('panorama', e); });
-  let coupe = null; R.nuit = (k) => { U.uNuit.value = k; };
+  let coupe = null; R.nuit = (k) => { U.uNuit.value = k; }; if (/[?&]moment=soir/.test(globalThis.location?.search || '')) R.nuit(1);
+  R.lieu = (p) => { const r = Math.hypot(p.x - O.tour.position.x, p.z - O.tour.position.z), y = p.y - O.base; return r < 3.4 && y > -1 ? { nom: 'Observatoire Sainte-Cécile', note: y > COTES.H - 1 ? '1862-1863, à 25 mètres du sol' : 'tour de rails, 1862-1863 ; détails évoqués' } : null; };
   R.maj = (dt, cam, walker, autres = {}) => { if (walker) guider(walker); O.maj(cam); U.uT.value += dt; if (!R.pret) return; const y = cam.position.y, bas = y < -15.4, fr = autres.front, fv = !!(fr?.pret && fr.groupe?.visible), rv = !!(autres.rue?.pret && autres.rue.groupe?.visible);
     // en haut seulement : plan de coupe lointain ; en bas, le front de mer règle le sien
     if (!bas && !coupe) { coupe = [cam.near, cam.far]; cam.far = 14000; cam.near = .09; cam.updateProjectionMatrix(); } else if (bas && coupe) { [cam.near, cam.far] = coupe; coupe = null; cam.updateProjectionMatrix(); }
     if (coupe) { const n = y > 24 ? .16 : .09; if (cam.near !== n) { cam.near = n; cam.updateProjectionMatrix(); } }
     R.ville.maj(cam.position); const s = R.ville.secteurs; if (s.has('rue')) s.get('rue').o.visible = !rv; if (s.has('front')) s.get('front').o.visible = !fv; R.bassin.visible = !fv; R.sol.userData.abaisser(y < -8);
     // lointains provisoires du module « rue » (eau, rive, quartiers) : cachés tant qu'on est en haut, rendus en bas
-    if (rv) { if (!R.fondsRue) { R.fondsRue = []; autres.rue.groupe.traverse((o) => { if (/^(Nord|Quartier_est|Quartier_ouest)$/.test(o.name) || (o.isMesh && /^(Eau|Rive)$/.test(o.material.name))) R.fondsRue.push([o, o.visible]); }); } const h = y > -8; for (const [o, v] of R.fondsRue) o.visible = v && !h; }
-    if (R.bateaux) { const v = !bas && y > 0; R.bateaux.setVisible(v); if (v) R.bateaux.update(dt, { date: new Date(1905, 6, 14, 15, 0), heure: 15, mois: 7, jour: 1 - U.uNuit.value, maree: .5, meteo: { ventKmh: 14, ventDir: 270, pluie: 0, visibilite: 30000, temperature: 12 } }); } };
+    if (rv) { if (!R.fondsRue) { R.fondsRue = []; autres.rue.groupe.traverse((o) => { if (/^(Nord|Quartier_est|Quartier_ouest)$/.test(o.name) || (o.isMesh && /^(Eau|Rive|terre)$/.test(o.material.name))) R.fondsRue.push([o, o.visible]); }); } const h = y > -8; for (const [o, v] of R.fondsRue) o.visible = v && !h; }
+    if (R.bateaux) { const v = !bas && y > 0; R.bateaux.setVisible(v); if (v) { const pk = R.bateaux.groupe?.getObjectByName('Parcs_a_huitres'); if (pk) pk.visible = false; } /* de si loin, les piquets se lisent comme un défaut */ if (v) R.bateaux.update(dt, { date: new Date(1905, 6, 14, 15, 0), heure: 15, mois: 7, jour: 1 - U.uNuit.value, maree: .5, meteo: { ventKmh: 14, ventDir: 270, pluie: 0, visibilite: 30000, temperature: 12 } }); } };
   return R;
 }

@@ -1,10 +1,10 @@
 // ville-loin.js — la ville vue d'en haut : maisons générées d'après leurs emprises. Une seule matière.
 // Attributs : uv (façade : travées, niveaux ; toit : mètres), aF = (genre, hasard, fenêtres). genres : 0 mur, 1 tuile, 2 ardoise, 3 uni, 4 zinc.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301654';
+import { hasard } from './kit.js?v=12301703';
 const c8 = (r, g, b) => [r, g, b].map((v) => Math.pow(v / 255, 2.2));
-const MURS = [[212, 202, 182], [204, 190, 164], [218, 210, 194], [200, 178, 146], [194, 162, 134], [188, 174, 152], [208, 194, 174], [166, 110, 86], [176, 128, 102], [206, 200, 186], [190, 182, 168], [196, 170, 156]].map((c) => c8(...c));
-const TUILES = [[150, 92, 70], [160, 106, 82], [138, 86, 68], [168, 124, 98], [122, 80, 66], [150, 116, 98], [132, 108, 92], [158, 98, 72]].map((c) => c8(...c)), ARDOISES = [[82, 86, 90], [94, 96, 98], [74, 77, 82]].map((c) => c8(...c)), BOIS = [[238, 232, 218], [120, 72, 48], [92, 110, 92], [214, 206, 190], [150, 60, 48]].map((c) => c8(...c));
+const MURS = [[214, 200, 170], [206, 178, 128], [222, 212, 190], [204, 162, 108], [196, 138, 106], [182, 166, 138], [212, 190, 150], [166, 88, 62], [182, 116, 84], [198, 192, 176], [170, 170, 156], [200, 156, 136], [186, 148, 96], [160, 98, 74]].map((c) => c8(...c));
+const TUILES = [[170, 82, 46], [182, 96, 56], [152, 70, 44], [190, 112, 66], [132, 62, 42], [164, 100, 66], [142, 90, 62], [176, 86, 58]].map((c) => c8(...c)), ARDOISES = [[82, 86, 90], [94, 96, 98], [74, 77, 82]].map((c) => c8(...c)), BOIS = [[238, 232, 218], [120, 72, 48], [92, 110, 92], [214, 206, 190], [150, 60, 48]].map((c) => c8(...c));
 
 export class Bati {
   constructor() { this.p = []; this.n = []; this.c = []; this.u = []; this.f = []; this.i = []; }
@@ -44,7 +44,7 @@ export class Bati {
 
 // Une maison à la finesse voulue : 0 près, 1 moyen, 2 silhouette.
 function maison(b, m, niv, cheminees) {
-  const [x, z, y, hx, hz, a, h, , sorte] = m, r = hasard(Math.round(x * 71 + z * 1319)), villa = sorte === 1, s = r(), T = b.rep(x, y, z, a), mur = MURS[(r() * (villa ? 12 : 11)) | 0].map((v) => v * (.88 + .2 * r())), ard = r() < (villa ? .26 : .05), g = ard ? 2 : 1, te = (ard ? ARDOISES : TUILES)[(r() * (ard ? 3 : 8)) | 0].map((v) => v * (.82 + .34 * r())), bois = BOIS[(r() * 5) | 0], quatre = r() < (villa ? .3 : .42), petit = hx * hz < 12, f = Math.min(villa ? 4.6 : 3.2, hz * (villa ? .62 : .42) * (.85 + .3 * r())), d = niv === 2 ? .35 : villa ? .75 : .4;
+  const [x, z, y, hx, hz, a, h, , sorte] = m, r = hasard(Math.round(x * 71 + z * 1319)), villa = sorte === 1, s = r(), T = b.rep(x, y, z, a), mur = MURS[(r() * 14) | 0].map((v) => v * (.88 + .2 * r())), ard = r() < (villa ? .26 : .05), g = ard ? 2 : 1, te = (ard ? ARDOISES : TUILES)[(r() * (ard ? 3 : 8)) | 0].map((v) => v * (.82 + .34 * r())), bois = BOIS[(r() * 5) | 0], quatre = r() < (villa ? .3 : .42), petit = hx * hz < 12, f = Math.min(villa ? 4.6 : 3.2, hz * (villa ? .62 : .42) * (.85 + .3 * r())), d = niv === 2 ? .35 : villa ? .75 : .4;
   // les tirages sont faits avant tout test de finesse : la maison garde la même forme d'un niveau à l'autre
   const tc = r(), tu = r(), th = r(), tf = r(), td = r(), n2 = r(), n3 = r(), ch = [0, 1, 2].map(() => [r(), r(), r()]), tg = r(), ts = r(), tl = r(), tL = r(), tp = r(), hc = h + f;
   b.murs(T, -hx, -hz, hx, hz, -2.2, h, mur, s); if (quatre) b.toit4(T, -hx, -hz, hx, hz, h, f, d, te, g, s); else b.toit2(T, -hx, -hz, hx, hz, h, f, d, te, g, s, mur);
@@ -63,7 +63,7 @@ function maison(b, m, niv, cheminees) {
 export const BRUIT = 'float vl_h(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y);} float vl_b(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(vl_h(i),vl_h(i+vec2(1,0)),f.x),mix(vl_h(i+vec2(0,1)),vl_h(i+vec2(1,1)),f.x),f.y);}\n';
 export const BRUME = 'uniform vec3 uBr; uniform float uBd; vec3 vl_brume(vec3 c, float d){ return mix(c, uBr, 1. - exp(-pow(d / uBd, 1.25))); }\n';
 export function matiereVille(U) {
-  const m = new THREE.MeshStandardMaterial({ name: 'Ville_lointaine', vertexColors: true, roughness: .9, metalness: 0 });
+  const m = new THREE.MeshStandardMaterial({ name: 'Ville_lointaine', vertexColors: true, roughness: .9, metalness: 0, envMapIntensity: .55 });
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
     sh.vertexShader = 'attribute vec3 aF; varying vec3 vF; varying vec2 vU; varying vec3 vPm;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vF = aF; vU = uv; vPm = (modelMatrix * vec4(position, 1.)).xyz;');
     sh.fragmentShader = 'varying vec3 vF; varying vec2 vU; varying vec3 vPm; uniform float uNuit; float vit_ = 0.; float bri_ = .9;\n' + BRUIT + BRUME + sh.fragmentShader.replace('#include <color_fragment>', `diffuseColor.rgb = vColor * vColor; { float g = floor(vF.x + .5), s = vF.y;
@@ -71,7 +71,7 @@ export function matiereVille(U) {
         if (vF.z > .5 && vU.y > 0.) { vec2 q = fract(vU), c = floor(vU), w = fwidth(vU) * .7 + .004; float r = vl_h(c + s * 57.), po = step(c.y, .5) * step(.66, r); vec2 b0 = vec2(.32, po > .5 ? .0 : .24), b1 = vec2(.68, .80), e = smoothstep(b0 - w, b0 + w, q) * (1. - smoothstep(b1 - w, b1 + w, q)); float f = e.x * e.y;
           float vo = (smoothstep(.13 - w.x, .13 + w.x, q.x) * (1. - smoothstep(.87 - w.x, .87 + w.x, q.x)) - e.x) * e.y * step(po, .5); vec2 k0 = b0 - vec2(.05, .04), k1 = b1 + .05, k = smoothstep(k0 - w, k0 + w, q) * (1. - smoothstep(k1 - w, k1 + w, q));
           vec3 volet = s < .3 ? vec3(.16, .25, .19) : s < .55 ? vec3(.42, .43, .40) : s < .75 ? vec3(.22, .28, .34) : s < .9 ? vec3(.30, .14, .09) : vec3(.55, .52, .44); float ferme = step(.80, vl_h(c * 1.7 + s * 31.));
-          diffuseColor.rgb = mix(diffuseColor.rgb, min(vec3(.72), diffuseColor.rgb * 1.22), k.x * k.y * .7); diffuseColor.rgb = mix(diffuseColor.rgb, volet, clamp(vo, 0., 1.) * .9);
+          diffuseColor.rgb = mix(diffuseColor.rgb, min(vec3(.62), diffuseColor.rgb * 1.18), k.x * k.y * .7); diffuseColor.rgb = mix(diffuseColor.rgb, volet, clamp(vo, 0., 1.) * .9);
           vec3 v = mix(vec3(.030, .036, .042), vec3(.30, .28, .24), .4 * step(q.y, .5) * vl_h(c + 3.)); v = mix(v, vec3(.55), .7 * (1. - smoothstep(0., .02 + w.x, abs(q.x - .5)))); diffuseColor.rgb = mix(diffuseColor.rgb, mix(v, volet, max(ferme, po * .8)), f); vit_ = f * (1. - ferme) * (1. - po); bri_ = mix(.9, .25, vit_); } }
       else if (g < 1.5) { float n = vl_b(vPm.xz * .55 + s * 9.), n2 = vl_b(vU * vec2(4.6, 2.6)), o = 1. - clamp(fwidth(vU.x) * 3.2, 0., 1.), l = abs(fract(vU.x * 4.6) - .5), p = fract(vU.y * 2.9); diffuseColor.rgb *= .74 + .36 * n + .26 * (n2 - .5); diffuseColor.rgb *= mix(1., .66 + .62 * l + .16 * smoothstep(0., .2, p), o); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.13, .13, .085), .42 * smoothstep(.55, .9, vl_b(vPm.xz * .23 + 5.))); }
       else if (g < 2.5) { float o = 1. - clamp(fwidth(vU.y) * 4., 0., 1.); diffuseColor.rgb *= .80 + .22 * vl_b(vPm.xz * .4) + .22 * (vl_b(vU * vec2(5., 7.) + s * 40.) - .5); diffuseColor.rgb *= mix(1., .80 + .25 * smoothstep(0., .25, fract(vU.y * 4.5)), o); bri_ = .88; diffuseColor.rgb *= vec3(.88, .84, .74); }
@@ -92,7 +92,7 @@ export function creerVilleLoin({ D, U, q, exclure, zoneRue, zoneFront, monuments
   for (const s of S.values()) { const g = s.b.geometrie(); s.src = new Uint32Array(s.b.i); s.b = null; const mx = s.L.reduce((t, o) => t + Math.max(...o.n.map((e) => (e ? e[1] - e[0] : 0))), 0); g.setIndex(new THREE.BufferAttribute(new Uint32Array(mx), 1)); g.index.setUsage(THREE.DynamicDrawUsage); g.computeBoundingSphere(); s.o = new THREE.Mesh(g, mat); s.o.name = 'Ville_loin_' + s.cl; G.add(s.o); }
   const pos = new THREE.Vector3(1e9, 0, 0), R = { groupe: G, mat, secteurs: S, cheminees, exclues, tri: 0 };
   R.maj = (p) => { if (pos.distanceToSquared(p) < 64) return; pos.copy(p); R.tri = 0;
-    for (const s of S.values()) { let ch = false; for (const o of s.L) { const d = Math.hypot(o.x - p.x, o.z - p.z) - o.r, l = d < reg[0] ? 0 : d < reg[1] * (o.l === 1 ? 1.08 : 1) ? 1 : 2; if (l !== o.l) { o.l = l; ch = true; } }
+    for (const s of S.values()) { let ch = false; for (const o of s.L) { const d = Math.hypot(o.x - p.x, o.z - p.z) - o.r, l = d < reg[0] && reg[0] > 0 ? 0 : d < reg[1] * (o.l === 1 ? 1.08 : 1) ? 1 : 2; if (l !== o.l) { o.l = l; ch = true; } }
       if (ch) { const g = s.o.geometry, A = g.index.array; let k = 0; for (const o of s.L) { const e = o.n[o.l]; A.set(s.src.subarray(e[0], e[1]), k); k += e[1] - e[0]; } g.setDrawRange(0, k); g.index.needsUpdate = true; s.k = k; } R.tri += s.k / 3; } };
   return R;
 }
