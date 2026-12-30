@@ -1,19 +1,19 @@
 // La fête dans la Salle Mauresque : bal (concert et banquet à la suite). Module séparé (lot « intégration humains », /home/claude/fete).
 // Branché par deux lignes de monde.js :
-//   import('./fete.js?v=12301921').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
+//   import('./fete.js?v=12302011').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
 //   if (etat.fete) etat.fete.maj(dt);                                                      // à chaque image, après etat.vie
 // Personnages : casino/js/humains.js et casino/models/humains/ (niveaux a, b, c). Rien n'est chargé tant que la salle et la vie du parc ne sont pas prêtes.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { buildCollider } from '../../../../casino/js/walk.js?v=12301921';
-import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12301921';
-import { fusionner } from './fusion.js?v=12301921';
-import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12301921';
-import { creerDanse } from './fete-danse.js?v=12301921';
-import { PERSONNAGES } from './personnage.js?v=12301921';
-import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12301921';
+import { buildCollider } from '../../../../casino/js/walk.js?v=12302011';
+import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12302011';
+import { fusionner } from './fusion.js?v=12302011';
+import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12302011';
+import { creerDanse } from './fete-danse.js?v=12302011';
+import { PERSONNAGES } from './personnage.js?v=12302011';
+import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12302011';
 
 const ICI = import.meta.url, HUM = new URL('../../../../casino/models/humains/', ICI).href, MOB = new URL('../../../fete/', ICI).href;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y0 = 3.714;
@@ -51,7 +51,8 @@ PROGRAMME.banquet = { nom: 'La fête de la Marine : le banquet', note: SUR + 'É
     table('bal_habit_a', K.ouest[4]), table('bal_eau', K.ouest[3]), table('bal_habit_c', K.ouest[2], { luxe: 1 }), table('fete_boulanger', K.ouest[1], { luxe: 1 }), table('bal_rose', K.est[4]), table('bal_habit_b', K.est[3]), table('bal_perle', K.est[2], { luxe: 1 }), table('bal_habit_h', K.est[1], { luxe: 1 }), table('bal_verte', K.ouest_in[3]), table('bal_habit_e', K.ouest_in[2], { luxe: 1 }), table('bal_habit_g', K.est_in[3]), table('bal_grise', K.est_in[2], { luxe: 1 }), table('bal_habit_f', K.est_in[1], { luxe: 1 }),
     { h: 'garcon_cafe', p: [-3.8, 0, -3.3, 0], sert: [[-3.75, -3.3, PI / 2, 3], [-3.75, -1.4, PI / 2, 5], [-3.75, 0.9, PI / 2, 5], [-3.75, -3.3]] }, { h: 'fete_garcon_b', p: [3.8, 0, -3.3, 0], sert: [[3.75, -3.3, -PI / 2, 4], [3.75, -0.6, -PI / 2, 5], [3.75, 1.2, -PI / 2, 5], [3.75, -3.3]] }, { h: 'bal_maitre', p: [-4.52, 0, -6.2, PI / 2], a: 'Attente' }],
   sieges: [[K.ouest_in[4][0], K.ouest_in[4][1], K.ouest_in[4][2]], [K.est_in[4][0], K.est_in[4][1], K.est_in[4][2]]] };
-const HEURES = [['banquet', 19, 20], ['concert', 20, 21], ['bal', 0, 24]]; // heure de Paris ; le visiteur peut choisir
+const HEURES = [['bal', 0, 24]]; // toujours le bal ; banquet et concert seulement si le visiteur les choisit (client, 30/12 : le dîner surprenait)
+// // heure de Paris ; le visiteur peut choisir
 
 export function brancherFete(monde) {
   const { scene, camera, walker, etat, pieces, collisions } = monde, QS = new URLSearchParams(location.search), tel = matchMedia('(pointer:coarse)').matches || /bas/.test(QS.get('qualite') || ''), calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -158,7 +159,7 @@ export function brancherFete(monde) {
   const stage = document.getElementById('stage'), el = (id, h = '') => { const d = document.createElement('div'); d.id = id; d.innerHTML = h; stage.append(d); return d; }, nuit = el('feteN'), B = el('feteB'), I = el('feteI'); I.setAttribute('role', 'status'); B.hidden = I.hidden = true; let tI = 0, offre = null;
   const bouton = (txt, f, c, ou = B) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (c) b.className = c; b.onclick = f; ou.append(b); return b; };
   const bD = bouton('Danser', () => (mode ? quitter() : proposer())), bS = bouton('S’asseoir', () => (mode ? quitter() : asseoir()), 's');
-  const bP = bouton('Programme', () => dire('Que veux-tu voir ce soir ?', 'La même fête, à trois moments. Heures réelles : banquet à 19 h, concert à 20 h, bal le reste du temps.', 0, Object.keys(PROGRAMME).map((n) => [{ bal: 'Le bal', concert: 'Le concert', banquet: 'Le banquet' }[n], () => { if (n !== nomProg) fondu(() => { quitter(true); walker.pos.y = Y0; walker.teleport(0, -6.2, PI, Y0); choixVisiteur = n; annonce = false; monter(n).catch((e) => etat.erreurs.push('fête : ' + e.message)); }); }, n === nomProg ? 's' : ''])), 's');
+  const bP = bouton('Programme', () => dire('Que veux-tu voir ce soir ?', 'La même fête, à trois moments : tu choisis, et la salle change.', 0, Object.keys(PROGRAMME).map((n) => [{ bal: 'Le bal', concert: 'Le concert', banquet: 'Le banquet' }[n], () => { if (n !== nomProg) fondu(() => { quitter(true); walker.pos.y = Y0; walker.teleport(0, -6.2, PI, Y0); choixVisiteur = n; annonce = false; monter(n).catch((e) => etat.erreurs.push('fête : ' + e.message)); }); }, n === nomProg ? 's' : ''])), 's');
   const bV = bouton('Par mes yeux', () => { danse.vue(!danse.D.yeux); peindre(); }, 's'), bR = bouton('Rythme', () => { rythme = !rythme; peindre(); }, 's');
   let reduire = 0; function dire(titre, txt, s, choix = []) { reduire = 0; I.onclick = null; I.classList.remove('l'); I.innerHTML = '<b></b><span></span><div></div>'; I.firstChild.textContent = titre; I.children[1].textContent = txt; for (const [n, f, c] of choix) bouton(n, () => { I.hidden = true; tI = 0; f && f(); }, c, I.lastChild); I.hidden = false; tI = s; }
   let titre = ''; function titrer() { if (prog) titre = prog.nom; }
@@ -201,7 +202,7 @@ export function brancherFete(monde) {
   function battement() { if (!rythme) return; const k = Math.floor(((u % 3) + 3) % 3 + 0.06) % 3; if (k !== tempsVu) { tempsVu = k; [...R.children].forEach((c, i) => c.classList.toggle('o', i === k)); } }
 
   // ---- obstacles : on s'ajoute aux promeneurs du parc et de la rue, sans les remplacer
-  { const poserPlace = walker.setPlace, miens = () => { const L = []; if (!G.visible || mode) return L; for (const A of couples) if (!A.parti) L.push({ x: A.x, y: Y0, z: A.z, r: A.r, state: 'valse' }); for (const A of acteurs) if (!A.assise) L.push({ x: A.x, y: Y0 + A.y, z: A.z, r: A.r, state: '' }); return L; }; walker.setPlace = (c, o, f) => poserPlace(c, o, () => [...(f ? f() || [] : []), ...miens()]); if (walker.collider) walker.setPlace(walker.collider, null, etat.rue ? etat.rue.obstacles : null); }
+  walker.sources.push(() => { const L = []; if (!G.visible || mode) return L; for (const A of couples) if (!A.parti) L.push({ x: A.x, y: Y0, z: A.z, r: A.r, state: 'valse' }); for (const A of acteurs) L.push({ x: A.x, y: Y0 + (A.assise ? 0 : A.y), z: A.z, r: A.assise ? 0.24 : A.r, state: '' }); return L; });
 
   // ---- à chaque image
   const _f = new THREE.Frustum(), _m = new THREE.Matrix4(), _s = new THREE.Sphere(); let image = 0, tD = 0, annonce = false, attente = 0;

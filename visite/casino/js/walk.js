@@ -2,7 +2,7 @@
 // manette virtuelle tactile, clavier (touches physiques : ZQSD sur AZERTY = WASD sur QWERTY) et souris.
 // Contient aussi la grille de navigation (A*) utilisée par la foule (js/crowd.js).
 import * as THREE from 'three';
-import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12301921';
+import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12302011';
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _box = new THREE.Box3(), _seg = new THREE.Line3(), _ray = new THREE.Ray();
 const _tp = new THREE.Vector3(), _cp = new THREE.Vector3(), _m = new THREE.Matrix4(), _I = new THREE.Matrix4();
@@ -178,10 +178,11 @@ export function createWalker(camera, dom, ui = {}) {
   const reduced = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
   const pad = ui.pad || null, knob = ui.knob || null;
 
-  function setPlace(c, off, obstaclesFn) { collider = c; offset.copy(off || new THREE.Vector3()); getObstacles = obstaclesFn || null; }
+  const sources = []; // chaque équipe y ajoute () => [{ x, y, z, r, state }] ; elles se cumulent
+  function setPlace(c, off, obstaclesFn) { collider = c; offset.copy(off || new THREE.Vector3()); let L = [], t = -1; getObstacles = () => { const n = performance.now(); if (n - t > 12) { t = n; L = obstaclesFn ? [...(obstaclesFn() || [])] : []; for (const f of sources) try { L.push(...(f() || [])); } catch { /* une source en panne ne bloque pas la marche */ } } return L; }; }
   function teleport(x, z, yaw, y) {
-    pos.set(x, y ?? pos.y, z); if (yaw != null) st.yaw = yaw; st.vy = 0;
-    if (collider) { const f = collider.floor(x, pos.y + 1.2, z, 6); if (f != null) pos.y = f; settle(); }
+    pos.set(x, y ?? pos.y, z); if (yaw != null) st.yaw = yaw; st.vy = 0; st.air = false; st.solY = null;
+    if (collider) { const f = collider.floor(x, pos.y + 0.3, z, 6) ?? collider.floor(x, pos.y + 1.2, z, 6); if (f != null) pos.y = f; settle(); } // + 0,3 : on arrive au sol, jamais debout sur une table ou un piano
     st.wishX = st.wishZ = 0; apply(0);
   }
   const _pr = new THREE.Vector3(), LO = WALK.low + WALK.radius, HI = WALK.high - WALK.radius;
@@ -223,6 +224,9 @@ export function createWalker(camera, dom, ui = {}) {
       a.x = x; a.z = z; press.side = Math.sign(an) || first; return;
     }
   }
+  // Il faut la place d'un pied : au moins deux des quatre points voisins (13 cm) à la même hauteur, dont un vers l'avant ou l'arrière.
+  function appui(x, z, y) { let n = 0; for (const [a, b] of [[0.13, 0], [-0.13, 0], [0, 0.13], [0, -0.13]]) { const f = collider.floor(x + a, y + 0.24, z + b, 0.4); if (f != null && Math.abs(f - y) < 0.24) n++; } return n >= 3; }
+  function sauter() { if (!st.enabled || st.air || !collider || pos.y < (st.solY ?? pos.y) - 0.1) return false; st.air = true; st.vy = 3.5; return true; } // 62 cm de haut, 0,7 s
   // Un pas de simulation. fwd/side dans [-1, 1], relatifs au regard. Renvoie la distance parcourue.
   function step(dt, fwd, side, fast) {
     if (!collider) return 0;
@@ -274,10 +278,14 @@ export function createWalker(camera, dom, ui = {}) {
     }
     h2.x = ox; h2.z = oz;
     // Sol : on monte les marches, on descend les pentes, on refuse le vide et les chutes.
-    const f = collider.floor(pos.x, pos.y + WALK.stepUp, pos.z, WALK.stepUp + WALK.maxDrop);
+    const f = collider.floor(pos.x, pos.y + (st.air ? 0.12 : WALK.stepUp), pos.z, WALK.stepUp + WALK.maxDrop + (st.air ? 0.8 : 0));
     if (f == null) { pos.x = ox; pos.z = oz; }
-    else if (f >= pos.y - 0.02) { pos.y += (f - pos.y) * Math.min(1, dt * 14); st.vy = 0; st.grounded = true; }
-    else { st.vy -= 9.8 * dt; pos.y = Math.max(f, pos.y + st.vy * dt); if (pos.y === f) st.vy = 0; }
+    else if (st.air) { // saut (barre espace) : ballistique simple ; on retombe sur ce qu'il y a dessous
+      if (st.vy > 0 && !collider.free(_pr.set(pos.x, pos.y + st.vy * dt, pos.z), WALK.radius - WALK.slack, LO, HI)) st.vy = 0; // plafond
+      st.vy -= 9.8 * dt; pos.y += st.vy * dt; if (st.vy <= 0 && pos.y <= f) { pos.y = f; st.vy = 0; st.air = false; st.solY = f; } }
+    else if (f > pos.y + 0.06 && !appui(pos.x, pos.z, f)) { pos.x = ox; pos.z = oz; } // rebord étroit (bordure, piquet, dossier) : on ne monte pas dessus, on le contourne ou on saute
+    else if (f >= pos.y - 0.02) { pos.y += (f - pos.y) * Math.min(1, dt * 14); st.vy = 0; st.grounded = true; st.solY = f; }
+    else { st.vy -= 9.8 * dt; pos.y = Math.max(f, pos.y + st.vy * dt); if (pos.y === f) st.vy = 0; st.solY = f; }
     const moved = Math.hypot(pos.x - ox, pos.z - oz); st.moved += moved; st.speedNow = dt > 0 ? moved / dt : 0;
     const target = (moved > 1e-4 && !reduced()) ? 1 : 0; st.bobAmp += (target - st.bobAmp) * Math.min(1, dt * 6); st.bob += moved / 0.7 * Math.PI;
     return moved;
@@ -297,6 +305,7 @@ export function createWalker(camera, dom, ui = {}) {
 
   // --- Entrées ---
   const typing = (e) => /^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName || '') && e.target.type !== 'range';
+  addEventListener('keydown', (e) => { if (e.code !== 'Space' || !st.enabled || typing(e) || /^(BUTTON|A|SUMMARY)$/.test(e.target?.tagName || '') && e.target.matches(':focus-visible')) return; e.preventDefault(); if (!e.repeat) sauter(); });
   const CODES = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ShiftLeft', 'ShiftRight'];
   addEventListener('keydown', (e) => { if (!st.enabled || typing(e) || !CODES.includes(e.code)) return; keys.add(e.code); if (e.code.startsWith('Arrow')) e.preventDefault(); });
   addEventListener('keyup', (e) => keys.delete(e.code));
@@ -324,7 +333,7 @@ export function createWalker(camera, dom, ui = {}) {
   dom.addEventListener('pointerup', end); dom.addEventListener('pointercancel', end);
 
   return {
-    pos, state: st, stick, setPlace, teleport, lookAt, step, update, apply, settle,
+    pos, state: st, stick, sources, setPlace, teleport, lookAt, sauter, step, update, apply, settle,
     get collider() { return collider; },
     enable(on) { st.enabled = !!on; if (!on) { keys.clear(); stick.x = stick.y = 0; joy = look = null; showPad(null, null, false); } },
   };

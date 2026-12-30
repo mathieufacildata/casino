@@ -3,7 +3,7 @@
 //   creerDialogues({ … })        -> le moteur seul, pour une page d'essai ou un autre décor
 // Une « personne » : { id, modele, x, y, z, haut?, texteSeul?, figer(), tenir(dt, cible, parle), relacher() } ; id absent = passant anonyme (une phrase, pas de conversation).
 // Voix plus tard : option voix({ id, partie, texte }) -> { arreter() } ; partie = passant.0, ouverture, choix.0, fin, echo.<clé>. Le texte reste toujours affiché.
-const PRES = 3, LOIN = 4.6, CLE = 'arcachon1905.dialogues.v1', PI = Math.PI;
+const PRES = 4.2, LOIN = 5.6, CLE = 'arcachon1905.dialogues.v1', PI = Math.PI;
 const tourner = (yaw, vise, pas) => { const e = Math.atan2(Math.sin(vise - yaw), Math.cos(vise - yaw)); return yaw + Math.max(-pas, Math.min(pas, e)); };
 
 export function creerMemoire(cle = CLE) { // navigation privée, stockage plein ou interdit : on garde tout en mémoire vive
@@ -98,7 +98,7 @@ export function gensDuParc(vie, ids, camera) {
 }
 
 /** Les deux lignes de monde.js : voir INTEGRATION.md. */
-export async function brancher(monde, options = {}) { const { brancherMicro } = await import('./micro.js?v=12301921');
+export async function brancher(monde, options = {}) { const { brancherMicro } = await import('./micro.js?v=12302011');
   const base = new URL('./', import.meta.url), lire = async (f) => { const r = await fetch(new URL(f, base)); if (!r.ok) throw new Error(f + ' : ' + r.status); return r.json(); }, [habitants, dialogues] = await Promise.all([lire('habitants.json'), lire('dialogues.json')]), ids = {}; for (const h of habitants.habitants) for (const p of h.presences) ids[p] = h.id;
   const { etat, walker, camera } = monde, hote = document.getElementById('stage') || document.body, cache = () => ['plan', 'aide'].some((i) => { const e = document.getElementById(i); return e && !e.hidden && e.getClientRects().length; });
   const Dia = creerDialogues({ habitants, dialogues, hote, camera, libre: () => !cache(), visiteur: () => { const p = walker.pos, y = walker.state.yaw; return { x: p.x, y: p.y, z: p.z, regard: [-Math.sin(y), -Math.cos(y)] }; },

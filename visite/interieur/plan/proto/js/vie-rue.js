@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { matiere, adopter } from '../../../../matieres/matieres.js?v=12301921';
-import { V, wrap, borne, doux, creerKit } from './kit-rue.js?v=12301921';
+import { matiere, adopter } from '../../../../matieres/matieres.js?v=12302011';
+import { V, wrap, borne, doux, creerKit } from './kit-rue.js?v=12302011';
 const NORD = Math.PI, SUD = 0, OUEST = -Math.PI / 2, EST = Math.PI / 2, Y = V(0, 1, 0), RUELLE = [15.5, -115.4];
 const tube = (a, b, r, n = 7) => { const p = V(...a), q = V(...b), g = new THREE.CylinderGeometry(r, r, p.distanceTo(q), n); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, q.clone().sub(p).normalize())); return g.translate((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2); };
 const bloc = (a, b, c, x, y, z) => new THREE.BoxGeometry(a, b, c).translate(x, y, z), maille = (L, m) => { const o = new THREE.Mesh(L.length > 1 ? mergeGeometries(L.map((g) => (g.index ? g.toNonIndexed() : g))) : L[0], m); o.castShadow = o.receiveShadow = true; return o; };

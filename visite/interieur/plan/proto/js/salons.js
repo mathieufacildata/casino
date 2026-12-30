@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { creerHumains, basques } from '../../../../casino/js/humains.js?v=12301921';
+import { creerHumains, basques } from '../../../../casino/js/humains.js?v=12302011';
 
 const HUM = new URL('../../../../casino/models/humains/', import.meta.url).href, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), X_ = V(1, 0, 0), Y_ = V(0, 1, 0), Z_ = V(0, 0, 1);
 const DAME = /^(bal_(noire|ciel|verte|grise|nuit|corail|perle|paille|rose|eau|mauve|ivoire)|dame_|sal_(plongeuse|preposee))/;
@@ -89,7 +89,7 @@ export function peupler(monde) {
     S.etat = 2;
   }
   // obstacles : on contourne les gens debout
-  { const poserPlace = walker.setPlace, miens = () => { const L = []; for (const n in S0) { const S = S0[n]; if (S.etat && S.g.visible) for (const A of S.gens) if (!A.assise) L.push({ x: A.x + S.g.position.x, y: A.y + S.g.position.y, z: A.z + S.g.position.z, r: 0.3, state: '' }); } return L; }; walker.setPlace = (c, o, f) => poserPlace(c, o, () => [...(f ? f() || [] : []), ...miens()]); if (walker.collider) walker.setPlace(walker.collider, null, etat.rue ? etat.rue.obstacles : null); }
+  walker.sources.push(() => { const L = []; for (const n in S0) { const S = S0[n]; if (S.etat && S.g.visible) for (const A of S.gens) L.push({ x: A.x + S.g.position.x, y: (A.assise ? 0 : A.y) + S.g.position.y, z: A.z + S.g.position.z, r: A.assise ? 0.24 : 0.3, state: '' }); } return L; });
 
   const F = new THREE.Frustum(), M = new THREE.Matrix4(), B = new THREE.Sphere(), c0 = V(); let tD = 0;
   function maj(dt) {

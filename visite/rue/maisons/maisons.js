@@ -17,8 +17,9 @@ async function tableau(url, X, n, cote, { alpha, idx, srgb } = {}) {
   im.close(); al?.close(); const t = new THREE.DataArrayTexture(D, cote, cote, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = 4; if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; return t;
 }
 
-export async function creerMaisons({ parent, base = 'maisons/', tel = false, gi = { value: 1 }, orig = new V3(), dz = null, seuils = tel ? [8, 26] : [13, 45], ouvertes = [] }) {
+export async function creerMaisons({ parent, base = 'maisons/', tel = false, gi = { value: 1 }, orig = new V3(), dz = null, seuils = tel ? [8, 26] : [13, 45], ouvertes = [], sauf = [] }) {
   const flux = (await fetch(base + 'maisons.bin.gz')).body.pipeThrough(new DecompressionStream('gzip')), B = new Uint8Array(await new Response(flux).arrayBuffer()), nj = new DataView(B.buffer).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(B.subarray(4, 4 + nj))), D0 = 4 + nj;
+  if (sauf.length) J.maisons = J.maisons.filter((m) => !sauf.includes(m.id));
   const nc = J.couches.length, np = Object.keys(J.pieces).length, tl = new THREE.TextureLoader(), px = tel ? 256 : 512;
   const [tC, tN, tI, tP, tE, tH] = await Promise.all([tableau(base + 'tex/mat_c.webp', 5, nc, 512, { alpha: base + 'tex/mat_a.webp', idx: J.decoupe, srgb: true }), tableau(base + 'tex/mat_n.webp', 5, nc, px), tableau(base + 'tex/int_c.webp', 8, np, px, { alpha: base + 'tex/int_a.webp', srgb: true }), tl.loadAsync(base + 'tex/patine.webp'), tl.loadAsync(base + 'tex/ens.webp'), tl.loadAsync(base + 'tex/ens_h.webp')]);
   tE.colorSpace = THREE.SRGBColorSpace; for (const t of [tP, tE, tH]) t.anisotropy = 4; tI.wrapS = tI.wrapT = THREE.ClampToEdgeWrapping;
