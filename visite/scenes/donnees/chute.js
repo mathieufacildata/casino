@@ -1,0 +1,76 @@
+// Scène (a) : un enfant tombe de sa petite bicyclette, des gens s'attroupent, une bonne le console, il repart. Sans gravité : ni sang, ni blessure.
+// Repère : ancre au point de chute, +Z = sens de la marche du vélo, +X = sa gauche. Mètres, degrés, secondes.
+const sol = [0, -1, 0];
+export default {
+  id: 'chute_bicyclette', titre: 'L’enfant qui tombe de sa petite bicyclette', lieu: 'parc', foyer: [0.4, 0.3], repos: 1200, dureeMax: 130,
+  certitude: 'évocation', source: 'bicyclette d’enfant : type attesté en 1904 (Peugeot « Enfant », Online Bicycle Museum) ; bonnes et enfants au parc : usage général ; aucune chute documentée à Arcachon',
+  conditions: { heures: [[10, 18.5]], mois: [3, 4, 5, 6, 7, 8, 9, 10], pluie: false },
+  lieux: { depart: { p: [0.3, -16.5], cap: 0 }, a1: [0.1, -11], a2: [-0.25, -6], a3: [0.05, -2.5], chute: [0, 0], depart_bonne: { p: [1.5, -12.4], cap: 0 }, guet: { p: [1.7, -4.2], cap: -20 }, soin: { p: [1.08, 0.40], cap: -92 }, releve: { p: [-1.02, 0.20], cap: 90 },
+    cote_velo: { p: [-0.26, 0.16], cap: 0 }, r1: [-0.25, 3], r2: [-0.5, 7], sortie_velo: [-0.6, 15], sortie: [0.8, 16] },
+  objets: { velo: { type: 'petit_velo', en: 'depart' } },
+  acteurs: { enfant: { modele: 'garcon_marin', en: 'depart' }, bonne: { modele: 'bonne_enfants', en: 'depart_bonne', rythme: 1.22 }, releveur: { passants: [1, 1], genre: 'h', des: 'tombe' }, curieux: { passants: [2, 5], des: 'tombe' } },
+  formation: { qui: 'curieux', des: 'tombe', centre: [0.35, 0.25], rayon: [1.75, 2.6], arc: 230, ecart: 0.8, eviter: ['soin', 'releve', [-0.4, 0.8], [-0.4, 1.8], [0, -1.6]] },
+  // le visiteur qui se met sur le passage de l'enfant l'arrête ; penché sur lui, il le gêne
+  espace: [{ de: 'enfant.pieds', a: 'chute', r: 0.75, jusqua: 'tombe' }],
+  postures: {
+    en_selle: { bassin: [0, 0.595, -0.165], rot: [14, 0, 0], dos: [16, 0, 0], tete: [-22, 0, 0], gg: [0.25, 0.2, 1], gd: [-0.25, 0.2, 1] },
+    perd: { bassin: [0.17, 0.52, 0.02], rot: [16, 0, -26], dos: [12, 0, 6], tete: [-6, 0, 8], pg: { p: [0.37, 0.01, 0.10], r: [0, 25, 0] }, pd: { p: [0.02, 0.15, -0.14], r: [30, 0, 0] }, mg: { p: [0.52, 0.42, 0.42], F: [0.4, -0.4, 0.8], N: sol, c: 'plat' }, md: { p: [0.10, 0.60, 0.42], F: [0.1, -0.2, 1], N: sol } },
+    touche: { bassin: [0.44, 0.15, 0.14], rot: [30, 18, -58], dos: [10, 0, 14], tete: [-14, 0, 22], pg: { p: [0.34, 0.045, -0.36], r: [70, 0, -50] }, pd: { p: [0.22, 0.12, -0.38], r: [70, 0, -35] }, gg: [0.6, 0.75, 0.5], gd: [0.1, 0.5, 0.9], mg: { p: [0.74, 0.012, 0.50], F: [0.45, 0, 0.9], N: sol, c: 'plat', coude: [0.7, 0.3, -0.5] }, md: { p: [0.40, 0.012, 0.62], F: [0, 0, 1], N: sol, c: 'plat', coude: [-0.5, 0.6, -0.3] } },
+    a_terre: { bassin: [0.47, 0.115, 0.17], rot: [44, 22, -56], dos: [14, 0, 10], tete: [6, 0, 14], pg: { p: [0.38, 0.03, -0.38], r: [75, 0, -55] }, pd: { p: [0.26, 0.07, -0.36], r: [75, 0, -40] }, gg: [0.7, 0.6, 0.4], gd: [0.2, 0.4, 0.9], mg: { p: [0.76, 0.012, 0.52], F: [0.45, 0, 0.9], N: sol, c: 'plat', coude: [0.8, 0.2, -0.5] }, md: { p: [0.42, 0.012, 0.64], F: [0.1, 0, 1], N: sol, c: 'plat', coude: [-0.6, 0.5, -0.3] } },
+    pousse: { bassin: [0.47, 0.11, 0.18], rot: [18, 12, -28], dos: [16, 0, 6], tete: [4, 0, 8], pg: { p: [0.54, 0.03, 0.14], r: [40, 0, -50] }, pd: { p: [0.34, 0.02, 0.26], r: [10, 0, -20] }, gg: [0.7, 0.8, 0.5], gd: [-0.1, 0.9, 0.5], mg: { p: [0.76, 0.012, 0.34], F: [0.4, 0, 0.9], N: sol, c: 'plat', coude: [0.8, 0.2, -0.5] }, md: { p: [0.40, 0.30, 0.42], F: [0, -0.3, 1], N: sol, c: 'plat' } },
+    assis: { bassin: [0.47, 0.095, 0.18], rot: [-10, 0, 0], dos: [34, 0, 0], tete: [20, 0, 0], pg: { p: [0.56, 0, 0.56], r: [0, 6, 0] }, pd: { p: [0.39, 0, 0.50], r: [0, -4, 0] }, gg: [0.15, 1, 0.3], gd: [-0.1, 1, 0.3], mg: { p: [0.44, 0.345, 0.40], F: [-0.7, -0.15, 0.7], N: sol, c: 'plat', coude: [0.8, 0, -0.4] }, md: { p: [0.37, 0.335, 0.42], F: [0.25, -0.35, 0.9], N: sol, c: 'plat', coude: [-0.8, 0, -0.4] } },
+    larmes: { bassin: [0.47, 0.095, 0.18], rot: [-10, 0, 0], dos: [30, 0, 0], tete: [16, 0, 0], pg: { p: [0.56, 0, 0.56], r: [0, 6, 0] }, pd: { p: [0.39, 0, 0.50], r: [0, -4, 0] }, gg: [0.15, 1, 0.3], gd: [-0.1, 1, 0.3], mg: { p: [0.44, 0.345, 0.40], F: [-0.7, -0.15, 0.7], N: sol, c: 'plat', coude: [0.8, 0, -0.4] }, md: { p: [0.445, 0.535, 0.435], F: [0.35, 0.85, -0.1], N: [0.1, 0.05, -1], c: 'bout', coude: [-0.7, -0.6, 0.1] } },
+    calme: { bassin: [0.47, 0.095, 0.18], rot: [-8, 0, 0], dos: [20, 0, 0], tete: [-4, 0, 0], pg: { p: [0.56, 0, 0.56], r: [0, 6, 0] }, pd: { p: [0.39, 0, 0.50], r: [0, -4, 0] }, gg: [0.15, 1, 0.3], gd: [-0.1, 1, 0.3], mg: { p: [0.60, 0.33, 0.42], F: [-0.4, -0.3, 0.8], N: sol, c: 'plat', coude: [0.8, 0, -0.4] }, md: { p: [0.37, 0.335, 0.42], F: [0.25, -0.35, 0.9], N: sol, c: 'plat', coude: [-0.8, 0, -0.4] } },
+    accroupi: { bassin: [0.47, 0.27, 0.36], rot: [28, 0, 0], dos: [26, 0, 0], tete: [-16, 0, 0], pg: { p: [0.56, 0, 0.50], r: [6, 6, 0] }, pd: { p: [0.38, 0, 0.44], r: [10, -4, 0] }, gg: [0.3, 0.5, 1], gd: [-0.25, 0.5, 1], mg: { p: [0.80, 0.42, 0.42], F: [0.6, 0, 0.6], N: sol, c: 'plat' }, md: { p: [0.33, 0.34, 0.66], F: [0.2, -0.3, 1], N: sol, c: 'plat' } },
+    debout: { bassin: [0.47, 0.642, 0.46], rot: [3, 0, 0], dos: [4, 0, 0], tete: [4, 0, 0], pg: { p: [0.56, 0, 0.50], r: [0, 6, 0] }, pd: { p: [0.38, 0, 0.44], r: [0, -4, 0] } },
+    debout_main: { bassin: [0.48, 0.60, 0.44], rot: [10, 0, -3], dos: [8, 0, 0], tete: [2, 0, 0], pg: { p: [0.56, 0, 0.50], r: [0, 6, 0] }, pd: { p: [0.38, 0, 0.44], r: [0, -4, 0] }, mg: { p: [0.76, 0.60, 0.46], F: [0.7, 0, 0.5], N: sol, c: 'plat' } },
+    // à gauche du vélo, qui est à 0,33 m sur sa droite : la jambe droite passe par-dessus la roue arrière
+    prend_guidon: { bassin: [-0.05, 0.645, 0], rot: [12, 0, 0], dos: [10, -6, 0], tete: [2, -8, 0], pg: { p: [0.02, 0, 0.02] }, pd: { p: [-0.12, 0, -0.10], r: [10, 0, 0] }, mg: { p: [-0.175, 0.70, 0.13], F: [-0.2, -0.3, 1], N: [0, -1, -0.3] }, md: { p: [-0.33, 0.655, 0.20], F: [0, -0.4, 1], N: [0, -1, -0.3] } },
+    enjambe: { bassin: [-0.13, 0.66, -0.06], rot: [30, -10, 8], dos: [14, 0, 0], tete: [-10, 0, 0], pg: { p: [0.0, 0, 0.02] }, pd: { p: [-0.34, 0.50, -0.46], r: [60, -10, 0] }, gd: [-1, 0.2, 0.2], mg: { p: [-0.175, 0.70, 0.13], F: [-0.2, -0.3, 1], N: [0, -1, -0.3] }, md: { p: [-0.42, 0.70, 0.12], F: [0, -0.3, 1], N: [0, -1, -0.3] } },
+    a_cheval: { bassin: [-0.28, 0.655, -0.03], rot: [14, 0, 4], dos: [12, 0, 0], tete: [-8, 0, 0], pg: { p: [-0.10, 0, 0.0] }, pd: { p: [-0.47, 0.03, -0.02], r: [8, -8, 0] }, gg: [0.3, 0, 1], gd: [-0.3, 0, 1], mg: { p: [-0.175, 0.70, 0.12], F: [0, -0.3, 1], N: [0, -1, -0.3] }, md: { p: [-0.485, 0.70, 0.12], F: [0, -0.3, 1], N: [0, -1, -0.3] } },
+    // adultes
+    bonne_accroupie: { bassin: [0, 0.40, -0.06], rot: [16, 0, 0], dos: [24, 0, 0], tete: [-8, 0, 0], pg: { p: [0.10, 0, 0.16] }, pd: { p: [-0.10, 0.06, -0.20], r: [42, 0, 0] }, gg: [0.35, 0.5, 1], gd: [-0.25, 0, 1] },
+    bonne_penchee: { bassin: [0, 0.80, -0.12], rot: [24, 0, 0], dos: [22, 0, 0], tete: [-6, 0, 0], pg: { p: [0.10, 0, 0.14] }, pd: { p: [-0.10, 0.02, -0.16], r: [14, 0, 0] } },
+    ramasse: { bassin: [0, 0.47, -0.17], rot: [32, 0, 0], dos: [34, 0, 0], tete: [-20, 0, 0], pg: { p: [0.15, 0, 0.12], r: [0, 12, 0] }, pd: { p: [-0.15, 0.03, -0.10], r: [22, -10, 0] }, gg: [0.35, 0.3, 1], gd: [-0.35, 0.2, 1] },
+    tient: { bassin: [0, 0.79, -0.12], rot: [24, -8, 0], dos: [34, 0, 0], tete: [-8, 0, 0], pg: { p: [0.14, 0, 0.12], r: [0, 10, 0] }, pd: { p: [-0.13, 0, -0.10], r: [4, -10, 0] } },
+  },
+  deroule: {
+    enfant: [
+      { fait: 'enfourcher', velo: 'velo' },
+      { fait: 'rouler', velo: 'velo', par: ['depart', 'a1', 'a2', 'a3', 'chute'], vitesse: 1.6, lance: 1.3, tangue: 2.4, puis: 'tombe' },
+      { fait: 'descendre', velo: 'velo', sansPause: true }, { fait: 'son', id: 'velo_tombe' },
+      { fait: 'bouger', objet: 'velo', relatif: true, suite: [[0.62, { p: [-0.05, 0, 0.22], roulis: 66, braquage: -0.25 }, 'chute'], [0.74, { p: [-0.05, 0.012, 0.24], roulis: 70, braquage: 0.05 }, 'net'], [0.90, { p: [-0.05, 0.012, 0.24], roulis: 73, braquage: 0.02 }, 'chute']] },
+      { fait: 'cles', redresse: true, fond: 'Attente', suite: [[0.30, 'perd', 'chute'], [0.62, 'touche', 'chute'], [0.95, 'a_terre', 'net'], [2.5, 'a_terre'], [3.3, 'pousse'], [4.2, 'assis']], puis: 'assis' },
+      { fait: 'sanglot', force: 1 }, { fait: 'cles', suite: [[0.8, 'larmes'], [3.4, 'larmes']] },
+      { fait: 'attendre', s: 0.1, quand: 'console' }, { fait: 'sanglot', force: 0.35 }, { fait: 'regarder', cible: 'bonne' }, { fait: 'cles', suite: [[1.1, 'calme'], [2.6, 'calme']] },
+      { fait: 'sanglot', force: 0, quand: 'releve_toi' }, { fait: 'cles', suite: [[0.9, 'accroupi'], [1.15, 'accroupi'], [2.0, 'debout_main', 'net'], [2.3, 'debout_main']], puis: 'debout' }, { fait: 'cles', suite: [[0.6, 'debout']] },
+      { fait: 'recentrer' }, { fait: 'finCles', s: 0.5 }, { fait: 'attendre', s: 2.2 },
+      { fait: 'regarder', cible: 'objet:velo', quand: 'velo_droit' }, { fait: 'aller', vers: 'cote_velo', quand: 'brosse', allure: 'Marche' }, { fait: 'cles', suite: [[0.7, 'prend_guidon'], [1.35, 'enjambe'], [2.0, 'a_cheval']] },
+      { fait: 'recentrer', sur: 'velo' }, { fait: 'regarder', cible: 'releveur' }, { fait: 'enfourcher', velo: 'velo', s: 0.6, puis: 'en_selle' }, { fait: 'attendre', s: 0.7 }, { fait: 'regarder', cible: null },
+      { fait: 'rouler', velo: 'velo', par: ['r1', 'r2', 'sortie_velo'], vitesse: 1.45, marqueAvant: 'repart' },
+    ],
+    bonne: [
+      { fait: 'aller', vers: 'guet' }, { fait: 'regarder', cible: 'enfant' }, { fait: 'dire', texte: 'Mon Dieu, le petit !', quand: 'tombe', delai: 0.35 },
+      { fait: 'aller', vers: 'soin', allure: 'Marche_pressee' }, { fait: 'cles', suite: [[0.9, 'bonne_accroupie']], planter: true },
+      { fait: 'main', main: 'r', cible: 'enfant.epaule_l', s: 0.6, quand: 'assis' }, { fait: 'dire', texte: 'Là, là… Rien de cassé. Montre-moi ce genou.' }, { fait: 'attendre', s: 1.8 },
+      { fait: 'main', main: 'l', cible: 'enfant.genou_l', s: 0.6 }, { fait: 'attendre', s: 2.2, puis: 'console' }, { fait: 'attendre', s: 2.2 }, { fait: 'dire', texte: 'Allons, debout, mon grand !' },
+      { fait: 'relacher', main: 'l', s: 0.4 }, { fait: 'main', main: 'l', cible: 'enfant.main_l', s: 0.5, puis: 'releve_toi' }, { fait: 'cles', suite: [[1.5, 'bonne_penchee']], planter: true, quand: 'releve_toi', delai: 0.75 }, { fait: 'relacher', s: 0.5, quand: 'debout' },
+      { fait: 'main', main: 'r', cible: 'enfant.epaule_l', s: 0.5 }, { fait: 'attendre', s: 1.3 }, { fait: 'relacher' }, { fait: 'finCles', s: 0.9, puis: 'brosse' },
+      { fait: 'attendre', s: 1.5, quand: 'repart' }, { fait: 'dire', texte: 'Et doucement, cette fois !' }, { fait: 'attendre', s: 2 },
+    ],
+    releveur: [
+      { fait: 'regarder', cible: 'enfant', quand: 'tombe', delai: 0.5 }, { fait: 'aller', vers: 'releve', allure: 'Marche_pressee' }, { fait: 'regarder', cible: 'objet:velo' }, { fait: 'attendre', s: 0.6, quand: 'assis' },
+      { fait: 'cles', suite: [[0.9, 'ramasse']], planter: true }, { fait: 'main', main: 'r', cible: 'objet:velo.potence', s: 0.5, tient: false }, { fait: 'main', main: 'l', cible: 'objet:velo.selle', s: 0.5 },
+      { fait: 'bouger', objet: 'velo', relatif: true, suite: [[1.5, { p: [-0.54, 0, -0.06], roulis: 0, braquage: 0 }]] }, { fait: 'cles', suite: [[1.5, 'tient']], planter: true, puis: 'velo_droit' },
+      { fait: 'son', id: 'sonnette' }, { fait: 'regarder', cible: 'enfant' }, { fait: 'attendre', s: 0.3, quand: 'en_selle' }, { fait: 'relacher', s: 0.5 }, { fait: 'finCles', s: 0.8 }, { fait: 'attendre', s: 2.4, quand: 'repart' },
+    ],
+    curieux: [
+      { fait: 'regarder', cible: 'enfant', quand: 'tombe', delai: 0.3 }, { fait: 'formation' },
+      { fait: 'auHasard', choix: [[{ fait: 'clip', nom: 'Discute', s: 5 }, { fait: 'clip', nom: 'Attente', s: 1 }], [{ fait: 'attendre', s: 4 }, { fait: 'clip', nom: 'Discute', s: 5 }, { fait: 'clip', nom: 'Attente' }], [{ fait: 'attendre', s: 3 }]] },
+      { fait: 'attendre', s: 0.4, quand: 'debout' }, { fait: 'auHasard', choix: [[{ fait: 'clip', nom: 'Rit', s: 4 }, { fait: 'clip', nom: 'Attente' }], [{ fait: 'attendre', s: 1 }]] },
+      { fait: 'auHasard', quand: 'repart', choix: [[{ fait: 'clip', nom: 'Applaudit', s: 3.4 }, { fait: 'clip', nom: 'Attente', s: 0.5 }], [{ fait: 'attendre', s: 2.5 }], [{ fait: 'attendre', s: 3.6 }]] },
+    ],
+  },
+  repli: { enfant: { selle: true, etapes: [{ fait: 'attendre', s: 0.2 }] } },
+  son: { velo_tombe: 'choc métallique léger, roue libre qui tourne', sonnette: 'coup de timbre' },
+};

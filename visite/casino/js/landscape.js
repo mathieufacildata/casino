@@ -162,9 +162,9 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
   function buissons() { const L2 = []; for (const s of jeux) if (/^(Arbuste|Ajonc|Agave|Rosier)/.test(s.nom)) for (let i = 0; i < s.n; i++) { const e = s.c[i * 4 + 3], r = s.R * e; if (r > 0.62) L2.push([s.c[i * 4], s.c[i * 4 + 1], s.c[i * 4 + 2], Math.min(0.55 * r, 1.0)]); }
     const g = new THREE.CylinderGeometry(1, 1, 1.9, 9); g.translate(0, 0.75, 0); const im = new THREE.InstancedMesh(g, new THREE.MeshBasicMaterial(), L2.length); L2.forEach((b, i) => im.setMatrixAt(i, M4.makeScale(b[3], 1, b[3]).setPosition(b[0], b[1], b[2]))); im.name = 'Buissons'; return im; }
   const vu = (o) => { for (let q = o; q; q = q.parent) if (!q.visible) return false; return true; }, tous = enPlace.filter((o) => !/^(Feuillage|Litiere)$/.test(o.material.name)); let coll = null, version = 0;
-  const colliders = () => [...tous.filter(vu), ...(coll || (coll = [troncs(1, 2.4), ...fixes(), buissons()]))];
+  const colliders = () => [...tous.filter(vu), ...(coll || (coll = [troncs(0, 2.5), ...fixes(), buissons()]))];
   // Pour le robot testeur : même décor, mais avec les troncs du modèle détaillé (juge indépendant des collisions ci-dessus).
-  const oracle = () => [...tous.filter(vu), troncs(0, 2.2), ...fixes()];
+  const oracle = () => [...tous.filter(vu), troncs(0, 2.1), ...fixes()];
 
   // ---------------------------------------------------------------- lumière, ciel, saisons
   const ciel = renderer ? creerCiel(renderer, REG.ciel) : null; if (ciel) root.add(ciel.dome);

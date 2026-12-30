@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { creerGens } from './gens.js';
+import { creerPatch } from './matiere.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const P = new URLSearchParams(location.search); for (const [k, v] of Object.entries(window.RUE || {})) if (!P.has(k)) P.set(k, v);      // visite.html fixe ses réglages ici
@@ -45,24 +46,7 @@ const cibleOmbre = (centre, demi) => {             // cadre d'ombre autour du pr
 const patine = await new THREE.TextureLoader().loadAsync('tex/patine_atlas.jpg');
 patine.colorSpace = THREE.SRGBColorSpace; patine.flipY = false; patine.anisotropy = 8;
 const relief = await new THREE.TextureLoader().loadAsync('tex/relief_sol.jpg'); relief.flipY = false; relief.anisotropy = 8;
-const INT = /^(interieur|bois_sombre|bocal|boite|marbre_int|laiton)/;
-const patch = (m) => {
-  const dedans = INT.test(m.name) ? 0.62 : m.name === 'rideau' ? 0.75 : 1.22;
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.tPatine = { value: patine }; sh.uniforms.tRelief = { value: relief }; sh.uniforms.gi = { value: ciel.gi_echelle * dedans };
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D tPatine, tRelief; uniform float gi;')
-      .replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_AOMAP\n diffuseColor.rgb *= texture2D( tPatine, vAoMapUv ).rgb;\n' + (m.name === 'chaussee' ? ' { vec2 e0 = texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0; diffuseColor.rgb *= clamp( 1.0 + 2.9 * dot( e0, vec2( 0.3, -0.8 ) ), 0.42, 1.65 ); }\n' : '') + '#endif')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + (m.name === 'chaussee' ? `\n { vec2 e = ( texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0 ) * 1.9; normal = normalize( normal + ( viewMatrix * vec4( e.y, 0.0, - e.x, 0.0 ) ).xyz ); }` : ''))
-      .replace('#include <aomap_fragment>', `#ifdef USE_AOMAP
-        vec3 giT = texture2D( aoMap, vAoMapUv ).rgb; giT = giT * giT * gi;
-        vec3 nW = inverseTransformDirection( normal, viewMatrix );
-        reflectedLight.indirectDiffuse = material.diffuseColor * giT * ( 1.0 + 0.35 * nW.y * ( 1.0 - abs( nW.y ) * 0.4 ) );
-        reflectedLight.indirectSpecular *= clamp( dot( giT, vec3( 0.45 ) ) * 1.3, 0.0, 1.0 );
-      #endif`);
-  };
-  m.customProgramCacheKey = () => (m.name === 'chaussee' ? 'patineR' : 'patine');
-};
+const gi = { value: ciel.gi_echelle }, patch = creerPatch({ patine, relief, gi });
 const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`rue_casino${Q.lod}.min.gltf`);
 const aniso = Math.min(Q.aniso, renderer.capabilities.getMaxAnisotropy());
 gltf.scene.traverse((o) => {

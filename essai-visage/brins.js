@@ -48,7 +48,7 @@ export function poserBrins(racine, d, niveau = 'pres', seulement = null, gerer =
   // un seul appel de dessin par personnage : toutes les categories sont fusionnees, et la geometrie est partagee entre personnages identiques
   g.niveau = n => { if (gerer) racine.traverse(o => { const m = o.material && o.material.name || ''; if (m.startsWith('Pileux_')) o.visible = n !== 'film'; });
     for (const m of [...g.children]) g.remove(m); g.userData = { tris: 0, octets: 0 }; const L = NIVEAUX[n]; if (!L) return g; d.fus = d.fus || {}; const cle = n + (seulement || ''); let G = d.fus[cle];
-    if (!G) { const E = Object.entries(d.cats).filter(([k]) => !seulement || seulement.includes(k)).map(([k, c]) => geometrie(d, { ...c, mini: k === 'sourcils' ? (n === 'moyen' ? 0 : 1) : k === 'barbe' && n !== 'moyen' ? 0.62 : 0 }, L)); G = mergeGeometries(E, false); G.userData = { tris: E.reduce((a, x) => a + x.userData.tris, 0), octets: E.reduce((a, x) => a + x.userData.octets, 0) }; d.cache = {}; d.fus[cle] = G; }
+    if (!G) { const E = Object.entries(d.cats).filter(([k]) => (!seulement || seulement.includes(k)) && !(n === 'moyen' && k === 'sourcils')).map(([k, c]) => geometrie(d, { ...c, mini: k === 'sourcils' ? (n === 'moyen' ? 0 : 1) : k === 'barbe' && n !== 'moyen' ? 0.62 : 0 }, L)); G = mergeGeometries(E, false); G.userData = { tris: E.reduce((a, x) => a + x.userData.tris, 0), octets: E.reduce((a, x) => a + x.userData.octets, 0) }; d.cache = {}; d.fus[cle] = G; }
     const m = new THREE.Mesh(G, mat(0.55)); m.name = 'Brins'; m.frustumCulled = false; g.add(m); g.userData = { ...G.userData }; return g; };
   return g.niveau(niveau);
 }

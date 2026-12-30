@@ -1,0 +1,4 @@
+// Ancres du parc (placement.json, équipe paysage) : le cap y est compté depuis -Z ; ici depuis +Z.
+// deplace : { x, z, cap } — déplace tout le groupe d'un bloc (essai d'une position annoncée mais pas encore exportée).
+export function ancresGuignol(ancres, deplace = null) { const L = {}; for (const [n, a] of Object.entries(ancres)) if (/^Ancre_guignol_/.test(n)) L[n.replace('Ancre_guignol_', '')] = { x: a.pos[0], y: a.pos[1], z: a.pos[2], yaw: a.cap + Math.PI }; const c = L.castelet; if (c && deplace) { const a = deplace.cap + Math.PI - c.yaw, s = Math.sin(a), k = Math.cos(a), x0 = c.x, z0 = c.z; for (const l of Object.values(L)) { const x = l.x - x0, z = l.z - z0; l.x = deplace.x + x * k + z * s; l.z = deplace.z - x * s + z * k; l.y = null; l.yaw += a; } c.y = 0; } return c ? { x: c.x, y: c.y, z: c.z, yaw: c.yaw, lieux: L } : null; }
+

@@ -10,7 +10,7 @@ import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
 export const ORDRE = ['loin', 'moyen', 'pres', 'film'];
 const FICHIER = { loin: '_lod2', moyen: '_moyen', pres: '', film: '' };
 export class Usine {
-  constructor(base, { peau, brins, plat = false }) { this.base = base; this.peau = peau; this.br = brins; this.L = new GLTFLoader(); this.plat = plat; this.c = {}; }
+  constructor(base, { peau, brins, jupe = null, plat = false }) { this.jupe = jupe; this.base = base; this.peau = peau; this.br = brins; this.L = new GLTFLoader(); this.plat = plat; this.c = {}; }
   gltf(nom, niv) { const k = nom + FICHIER[niv]; return this.c[k] || (this.c[k] = this.L.loadAsync(this.base + (this.plat ? '' : nom + '/') + k + '.glb').then(g => { this.peau.habiller(g.scene, { doux: false }); return g; })); }
   poils(nom) { const k = nom + '_b'; return this.c[k] || (this.c[k] = this.br.chargerBrins(this.base + (this.plat ? '' : nom + '/') + nom + '_brins.bin')); }
   async creer(nom, taille = 1.7) { const g = await this.gltf(nom, 'loin'), p = new Personnage(this, nom, taille, cloner(g.scene), g.animations); return p; }
@@ -19,8 +19,11 @@ class Personnage {
   constructor(u, nom, taille, racine, clips) {
     this.u = u; this.nom = nom; this.taille = taille; this.racine = racine; this.niv = 'loin'; this.voulu = 'loin'; this.pret = { loin: [] }; this.t = Math.random() * 6; this.cadence = 0; this.reste = 0;
     racine.traverse(o => { if (o.isSkinnedMesh) { this.pret.loin.push(o); o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; } }); this.os = {}; racine.traverse(o => { if (o.isBone) this.os[o.name] = o; });
-    this.mixer = new THREE.AnimationMixer(racine); if (clips[0]) this.mixer.clipAction(clips[0]).play(); this.mixer.setTime(this.t); this.sphere = new THREE.Sphere();
+    this.mixer = new THREE.AnimationMixer(racine); this.actions = {}; for (const c of clips) this.actions[c.name] = this.mixer.clipAction(c); this.vitesses = {}; racine.traverse(o => { if (o.userData.vitesses) this.vitesses = o.userData.vitesses; }); const a0 = this.actions.Attente_naturelle || Object.values(this.actions)[0]; if (a0) { a0.play(); a0.time = this.t % a0.getClip().duration; this.action = a0; this.mixer.update(0); }
+    this.jupe = u.jupe ? u.jupe.creerJupe(racine) : null;      this.sphere = new THREE.Sphere();
   }
+  // jouer('Marche', { allure: 1.0 }) : allure en m/s voulue ; la cadence s'y accorde, le pied ne glisse pas. Renvoie la vitesse a donner au personnage.
+  jouer(nom, { fondu = .4, allure = null } = {}) { const a = this.actions[nom]; if (!a) return 0; const v = this.vitesses[nom] || 0; if (a !== this.action) { a.reset(); a.time = Math.random() * a.getClip().duration; a.play(); if (this.action) a.crossFadeFrom(this.action, fondu, false); this.action = a; } a.timeScale = allure && v ? allure / v : 1; return v * a.timeScale; }
   async charger(n) {      // maillages du niveau, branches sur le MEME squelette que le niveau lointain
     if (this.pret[n]) return; if (this.enCours) return; this.enCours = true;
     try {
@@ -35,13 +38,14 @@ class Personnage {
     // le maillage lointain reste le seul a porter l'ombre : invisible a l'image, un appel au lieu d'une trentaine
     const l = this.pret.loin[0]; l.visible = true; l.castShadow = !(this.ombrePleine && n !== 'loin'); if (n === 'loin') { l.material = l.userData.mat || l.material; } else { l.userData.mat = l.userData.mat || l.material; l.material = OMBRE; } this.niv = n; this.visage = n === 'loin' || n === 'moyen' ? null : this.u.peau.animerVisage(this.racine);
   }
-  animer(dt, cam) { this.reste += dt; if (this.sauter > 0) { this.sauter--; return; } this.sauter = this.cadence; this.mixer.update(this.reste); if (this.visage) this.visage.maj(this.reste, cam.position); this.reste = 0; }
+  animer(dt, cam) { this.reste += dt; if (this.sauter > 0) { this.sauter--; return; } this.sauter = this.cadence; this.mixer.update(this.reste); if (this.jupe) this.jupe.maj(this.reste); if (this.visage) this.visage.maj(this.reste, cam.position); this.reste = 0; }
 }
 const OMBRE = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide });
 // etages : du plus beau au plus leger. dpr = resolution interne max ; cap = nombre max par niveau ; ech = multiplie les seuils de taille ; ombre = une mise a jour toutes les N images (0 : figee)
+// le personnage le plus proche garde « pres » jusqu'a l'avant-dernier etage : on degrade d'abord les autres, puis la resolution, lui en tout dernier.
 export const ETAGES = [
-  { dpr: 2.0, film: 1, pres: 3, moyen: 8, ech: 0.8, ombre: 1 }, { dpr: 1.6, film: 1, pres: 2, moyen: 6, ech: 1.0, ombre: 1 }, { dpr: 1.3, film: 0, pres: 2, moyen: 5, ech: 1.0, ombre: 2 }, { dpr: 1.1, film: 0, pres: 1, moyen: 4, ech: 1.0, ombre: 2 },
-  { dpr: 1.0, film: 0, pres: 1, moyen: 3, ech: 1.2, ombre: 3 }, { dpr: 0.85, film: 0, pres: 1, moyen: 1, ech: 1.4, ombre: 4 }, { dpr: 0.75, film: 0, pres: 0, moyen: 1, ech: 1.6, ombre: 0 }];
+  { dpr: 2.0, film: 1, pres: 3, moyen: 8, ech: 0.8, ombre: 1 }, { dpr: 1.6, film: 1, pres: 2, moyen: 6, ech: 1.0, ombre: 1 }, { dpr: 1.5, film: 0, pres: 2, moyen: 5, ech: 1.0, ombre: 2 }, { dpr: 1.3, film: 0, pres: 1, moyen: 4, ech: 1.0, ombre: 2 },
+  { dpr: 1.2, film: 0, pres: 1, moyen: 2, ech: 1.2, ombre: 3 }, { dpr: 1.1, film: 0, pres: 1, moyen: 1, ech: 1.4, ombre: 4 }, { dpr: 0.9, film: 0, pres: 1, moyen: 1, ech: 1.4, ombre: 0 }, { dpr: 0.75, film: 0, pres: 1, moyen: 1, ech: 1.6, ombre: 0 }, { dpr: 0.75, film: 0, pres: 0, moyen: 1, ech: 1.6, ombre: 0 }];
 const SEUIL = { film: 300, pres: 88, moyen: 29 };      // hauteur de la tete en points CSS : baisser la resolution interne ne change donc pas les niveaux
 export class Qualite {
   constructor(renderer, camera, { cible = 30, etage, auto = true } = {}) { const tel = matchMedia('(pointer: coarse)').matches; this.R = renderer; this.cam = camera; this.cible = cible; this.auto = auto; this.P = []; this.etage = etage ?? (tel ? 3 : 1); this.F = []; this.t = 0; this.stable = 0; this.attente = {}; this.dernier = -9; this.k = 0; this.v = new THREE.Vector3(); this.fr = new THREE.Frustum(); this.M = new THREE.Matrix4(); this.compte = {}; this.surTaille = null; this.appliquer(); }
@@ -54,7 +58,7 @@ export class Qualite {
     const H = this.R.domElement.clientHeight || innerHeight, f = 1 / Math.tan(this.cam.fov * Math.PI / 360); this.M.multiplyMatrices(this.cam.projectionMatrix, this.cam.matrixWorldInverse); this.fr.setFromProjectionMatrix(this.M);
     for (const p of this.P) { p.racine.getWorldPosition(this.v); p.sphere.center.set(this.v.x, this.v.y + p.taille * .5, this.v.z); p.sphere.radius = p.taille * .75; p.vu = this.fr.intersectsSphere(p.sphere); this.v.y += p.taille * .93; p.px = .135 * p.taille * f * H / 2 / Math.max(.2, this.v.distanceTo(this.cam.position)) * (p.vu ? 1 : .25); }
     const L = [...this.P].sort((a, b) => b.px * (b.niv === 'loin' ? 1 : 1.12) - a.px * (a.niv === 'loin' ? 1 : 1.12)), n = { film: 0, pres: 0, moyen: 0, loin: 0 };
-    for (const p of L) { let c = 'loin'; for (const x of ['film', 'pres', 'moyen']) { const hy = ORDRE.indexOf(p.niv) >= ORDRE.indexOf(x) ? .85 : 1.12; if (p.absent !== x && n[x] < (this.forcer ? 99 : e[x]) && p.px > SEUIL[x] * e.ech * hy) { c = x; break; } } if (this.forcer) c = this.forcer; n[c]++; if (c !== p.voulu) { p.voulu = c; p.depuis = this.t; } p.cadence = !p.vu ? 7 : c === 'loin' ? (this.etage > 2 ? 2 : 1) : c === 'moyen' && this.etage > 3 ? 1 : 0; }
+    for (const p of L) { let c = 'loin'; for (const x of ['film', 'pres', 'moyen']) { const hy = ORDRE.indexOf(p.niv) >= ORDRE.indexOf(x) ? .85 : 1.12; if (p.absent !== x && n[x] < (this.forcer ? 99 : e[x]) && p.px > SEUIL[x] * (p === L[0] ? Math.min(e.ech, .8) : e.ech) * hy) { c = x; break; } } if (this.forcer) c = this.forcer; n[c]++; if (c !== p.voulu) { p.voulu = c; p.depuis = this.t; } p.cadence = !p.vu ? 7 : c === 'loin' ? (this.etage > 2 ? 2 : 1) : c === 'moyen' && this.etage > 3 ? 1 : 0; }
     let ch = 0; for (const p of L) if (p.voulu !== p.niv && ch < 1 && this.t - p.depuis > (ORDRE.indexOf(p.voulu) > ORDRE.indexOf(p.niv) ? .35 : .8)) { if (p.pret[p.voulu]) { p.montrer(p.voulu); ch++; } else if (!p.enCours) { p.charger(p.voulu); ch++; } }
     this.compte = { film: 0, pres: 0, moyen: 0, loin: 0 }; for (const p of this.P) { this.compte[p.niv]++; p.animer(dt, this.cam); }
   }
