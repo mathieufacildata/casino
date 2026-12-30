@@ -26,6 +26,7 @@ class Jupe {
   }
   pose(n) { return this.t.m.multiplyMatrices(this.M[n], this.I[n]); }
   maj(dt) {
+    if (!Number.isFinite(this.X[0].x + this.V[0].x)) { this.neuf = true; for (const v of this.V) v.set(0, 0, 0); } // on repart d'une étoffe au repos
     const { os, M, NA, NR, k, t, R, X, V, A } = this; this.rel += (this.releve - this.rel) * (1 - Math.exp(-dt * 5)); this.cadre.updateWorldMatrix(true, false); const W = this.cadre.matrixWorld;
     const loc = (n, p) => { const b = os[n]; b.updateMatrix(); if (p) M[n].multiplyMatrices(M[p], b.matrix); else M[n].copy(b.matrix); }; loc('Root'); loc('pelvis', 'Root'); for (const s of 'lr') { loc('thigh_' + s, 'pelvis'); loc('calf_' + s, 'thigh_' + s); loc('foot_' + s, 'calf_' + s); loc('ball_' + s, 'foot_' + s); }
     // bassin : translation et lacet
@@ -48,12 +49,15 @@ class Jupe {
       const n = i * NR + j, r = R[n], f = (r.y - this.y0) / (this.Y[0] - this.y0), x = r.x - this.P0.x, z = r.z - this.P0.z, T = Tc[n]; T.set(this.P0.x + dx + x * cy + z * sy, r.y + dy * f, this.P0.z + dz - x * sy + z * cy);
       if (assis > 0) { const w = Math.min(1, Math.max(0, .5 + r.x / (.20 * k))), seg = r.y > this.gen - .03 * k ? 'thigh_' : 'calf_'; t.b.copy(r).applyMatrix4(this.pose(seg + 'l')).multiplyScalar(w).addScaledVector(t.c.copy(r).applyMatrix4(this.pose(seg + 'r')), 1 - w); if (Math.abs(r.y - this.gen) < .08 * k) { const o2 = seg === 'thigh_' ? 'calf_' : 'thigh_'; t.a.copy(r).applyMatrix4(this.pose(o2 + 'l')).multiplyScalar(w).addScaledVector(t.c.copy(r).applyMatrix4(this.pose(o2 + 'r')), 1 - w); t.b.lerp(t.a, .5); }
         for (let p = 0; p < 2; p++) for (const s of 'lr') for (const [a, b, ra] of [[g[s].h, g[s].n, .098], [g[s].n, g[s].c, .094]]) { t.c.copy(b).sub(a); const u = Math.min(1, Math.max(0, t.a.copy(t.b).sub(a).dot(t.c) / t.c.lengthSq())); t.c.multiplyScalar(u).add(a); t.a.copy(t.b).sub(t.c); const l = t.a.length() || 1e-6, m = ra * k * (a === g[s].h ? .75 + .45 * u : 1.2 - .35 * u) + .02 * k; if (l < m) t.b.addScaledVector(t.a, m / l - 1); }
-        t.b.y = Math.max(t.b.y, this.y0); T.lerp(t.b, assis); }
+        for (const s of 'lr') { t.c.copy(g[s].n).sub(g[s].h).normalize(); const dep = t.a.copy(t.b).sub(g[s].n).dot(t.c) - .045 * k; if (dep > 0) t.b.addScaledVector(t.c, -dep).setY(t.b.y - dep * t.c.y * -1 - dep * .95); }      // au-dela du genou l'ourlet retombe
+        t.b.y = Math.max(t.b.y, this.y0 * (this.y0 > .15 * k ? .5 : 1)); T.lerp(t.b, assis); }
       if (this.rel > .01) { const a = this.cs[i], d = Math.cos(a - (Math.PI - .85)), p = Math.max(0, d) ** 3 * this.rel; T.y += p * .115 * k * (1 - f) ** 1.2; T.x += p * .020 * k; T.z -= p * .02 * k; }
     }
     // dynamique en coordonnees du monde : l'inertie vient des vrais deplacements et rotations
     t.iv.copy(W).invert(); const Cw = t.c.setFromMatrixPosition(W), saut = this.neuf || Cw.distanceTo(this.Cp) > .8 || dt > .5; const vx = saut || dt <= 0 ? 0 : (Cw.x - this.Cp.x) / dt, vz = saut || dt <= 0 ? 0 : (Cw.z - this.Cp.z) / dt; this.Cp.copy(Cw); this.neuf = false; const np = Math.min(4, Math.max(1, Math.ceil(dt / .02))), h = Math.min(dt, .1) / np;
     for (let n = 0; n < X.length; n++) { const j = n % NR + 1, w = RAIDEUR[j], T = t.b.copy(Tc[n]).applyMatrix4(W); if (saut) { X[n].copy(T); V[n].set(0, 0, 0); } else { const lg = 2 * AMORTI / w * .90; T.x += vx * lg; T.z += vz * lg; for (let s = 0; s < np; s++) { const v = V[n], x = X[n]; v.x += (w * w * (T.x - x.x) - 2 * AMORTI * w * v.x) * h; v.y += (w * w * 1.6 * (T.y - x.y) - 2 * w * v.y) * h; v.z += (w * w * (T.z - x.z) - 2 * AMORTI * w * v.z) * h; x.addScaledVector(v, h); } } A[n].copy(X[n]).applyMatrix4(t.iv); }
+    // jambes du partenaire (valse) : elles repoussent l'etoffe par l'exterieur, avant que les siennes ne la tiennent. autres : [[hanche, genou, cheville], ...] dans le repere du squelette
+    if (this.autres) for (const [h, n, c] of this.autres) for (const p of A) { const y = p.y, bas = y < n.y, a = bas ? n : h, b = bas ? c : n, u = Math.min(1, Math.max(0, (a.y - y) / ((a.y - b.y) || 1e-6))), lx = a.x + (b.x - a.x) * u, lz = a.z + (b.z - a.z) * u, ex = p.x - lx, ez = p.z - lz, l = Math.hypot(ex, ez) || 1e-6, R_ = (.105 - .03 * u * (bas ? 1 : .6)) * k; if (l < R_ && y < h.y - .1) { p.x += ex / l * (R_ - l); p.z += ez / l * (R_ - l); } }
     // les jambes poussent
     const lv = this.lv || (this.lv = new Float64Array(NA));
     if (assis < .6) for (let i = 0; i < NA; i++) {

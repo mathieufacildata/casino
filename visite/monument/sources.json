@@ -1,0 +1,692 @@
+{
+ "pierre": {
+  "titre": "Merci",
+  "lignes": [
+   "À celles et ceux qui gardent la mémoire d'Arcachon : leurs archives, leurs images et leurs récits ont nourri cette visite.",
+   "Aucune de ces sources n'a validé la reconstitution."
+  ],
+  "pied": "Ce monument n'a jamais existé."
+ },
+ "avis": [
+  "Merci aux sites, aux musées, aux associations et aux auteurs de ressources libres dont le travail a rendu cette visite possible.",
+  "Ces remerciements ne signalent aucun partenariat : aucune de ces sources n'a validé la reconstitution.",
+  "Ce monument n'a jamais existé. Il a été ajouté pour la visite."
+ ],
+ "date": "2026-12-30",
+ "rubriques": [
+  {
+   "titre": "Histoire d'Arcachon",
+   "sources": [
+    {
+     "nom": "Société historique et archéologique d'Arcachon et du Pays de Buch",
+     "adresse": "https://www.shaapb.fr/",
+     "apport": "Bulletins et chroniques : le casino, les fêtes, le Grand Hôtel, la vie locale de 1896 à 1911.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Inventaire du patrimoine, Région Nouvelle-Aquitaine",
+     "adresse": "https://www.patrimoine-nouvelle-aquitaine.fr/",
+     "apport": "Dossiers du casino, des villas, du Grand Hôtel et du front de mer : dates, matériaux, plans.",
+     "licence": "Dossiers consultés et cités. Les clichés de l'Inventaire ont leurs propres droits."
+    },
+    {
+     "nom": "POP, base Mérimée, ministère de la Culture",
+     "adresse": "https://pop.culture.gouv.fr/",
+     "apport": "Notices des monuments protégés d'Arcachon et du casino.",
+     "licence": "Notices consultées et citées."
+    },
+    {
+     "nom": "Histoire et traditions du Bassin d'Arcachon (HTBA)",
+     "adresse": "https://htba.fr/",
+     "apport": "Noms des rues, plans anciens, villas, marchands ambulants, vocabulaire.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Arcachon Nostalgie",
+     "adresse": "https://www.arcachon-nostalgie.com/",
+     "apport": "Cartes postales commentées de la ville, rue par rue, et de la plage.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "leonc.fr",
+     "adresse": "https://www.leonc.fr/",
+     "apport": "Plan de la Ville d'Hiver de 1896, repères de dates, guides anciens, texte de 1865 sur le casino.",
+     "licence": "Collection privée consultée. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Obassin",
+     "adresse": "https://www.obassin.fr/le-casino-mauresque-1er-partie/",
+     "apport": "Récit de l'histoire du Casino Mauresque.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "bassindarcachon.com",
+     "adresse": "https://www.bassindarcachon.com/histoire_locale.aspx?id=169",
+     "apport": "Chronique sur le casino et ses salons.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "TVBA",
+     "adresse": "https://tvba.fr/",
+     "apport": "Éphémérides : l'incendie, les jeux, le Grand Hôtel, la maquette restaurée, le piano du casino.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Ville d'Arcachon",
+     "adresse": "https://www.arcachon.com/",
+     "apport": "Pages sur le parc Mauresque, ses maquettes et les promenades.",
+     "licence": "Pages consultées. La Ville n'a pas pris part à cette visite."
+    },
+    {
+     "nom": "Gironde Tourisme",
+     "adresse": "https://www.gironde-tourisme.com/itineraires/arcachon-boucle-de-la-ville-dhiver/",
+     "apport": "Itinéraires commentés de la Ville d'Hiver et de la ville d'été.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Église protestante unie, Bassin d'Arcachon",
+     "adresse": "https://bassin-arcachon-et-nord-des-landes.epudf.org/",
+     "apport": "Histoire du temple et de la chapelle anglicane.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Association de sauvegarde d'Arcachon",
+     "adresse": "https://www.sauvegarde-arcachon.org/",
+     "apport": "Règles anciennes des clôtures de la Ville d'Hiver.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Comité des Parcs et Jardins de France",
+     "adresse": "https://www.parcsetjardins.fr/jardins/1220-parc-mauresque",
+     "apport": "Notice du parc Mauresque.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Département de la Gironde, Atlas des paysages",
+     "adresse": "https://www.gironde.fr/sites/default/files/2021-12/J3.pdf",
+     "apport": "Le paysage d'Arcachon et de la dune.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Sud Ouest",
+     "adresse": "https://www.sudouest.fr/2017/01/16/arcachon-pourquoi-le-casino-mauresque-a-t-il-brule-en-1977-3109532-2733.php",
+     "apport": "Article sur l'incendie de 1977.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Invisible Bordeaux",
+     "adresse": "https://invisiblebordeaux.blogspot.com/2012/01/ascenseur-du-parc-mauresque-time.html",
+     "apport": "L'ascenseur du parc Mauresque.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Écotours",
+     "adresse": "https://www.ecotoursevents.com/actu-responsable/casino-mauresque-arcachon-histoire-bassin/",
+     "apport": "Rappel de l'histoire du casino.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Carthalia",
+     "adresse": "https://andreas-praefcke.de/carthalia/france/f_arcachon_casinomauresque.htm",
+     "apport": "Cartes postales de théâtres, dont celui d'Arcachon.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Ferret d'avant",
+     "adresse": "https://www.ferretdavant.com/",
+     "apport": "Éditeurs et dates des cartes postales de la région.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Geneawiki",
+     "adresse": "https://fr.geneawiki.com/wiki/33009_-_Arcachon",
+     "apport": "Liste des maires d'Arcachon.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "ryo.co",
+     "adresse": "https://ryo.co/fr/destinations/france/lieux/villa-alexandre-dumas/",
+     "apport": "Repérage de la villa Alexandre-Dumas.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Institut Pasteur",
+     "adresse": "https://www.pasteur.fr/fr/journal-recherche/actualites/daniel-iffla-osiris-plus-grand-mecene-du-xixe-siecle-institut-pasteur",
+     "apport": "Biographie de Daniel Iffla Osiris, commanditaire d'une villa.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Société française d'histoire de la médecine",
+     "adresse": "https://numerabilis.u-paris.fr/ressources/pdf/sfhm/hsm/HSMx2020x002x001/HSMx2020x002x001x0267.pdf",
+     "apport": "Article sur les débuts des bains de mer médicaux.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Wikipédia",
+     "adresse": "https://fr.wikipedia.org/wiki/Casino_Mauresque",
+     "apport": "Articles sur le casino, la Ville d'Hiver, les plantes, les métiers et les objets.",
+     "licence": "Textes sous licence CC BY-SA, consultés et non recopiés."
+    }
+   ]
+  },
+  {
+   "titre": "Vie quotidienne, métiers et costumes",
+   "sources": [
+    {
+     "nom": "Assemblée nationale",
+     "adresse": "https://www.assemblee-nationale.fr/dyn/histoire/separation-des-eglises-et-de-l-etat/la-loi-du-9-decembre-1905",
+     "apport": "Les lois débattues en 1905.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Sénat",
+     "adresse": "https://www.senat.fr/rap/r01-223/r01-22344.html",
+     "apport": "Rapport sur l'histoire des jeux.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Loi scolaire de 1882, copie du SNES",
+     "adresse": "https://snes.edu/wp-content/uploads/loi_1882.pdf",
+     "apport": "L'âge de l'école et les jours libres.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Lois sur le travail de 1892 et 1906",
+     "adresse": "https://dicom-portail-travail2.cegedim.cloud/IMG/pdf/Loi_du_2_novembre_1892.pdf",
+     "apport": "L'âge d'entrée au travail et le repos du dimanche.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Observatoire national interministériel de la sécurité routière",
+     "adresse": "https://www.onisr.securite-routiere.gouv.fr/",
+     "apport": "Les vitesses permises aux automobiles en 1899.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Association Fourastié-Sauvy",
+     "adresse": "https://stats.fourastie-sauvy.org/include/php/prd2pdf.php?prd=1391",
+     "apport": "Le prix du pain et les salaires en 1905.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Université Lyon 2, thèses",
+     "adresse": "https://theses.univ-lyon2.fr/documents/getpart.php?id=lyon2.2005.darracq_jb&part=95426",
+     "apport": "La police des jeux.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Sauvegarde des Petites Dalles",
+     "adresse": "https://sipetitesdalles.org/histoire/casinos-et-jeux-dargent-aux-petites-dalles/",
+     "apport": "Les jeux dans un casino de bains de mer.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Wikisource",
+     "adresse": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Petits-Chevaux",
+     "apport": "L'article « Petits-Chevaux » d'une encyclopédie de 1911.",
+     "licence": "Texte ancien consulté."
+    },
+    {
+     "nom": "Projet Gutenberg",
+     "adresse": "https://www.gutenberg.org/ebooks/40399",
+     "apport": "Un manuel de savoir-vivre de 1895 : le bal.",
+     "licence": "Texte ancien consulté."
+    },
+    {
+     "nom": "Internet Archive",
+     "adresse": "https://archive.org/details/parisquiconsomme00goud",
+     "apport": "Les prix des cafés en 1893.",
+     "licence": "Livre ancien consulté."
+    },
+    {
+     "nom": "Encyclopedia.com",
+     "adresse": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/absinthe",
+     "apport": "Le service de l'absinthe.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Musée de Pontarlier",
+     "adresse": "https://www.ville-pontarlier.fr/uploads/elfinder/Musee/11cuillere_absinthe.pdf",
+     "apport": "La cuillère à absinthe.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Musée Carnavalet",
+     "adresse": "https://carnavalet.paris.fr/en/collections/au-cafe-dit-labsinthe",
+     "apport": "Une table de café peinte vers 1909.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Palais Galliera",
+     "adresse": "https://www.palaisgalliera.paris.fr/en/cycling-outfit",
+     "apport": "Tenues de cycliste, de bain et de sport vers 1900.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "The Metropolitan Museum of Art",
+     "adresse": "https://www.metmuseum.org/art/collection/search/84652",
+     "apport": "Robes du soir et tenues de bord de mer vers 1900.",
+     "licence": "Notices consultées (Open Access)."
+    },
+    {
+     "nom": "Europeana",
+     "adresse": "https://www.europeana.eu/item/966/europeana_fashion_500042550",
+     "apport": "Un costume de bain ancien.",
+     "licence": "Notice consultée (CC0)."
+    },
+    {
+     "nom": "Musée de l'Armée",
+     "adresse": "https://www.musee-armee.fr/",
+     "apport": "L'uniforme du fantassin.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Musée de La Poste",
+     "adresse": "https://www.museepostal.fr/system/files/fp_voila_le_facteur.pdf",
+     "apport": "La tenue du facteur.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "La Poste, patrimoine",
+     "adresse": "https://www.laposte.fr/patrimoine/histoire-uniformes-facteur",
+     "apport": "Les uniformes des facteurs.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Les Ouvriers des deux mondes",
+     "adresse": "https://ouvriersdeuxmondes.huma-num.fr/monographie/paysan-resinier-levignacq-44/download/pdf",
+     "apport": "La vie d'un résinier landais en 1881.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Musées de France, ministère de la Culture",
+     "adresse": "https://www.culture.gouv.fr/fr/Thematiques/musees/Les-musees-en-France/Les-collections-des-musees-de-France/Decouvrir-les-collections/Felix-Arnaudin-et-la-Grande-Lande",
+     "apport": "Les photographies de la Grande-Lande au musée d'Aquitaine.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Google Arts & Culture",
+     "adresse": "https://artsandculture.google.com/story/PgXhihNgngJ4Ig",
+     "apport": "Le travail de la forêt landaise ; un jouet de courses de 1868.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Touradour",
+     "adresse": "https://touradour.com/towns/folklore.htm",
+     "apport": "Les échassiers des Landes.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Parqueuses d'Arcachon, blog Ancêtres, métiers, conditions",
+     "adresse": "https://ancetres-metiers-conditions.over-blog.com/article-parqueuse-d-huitres-en-1900-arcachon-121037050.html",
+     "apport": "La tenue des parqueuses d'huîtres.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Ville de Paris",
+     "adresse": "https://www.paris.fr/pages/ces-metiers-oublies-des-rues-de-paris-7409",
+     "apport": "Les petits métiers de la rue.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Ville de Bordeaux",
+     "adresse": "https://www.bordeaux.fr/agenda/guignol-guerin-grande-exposition-spectacles-de-marionnettes-a-lhotel-de-ragueneau",
+     "apport": "Le théâtre de Guignol à Bordeaux.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "1900s.org.uk",
+     "adresse": "https://1900s.org.uk/lamp-lighter.htm",
+     "apport": "Le métier d'allumeur de réverbères.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "BnF et CNAC, Les arts du cirque",
+     "adresse": "https://cirque-cnac.bnf.fr/en/diabolo",
+     "apport": "La date du diabolo.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "The Online Bicycle Museum",
+     "adresse": "https://onlinebicyclemuseum.co.uk/1899-peugeot-bicyclette-a/",
+     "apport": "Les proportions d'une bicyclette de 1900.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Museo Nicolis",
+     "adresse": "https://www.museonicolis.com/en/?p=50765",
+     "apport": "Le frein et les filets d'une bicyclette de 1898.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Techno-Science",
+     "adresse": "https://www.techno-science.net/",
+     "apport": "Les nouveautés cyclistes de 1902 et la pinasse.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Larousse",
+     "adresse": "https://www.larousse.fr/encyclopedie/divers/Art_nouveau/106262",
+     "apport": "Les dates de l'Art nouveau.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Vikidia",
+     "adresse": "https://fr.vikidia.org/wiki/Mobilier_urbain_de_Paris",
+     "apport": "Bancs et colonnes d'affichage.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "auction.fr",
+     "adresse": "https://www.auction.fr/en-US/lot/tamagno-francisco-chemins-de-fer-du-midi-arcachon-lete-lhiver-chasse-a-courre-bains-de-80175870",
+     "apport": "Notice d'une affiche des Chemins de fer du Midi.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    }
+   ]
+  },
+  {
+   "titre": "Le Bassin, la nature et le parler local",
+   "sources": [
+    {
+     "nom": "VLIZ, Institut flamand de la mer",
+     "adresse": "https://www.vliz.be/imisdocs/publications/333899.pdf",
+     "apport": "L'histoire des parcs à huîtres.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "LPO Aquitaine, Faune-Aquitaine",
+     "adresse": "https://cdnfiles1.biolovision.net/www.faune-aquitaine.org/userfiles/Fichestechniques/Livretbernache.pdf",
+     "apport": "Les oiseaux du Bassin et leurs saisons.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "BirdLife International",
+     "adresse": "https://datazone.birdlife.org/site/factsheet/bassin-darcachon-et-banc-darguin-iba-france/details",
+     "apport": "Les oiseaux du banc d'Arguin.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Services de l'État pour le littoral",
+     "adresse": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/6_7_stations_balneaires_villages_ostreicoles.pdf",
+     "apport": "Villages ostréicoles et patrimoine maritime.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Wikiwand",
+     "adresse": "https://wikiwand.com/en/Arcachon_Bay",
+     "apport": "Présentation du Bassin d'Arcachon.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Météo Consult Marine",
+     "adresse": "https://marine.meteoconsult.fr/meteo-marine/horaires-des-marees/arcachon-1046/decembre-2026",
+     "apport": "Horaires de marée, pour régler le niveau de l'eau.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Dune du Pilat",
+     "adresse": "https://ladunedupilat.com/wp-content/uploads/2022/02/Carnet-de-decouverte.pdf",
+     "apport": "Mots de la dune et du gemmage.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "gasconha.com",
+     "adresse": "https://www.gasconha.com/",
+     "apport": "Dictionnaire et noms de lieux gascons.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Lexilogos",
+     "adresse": "https://www.lexilogos.com/gascon_dictionnaire.htm",
+     "apport": "Adresses des dictionnaires gascons.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Projet Bourciez, université de Bordeaux",
+     "adresse": "https://www.math.u-bordeaux.fr/~agenadot/bourciezproject.html",
+     "apport": "Enquête de 1894 sur les parlers gascons.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    },
+    {
+     "nom": "Ville de Lège-Cap-Ferret",
+     "adresse": "https://www.ville-lege-capferret.fr/wp-content/uploads/2025/08/Le-15-aout-et-les-fetes-de-la-mer.pdf",
+     "apport": "Les fêtes de la mer.",
+     "licence": "Pages consultées, avec nos remerciements. Aucune image de ce site n'est montrée dans la visite."
+    }
+   ]
+  },
+  {
+   "titre": "Images et plans anciens",
+   "sources": [
+    {
+     "nom": "Wikimedia Commons",
+     "adresse": "https://commons.wikimedia.org/wiki/Category:Arcachon",
+     "apport": "Cartes postales, plan du parc avant 1904, photographies de villas. Le plan affiché dans la visite vient d'ici.",
+     "licence": "Plan « Parc de Casino.png » : domaine public. Les photographies récentes, sous CC BY ou CC BY-SA, ont été consultées et ne sont pas montrées dans la visite."
+    },
+    {
+     "nom": "Gallica, Bibliothèque nationale de France",
+     "adresse": "https://gallica.bnf.fr/",
+     "apport": "Photographies du casino en 1899 et cartes des salles de jeux de Pau, vues par Wikimedia Commons.",
+     "licence": "source : Bibliothèque nationale de France",
+     "mention_exacte": true
+    },
+    {
+     "nom": "Rijksmuseum",
+     "adresse": "https://www.rijksmuseum.nl/",
+     "apport": "Vues en relief des chalets, de 1862 à 1880, et album d'Arcachon.",
+     "licence": "CC0."
+    },
+    {
+     "nom": "Archives de la Planète, musée départemental Albert-Kahn",
+     "adresse": "https://commons.wikimedia.org/wiki/File:France,_Arcachon,_Casino_Mauresque_-_A30277.jpg",
+     "apport": "L'autochrome de 1920 : les vraies couleurs du casino.",
+     "licence": "Domaine public, selon Wikimedia Commons."
+    },
+    {
+     "nom": "Collections privées",
+     "adresse": null,
+     "apport": "Cartes postales, plans et photographies qui ont aidé à comprendre les lieux.",
+     "licence": "Étudiés seulement : ils ne sont pas montrés dans la visite."
+    }
+   ]
+  },
+  {
+   "titre": "Cartes et altitudes",
+   "sources": [
+    {
+     "nom": "OpenStreetMap",
+     "adresse": "https://www.openstreetmap.org/copyright",
+     "apport": "L'emplacement des bâtiments et le tracé des rues.",
+     "licence": "© les contributeurs OpenStreetMap. Données disponibles sous licence ODbL (Open Database License).",
+     "mention_exacte": true
+    },
+    {
+     "nom": "IGN, RGE ALTI",
+     "adresse": "https://www.data.gouv.fr/datasets/rge-alti",
+     "apport": "Les altitudes, du casino à la plage.",
+     "licence": "Source : IGN, RGE ALTI, données lues le 30 décembre 2026 (jeu mis à jour le 1er octobre 2026). Licence Ouverte 2.0."
+    },
+    {
+     "nom": "IGN, vues aériennes",
+     "adresse": "https://remonterletemps.ign.fr/",
+     "apport": "Le casino vu du ciel vers 1950-1965, et l'esplanade d'aujourd'hui, sur la page de présentation.",
+     "licence": "© IGN."
+    },
+    {
+     "nom": "Google Places",
+     "adresse": "https://www.google.com/maps",
+     "apport": "Repérage de quelques adresses pendant la préparation.",
+     "licence": "Aucune image Google n'est montrée dans la visite."
+    },
+    {
+     "nom": "Open-Meteo",
+     "adresse": "https://open-meteo.com/",
+     "apport": "La météo en direct de la page de présentation.",
+     "licence": "Weather data by Open-Meteo.com. Licence CC BY 4.0.",
+     "mention_exacte": true
+    }
+   ]
+  },
+  {
+   "titre": "Matières, corps et lettres",
+   "sources": [
+    {
+     "nom": "Poly Haven",
+     "adresse": "https://polyhaven.com/",
+     "apport": "Bois, sables, enduits, briques, tuiles et ciels photographiés.",
+     "licence": "CC0. Fichiers obtenus en partie par une copie publique sur GitHub."
+    },
+    {
+     "nom": "ambientCG",
+     "adresse": "https://ambientcg.com/",
+     "apport": "Herbes, feuillages, marbre, métaux et tissus.",
+     "licence": "CC0. Fichiers obtenus en partie par une copie publique sur GitHub."
+    },
+    {
+     "nom": "MakeHuman et MPFB",
+     "adresse": "https://github.com/makehumancommunity/mpfb2",
+     "apport": "La base des corps, des visages et de certains vêtements.",
+     "licence": "Ressources CC0. Logiciel sous licence GPL."
+    },
+    {
+     "nom": "Anny, NAVER",
+     "adresse": "https://github.com/naver/anny",
+     "apport": "Le paquet qui contenait les premières données de corps.",
+     "licence": "Données CC0. Code Apache 2.0, non utilisé."
+    },
+    {
+     "nom": "Fontsource",
+     "adresse": "https://fontsource.org/",
+     "apport": "Les lettres des enseignes et des objets : Bevan, Oswald, Great Vibes, Playfair Display, Petit Formal Script, La Belle Aurore, UnifrakturMaguntia.",
+     "licence": "SIL Open Font License."
+    }
+   ]
+  },
+  {
+   "titre": "Sons, voix et musique",
+   "sources": [
+    {
+     "nom": "Oculus Audio Pack 01",
+     "adresse": "https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/",
+     "apport": "Pas, étoffes, vagues, oiseaux, hennissements. Sons coupés, convertis et parfois mélangés pour la visite.",
+     "licence": "\"Oculus Audio Pack 01\" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. Files renamed to the UCS naming convention; OGG previews transcoded from the original WAVs.",
+     "mention_exacte": true
+    },
+    {
+     "nom": "Kenney",
+     "adresse": "https://kenney.nl/",
+     "apport": "Cartes, jetons, verres, vaisselle et pas.",
+     "licence": "CC0."
+    },
+    {
+     "nom": "OwlishMedia, par OpenGameArt",
+     "adresse": "https://github.com/EternityForest/Free-SFX",
+     "apport": "Applaudissements, rire, eau, grillons.",
+     "licence": "CC0."
+    },
+    {
+     "nom": "Superpowers",
+     "adresse": "https://opengameart.org/content/superpowers-asset-packs",
+     "apport": "Un pas dans le sable.",
+     "licence": "CC0."
+    },
+    {
+     "nom": "VSCO-2 Community Edition, Versilian Studios",
+     "adresse": "https://github.com/sgossner/VSCO-2-CE",
+     "apport": "Les instruments : piano, violons, contrebasse.",
+     "licence": "CC0."
+    },
+    {
+     "nom": "Mutopia",
+     "adresse": "https://www.mutopiaproject.org/",
+     "apport": "Partitions de Strauss et de Brahms, œuvres du domaine public.",
+     "licence": "Gravures CC0."
+    },
+    {
+     "nom": "Kokoro-82M",
+     "adresse": "https://huggingface.co/hexgrad/Kokoro-82M",
+     "apport": "Les voix de synthèse. Aucune n'imite une personne réelle.",
+     "licence": "Apache 2.0."
+    }
+   ]
+  },
+  {
+   "titre": "Mouvements",
+   "sources": [
+    {
+     "nom": "CMU Graphics Lab Motion Capture Database",
+     "adresse": "http://mocap.cs.cmu.edu/",
+     "apport": "Les marches, les courses et les gestes des personnages.",
+     "licence": "The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.",
+     "mention_exacte": true
+    },
+    {
+     "nom": "cmu-mocap",
+     "adresse": "https://github.com/una-dinosauria/cmu-mocap",
+     "apport": "La copie convertie de ces mouvements.",
+     "licence": "Usage libre, sans restriction ajoutée."
+    }
+   ]
+  },
+  {
+   "titre": "Logiciels libres",
+   "sources": [
+    {
+     "nom": "three.js",
+     "adresse": "https://threejs.org/",
+     "apport": "L'affichage en 3D dans la page.",
+     "licence": "MIT. Copyright © three.js authors."
+    },
+    {
+     "nom": "three-mesh-bvh",
+     "adresse": "https://github.com/gkjohnson/three-mesh-bvh",
+     "apport": "Les murs qu'on ne traverse pas.",
+     "licence": "MIT."
+    },
+    {
+     "nom": "Blender",
+     "adresse": "https://www.blender.org/",
+     "apport": "La fabrication du casino, des salles et des personnages.",
+     "licence": "GPL."
+    },
+    {
+     "nom": "glTF Transform",
+     "adresse": "https://gltf-transform.dev/",
+     "apport": "L'allègement des modèles.",
+     "licence": "MIT."
+    },
+    {
+     "nom": "meshoptimizer",
+     "adresse": "https://github.com/zeux/meshoptimizer",
+     "apport": "La compression des modèles.",
+     "licence": "MIT."
+    },
+    {
+     "nom": "NumPy, SciPy et Pillow",
+     "adresse": "https://numpy.org/",
+     "apport": "Les calculs de formes et de matières.",
+     "licence": "BSD pour NumPy et SciPy, HPND pour Pillow."
+    },
+    {
+     "nom": "sherpa-onnx",
+     "adresse": "https://github.com/k2-fsa/sherpa-onnx",
+     "apport": "La lecture des textes par les voix de synthèse.",
+     "licence": "Apache 2.0."
+    },
+    {
+     "nom": "LilyPond",
+     "adresse": "https://lilypond.org/",
+     "apport": "La conversion des partitions.",
+     "licence": "GPL."
+    },
+    {
+     "nom": "Playwright",
+     "adresse": "https://playwright.dev/",
+     "apport": "Les contrôles automatiques de la visite.",
+     "licence": "Apache 2.0."
+    }
+   ]
+  }
+ ]
+}
