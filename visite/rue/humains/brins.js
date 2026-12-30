@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // distances conseillees : film < 1,5 m ; pres < 4 m ; moyen de 4 a 12 m (au-dela : _lod2, sans brins). « moyen » ne doit pas etre montre de pres.
-export const NIVEAUX = { film: { part: 1, saut: 1, larg: 1.0 }, pres: { part: 0.40, saut: 2, larg: 1.75 }, moyen: { part: 0.12, saut: 3, larg: 3.6 } };
+export const NIVEAUX = { film: { part: 1, saut: 1, larg: 1.0 }, pres: { part: 0.15, saut: 3, larg: 2.9 }, moyen: { part: 0.04, saut: 4, larg: 5.6 } };
 export async function chargerBrins(url) {
   const b = await (await fetch(url)).arrayBuffer(), v = new DataView(b), n = v.getUint32(4, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))); return { b, base: 8 + n, ...j };
 }

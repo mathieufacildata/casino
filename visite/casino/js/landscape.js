@@ -7,9 +7,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { choisirQualite } from './rendu.js?v=12302234';
-import { creerCiel } from './ciel-parc.js?v=12302234';
-import { creerFeuilles, GLSL_CEL, GLSL_FONDU, GLSL_BRUIT } from './feuilles3d.js?v=12302234';
+import { choisirQualite } from './rendu.js?v=12310042';
+import { creerCiel } from './ciel-parc.js?v=12310042';
+import { creerFeuilles, GLSL_CEL, GLSL_FONDU, GLSL_BRUIT } from './feuilles3d.js?v=12310042';
 
 const NIVEAU = choisirQualite(new URLSearchParams(location.search));
 const REG = {
@@ -137,8 +137,10 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
   function trier(cam) {
     cam.getWorldDirection(dir); if (cam.position.distanceToSquared(der.p) < 0.2 && dir.dot(der.d) > 0.9986) return; der.p.copy(cam.position); der.d.copy(dir);
     const th = Math.tan(cam.fov * Math.PI / 360), demi = Math.atan(Math.hypot(th, th * cam.aspect)) + 0.07, cx = cam.position.x, cy = cam.position.y, cz = cam.position.z, k = 1.13 * 50 / Math.max(30, cam.fov) + 0.1;
-    for (const s of jeux) { const nb = [0, 0, 0], { c, m, R, H, D, fin } = s;
-      for (let i = 0; i < s.n; i++) { const e = c[i * 4 + 3], r = Math.hypot(R, H / 2) * e, dx = c[i * 4] - cx, dy = c[i * 4 + 1] + H * e / 2 - cy, dz = c[i * 4 + 2] - cz, d = Math.hypot(dx, dy, dz), dh = Math.hypot(dx, dz); if (dh > fin * k) continue;
+    /* d'en bas (rue, plage), la crête de la dune et les premiers rangs cachent le reste du parc */
+    const enBas = cy < -14 && cz < -105;
+    for (const s of jeux) { const nb = [0, 0, 0], { c, m, R, H, D } = s, menu = /^(Arbuste|Reverbere|Banc|Chaise|Cloture|Barriere|Oranger|Rosier)/.test(s.nom), fin = enBas && menu ? 60 : s.fin;
+      for (let i = 0; i < s.n; i++) { const e = c[i * 4 + 3], r = Math.hypot(R, H / 2) * e, dx = c[i * 4] - cx, dy = c[i * 4 + 1] + H * e / 2 - cy, dz = c[i * 4 + 2] - cz, d = Math.hypot(dx, dy, dz), dh = Math.hypot(dx, dz); if (dh > fin * k || enBas && c[i * 4 + 2] > -8) continue;
         if (d > r) { const a = Math.acos(Math.min(1, Math.max(-1, (dx * dir.x + dy * dir.y + dz * dir.z) / d))); if (a > demi + Math.asin(r / d)) continue; }
         let l = dh < Math.max(D[0] * k * e, s.carte ? REG.feuilles.rayon + 1 + Math.min(R, 6) * e : 0) ? 0 : dh < D[1] * k * e ? 1 : 2; while (l > 0 && !s.lods[l]) l--; const I = s.lods[l]; for (const im of I) im.instanceMatrix.array.set(m.subarray(i * 16, i * 16 + 16), nb[l] * 16); nb[l]++; }
       s.lods.forEach((I, l) => I && I.forEach((im) => { im.count = nb[l]; im.visible = nb[l] > 0; if (nb[l]) { im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0, nb[l] * 16); im.instanceMatrix.needsUpdate = true; } })); }

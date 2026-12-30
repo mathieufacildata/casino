@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerMaisons } from './maisons-rues.js?v=12302234';
-import { planter, matiereFeuille } from '../rue/arbres.js?v=12302234';
+import { creerMaisons } from './maisons-rues.js?v=12310042';
+import { planter, matiereFeuille } from '../rue/arbres.js?v=12310042';
 export const POSE = { x: 0, y: -21.70, z: -262.4 };
 const T0 = 22.35;          // le premier immeuble du front de mer gardé finit à t = 22,3
 const G0 = [299.2, 175], GU = [0.1794, -0.9838];
