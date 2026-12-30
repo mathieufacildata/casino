@@ -1,9 +1,9 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js?v=12301721').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12301741').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301721';
-import { creerPhonographe } from './phonographe.js?v=12301721';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301741';
+import { creerPhonographe } from './phonographe.js?v=12301741';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers

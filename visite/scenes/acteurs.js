@@ -4,11 +4,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { Squelette, creerHumains, basques } from '../casino/js/humains.js?v=12301721';
-import { adapterClip } from '../casino/js/peau.js?v=12301721';
-import { creerJupe } from './jupe.js?v=12301721'; // équipe humains : la jupe est poussée par les jambes (COORDINATION § 28)
+import { Squelette, creerHumains, basques } from '../casino/js/humains.js?v=12301741';
+import { adapterClip } from '../casino/js/peau.js?v=12301741';
+import { creerJupe } from './jupe.js?v=12301741'; // équipe humains : la jupe est poussée par les jambes (COORDINATION § 28)
 
-import { charger as chargerDemarche, greffer } from './demarche.js?v=12301721'; // équipe démarche : marches tirées de vraies captures
+import { charger as chargerDemarche, greffer } from './demarche.js?v=12301741'; // équipe démarche : marches tirées de vraies captures
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const QT = () => new THREE.Quaternion(), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), RAD = Math.PI / 180;
 export const borne = THREE.MathUtils.clamp;

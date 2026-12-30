@@ -1,15 +1,15 @@
 // paysage-loin.js — sol peint d'après les voies, pins en images, forêt, bassin et rives lointaines.
 // ATTESTÉ : voies (BD TOPO, plan de 1896), altitudes (RGE ALTI, © IGN). PROBABLE : tracé simplifié des rives. ÉVOCATION : chaque arbre, chaque jardin, bancs de sable.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301721';
-import { BRUIT, BRUME } from './ville-loin.js?v=12301721';
+import { hasard } from './kit.js?v=12301741';
+import { BRUIT, BRUME } from './ville-loin.js?v=12301741';
 export const MER = -24.4;
 const dans = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
 const ss = THREE.MathUtils.smoothstep;
 export function creerRelief(D, H) { const r = D.relief, sol = (x, z) => { const u = Math.min(Math.max((x - r.x0) / r.pas, 0), r.nx - 1.001), v = Math.min(Math.max((z - r.z0) / r.pas, 0), r.nz - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j; return ((H[j * r.nx + i] * (1 - a) + H[j * r.nx + i + 1] * a) * (1 - b) + (H[(j + 1) * r.nx + i] * (1 - a) + H[(j + 1) * r.nx + i + 1] * a) * b) / 100; };
   const terre = [...D.rivage, [9000, 9000], [-3000, 9000]], sud = [...D.pied, [9000, 9000], [-6000, 9000], [-6000, 3000]];
   // sous les terrains déjà modélisés (parc et Ville d'Hiver, rue, front de mer), notre sol passe dessous
-  const creux = (x, z, bas) => { const b = (x0, z0, x1, z1, m) => Math.min(ss(x, x0, x0 + m), ss(-x, -x1, m - x1), ss(z, z0, z0 + m), ss(-z, -z1, m - z1)); return Math.max(3 * b(-392, -104, 236, 424, 24), bas ? 2 * b(-141, -640, 141, -84, 16) : 0); };
+  const creux = (x, z, bas) => { const b = (x0, z0, x1, z1, m) => Math.min(ss(x, x0, x0 + m), ss(-x, -x1, m - x1), ss(z, z0, z0 + m), ss(-z, -z1, m - z1)); return Math.max(3 * b(-392, -104, 236, 424, 24), bas ? 6 * b(-141, -640, 141, -84, 16) : 0); };
   return { sol, terre: (x, z) => dans(terre, x, z), dune: (x, z) => dans(sud, x, z), creux }; }
 
 // ---- sol : une image peinte au chargement, portée par un maillage à pas variable
