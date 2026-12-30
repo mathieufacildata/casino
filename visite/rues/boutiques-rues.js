@@ -95,7 +95,7 @@ export async function creerBoutiques({ groupe, maisons, base, basePl = base, tel
     const n = new Float32Array(K2.length + K.length); n.set(K2); n.set(K, K2.length); maille.geometry.dispose(); maille.geometry = new THREE.BufferGeometry(); maille.geometry.setAttribute('position', new THREE.BufferAttribute(n, 3)); return { ote, total: n.length / 9 }; };
   // la personne qui tient le magasin (chargée à part : sans elle, tout le reste marche)
   R.gerants = null; R.personnes = () => (R.gerants ? R.gerants.personnes() : []); { let t0 = 0; const maj1 = R.maj; R.maj = (camera, force) => { const r = maj1(camera, force), t = performance.now(), dt = Math.min(0.1, (t - (t0 || t)) / 1000); t0 = t; if (R.gerants) R.gerants.maj(dt, camera); return r; }; }
-  fetch(base + 'gerants.json').then((r) => r.json()).then(async (f) => { const { creerGerants } = await import('../rue/boutiques/gerants.js?v=12302133'); R.gerants = creerGerants({ magasins: S, groupe, base: new URL('../rue/gens/', import.meta.url).href, tel, fiches: f.fiches }); }).catch((e) => console.error('gérants', e.message));
+  fetch(base + 'gerants.json').then((r) => r.json()).then(async (f) => { const { creerGerants } = await import('../rue/boutiques/gerants.js?v=12302143'); R.gerants = creerGerants({ magasins: S, groupe, base: new URL('../rue/gens/', import.meta.url).href, tel, fiches: f.fiches }); }).catch((e) => console.error('gérants', e.message));
   R.dispose = () => { for (const s of S) { jeter(s.tout); jeter(s.murs); jeter(s.v); s.cases.forEach((k) => jeter(k.o)); } M.dispose(); MV.dispose(); tex.dispose(); };
   return R;
 }

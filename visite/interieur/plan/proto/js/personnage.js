@@ -1,11 +1,11 @@
 // personnage.js — les personnages que le visiteur peut incarner : fiche, modèle, choix mémorisé. Sert à l'accueil, à la troisième personne, au vélo et aux dialogues.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Squelette } from '../../../../casino/js/humains.js?v=12302133';
-import { charger, Marcheur, ALLURES, trouverEmbout } from '../../../../scenes/demarche.js?v=12302133';
-import { creerJupe } from '../../../../scenes/jupe.js?v=12302133';
-import * as PEAU from '../../../../scenes/neufs/peau.js?v=12302133';
-import { creerJupe as creerJupeNeuve } from '../../../../scenes/neufs/jupe.js?v=12302133';
+import { Squelette } from '../../../../casino/js/humains.js?v=12302143';
+import { charger, Marcheur, ALLURES, trouverEmbout } from '../../../../scenes/demarche.js?v=12302143';
+import { creerJupe } from '../../../../scenes/jupe.js?v=12302143';
+import * as PEAU from '../../../../scenes/neufs/peau.js?v=12302143';
+import { creerJupe as creerJupeNeuve } from '../../../../scenes/neufs/jupe.js?v=12302143';
 const MODELES = new URL('../../../../scenes/modeles/', import.meta.url).href, L = new GLTFLoader();
 // nom : à l'écran ; adresse : façon dont les habitants lui parlent ; yeux : hauteur du regard (m). Prénoms et phrases : à relire par l'équipe missions.
 export const PERSONNAGES = {
@@ -30,7 +30,7 @@ const lus = {}; const ouvrir = (f) => lus[f] || (lus[f] = L.loadAsync(MODELES + 
 const NEUFS = new URL('../../../../scenes/neufs/', import.meta.url).href, leger = () => !/[?&]perso=pres/.test(location.search) && (matchMedia('(pointer:coarse)').matches || /[?&]qualite=bas/.test(location.search)), lusN = {}; let etoffes = null;
 const ouvrirNeuf = (f) => lusN[f] || (lusN[f] = L.loadAsync(NEUFS + f).catch((e) => { delete lusN[f]; throw e; })), OMBRES = /^(Chemise|Mains|Canotier|HautDeForme|Barbe|Blouse|Panier|Patins|Jambes|Foulard|Jupe|Corsage|Manches|Capeline|Tete|Gants|Cheveux|Pantalon|Veste|Vareuse|Souliers|Benaize)/;
 async function vueNeuve(nom, ombres) {
-  etoffes = etoffes || PEAU.chargerDetails(NEUFS + 'tissus/', 8, ['batiste', 'drap', 'soie', 'paille', 'coton', 'cuir', 'chevreau', 'lin']); const [g, l] = await Promise.all([ouvrirNeuf(nom + (leger() ? '_tel' : '') + '.glb'), ouvrirNeuf(nom + '_lod2.glb'), etoffes]), r = g.scene; if (r.userData.pret) return g; r.userData.pret = true;
+  etoffes = etoffes || PEAU.chargerDetails(NEUFS + 'tissus/', 8, ['batiste', 'drap', 'soie', 'paille', 'coton', 'cuir', 'chevreau', 'lin', 'toile']); const [g, l] = await Promise.all([ouvrirNeuf(nom + (leger() ? '_tel' : '') + '.glb'), ouvrirNeuf(nom + '_lod2.glb'), etoffes]), r = g.scene; if (r.userData.pret) return g; r.userData.pret = true;
   PEAU.habiller(r, {}); PEAU.rendreFidele(r); const pres = [], os = {}; r.traverse((o) => { if (o.isBone) os[o.name] = o; else if (o.isMesh) pres.push(o); }); const lod = new THREE.LOD(), A = new THREE.Group(), B = new THREE.Group(); lod.name = 'Niveaux'; r.updateMatrixWorld(true); l.scene.updateMatrixWorld(true); pres[0].parent.add(lod);
   for (const m of pres) { A.add(m); if (m.material.name === 'OeilM' || m.material.name === 'Poil3D') m.userData.sansOmbre = true; }
   const sq = new Map(), loin = []; l.scene.traverse((o) => { if (o.isSkinnedMesh) loin.push(o); }); for (const o of loin) { let s = sq.get(o.skeleton); if (!s) { s = new THREE.Skeleton(o.skeleton.bones.map((b) => os[b.name]), o.skeleton.boneInverses); sq.set(o.skeleton, s); } const m = new THREE.SkinnedMesh(o.geometry, o.material); m.name = 'Loin_' + o.name; m.bind(s, o.bindMatrix); B.add(m); }

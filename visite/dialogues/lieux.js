@@ -1,6 +1,6 @@
 // lieux.js — ce que l'on peut FAIRE là où l'on se trouve : Commander, Jouer, Demander les règles, Regarder le spectacle, Danser, S'asseoir. Chaque bouton agit avec ce qui existe déjà
 // (service du café, fete.js, vie.js, petits chevaux). Aucun fichier des autres équipes n'est modifié. Au plus deux actions par lieu ; « Parler à… » s'ajoute dans dialogues.js.
-import { creerChevaux } from './chevaux.js?v=12302133';
+import { creerChevaux } from './chevaux.js?v=12302143';
 const NOMBRES = ['', 'un', 'deux', 'trois', 'quatre', 'cinq', 'six', 'sept', 'huit', 'neuf'], CROUPIER = 'Octave, le croupier';
 export function creerLieux(monde, { dialogue, service, parole, joueur, noter }) {
   const { etat, walker, pieces } = monde, chevaux = creerChevaux(monde); let assisGuignol = 0, prechauffe = 0; const enfant = () => (joueur() || {}).genre === 'e', D = () => dialogue(), plat = (a, x, z) => Math.hypot(walker.pos.x - x, walker.pos.z - z) < a;

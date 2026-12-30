@@ -1,6 +1,6 @@
 // arbres.js — arbres de la rue et des jardins, en instances : un jeu par essence. Modèles du lot « paysage », feuillage d'été.
 import * as THREE from 'three';
-import { dz } from './pente.js?v=12302133';
+import { dz } from './pente.js?v=12302143';
 export function matiereFeuille(m, ete, res = 1024) {
   if (m.userData.feuille) return; m.userData.feuille = true; m.side = THREE.DoubleSide; m.alphaToCoverage = true; m.alphaTest = 0.18; m.transparent = false; m.roughness = 1; m.metalness = 0; m.envMapIntensity = 1.3; m.color.setRGB(1.05, 1.0, 0.72);
   if (ete && m.map) { m.map = ete; m.normalMap = null; m.emissiveMap = ete; m.emissive.setRGB(0.20, 0.21, 0.11); }
