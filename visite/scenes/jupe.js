@@ -14,7 +14,7 @@ export function creerJupe(racine) {
 }
 class Jupe {
   constructor(os, repos, NA, NR) {
-    this.os = os; this.NA = NA; this.NR = NR; this.releve = 0; this.rel = 0; const v = n => new THREE.Vector3().setFromMatrixPosition(repos[n]); this.cadre = os.Root.parent; this.M = {}; this.I = {}; this.noms = ['Root', 'pelvis', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r'];
+    this.os = os; this.ray = [.086, .072, .092, .052]; for (let o = os.Root; o; o = o.parent) if (o.userData && o.userData.jupe_rayons) { this.ray = Array.from(o.userData.jupe_rayons); break; } this.NA = NA; this.NR = NR; this.releve = 0; this.rel = 0; const v = n => new THREE.Vector3().setFromMatrixPosition(repos[n]); this.cadre = os.Root.parent; this.M = {}; this.I = {}; this.noms = ['Root', 'pelvis', 'thigh_l', 'calf_l', 'foot_l', 'ball_l', 'thigh_r', 'calf_r', 'foot_r', 'ball_r'];
     // repos exprime dans le repere du squelette : la matrice de liaison peut porter la meme transformation que l'armature, on la retire avec Root
     for (const n of this.noms) { this.M[n] = new THREE.Matrix4(); this.I[n] = repos[n].clone().invert(); }
     this.P0 = v('pelvis'); this.k = v('head').y / 1.50; this.sol = 0; this.R = []; this.Q = []; this.b = [];
@@ -39,7 +39,7 @@ class Jupe {
     if (assis < .6) for (let m = 0; m < NH; m++) {
       const y = yh + .03 * k + (yt - .05 * k - yh) * (m / (NH - 1)), C = []; Hh[m] = y;
       for (const s of 'lr') { const q = g[s], seg = (a, b, ra, rb, gal) => { const lo = Math.min(a.y, b.y), hi = Math.max(a.y, b.y); if (y < lo - .02 * k || y > hi + .02 * k) return; const u = Math.min(1, Math.max(0, (a.y - y) / ((a.y - b.y) || 1e-6))); C.push([a.x + (b.x - a.x) * u, a.z + (b.z - a.z) * u, (ra + (rb - ra) * u + gal * Math.sin(Math.PI * Math.min(1, u * 1.5))) * k]); };
-        seg(q.h, q.n, .086, .072, 0); seg(q.n, q.c, .072, .052, .020); if (y < q.cou.y + .02 * k) C.push([q.cou.x, q.cou.z, .040 * k]); if (Math.abs(y - q.talon.y) < .068 * k) C.push([q.talon.x, q.talon.z, .040 * k]); }
+        { const r = this.ray; seg(q.h, q.n, r[0], r[1], 0); seg(q.n, q.c, r[1], r[3], Math.max(0, r[2] - r[1] * .75 - r[3] * .25)); } if (y < q.cou.y + .02 * k) C.push([q.cou.x, q.cou.z, .040 * k]); if (Math.abs(y - q.talon.y) < .068 * k) C.push([q.talon.x, q.talon.z, .040 * k]); }
       const rho = this.rho[m]; for (let i = 0; i < NA; i++) { let r = 9; for (let j = 0; j < NA; j++) { const co = cd[i] * cd[j] + sd[i] * sd[j]; if (co < .25) continue; let h = -9; for (const c of C) h = Math.max(h, (c[0] - ox) * cd[j] + (c[1] - oz) * sd[j] + c[2]); r = Math.min(r, h / co); } rho[i] = C.length ? Math.max(0, r) + marge : 0; }
     }
     // cibles au repos, dans le repere du squelette

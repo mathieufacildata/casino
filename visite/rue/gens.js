@@ -2,7 +2,7 @@
 // conformes de casino/js, non modifiées), conduits par ballet.js. Accessoires (canne, ombrelle, sacoche, paniers, plateau) faits ici.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerHumains, basques } from './humains/humains.js';
+import { creerHumains, basques } from './humains/humains_v2.js';
 import { creerBallet, grille, sol, poseVoiture } from './ballet.js';
 import { figurer } from './figurants.js';
 import { adopter } from '../matieres/matieres.js'; // calèche du lot « objets »
@@ -48,7 +48,7 @@ export async function creerGens({ scene, base = 'gens/', profil = 'haut', libreJ
     const g = a.g, H = await U.creer(g.modele || g.nom, g.genre), F = { a, H, tient: new THREE.Group(), anim: null, acc: Math.random() * 0.05, saut: acteurs.length }; F.tient.name = 'Passant_' + g.nom; parent.add(F.tient); F.tient.add(H.groupe);
     const o = new THREE.Mesh(geo, mOmbre); o.position.y = 0.012; o.scale.set(g.genre === 'f' ? 0.95 : 0.72, 1, g.genre === 'f' ? 0.95 : 0.66); o.renderOrder = 1; if (!g.assis && parent === racine) F.tient.add(o);
     H.racine.traverse((m) => { if (m.isMesh && !/Cornee|Fondu|Cils/.test(m.material.name)) m.castShadow = pf.ombres !== false; m.receiveShadow = true; });
-    F.jupe = g.genre === 'f' || /boucher|boulanger|epicier|garcon_cafe/.test(g.modele || g.nom); if (F.jupe) H.jupe.jRayon.value = g.genre === 'f' ? 0.115 : 0.155; if (g.teinte) teindre(H, g.teinte); if (g.c || g.nu || g.tete) vetir(H, g);
+    F.jupe = g.genre === 'f' || /boucher|boulanger|epicier|garcon_cafe/.test(g.modele || g.nom); if (F.jupe) H.jupe.jRayon.value = g.genre === 'f' ? 0.115 : 0.155; if (g.teinte) teindre(H, g.teinte); if (!H.neuf && (g.c || g.nu || g.tete)) vetir(H, g); // personnages refaits : leur vêtement est complet, on ne le reteint pas
     F.actions = {}; for (const n of clips) { const c = n === 'Attente' ? H.attente : await H.clip(n); if (c) F.actions[n] = c; }
     H.sq.repos(); H.sq.doigts('l', H.ref, 1); H.sq.doigts('r', H.ref, 1); F.mx = new THREE.AnimationMixer(H.racine); for (const n of Object.keys(F.actions)) F.actions[n] = F.mx.clipAction(F.actions[n]);
     if (g.chapeau) coiffer(H, g.chapeau);
