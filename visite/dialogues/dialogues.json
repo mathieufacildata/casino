@@ -1,0 +1,2243 @@
+{
+ "meta": {
+  "version": 1,
+  "jour": "jeudi 5 octobre 1905",
+  "pourquoi": "Les baigneurs partent, les malades arrivent ; c’est jeudi, les enfants n’ont pas classe ; la Chambre a voté la séparation, le Sénat pas encore. Choix de récit.",
+  "avertissement": "Personnages et propos imaginaires dans un décor documenté. Aucune parole n’est prêtée à une personne ayant existé. Les avis sont ceux des personnages."
+ },
+ "sources": {
+  "PAIN": {
+   "fait": "Pain usuel : 0,36 F le kilo en 1905 ; salaire horaire de référence d’un manœuvre : 0,30 F. Moyennes nationales, pas un prix relevé à Arcachon.",
+   "lien": "https://stats.fourastie-sauvy.org/include/php/prd2pdf.php?prd=1391",
+   "certitude": "attesté (France)"
+  },
+  "LOI1905": {
+   "fait": "Loi du 21 mars 1905 : service réduit d’un an, tirage au sort et dispenses supprimés. La dispense d’un an des fils de veuve (loi de 1889) est de connaissance générale : à vérifier avant publication.",
+   "lien": "https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/1914-1918/la-loi-des-trois-ans/presentation",
+   "certitude": "attesté"
+  },
+  "SEPAR": {
+   "fait": "Séparation : vote de la Chambre le 3 juillet 1905, du Sénat le 6 décembre, promulgation le 9 décembre. Le jour raconté (5 octobre) tombe entre les deux votes.",
+   "lien": "https://www.assemblee-nationale.fr/dyn/histoire/separation-des-eglises-et-de-l-etat/la-loi-du-9-decembre-1905",
+   "certitude": "attesté"
+  },
+  "ECOLE": {
+   "fait": "Loi du 28 mars 1882 : école obligatoire de 6 à 13 ans, un jour libre par semaine en plus du dimanche, certificat d’études dès 11 ans. Que ce jour soit le jeudi : usage général.",
+   "lien": "https://snes.edu/wp-content/uploads/loi_1882.pdf",
+   "certitude": "attesté"
+  },
+  "TRAVAIL": {
+   "fait": "Loi du 2 novembre 1892 : 13 ans pour entrer à l’atelier ou à l’usine, 12 avec le certificat. Boutiques et cafés n’y sont pas nommés.",
+   "lien": "https://dicom-portail-travail2.cegedim.cloud/IMG/pdf/Loi_du_2_novembre_1892.pdf",
+   "certitude": "attesté"
+  },
+  "REPOS": {
+   "fait": "Repos hebdomadaire obligatoire : loi du 13 juillet 1906, donc pas encore en octobre 1905.",
+   "lien": "https://dicom-portail-travail2.cegedim.cloud/IMG/pdf/Loi_du_13_juillet_1906-4.pdf",
+   "certitude": "attesté (titre et date de la loi ; texte non relu)"
+  },
+  "AUTO": {
+   "fait": "Décret du 10 mars 1899 : 30 km/h en rase campagne, 20 en agglomération, certificat de capacité.",
+   "lien": "https://www.onisr.securite-routiere.gouv.fr/sites/default/files/2019-09/Grandes%20dates%20de%20la%20s%C3%A9curit%C3%A9%20routi%C3%A8re.pdf",
+   "certitude": "attesté"
+  },
+  "ELEC": {
+   "fait": "Arcachon, 1904-1907 : garage à automobiles et téléphone au Grand Hôtel (mai 1904) ; Casino de la Plage à l’électricité (1er août 1904) ; son théâtre ouvre avec Carmen (12 août 1905) ; la ville reste au gaz.",
+   "lien": "https://www.shaapb.fr/lelectricite-a-arcachon-1904-1907/",
+   "certitude": "attesté"
+  },
+  "LOYER": {
+   "fait": "Bulletin SHAAPB n° 113 (J.-P. Ardoin Saint Amand) : en 1903, villa à 150 F par mois, domestique de 50 à 60 F ; guide de 1903 : villas dès 100 F par mois, maisons de famille dès 7 F par jour ; hôteliers discrets sur les malades.",
+   "lien": "https://www.shaapb.fr/wp-content/uploads/2023/09/SHAA-113.pdf",
+   "certitude": "attesté"
+  },
+  "HIST9603": {
+   "fait": "Arcachon, 1896-1903 : cours municipaux du soir (1902), laboratoire d’hygiène contrôlant les viandes (mai 1903), banquet des facteurs (6 décembre 1903), menace sur les concessions de parcs (18 décembre 1903).",
+   "lien": "https://www.shaapb.fr/pages-dhistoire-locale-a-arcachon-1896-1903/",
+   "certitude": "attesté"
+  },
+  "HIST0411": {
+   "fait": "Arcachon, 1904-1911 : 3 janvier 1904, une soixantaine d’embarcations sardinières abandonnées en mer, 151 hommes sauvés ; défense des concessions d’héritiers (avril 1904) ; projet de route automobile Biarritz-Arcachon (28 décembre 1904) ; congrès de climatothérapie (avril 1905) ; banquet des cochers et loueurs (6 mai 1905) ; fêtes nautiques (8-12 septembre 1905).",
+   "lien": "https://www.shaapb.fr/pages-dhistoire-locale-a-arcachon-1904-1911/",
+   "certitude": "attesté"
+  },
+  "PARCS": {
+   "fait": "6 750 concessions en 1903 (R. Ladouce) ; vie des parcs : lointains/sources.md. Prix des huîtres en 1905 : NON TROUVÉ, aucun chiffre n’est dit.",
+   "lien": "https://www.vliz.be/imisdocs/publications/333899.pdf",
+   "certitude": "attesté"
+  },
+  "VELO": {
+   "fait": "Petites bicyclettes d’enfant vers 1904 : voir scenes/SCENES.md, scène 1.",
+   "lien": "/home/claude/scenes/SCENES.md",
+   "certitude": "attesté (France)"
+  },
+  "COM": {
+   "fait": "Enseignes et commerces de la rue.",
+   "lien": "/home/claude/doc-rue/commerces-1900.md",
+   "certitude": "voir le document"
+  },
+  "VIE": {
+   "fait": "Voitures, marchands, saisons, personnel du casino.",
+   "lien": "/home/claude/ville-1900/vie-de-rue.md",
+   "certitude": "voir le document"
+  },
+  "FIGURES": {
+   "fait": "Types sociaux, colonie britannique.",
+   "lien": "/home/claude/guide/figures.md",
+   "certitude": "voir le document"
+  },
+  "PARC": {
+   "fait": "Kiosque, serre, buvette, théâtre des enfants.",
+   "lien": "/home/claude/guide/parc-mauresque.md",
+   "certitude": "voir le document"
+  },
+  "JEUX": {
+   "fait": "Whist, billard, petits chevaux.",
+   "lien": "/home/claude/casino/jeux.md",
+   "certitude": "voir le document"
+  },
+  "ARBRES": {
+   "fait": "Pins, gemmage de mars à novembre.",
+   "lien": "/home/claude/guide/arbres.md",
+   "certitude": "voir le document"
+  }
+ },
+ "anonymes": {
+  "garcon_marin": [
+   "C’est à moi, j’ai vu en premier !",
+   "On recommence, celui-là compte pas !",
+   "Attention, ça roule !",
+   "Chut, fais comme si on jouait pas."
+  ],
+  "fillette": [
+   "Tu triches, je l’ai vu !",
+   "Encore ! Encore une fois !",
+   "Si maman demande, on n’a pas couru.",
+   "Moi, je garde les points."
+  ],
+  "dame_jeune": [
+   "Avant la nuit, il faut que je passe chez la modiste.",
+   "Ce vent ! J’ai trois épingles et il en faudrait dix.",
+   "On m’attend pour le thé, je suis déjà en retard."
+  ],
+  "dame_mure": [
+   "Le poisson d’abord, le pain ensuite, sinon tout sent le poisson.",
+   "Si le train de Bordeaux est à l’heure, mon dîner ne le sera pas.",
+   "Je cherche une bonne qui sache aussi se taire."
+  ],
+  "vieille_dame_noir": [
+   "Doucement, mes genoux ont connu l’Empire.",
+   "Je vais chez ma sœur. Elle va mieux, elle recommence à se plaindre.",
+   "Ce banc-là est à l’ombre, celui-ci au vent."
+  ],
+  "monsieur_canotier": [
+   "Le train de six heures, ne pas manquer le train de six heures.",
+   "J’ai promis des huîtres à ma belle-mère.",
+   "Fin de saison : il ne reste que le meilleur."
+  ],
+  "officier": [
+   "Encore quatre jours de permission. Trois et demi.",
+   "On m’attend au cercle, et je n’ai pas la monnaie.",
+   "Bon vent d’ouest. Il va fraîchir."
+  ],
+  "curiste": [
+   "Encore vingt pas, puis le banc.",
+   "Le docteur a dit « lentement ». Je suis un élève modèle.",
+   "L’air est bon, aujourd’hui. On le mâcherait."
+  ],
+  "medecin": [
+   "Quatre heures déjà, et trois lettres à porter.",
+   "On m’attend à la gare avec une malle.",
+   "Un moment de soleil, et je m’y remets."
+  ],
+  "fleuriste": [
+   "Il me faut du fil, du savon et cinq minutes de paix.",
+   "Tout a encore augmenté, sauf moi.",
+   "Je porte ceci, je reviens, je n’ai rien oublié ?"
+  ],
+  "cocher": [
+   "Holà, doucement. Laisse passer le monde.",
+   "Encore un voyage et l’on rentre."
+  ],
+  "habitue": [
+   "Même table, même heure. L’exactitude des paresseux.",
+   "On ne m’attend nulle part, c’est ce qui m’amène ici."
+  ],
+  "client_comptoir": [
+   "Un petit, et je retourne à mes affaires.",
+   "Ici, au moins, on m’appelle par mon nom."
+  ],
+  "garcon_cafe": [
+   "Tout de suite ! Enfin, bientôt.",
+   "Une carafe, deux verres, la quatre s’impatiente."
+  ],
+  "barman": [
+   "Un verre propre, c’est la moitié du métier.",
+   "Qui n’a pas payé le vermouth ?"
+  ],
+  "bonne_enfants": [
+   "Donnez-moi la main pour traverser.",
+   "On rentre dans cinq minutes. Cinq vraies minutes."
+  ],
+  "ostreiculteur": [
+   "La marée n’attend pas, et moi je la fais attendre.",
+   "Encore deux paniers à porter."
+  ],
+  "parqueuse": [
+   "Laissez passer, c’est lourd et ça coule !",
+   "Deux paniers, et je m’assois."
+  ],
+  "facteur": [
+   "Rien pour vous, et c’est peut-être bon signe.",
+   "Le courrier de midi, le voilà."
+  ],
+  "boucher": [
+   "Suivant !",
+   "Bien tendre, et pas un gramme de trop."
+  ],
+  "epicier": [
+   "Je reviens, je porte une commande.",
+   "Il me manque une caisse. Il m’en manque toujours une."
+  ],
+  "boulanger": [
+   "Chaud devant !",
+   "Les derniers de la fournée."
+  ]
+ },
+ "dialogues": {
+  "theodore": {
+   "passant": [
+    "Onze heures moins dix. Moins dix ! On me l’encadrera, cette tournée-là.",
+    "Écriture penchée, cachet de Bordeaux… Celle-là fera pleurer. De joie, j’espère."
+   ],
+   "ouverture": "Ne me demandez rien, je suis en avance. Enfin, je l’étais avant de m’arrêter.",
+   "choix": [
+    {
+     "vous": "Que transportez-vous de si précieux ?",
+     "reponse": "Une lettre de Rochefort pour la fleuriste. Son fils est au régiment. Elle va la lire trois fois devant moi.",
+     "cle": "lettre_vue",
+     "consequence": "Tu sais que la fleuriste attend des nouvelles de son fils."
+    },
+    {
+     "vous": "Vous connaissez tout le monde, ici ?",
+     "reponse": "Par l’écriture, oui. Les pressés font des taches, les fâchés appuient, les amoureux mettent trop de timbres.",
+     "cle": null,
+     "consequence": "Théodore gagne encore deux minutes de retard."
+    }
+   ],
+   "fin": "Allons bon, moins cinq. C’est ma jambe droite qui bavarde, la gauche voudrait marcher.",
+   "echos": [
+    {
+     "si": "villa_verite",
+     "texte": "J’ai une lettre du loueur pour les jeunes gens de Bordeaux. Écriture ronde : c’est une bonne nouvelle."
+    }
+   ],
+   "sujets": [
+    "le courrier",
+    "le service militaire"
+   ],
+   "sources": [
+    "HIST9603",
+    "LOI1905"
+   ]
+  },
+  "adele": {
+   "passant": [
+    "Un an pour l’aîné, deux pour le petit. Allez expliquer l’égalité à une mère.",
+    "Des dahlias, il en reste. Du courage aussi, mais je le vends moins bien."
+   ],
+   "ouverture": "Sentez-moi ça. Non, ce n’est pas l’arrière-boutique du boucher, c’est la rue.",
+   "choix": [
+    {
+     "vous": "Je prendrais des dahlias pour le bal.",
+     "reponse": "Du rouge sombre sous le gaz ? On dirait du velours. Vendu, je les mets en tête de commande.",
+     "cle": "bal_dahlias",
+     "consequence": "Adèle garnira la salle de dahlias."
+    },
+    {
+     "vous": "Je verrais plutôt des asters.",
+     "reponse": "Du mauve, c’est doux. Et madame Vauclair ne porte que cela. Elle croira que j’y ai pensé toute seule.",
+     "cle": "bal_asters",
+     "consequence": "Adèle garnira la salle d’asters."
+    }
+   ],
+   "fin": "Mon Julien, lui, voudrait des boutons d’uniforme qui tiennent. Chacun ses fleurs.",
+   "echos": [
+    {
+     "si": "lettre_vue",
+     "texte": "Il rentre dans trois semaines ! Il écrit que la soupe est mauvaise. S’il se plaint de la soupe, c’est que tout va bien."
+    }
+   ],
+   "sujets": [
+    "le service de deux ans",
+    "les fleurs du bal"
+   ],
+   "sources": [
+    "LOI1905",
+    "VIE"
+   ]
+  },
+  "gustave": {
+   "passant": [
+    "Du bœuf ! Avec des cornes ! Je peux les montrer, les cornes !",
+    "Si le laboratoire passe aujourd’hui, qu’il passe. Mon billot est plus propre que ma conscience."
+   ],
+   "ouverture": "Vous venez pour la viande, ou vous venez aussi me parler de cheval ?",
+   "choix": [
+    {
+     "vous": "On m’a dit du bien de votre bœuf.",
+     "reponse": "Qui ça ? Donnez-moi son nom, je lui garde l’os à moelle jusqu’à Pâques.",
+     "cle": "boeuf_defendu",
+     "consequence": "Gustave retiendra qu’on l’a défendu."
+    },
+    {
+     "vous": "Où mettez-vous le certificat ?",
+     "reponse": "En vitrine, entre le boudin et le saint patron. L’un nourrit, l’autre protège, le papier rassure.",
+     "cle": "certificat_vu",
+     "consequence": "Tu as vu le certificat du laboratoire municipal."
+    }
+   ],
+   "fin": "La Ville a son laboratoire depuis deux ans. Je n’ai pas peur du microscope. Je crains les belles-mères.",
+   "echos": [
+    {
+     "si": "viande_retard",
+     "texte": "Alors c’est vous qui avez vu Gaston dans la côte ? Vingt minutes ! La viande, elle, était à l’heure."
+    }
+   ],
+   "sujets": [
+    "l’hygiène",
+    "les ragots"
+   ],
+   "sources": [
+    "HIST9603",
+    "COM"
+   ]
+  },
+  "gaston": {
+   "passant": [
+    "Je ne m’arrête pas. Je réfléchis debout, voilà tout.",
+    "Quarante kilos de bœuf et pas une main pour me gratter le nez."
+   ],
+   "ouverture": "Si le boucher demande, vous m’avez vu marcher. D’un bon pas. Presque un trot.",
+   "choix": [
+    {
+     "vous": "Je dirai que je vous ai vu courir.",
+     "reponse": "Alors là, il ne vous croira pas. Dites « marcher », c’est déjà du roman.",
+     "cle": "boeuf_defendu",
+     "consequence": "Tu as promis de défendre Gaston."
+    },
+    {
+     "vous": "Je vous ai surtout vu assis.",
+     "reponse": "C’est l’honnêteté qui perdra ce pays. Allez-y, dites-le : je payerai la tournée.",
+     "cle": "viande_retard",
+     "consequence": "Gustave va l’apprendre."
+    }
+   ],
+   "fin": "Vous connaissez les courses de côte pour automobiles ? Moi, je suis le modèle sans moteur.",
+   "echos": [],
+   "sujets": [
+    "la peine des livreurs"
+   ],
+   "sources": [
+    "COM",
+    "VIE"
+   ]
+  },
+  "edmond": {
+   "passant": [
+    "Douze pains. Il y en a douze. Ça m’inquiète, d’habitude il en manque un.",
+    "Le dernier baigneur est toujours celui qui oublie de payer."
+   ],
+   "ouverture": "Goûtez l’air, là, devant la porte. C’est du café frais. L’odeur est gratuite, je ne sais pas la peser.",
+   "choix": [
+    {
+     "vous": "Un quart de café, alors.",
+     "reponse": "Parole de balance : le pouce reste en l’air. Regardez-le bien, mon pouce, il est célèbre.",
+     "cle": null,
+     "consequence": "Edmond t’a montré son pouce. Il pèse juste."
+    },
+    {
+     "vous": "L’hiver n’est pas trop dur pour vous ?",
+     "reponse": "L’été, on me demande du citron. L’hiver, du lait et du bouillon. Une clientèle qui tousse mange peu, mais longtemps.",
+     "cle": null,
+     "consequence": "Tu comprends que deux villes se partagent la rue."
+    }
+   ],
+   "fin": "Et si l’on vous dit qu’à Bordeaux c’est moins cher, demandez le prix du billet.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Il paraît qu’on a retrouvé des huîtres chez Philomène ? Chez moi, on ne perd que des parapluies."
+    }
+   ],
+   "sujets": [
+    "les deux saisons",
+    "le train de Bordeaux"
+   ],
+   "sources": [
+    "COM",
+    "VIE"
+   ]
+  },
+  "basile": {
+   "passant": [
+    "Moi, le lever du soleil, je l’ai vu si souvent que je ne le regarde plus.",
+    "Neuf pains… Disons cinq. Le charbon a pu effacer le reste."
+   ],
+   "ouverture": "Vous tombez bien : chaud, il ne coûte pas plus cher. Froid, il ne coûte pas moins, hélas.",
+   "choix": [
+    {
+     "vous": "Vous faites crédit à beaucoup de monde ?",
+     "reponse": "À ceux qui ont honte de demander. Les autres, ils ont toujours la monnaie à la maison.",
+     "cle": "ardoise_douce",
+     "consequence": "Basile laissera encore courir l’ardoise."
+    },
+    {
+     "vous": "Il faudrait tout de même se faire payer.",
+     "reponse": "Vous parlez comme ma femme et comme le meunier. Trois contre un : je demanderai samedi.",
+     "cle": "ardoise_ferme",
+     "consequence": "Basile réclamera samedi."
+    }
+   ],
+   "fin": "Un manœuvre gagne six sous de l’heure, à peu près. Faites le calcul du pain. Moi, il me gâte le sommeil.",
+   "echos": [
+    {
+     "si": "pain_perrine",
+     "texte": "C’est Perrine, mes tabliers ? Et moi qui remerciais la pluie ! Bon. Neuf pains, trois tabliers… Je crois que c’est moi qui lui en dois."
+    }
+   ],
+   "sujets": [
+    "le prix du pain",
+    "le crédit"
+   ],
+   "sources": [
+    "PAIN",
+    "COM"
+   ]
+  },
+  "blanche": {
+   "passant": [
+    "Mets ton écharpe, Émile. Non, il ne fait pas froid. Mets-la quand même.",
+    "Cent cinquante francs par mois… et la bonne en plus. On se passera de la bonne."
+   ],
+   "ouverture": "Pardon, vous êtes d’ici ? On nous demande partout si nous sommes « tout à fait bien portants ».",
+   "choix": [
+    {
+     "vous": "Dites-leur la vérité, tout simplement.",
+     "reponse": "J’ai peur qu’on nous réponde « complet ». Mais mentir à deux, c’est fatigant. Je lui parlerai.",
+     "cle": "villa_verite",
+     "consequence": "Blanche dira la vérité au loueur."
+    },
+    {
+     "vous": "Cela ne regarde que vous deux.",
+     "reponse": "Merci. Alors nous sommes venus pour le paysage. Il tousse au paysage, voilà.",
+     "cle": "villa_secret",
+     "consequence": "Tu gardes le secret de Blanche."
+    }
+   ],
+   "fin": "Le docteur parle d’un hiver entier. Un hiver, ce n’est pas long. C’est ce que je dis à Émile.",
+   "echos": [],
+   "sujets": [
+    "la santé",
+    "le loyer des villas"
+   ],
+   "sources": [
+    "LOYER",
+    "VIE"
+   ]
+  },
+  "emile": {
+   "passant": [
+    "Je ne m’arrête pas, Blanche : j’admire. C’est une très belle gouttière.",
+    "Les assurances contre l’incendie, je connais. Contre l’hiver, on n’a rien."
+   ],
+   "ouverture": "Vous aussi, vous admirez les gouttières ? Je suis en train de devenir un connaisseur.",
+   "choix": [
+    {
+     "vous": "Prenez votre temps, la rue ne s’envole pas.",
+     "reponse": "Voilà enfin une ordonnance que je peux suivre. Dites-la à ma femme, avec votre voix à vous.",
+     "cle": null,
+     "consequence": "Émile a ri. Il a oublié de tousser."
+    },
+    {
+     "vous": "Et votre bureau, qu’en dit-il ?",
+     "reponse": "Qu’il me garde ma chaise jusqu’à Noël. Je lui ai répondu que je m’en suis trouvé une, longue.",
+     "cle": null,
+     "consequence": "Émile a peur pour sa place."
+    }
+   ],
+   "fin": "Vous voyez ma femme, là ? Elle ralentit pour moi et croit que je ne m’en aperçois pas.",
+   "echos": [
+    {
+     "si": "villa_verite",
+     "texte": "Blanche a tout dit au loueur ! Il a souri et parlé du midi de la façade. On respire mieux sans mensonge."
+    }
+   ],
+   "sujets": [
+    "le travail et la maladie"
+   ],
+   "sources": [
+    "LOYER",
+    "VIE"
+   ]
+  },
+  "docteur": {
+   "passant": [
+    "Du lait, du repos, des fenêtres ouvertes. Et qu’on cesse de lui demander s’il a maigri.",
+    "Onze visites, deux jambes. La Faculté n’avait pas prévu cette division."
+   ],
+   "ouverture": "Marchez avec moi, je n’ai que deux minutes. Vous dormez ? Vous mangez ? Pardon, c’est l’habitude.",
+   "choix": [
+    {
+     "vous": "Guérit-on vraiment, ici ?",
+     "reponse": "Quelques-uns. Beaucoup vont mieux. À tous, on peut rendre des journées. Je ne promets rien d’autre.",
+     "cle": null,
+     "consequence": "Le docteur ne ment pas à ses malades."
+    },
+    {
+     "vous": "On dit qu’il n’y a pas de malades à Arcachon.",
+     "reponse": "Les hôtels le disent. C’est de la politesse, un peu de commerce. Moi, je les salue par leur nom.",
+     "cle": null,
+     "consequence": "Tu comprends pourquoi les hôtels se taisent."
+    }
+   ],
+   "fin": "Si vous croisez un malade, ne prenez pas l’air triste. Parlez-lui du temps. Il en a assez de sa poitrine.",
+   "echos": [
+    {
+     "si": "villa_secret",
+     "texte": "La petite dame de Bordeaux croit que je n’ai pas vu sa liste d’adresses. J’écrirai deux mots au loueur."
+    },
+    {
+     "si": "guignol_veranda",
+     "texte": "Le montreur vous a parlé de ses séances sous la véranda ? Je ne les prescris pas. Je m’arrange pour passer à l’heure."
+    },
+    {
+     "si": "pension_ouverte",
+     "texte": "Victoire garde sa pensionnaire ? Je lui enverrai du monde. Elle fait un bouillon que je voudrais mettre dans mes ordonnances."
+    }
+   ],
+   "sujets": [
+    "la tuberculose",
+    "dite avec tact"
+   ],
+   "sources": [
+    "LOYER",
+    "HIST0411"
+   ]
+  },
+  "aurelie": {
+   "passant": [
+    "Il me doit une réponse, ce mécréant. Il est onze heures passées !",
+    "Trois gouttes matin et soir. De mon temps, on remplissait la cuillère."
+   ],
+   "ouverture": "Vous avez de bons yeux ? Lisez-moi cette phrase : est-elle ferme, ou est-elle désagréable ?",
+   "choix": [
+    {
+     "vous": "Ferme. On vous écoutera.",
+     "reponse": "Alors je la garde. On peut trembler de la main et pas de la plume.",
+     "cle": "lettre_ferme",
+     "consequence": "Aurélie enverra sa lettre telle quelle."
+    },
+    {
+     "vous": "Un peu désagréable, peut-être.",
+     "reponse": "Monsieur Hippolyte dit pareil. Il a corrigé mes virgules, figurez-vous. Lui !",
+     "cle": "lettre_adoucie",
+     "consequence": "Aurélie adoucira sa lettre."
+    }
+   ],
+   "fin": "J’ai été mariée dans cette église, j’y ai pleuré mon capitaine. On ne sépare pas ça avec un vote.",
+   "echos": [
+    {
+     "si": "commandant_seul",
+     "texte": "Ce pauvre commandant n’a personne pour le contredire ? Envoyez-le-moi à onze heures. J’ai de quoi pour deux."
+    }
+   ],
+   "sujets": [
+    "la séparation des Églises et de l’État"
+   ],
+   "sources": [
+    "SEPAR"
+   ]
+  },
+  "rosalie": {
+   "passant": [
+    "Un, deux… Un, deux. Bon. Le compte y est.",
+    "Un billet pour la fleuriste, deux enfants, un panier. Surtout ne pas confondre."
+   ],
+   "ouverture": "Vous n’auriez pas vu un garçon en marin ? Ah, il est derrière vous. Il est toujours derrière quelqu’un.",
+   "choix": [
+    {
+     "vous": "Ce billet a l’air important.",
+     "reponse": "Ce sont des fleurs pour le bal. Madame écrit « discret ». Souligné trois fois, c’est bruyant, pour du discret.",
+     "cle": "billet_su",
+     "consequence": "Tu sais qui commande les fleurs du bal."
+    },
+    {
+     "vous": "Vous n’avez jamais un jour à vous ?",
+     "reponse": "Un dimanche sur deux, l’après-midi. Je dors. J’ai de grands projets, mais je dors.",
+     "cle": null,
+     "consequence": "Rosalie sourit. On ne lui pose jamais la question."
+    }
+   ],
+   "fin": "Lucien ! Le chien de monsieur n’est pas un poney !",
+   "echos": [
+    {
+     "si": "velo_promis",
+     "texte": "Vous lui avez promis de l’aider pour la bicyclette ? Alors achetez aussi de l’arnica."
+    }
+   ],
+   "sujets": [
+    "les gages",
+    "le jour de repos"
+   ],
+   "sources": [
+    "REPOS",
+    "VIE"
+   ]
+  },
+  "lucien": {
+   "passant": [
+    "Six fois. Mais la sixième, c’était la faute de l’arbre.",
+    "Samedi, papa descend du train et moi j’arrive, comme ça, sans les mains !"
+   ],
+   "ouverture": "Vous savez faire du vélo ? Moi oui. Enfin, je sais partir.",
+   "choix": [
+    {
+     "vous": "Regarde loin devant, pas la roue.",
+     "reponse": "Loin comment ? Jusqu’au casino ? D’accord. Mais si je tombe, c’est vous qui l’avez dit.",
+     "cle": "velo_promis",
+     "consequence": "Lucien essaiera ton conseil."
+    },
+    {
+     "vous": "Six chutes, c’est un beau score.",
+     "reponse": "Vous trouvez ? Suzon dit sept, mais elle compte la fois où j’étais encore dessus.",
+     "cle": null,
+     "consequence": "Lucien se redresse. Il est presque fier."
+    }
+   ],
+   "fin": "Il ne faut pas le dire à papa. Les surprises, ça ne se tombe pas dessus. Ça se dit pas ? Tant pis.",
+   "echos": [],
+   "sujets": [
+    "l’enfance",
+    "le père qui vient par le train"
+   ],
+   "sources": [
+    "VELO",
+    "VIE"
+   ]
+  },
+  "suzon": {
+   "passant": [
+    "Lucien il est tombé sept fois et la dame en noir elle a dit un gros mot !",
+    "C’est un secret. Vous voulez que je vous le dise ?"
+   ],
+   "ouverture": "Je m’appelle Suzon. Elle, c’est Joséphine. Elle est malade, elle prend du lait.",
+   "choix": [
+    {
+     "vous": "Bonjour, Joséphine. Elle va mieux ?",
+     "reponse": "Le docteur a dit qu’il faut le soleil et pas courir. Alors je cours pour elle.",
+     "cle": null,
+     "consequence": "Joséphine va mieux, semble-t-il."
+    },
+    {
+     "vous": "Et ton secret ?",
+     "reponse": "La dame mauve, elle a commandé plein de fleurs. Et c’est pas pour moi.",
+     "cle": "billet_su",
+     "consequence": "Il n’y a plus de secret."
+    }
+   ],
+   "fin": "Maintenant c’est à vous. Dites un secret. Petit, si vous n’en avez pas de gros.",
+   "echos": [],
+   "sujets": [
+    "l’enfance dans une ville de malades"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "ferdinand": {
+   "passant": [
+    "Quatre douzaines, ça ne s’en va pas à pied ! Même un jour de grande marée.",
+    "Le vent tourne. Le ministère aussi. Le vent, au moins, on le voit venir."
+   ],
+   "ouverture": "Vous n’auriez pas croisé une bourriche ? Ronde, mouillée, et l’air de s’ennuyer ?",
+   "choix": [
+    {
+     "vous": "Demandez à la charrette des caisses.",
+     "reponse": "Urbain ! Il a chargé devant chez nous à sept heures… Vous avez une tête à trouver des choses, vous.",
+     "cle": "piste_bourriche",
+     "consequence": "Une piste : la charrette d’Urbain."
+    },
+    {
+     "vous": "Vous en vivez bien, de vos huîtres ?",
+     "reponse": "Je vis avec la mer. Une bonne année, une tempête, une bonne année. Le ministère compte autrement.",
+     "cle": null,
+     "consequence": "Ferdinand craint plus Paris que les tempêtes."
+    }
+   ],
+   "fin": "Mon père avait ce parc. On voudrait qu’il s’arrête à moi. Mes huîtres n’ont pas lu le règlement.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Chez Philomène ! Entre le savon et la morue ! Quatre douzaines, je vous en dois une. Sans citron, je suis ruiné."
+    },
+    {
+     "si": "parc_mariette",
+     "texte": "Un parc au nom de Mariette ? Qui vous a… Bon. Elle trie mieux que moi. Elle compte mieux aussi. Taisez-vous, laissez-moi réfléchir."
+    }
+   ],
+   "sujets": [
+    "les parcs",
+    "les tempêtes",
+    "les concessions"
+   ],
+   "sources": [
+    "PARCS",
+    "HIST0411"
+   ]
+  },
+  "mariette": {
+   "passant": [
+    "Toc, toc. Celle-là sonne creux. Comme mon frère.",
+    "J’en ai rempli dix. Dix ! C’est lui qui en a livré neuf."
+   ],
+   "ouverture": "Écoutez : pleine. Écoutez : vide. Vous voyez, une huître parle mieux que mon frère.",
+   "choix": [
+    {
+     "vous": "Vous devriez avoir votre propre parc.",
+     "reponse": "Dites-le plus fort, il est au bout de la rue. Mon nom sur un papier… Rien que d’y penser, j’ai moins froid aux mains.",
+     "cle": "parc_mariette",
+     "consequence": "L’idée fait son chemin."
+    },
+    {
+     "vous": "Vos mains doivent souffrir.",
+     "reponse": "L’hiver, elles s’ouvrent plus facilement que les huîtres. On met du suif et on recommence.",
+     "cle": null,
+     "consequence": "Mariette te montre ses mains sans se plaindre."
+    }
+   ],
+   "fin": "Si vous retrouvez cette bourriche, dites bien à voix haute que ce n’était pas moi.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Dans la charrette d’Urbain ! Ferdinand m’a demandé pardon. J’ai fait répéter. Deux fois."
+    },
+    {
+     "si": "message_mariette",
+     "texte": "Le petit m’a dit que vous l’aviez aidé. Il a gardé sa pièce et mangé deux huîtres. C’est son tarif."
+    }
+   ],
+   "sujets": [
+    "le travail des femmes",
+    "les parcs"
+   ],
+   "sources": [
+    "PARCS",
+    "VIE"
+   ]
+  },
+  "eugene": {
+   "passant": [
+    "À la trois, on est pour. À la quatre, on est contre. Moi, je suis pour qu’ils paient.",
+    "Un repos par semaine ! Et pourquoi pas la mer à boire ?"
+   ],
+   "ouverture": "Table au soleil, table à l’ombre, ou table politique ? La troisième est bancale.",
+   "choix": [
+    {
+     "vous": "Au soleil, sans opinion.",
+     "reponse": "Comme les chats. C’est la meilleure clientèle, elle ne commande rien mais elle embellit.",
+     "cle": null,
+     "consequence": "Eugène te garde la table au soleil."
+    },
+    {
+     "vous": "Vous avez bien une opinion, vous ?",
+     "reponse": "J’en ai une à chaque pourboire. Mais la vraie, c’est le dimanche. J’aimerais savoir à quoi il ressemble.",
+     "cle": "dimanche_eugene",
+     "consequence": "Eugène voudrait un jour de repos."
+    }
+   ],
+   "fin": "Mon beau-frère sert au casino. Il porte le même plateau, mais avec un accent circonflexe.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Alors, le Grand Hôtel a eu ses huîtres ? Moi j’avais les miennes. Ne le répétez pas à Ferdinand."
+    },
+    {
+     "si": "boeuf_defendu",
+     "texte": "Gustave paie à boire à qui dit du bien de son bœuf. Profitez, c’est la première fois que je vois sa monnaie."
+    },
+    {
+     "si": "cafe_firmin",
+     "texte": "« Chez Firmin » ? Il vous l’a dit ? J’ai mis onze francs de côté aussi. Ne lui dites rien, ça ferait vingt-deux."
+    },
+    {
+     "si": "raoul_ose",
+     "texte": "Raoul a dit bonjour à la modiste ! Elle a répondu « bonjour ». Il est venu me le raconter quatre fois. Il manque encore un verbe."
+    }
+   ],
+   "sujets": [
+    "les longues journées",
+    "le repos hebdomadaire"
+   ],
+   "sources": [
+    "REPOS",
+    "COM"
+   ]
+  },
+  "victoire": {
+   "passant": [
+    "À ce prix-là, votre gigot, il est venu en première classe ?",
+    "Sept francs, trois repas, et ils voudraient du silence. Le silence est en supplément."
+   ],
+   "ouverture": "Vous cherchez une chambre ? J’ai le nord, le nord-est, et une vue sur le voisin.",
+   "choix": [
+    {
+     "vous": "On m’a dit que vous aviez une malade.",
+     "reponse": "J’ai une dame qui tousse et qui rit à table. Je garde les deux. Ceux que cela gêne connaissent la gare.",
+     "cle": "pension_ouverte",
+     "consequence": "Victoire ne renverra pas sa pensionnaire."
+    },
+    {
+     "vous": "Sept francs, tout compris ?",
+     "reponse": "Compris le lit, les repas et mes conseils. Pour les baigneurs, je compte aussi le sable dans les draps.",
+     "cle": null,
+     "consequence": "Une bonne adresse, si l’on obéit."
+    }
+   ],
+   "fin": "On écrit qu’il n’y a pas de malades à Arcachon. Moi, je n’écris rien, je fais du bouillon.",
+   "echos": [
+    {
+     "si": "certificat_vu",
+     "texte": "Vous avez vu son certificat ? Alors je peux le faire baisser sur le gigot. La vertu, cela ne se paie pas deux fois."
+    },
+    {
+     "si": "boeuf_defendu",
+     "texte": "C’est vous qui dites du bien de ce boucher ? Vous m’avez coûté deux sous la livre !"
+    }
+   ],
+   "sujets": [
+    "la cohabitation avec les malades",
+    "les prix"
+   ],
+   "sources": [
+    "LOYER",
+    "VIE"
+   ]
+  },
+  "leonce": {
+   "passant": [
+    "Doucement, Mistral. On n’est pas une automobile, nous : on sait où on va.",
+    "« Je descends tout de suite. » Tout de suite, au Grand Hôtel, c’est cinquante minutes."
+   ],
+   "ouverture": "Montez voir Mistral de près. Il a mené des ducs. Il a préféré les confitures.",
+   "choix": [
+    {
+     "vous": "Les automobiles vous inquiètent ?",
+     "reponse": "Ça fume, ça hurle, ça s’arrête dans les côtes. Tout comme moi. Mais moi, on ne me pousse pas.",
+     "cle": null,
+     "consequence": "Léonce rit plus qu’il n’est tranquille."
+    },
+    {
+     "vous": "Qui attendez-vous ?",
+     "reponse": "Une dame du Grand Hôtel. Trois malles, un petit chien, et la villa qu’elle vient surveiller.",
+     "cle": "dame_villa",
+     "consequence": "Une propriétaire est arrivée en ville."
+    }
+   ],
+   "fin": "En mai, on a banqueté entre cochers, avec le maire et des discours. Mistral a eu ma part de salade.",
+   "echos": [
+    {
+     "si": "mecano_ami",
+     "texte": "Victor vous a parlé d’un marché ? Conduire sa machine, moi ! Mistral ne me le pardonnerait pas. Ou alors… le dimanche."
+    }
+   ],
+   "sujets": [
+    "les automobiles naissantes",
+    "le métier de cocher"
+   ],
+   "sources": [
+    "HIST0411",
+    "AUTO",
+    "VIE"
+   ]
+  },
+  "philomene": {
+   "passant": [
+    "C’est à qui, ce sable ? Au maire ? Alors qu’il vienne le chercher !",
+    "Il y a quelque chose, dans ma réserve, qui sent la marée. Et ce n’est pas la morue."
+   ],
+   "ouverture": "Levez le pied. Non, l’autre. Merci. Voilà, vous êtes au propre.",
+   "choix": [
+    {
+     "vous": "Et si c’était une bourriche d’huîtres ?",
+     "reponse": "Urbain ! Il m’a compté treize caisses pour douze ! Je la mets au frais. Prévenez Ferdinand avant que mon chat ne lise l’étiquette.",
+     "cle": "bourriche_trouvee",
+     "consequence": "La bourriche est retrouvée !"
+    },
+    {
+     "vous": "Laissez donc ce sable tranquille.",
+     "reponse": "Lui, me laisse-t-il tranquille ? C’est la dune ou moi. Pour l’instant, je mène.",
+     "cle": null,
+     "consequence": "Philomène reprend son balai."
+    }
+   ],
+   "fin": "Vous repassez par ici ? Alors essuyez-vous les pieds en montant, pas en descendant.",
+   "echos": [
+    {
+     "si": "piste_bourriche",
+     "texte": "Vous cherchez une bourriche ? Tiens donc. Chez moi, quelque chose sent la marée, et ce n’est pas mon tablier."
+    }
+   ],
+   "sujets": [
+    "la dune",
+    "la vie de boutique"
+   ],
+   "sources": [
+    "COM",
+    "PARCS"
+   ]
+  },
+  "urbain": {
+   "passant": [
+    "Douze… et une. Tiens. Le chemin de fer est généreux, aujourd’hui.",
+    "Le petit cheval dessiné, c’est pour l’épicière. Les mots, c’est pour ceux qui ont le temps."
+   ],
+   "ouverture": "Dites, vous qui avez l’air d’aller à l’école : c’est écrit quoi, là ?",
+   "choix": [
+    {
+     "vous": "« Grand Hôtel. Fragile. Huîtres. »",
+     "reponse": "Aïe. Alors j’en connais une qui dort chez l’épicière avec les savons. Vous ne l’avez pas su par moi.",
+     "cle": "piste_bourriche",
+     "consequence": "La bourriche est chez Philomène."
+    },
+    {
+     "vous": "Vous pourriez apprendre, le soir.",
+     "reponse": "À mon âge ? Paraît qu’il y a des cours à la mairie. Le cheval se moquerait. Enfin… il ne sait pas lire non plus.",
+     "cle": "cours_du_soir",
+     "consequence": "Urbain y pense."
+    }
+   ],
+   "fin": "Chacun son métier. Lui, il lit la route. Moi, je lis le cheval.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "C’est donc vous qui avez dénoncé la treizième caisse ! Bien fait pour moi. Ferdinand m’a traité de crabe."
+    }
+   ],
+   "sujets": [
+    "les cours du soir",
+    "les livraisons"
+   ],
+   "sources": [
+    "HIST9603",
+    "COM"
+   ]
+  },
+  "anselme": {
+   "passant": [
+    "Une roue, deux roues, un genou… Le petit est encore tombé ici.",
+    "Vingt et un orangers. Et ils pèsent un an de plus chaque année."
+   ],
+   "ouverture": "Marchez sur le bord, je vous prie. Le milieu, je le garde pour l’orchestre.",
+   "choix": [
+    {
+     "vous": "Ce sillon, c’est le petit cycliste.",
+     "reponse": "Je sais. Je ratisse autour. Un gamin qui tombe et remonte, c’est un genre de plante.",
+     "cle": null,
+     "consequence": "Anselme n’effacera pas la trace."
+    },
+    {
+     "vous": "Vous rentrez déjà les orangers ?",
+     "reponse": "Avant la première nuit froide. Je leur parle, sinon ils perdent leurs feuilles. Moi, on ne me parle pas : voyez mes cheveux.",
+     "cle": null,
+     "consequence": "Anselme ne parle pas qu’aux plantes."
+    }
+   ],
+   "fin": "On dit que le casino d’en bas s’éclaire à l’électricité. Les fleurs, elles, continuent au soleil.",
+   "echos": [
+    {
+     "si": "bal_dahlias",
+     "texte": "Des dahlias rouges, m’a dit Adèle. J’ai sorti les grands vases. Et mon mouchoir : ça tache."
+    },
+    {
+     "si": "bal_asters",
+     "texte": "Des asters mauves pour ce soir ! Cela sent peu, cela tient bien. Une fleur de bonne famille."
+    }
+   ],
+   "sujets": [
+    "le parc",
+    "l’autre casino électrique"
+   ],
+   "sources": [
+    "PARC",
+    "ELEC"
+   ]
+  },
+  "peraud": {
+   "passant": [
+    "Cent douze, cent treize… Hier, j’étais assis à cent dix.",
+    "Mon associé m’écrit que tout va bien. Je le trouve bien désinvolte."
+   ],
+   "ouverture": "Ne me dites pas que j’ai bonne mine. Dites-moi plutôt ce qu’on raconte en ville.",
+   "choix": [
+    {
+     "vous": "On y cherche une bourriche d’huîtres.",
+     "reponse": "Enfin une affaire sérieuse ! À Paris, on ne me consulte plus que pour les étrennes.",
+     "cle": null,
+     "consequence": "Péraud mènera l’enquête depuis son banc."
+    },
+    {
+     "vous": "Vous marchez mieux que la plupart.",
+     "reponse": "Je triche : je compte les petits pas. Le docteur aussi triche, il fait semblant de ne pas voir.",
+     "cle": null,
+     "consequence": "Péraud repart. Cent quatorze."
+    }
+   ],
+   "fin": "Le plus dur, voyez-vous, ce n’est pas d’être malade. C’est qu’on vous parle bas.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Chez l’épicière, par erreur de charrette ? J’avais dit : « cherchez le transporteur ». Je ne l’avais dit à personne, hélas."
+    }
+   ],
+   "sujets": [
+    "la cure et l’ennui"
+   ],
+   "sources": [
+    "LOYER",
+    "VIE"
+   ]
+  },
+  "edith": {
+   "passant": [
+    "« Gouttière. » « Bourriche. » « Sacrebleu. » Le troisième, Rosalie n’a pas voulu expliquer.",
+    "The tea here is… very brave."
+   ],
+   "ouverture": "Bonjour. Je cherche mon dixième mot du jour. Vous en avez un ?",
+   "choix": [
+    {
+     "vous": "« Dimanche ».",
+     "reponse": "Dimanche ! Rosalie dit que c’est un mot rare. Je le garde pour elle.",
+     "cle": null,
+     "consequence": "Dixième mot : dimanche."
+    },
+    {
+     "vous": "« Courage ».",
+     "reponse": "Oh, nous avons le même ! C’est agréable, un mot qui voyage sans bagages.",
+     "cle": null,
+     "consequence": "Dixième mot : courage."
+    }
+   ],
+   "fin": "Ma mère demande si la France est loin de la mer. J’ai répondu : seulement le matin, à marée basse.",
+   "echos": [],
+   "sujets": [
+    "la colonie britannique",
+    "l’éloignement"
+   ],
+   "sources": [
+    "FIGURES"
+   ]
+  },
+  "nestor": {
+   "passant": [
+    "Ne bougeons plus ! Je parlais au chien, madame.",
+    "Un sourire de quatre secondes, c’est long. À la troisième, il devient vrai ou il tombe."
+   ],
+   "ouverture": "Restez là. Un pas à gauche. Vous avez justement l’air de quelqu’un qui n’a rien demandé. C’est rare.",
+   "choix": [
+    {
+     "vous": "Je prends la pose.",
+     "reponse": "Menton bas, regard vers la mer. Voilà. Dans cent ans, on croira que vous pensiez à quelque chose.",
+     "cle": "pose_nestor",
+     "consequence": "Nestor garde ta plaque."
+    },
+    {
+     "vous": "Qui achète encore des portraits ?",
+     "reponse": "Ceux qui partent, ceux qui restent, et ceux qui ne sont pas sûrs. Les malades en envoient de très jolis.",
+     "cle": null,
+     "consequence": "Tu ne regarderas plus ces portraits de la même façon."
+    }
+   ],
+   "fin": "Les cartes postales montrent le casino. Moi, je fais les gens. Le casino, lui, ne cligne pas.",
+   "echos": [],
+   "sujets": [
+    "la photographie"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "perrine": {
+   "passant": [
+    "Quarante serviettes, douze draps, et pas un remerciement brodé dessus.",
+    "Neuf pains, pas cinq. Il compte en homme gentil, c’est pire."
+   ],
+   "ouverture": "Ne marchez pas à mon ombre, elle est encore propre.",
+   "choix": [
+    {
+     "vous": "Dites au boulanger que vous l’avez vu tricher.",
+     "reponse": "Je lui ai repassé ses tabliers. Trois. Il a cru que c’était l’eau de pluie. On est quittes de politesse.",
+     "cle": "pain_perrine",
+     "consequence": "Basile saura d’où viennent ses tabliers."
+    },
+    {
+     "vous": "Votre fille ira loin, à l’école.",
+     "reponse": "Elle aura son certificat au printemps. Après, elle voudrait continuer. Moi aussi, je voudrais. C’est le linge qui n’est pas d’accord.",
+     "cle": "marthe_ecole",
+     "consequence": "Tu sais ce que Perrine espère pour Marthe."
+    }
+   ],
+   "fin": "On reconnaît les gens à leurs draps, vous savez. Je pourrais écrire un journal. Il serait interdit.",
+   "echos": [
+    {
+     "si": "ardoise_ferme",
+     "texte": "Basile m’a demandé pour samedi. Il était plus rouge que moi. Il aura ses sous, et je garde mon amitié."
+    },
+    {
+     "si": "ardoise_douce",
+     "texte": "Il a dit « rien ne presse », en regardant ses chaussures. Il faudrait lui faire apprendre à mentir."
+    },
+    {
+     "si": "marthe_secret",
+     "texte": "Marthe déteste l’école, qu’elle dit. Elle parle en dormant, vous savez. Elle conjugue. Alors j’étends le linge sans faire de bruit."
+    }
+   ],
+   "sujets": [
+    "le crédit chez le boulanger",
+    "le travail des femmes"
+   ],
+   "sources": [
+    "PAIN",
+    "ECOLE"
+   ]
+  },
+  "antonin": {
+   "passant": [
+    "Il penche. Je ne dis pas qui, je dis qu’il penche.",
+    "Des vitres au midi, des chaises longues… Moi aussi je saurais me reposer là."
+   ],
+   "ouverture": "Fermez un œil et regardez cette corniche. Alors ? C’est elle ou c’est moi ?",
+   "choix": [
+    {
+     "vous": "C’est elle.",
+     "reponse": "Merci ! Vingt ans que je le dis. L’architecte prétend que c’est le quartier qui n’est pas droit.",
+     "cle": null,
+     "consequence": "Antonin te considère comme un expert."
+    },
+    {
+     "vous": "Et si vous tombiez malade, vous ?",
+     "reponse": "Pas de chantier, pas de paie. J’ai une caisse de secours : c’est ma sœur. Alors je ne tombe pas.",
+     "cle": null,
+     "consequence": "Antonin tape sur le bois de l’échafaudage."
+    }
+   ],
+   "fin": "Quand la véranda sera finie, j’y resterai assis cinq minutes. Pour vérifier le soleil.",
+   "echos": [],
+   "sujets": [
+    "le chantier",
+    "la maladie sans salaire"
+   ],
+   "sources": [
+    "HIST0411",
+    "PAIN"
+   ]
+  },
+  "anatole": {
+   "passant": [
+    "Plein midi, abri des vents, calme absolu. Le voisin est sourd, c’est réciproque.",
+    "On ne dit pas « malade », monsieur. On dit « une personne qui aime l’air »."
+   ],
+   "ouverture": "Vous cherchez un hiver ? J’en ai de très beaux, meublés, à partir de cent francs par mois.",
+   "choix": [
+    {
+     "vous": "Et la vue sur mer ?",
+     "reponse": "Certaine. Par temps clair, de la mansarde, à condition d’aimer le cou un peu penché.",
+     "cle": null,
+     "consequence": "Anatole propose une chaise pour voir la mer."
+    },
+    {
+     "vous": "Louez-vous à quelqu’un qui tousse ?",
+     "reponse": "Je loue à qui paie, j’aère, je lave, je blanchis. C’est la propriétaire qui tousse, quand elle l’apprend.",
+     "cle": "loueur_franc",
+     "consequence": "Anatole n’est pas le plus dur à convaincre."
+    }
+   ],
+   "fin": "Prenez ma carte. Prenez-en deux : si vous allez bien, vous connaissez sûrement quelqu’un.",
+   "echos": [
+    {
+     "si": "villa_verite",
+     "texte": "La petite dame de Bordeaux m’a tout dit. J’ai baissé dix francs, et fait repeindre au blanc. Ne le répétez pas, on me croirait bon."
+    },
+    {
+     "si": "dame_villa",
+     "texte": "Vous l’avez vue ? Trois malles ? Ciel. Trois malles, c’est qu’elle reste. Je file aérer."
+    }
+   ],
+   "sujets": [
+    "les villas",
+    "le mot que l’on évite"
+   ],
+   "sources": [
+    "LOYER"
+   ]
+  },
+  "hippolyte": {
+   "passant": [
+    "La Chambre a voté en juillet. Le Sénat y viendra. Moi, j’ai mis une bouteille au frais en 1877.",
+    "Onze heures moins trois. Elle va dire que je suis en retard."
+   ],
+   "ouverture": "Vous arrivez bien : il me faut un témoin impartial, et madame Aurélie les use tous.",
+   "choix": [
+    {
+     "vous": "Cette loi est donc une bonne chose, pour vous ?",
+     "reponse": "Que chacun croie selon son cœur, et que l’État s’occupe des routes. Voilà trente ans que je le dis, sans crier. Presque.",
+     "cle": null,
+     "consequence": "C’est l’avis d’Hippolyte."
+    },
+    {
+     "vous": "Elle fait de la peine à votre amie.",
+     "reponse": "Je le sais. Je lui ai promis d’aller à Noël avec elle. Je resterai debout au fond. Ne me dénoncez pas.",
+     "cle": "hippolyte_noel",
+     "consequence": "Hippolyte ira à l’église, au fond."
+    }
+   ],
+   "fin": "Ne prenez jamais l’habitude de vous disputer avec quelqu’un de bien. On ne peut plus s’en passer.",
+   "echos": [
+    {
+     "si": "lettre_adoucie",
+     "texte": "Elle a retiré « impie » de sa lettre ! Elle a mis « pressé ». Je suis très ému et très vexé."
+    },
+    {
+     "si": "lettre_ferme",
+     "texte": "Elle n’a pas changé un mot. J’ai recopié les adresses. Il faut bien que quelqu’un sache l’orthographe des ministères."
+    }
+   ],
+   "sujets": [
+    "la séparation des Églises et de l’État"
+   ],
+   "sources": [
+    "SEPAR"
+   ]
+  },
+  "eulalie": {
+   "passant": [
+    "« L’huître est un poison. » Poisson, Titin, poisson. Et encore, non.",
+    "Le jeudi, je me repose : je ne corrige que quarante cahiers."
+   ],
+   "ouverture": "Vous savez jouer du piano ? Non ? Dommage. J’aurais déjà le pianiste, il ne manquait que le piano.",
+   "choix": [
+    {
+     "vous": "Une collecte, peut-être ?",
+     "reponse": "Le boucher donne un jambon, le docteur dix francs, madame Aurélie un cantique, monsieur Hippolyte exige qu’on le chante sans les paroles.",
+     "cle": "piano_ecole",
+     "consequence": "La collecte pour le piano commence."
+    },
+    {
+     "vous": "Les enfants quittent l’école tôt ?",
+     "reponse": "À treize ans, à douze avec le certificat. Les meilleurs partent les premiers. C’est une drôle de récompense.",
+     "cle": "marthe_ecole",
+     "consequence": "Tu penses à Marthe."
+    }
+   ],
+   "fin": "Si vous croisez des enfants sans bonnet, ce sont les miens. Avec un bonnet aussi.",
+   "echos": [
+    {
+     "si": "hippolyte_noel",
+     "texte": "Mon vieux maître ira à Noël avec madame Aurélie ? Alors le Sénat peut délibérer tranquille."
+    },
+    {
+     "si": "marthe_ecole",
+     "texte": "Vous aussi, vous croyez à l’avenir de Marthe ? Il existe des bourses. J’ai trois lettres prêtes, et une quatrième, moins polie."
+    }
+   ],
+   "sujets": [
+    "l’école",
+    "le travail des enfants"
+   ],
+   "sources": [
+    "ECOLE",
+    "TRAVAIL"
+   ]
+  },
+  "irene": {
+   "passant": [
+    "Il est juste. C’est le vent qui est faux.",
+    "On loue pour trois mois. Souvent, on me le rend au bout d’un seul. Je ne demande jamais pourquoi."
+   ],
+   "ouverture": "Donnez-moi une note. N’importe laquelle. Voilà : vous êtes presque un sol.",
+   "choix": [
+    {
+     "vous": "Donnez un piano à l’école.",
+     "reponse": "Donner ? Une commerçante ? Non. Je vais l’égarer. Un piano, cela s’égare très bien, un jeudi, devant une école.",
+     "cle": "piano_ecole",
+     "consequence": "Un piano va s’égarer près de l’école."
+    },
+    {
+     "vous": "Qui joue, l’hiver ?",
+     "reponse": "Des gens très doux, l’après-midi, fenêtre entrouverte. Le voisin cesse de scier. C’est mon meilleur public.",
+     "cle": null,
+     "consequence": "Tu écouteras les fenêtres autrement."
+    }
+   ],
+   "fin": "Mon pasteur dit qu’il faut chanter juste. Mon mari disait qu’il faut chanter fort. J’accorde des pianos : je ne tranche plus.",
+   "echos": [
+    {
+     "si": "piano_ecole",
+     "texte": "Le piano de l’école ? Quel piano ? Il manque un droit en noyer dans ma réserve, c’est très fâcheux. Ne cherchez pas."
+    }
+   ],
+   "sujets": [
+    "la location de pianos",
+    "les malades"
+   ],
+   "sources": [
+    "COM",
+    "LOYER"
+   ]
+  },
+  "raoul": {
+   "passant": [
+    "Sept cent trente jours. Sept cent trente et un, si on tombe mal.",
+    "Elle a levé les yeux ! Ou alors c’était pour la pendule."
+   ],
+   "ouverture": "Est-ce que ma cravate est droite ? Répondez vite, je repasse devant dans une minute.",
+   "choix": [
+    {
+     "vous": "Parlez-lui, au lieu de passer.",
+     "reponse": "Et je dis quoi ? « Bonjour » ? C’est fort, ça. C’est simple. Il fallait y penser.",
+     "cle": "raoul_ose",
+     "consequence": "Raoul va dire bonjour. C’est historique."
+    },
+    {
+     "vous": "Deux ans, c’est la même chose pour tous.",
+     "reponse": "C’est ce qu’il y a de bien, et c’est ce qui n’arrange pas mes affaires. Avant, les fils de bonne famille n’en faisaient qu’un.",
+     "cle": null,
+     "consequence": "Raoul trouve la loi juste, et longue."
+    }
+   ],
+   "fin": "Le patron dit que le régiment forme la jeunesse. Lui, il avait les pieds plats.",
+   "echos": [],
+   "sujets": [
+    "le service de deux ans"
+   ],
+   "sources": [
+    "LOI1905"
+   ]
+  },
+  "jeannot": {
+   "passant": [
+    "Commissions, messages, valises ! Je cours, je me tais, c’est deux sous !",
+    "Elle tourne à gauche. C’est pas grave, je pars toujours de droite."
+   ],
+   "ouverture": "Vous avez quelque chose à porter ? Une lettre ? Un chien ? Je fais aussi les chiens.",
+   "choix": [
+    {
+     "vous": "Porte un mot à Mariette.",
+     "reponse": "C’est pour elle que je travaille ! Je lui dis quoi ? « Bon courage » ? Ça, je le porte gratis.",
+     "cle": "message_mariette",
+     "consequence": "Jeannot porte ton message."
+    },
+    {
+     "vous": "Tu devrais garder tes sous.",
+     "reponse": "Je les garde. Il m’en manque deux pour le cerceau. Le vrai, en bois, qui va tout droit.",
+     "cle": null,
+     "consequence": "Il lui manque deux sous."
+    }
+   ],
+   "fin": "Demain j’ai classe. La maîtresse, elle, elle paye en bons points. Ça roule pas, les bons points.",
+   "echos": [
+    {
+     "si": "billet_su",
+     "texte": "Des fleurs pour le bal ? Je le savais avant vous. C’est Suzon qui me l’a dit, et elle, c’est gratuit."
+    }
+   ],
+   "sujets": [
+    "les enfants",
+    "les petits services du jeudi"
+   ],
+   "sources": [
+    "ECOLE",
+    "VIE"
+   ]
+  },
+  "petit-louis": {
+   "passant": [
+    "C’est pas dehors ! La ligne, elle passe ici depuis toujours !",
+    "Papa ! J’arrive ! Dans cinq minutes ! Dans dix !"
+   ],
+   "ouverture": "Vous restez là, vous faites l’arbitre. Il faut être grand et n’avoir rien vu.",
+   "choix": [
+    {
+     "vous": "J’ai tout vu : c’est Marthe qui gagne.",
+     "reponse": "Marthe ? Elle comptait les points ! Ah… C’est pour ça qu’elle comptait.",
+     "cle": "arbitre_marthe",
+     "consequence": "Marthe gagne la partie."
+    },
+    {
+     "vous": "Que feras-tu, plus tard ?",
+     "reponse": "Mécanicien ! Papa dit que les gens auront toujours des pieds. Mais les pieds, ça ne va pas à trente à l’heure.",
+     "cle": "petit-louis_mecano",
+     "consequence": "Petit-Louis rêve de moteurs."
+    }
+   ],
+   "fin": "Si mon père demande, j’étais en train de rentrer. C’est vrai : je rentre depuis ce matin.",
+   "echos": [],
+   "sujets": [
+    "les jeux",
+    "l’apprentissage",
+    "l’automobile"
+   ],
+   "sources": [
+    "TRAVAIL",
+    "AUTO"
+   ]
+  },
+  "marthe": {
+   "passant": [
+    "Sept à quatre. Et le quatre est généreux.",
+    "Règle numéro six : on ne change pas les règles."
+   ],
+   "ouverture": "Savez-vous combien font sept fois huit ? Bien. Alors vous pouvez être témoin.",
+   "choix": [
+    {
+     "vous": "Tu aimes l’école, avoue.",
+     "reponse": "Chut ! Si maman le sait, elle voudra que je continue, et elle lavera la nuit. J’ai fait le calcul. Il est faux exprès.",
+     "cle": "marthe_secret",
+     "consequence": "Marthe t’a confié un secret."
+    },
+    {
+     "vous": "Que veux-tu faire, plus tard ?",
+     "reponse": "Institutrice. Ou capitaine. Mademoiselle Eulalie dit que c’est pareil, avec plus de craie.",
+     "cle": "marthe_ecole",
+     "consequence": "Tu te souviendras de ce mot."
+    }
+   ],
+   "fin": "Notez que j’ai gagné. Moi, je ne peux pas l’écrire, ce serait se vanter.",
+   "echos": [
+    {
+     "si": "arbitre_marthe",
+     "texte": "Vous leur avez dit que j’avais gagné ? Ils ont demandé la revanche. J’ai demandé un règlement écrit."
+    },
+    {
+     "si": "piano_ecole",
+     "texte": "Il y a un piano devant l’école, avec une étiquette « perdu ». Mademoiselle a pleuré. Je lui ai prêté mon coin de tablier."
+    }
+   ],
+   "sujets": [
+    "l’école",
+    "le travail des filles"
+   ],
+   "sources": [
+    "ECOLE",
+    "TRAVAIL"
+   ]
+  },
+  "titin": {
+   "passant": [
+    "Pourquoi c’est toujours moi qui vais chercher la roue ?",
+    "Attendez-moi ! Attendez-moi, je suis avec vous !"
+   ],
+   "ouverture": "Pourquoi vous marchez tout doucement ? Vous êtes malade ou vous êtes en vacances ?",
+   "choix": [
+    {
+     "vous": "Tu veux être dans mon équipe ?",
+     "reponse": "Pour de vrai ? Alors vous courez, moi je commande. Mais si on perd, c’était vous.",
+     "cle": "equipe_titin",
+     "consequence": "Titin a une équipe."
+    },
+    {
+     "vous": "Montre-moi un nœud.",
+     "reponse": "Celui-là, c’est pour les barques. Celui-là, pour les anguilles. Et celui-là, je sais plus le défaire.",
+     "cle": null,
+     "consequence": "Un nœud de chaise, à peu près."
+    }
+   ],
+   "fin": "Pourquoi les grandes personnes disent toujours « c’est tout » quand c’est pas fini ?",
+   "echos": [],
+   "sujets": [
+    "l’enfance au bord du Bassin"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "simeon": {
+   "passant": [
+    "Petit-Louis ! Non, il ne m’entend pas. Il n’entend que ce qui roule.",
+    "Ce talon a dansé. Celui-là a couru. Celui-là a attendu quelqu’un."
+   ],
+   "ouverture": "Levez le pied. Je ne vends rien, je lis.",
+   "choix": [
+    {
+     "vous": "Que voyez-vous ?",
+     "reponse": "Que vous marchez plus que vous ne savez où aller. C’est bon pour le commerce, et souvent pour le moral.",
+     "cle": null,
+     "consequence": "Siméon t’a lu par la semelle."
+    },
+    {
+     "vous": "Laissez votre fils aux moteurs.",
+     "reponse": "J’ai cousu une courroie pour un de ces engins. Du beau cuir. J’ai pensé : tiens, il a encore besoin de moi.",
+     "cle": "courroie",
+     "consequence": "Siméon y réfléchit."
+    }
+   ],
+   "fin": "On ne regarde jamais les pieds des gens. C’est là qu’ils disent la vérité.",
+   "echos": [
+    {
+     "si": "petit-louis_mecano",
+     "texte": "Mécanicien, il vous l’a dit aussi ? Il le dit à tout le monde, sauf à moi. Je l’ai entendu quand même."
+    },
+    {
+     "si": "cours_du_soir",
+     "texte": "Urbain veut apprendre à lire ? Dites-lui que j’ai de vieux journaux. Pour les semelles. Il comprendra."
+    }
+   ],
+   "sujets": [
+    "l’usine et l’artisan"
+   ],
+   "sources": [
+    "COM",
+    "AUTO"
+   ]
+  },
+  "victor": {
+   "passant": [
+    "Une auto, c’est très simple : quand ça marche, on ne sait pas pourquoi. Quand ça s’arrête, on sait.",
+    "Vingt à l’heure en ville. Le règlement est plus rapide que ma machine."
+   ],
+   "ouverture": "Chut. Écoutez. Non, rien. C’est justement ce que je lui reproche.",
+   "choix": [
+    {
+     "vous": "Vous allez tuer le métier de cocher.",
+     "reponse": "Léonce ? Jamais. Je lui ai proposé de m’associer. Il connaît les routes, je connais les pannes. À deux, on arriverait.",
+     "cle": "mecano_ami",
+     "consequence": "Victor voudrait s’associer avec Léonce."
+    },
+    {
+     "vous": "Prenez donc un apprenti.",
+     "reponse": "Le petit du cordonnier vient sentir l’essence le jeudi. S’il a son certificat, je le prends. Sinon, son père me coud dans une botte.",
+     "cle": "petit-louis_mecano",
+     "consequence": "Victor a repéré Petit-Louis."
+    }
+   ],
+   "fin": "On parle d’une route à péage de Biarritz jusqu’ici, rien que pour les autos. Cent trente kilomètres sans une vache. Quel ennui.",
+   "echos": [
+    {
+     "si": "courroie",
+     "texte": "Le père Siméon m’a cousu une courroie qui tiendra plus que le moteur. Et il n’a pas voulu être payé. Il a juste demandé l’âge des apprentis."
+    }
+   ],
+   "sujets": [
+    "les automobiles naissantes"
+   ],
+   "sources": [
+    "ELEC",
+    "AUTO",
+    "HIST0411"
+   ]
+  },
+  "saint-elme": {
+   "passant": [
+    "Brigand ! Lâchez ce monsieur. On ne mord pas en semaine.",
+    "Quatre portraits, et toujours ce nez. Il doit y avoir un défaut dans l’appareil."
+   ],
+   "ouverture": "Vous avez l’air de quelqu’un qui dit la vérité. C’est gênant, mais c’est utile. Tousse-t-on, dans mes chalets ?",
+   "choix": [
+    {
+     "vous": "On y va mieux, surtout.",
+     "reponse": "Mieux… C’est un mot que mon neveu écrivait souvent. Laissez, c’est le vent. Il ne faut pas renvoyer les gens en hiver.",
+     "cle": "chalets_ouverts",
+     "consequence": "Elle ne fera renvoyer personne."
+    },
+    {
+     "vous": "Demandez-le à vos locataires.",
+     "reponse": "Leur parler ? Directement ? Mon Dieu. Il faudra que je remette mes gants.",
+     "cle": null,
+     "consequence": "Elle ira peut-être frapper à une porte."
+    }
+   ],
+   "fin": "Tenez Brigand un instant. Non ? Vous avez raison. Personne ne me l’a jamais rendu content.",
+   "echos": [
+    {
+     "si": "villa_verite",
+     "texte": "Une jeune femme a tout avoué à mon loueur. Avouer ! Comme si c’était une faute. J’ai fait porter du bois sec."
+    },
+    {
+     "si": "loueur_franc",
+     "texte": "Anatole vous a dit que je toussais quand on tousse ? C’est assez bien vu. Je vais cesser."
+    }
+   ],
+   "sujets": [
+    "la peur de la contagion",
+    "avec tact"
+   ],
+   "sources": [
+    "LOYER"
+   ]
+  },
+  "adrien": {
+   "passant": [
+    "Première nouvelle : un enfant est tombé. Deuxième nouvelle : il est remonté.",
+    "Deux lettres et un soleil comme ça. Je signe pour demain."
+   ],
+   "ouverture": "Vous venez du monde extérieur ? Il me manque une nouvelle. Fausse, si possible drôle.",
+   "choix": [
+    {
+     "vous": "Un piano a disparu en ville.",
+     "reponse": "Excellent ! Je dirai qu’il est parti de lui-même, par le train de Bordeaux, en seconde. Ils ne dormiront pas.",
+     "cle": null,
+     "consequence": "Ta nouvelle fera le tour des vérandas."
+    },
+    {
+     "vous": "Et vous, quelles nouvelles ?",
+     "reponse": "J’ai marché cent pas de plus qu’hier. Cela ne fera pas la une. Moi, je la découperais.",
+     "cle": null,
+     "consequence": "Cent pas de plus. Tu t’en souviendras."
+    }
+   ],
+   "fin": "On n’est pas tristes, vous savez, là-haut. On est juste à l’horizontale.",
+   "echos": [
+    {
+     "si": "pose_nestor",
+     "texte": "Nestor vous a tiré le portrait ? Il m’en a fait un aussi. J’y ai l’air en pleine santé. Je l’ai envoyé à ma mère."
+    },
+    {
+     "si": "bec_huit",
+     "texte": "Le bec du numéro huit s’est allumé le premier, hier. Nous avons parié sur la raison, sous la véranda. J’ai mis « par gentillesse »."
+    }
+   ],
+   "sujets": [
+    "la cure vue par un jeune homme"
+   ],
+   "sources": [
+    "LOYER",
+    "VIE"
+   ]
+  },
+  "roche": {
+   "passant": [
+    "Allée numéro trois, ratissée. Allée numéro quatre… passable.",
+    "J’ai commandé cent vingt hommes. Ce matin, j’ai commandé un café. Il est arrivé froid."
+   ],
+   "ouverture": "Repos ! Pardon. Trente ans d’habitude. Asseyez-vous, je vous prie. Ce n’est pas un ordre.",
+   "choix": [
+    {
+     "vous": "Que pensez-vous des deux ans ?",
+     "reponse": "Trop court pour faire un soldat, disent mes camarades. Assez long pour manquer à sa mère, dit la fleuriste. J’ai cessé d’argumenter avec la fleuriste.",
+     "cle": null,
+     "consequence": "Le commandant doute. Discrètement."
+    },
+    {
+     "vous": "Vous vous ennuyez un peu ?",
+     "reponse": "Moi ? Jamais. J’ai un horaire. Il est vide, mais il est exact.",
+     "cle": "commandant_seul",
+     "consequence": "Le commandant aimerait qu’on le contredise."
+    }
+   ],
+   "fin": "Si vous jouez aux cartes, cinq heures précises. Et si vous jouez mal, venez quand même.",
+   "echos": [],
+   "sujets": [
+    "le service militaire vu par un ancien"
+   ],
+   "sources": [
+    "LOI1905",
+    "JEUX"
+   ]
+  },
+  "sidonie": {
+   "passant": [
+    "Deuxième rang à gauche, attention à la marche. Pardon. C’est plus fort que moi.",
+    "Ils ont joué Carmen, en bas, au mois d’août. À l’électricité. On voyait les reprises des costumes."
+   ],
+   "ouverture": "Placement libre, mais je vous conseille celle-ci : elle grince en fa.",
+   "choix": [
+    {
+     "vous": "Vous préférez donc le gaz ?",
+     "reponse": "Le gaz tremble, l’actrice aussi : on croit que c’est de l’émotion. Avec l’électricité, il faut avoir du talent.",
+     "cle": "sidonie_gaz",
+     "consequence": "Sidonie défend le gaz."
+    },
+    {
+     "vous": "Vous êtes allée au casino d’en bas ?",
+     "reponse": "Moi ? Une seule fois. Avec un voile. C’était magnifique, et je vous interdis de le répéter au chef.",
+     "cle": "trahison_sidonie",
+     "consequence": "Un secret qui ne tiendra pas."
+    }
+   ],
+   "fin": "Vous êtes bien assis, là ? Alors tout peut commencer. C’était ça, mon métier.",
+   "echos": [],
+   "sujets": [
+    "les deux casinos",
+    "gaz et électricité"
+   ],
+   "sources": [
+    "ELEC"
+   ]
+  },
+  "sosthene": {
+   "passant": [
+    "Pas maintenant, Gnafron, je parle à des gens. Il est jaloux.",
+    "Aujourd’hui on joue la bourriche. Il paraît que c’est d’actualité."
+   ],
+   "ouverture": "Bonjour ! Dites bonjour aussi à Guignol, sinon il boude jusqu’à dimanche.",
+   "choix": [
+    {
+     "vous": "Bonjour, Guignol.",
+     "reponse": "« Bonjour ! T’as pas vu ma bourriche ? » Voyez, il parle mieux que moi. Et il mange moins.",
+     "cle": null,
+     "consequence": "Guignol te salue."
+    },
+    {
+     "vous": "Tous les enfants peuvent venir ?",
+     "reponse": "Pour ceux qui ne doivent pas crier, je fais une séance à voix basse, sous une véranda. Ils rient avec les épaules. C’est ma meilleure salle.",
+     "cle": "guignol_veranda",
+     "consequence": "Une séance pour les enfants malades."
+    }
+   ],
+   "fin": "Retenez ceci : le bâton est en carton. Mais le gendarme ne le sait pas.",
+   "echos": [
+    {
+     "si": "bourriche_trouvee",
+     "texte": "Elle est retrouvée, la vraie bourriche ? Misère, il faut que je change la fin."
+    }
+   ],
+   "sujets": [
+    "les spectacles",
+    "les enfants malades"
+   ],
+   "sources": [
+    "PARC",
+    "VIE"
+   ]
+  },
+  "joseph": {
+   "passant": [
+    "Voilà les gâteaux ! Voilà, voilà ! … Ma voix aussi, elle est feuilletée.",
+    "Deux brioches et un tapage. Le tapage est pour la maison."
+   ],
+   "ouverture": "Regardez avec les yeux. Bon, avec le nez aussi, je ne peux pas l’empêcher.",
+   "choix": [
+    {
+     "vous": "Une brioche, s’il vous plaît.",
+     "reponse": "La dernière ! Enfin, la dernière de cette rangée. Elles sont toutes dernières, c’est le secret du commerce.",
+     "cle": null,
+     "consequence": "Une brioche imaginaire, encore tiède."
+    },
+    {
+     "vous": "Trouvez-vous un autre cri.",
+     "reponse": "J’ai essayé « Pitié pour mes éclairs ». On m’a donné un sou et on a gardé son chemin.",
+     "cle": null,
+     "consequence": "Joseph cherche encore."
+    }
+   ],
+   "fin": "Le petit marin, là, il a droit à une brioche par chute. Sa bonne l’ignore, son genou non.",
+   "echos": [
+    {
+     "si": "velo_promis",
+     "texte": "Vous avez appris au petit à regarder loin ? Il n’est tombé que deux fois. Vous me coûtez quatre brioches."
+    }
+   ],
+   "sujets": [
+    "les marchands ambulants"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "arnaud": {
+   "passant": [
+    "Doucement, mon vieux. C’est la dernière entaille de l’année, ou presque.",
+    "Il y a des cèpes. Où ? Dans la forêt. C’est grand, la forêt."
+   ],
+   "ouverture": "Ne vous appuyez pas là. Trop tard. Vous allez sentir bon jusqu’à Noël.",
+   "choix": [
+    {
+     "vous": "Où trouvez-vous vos cèpes ?",
+     "reponse": "Sous les arbres. Je ne peux pas être plus précis, j’ai une femme, des enfants et des voisins.",
+     "cle": null,
+     "consequence": "Arnaud ne dira rien."
+    },
+    {
+     "vous": "Les docteurs vendent l’air de vos pins.",
+     "reponse": "Moi, je le respire gratis depuis quarante ans et j’ai mal au dos. Mais c’est vrai qu’on y dort bien.",
+     "cle": null,
+     "consequence": "L’air des pins a deux clientèles."
+    }
+   ],
+   "fin": "Le jardinier peigne l’allée, moi je peigne les pins. Le soir, on est les seuls décoiffés.",
+   "echos": [],
+   "sujets": [
+    "la forêt",
+    "la fin de saison"
+   ],
+   "sources": [
+    "ARBRES",
+    "VIE"
+   ]
+  },
+  "justin": {
+   "passant": [
+    "Vent d’ouest demain. Mon genou l’a su avant le baromètre.",
+    "Cette pipe est éteinte depuis mars. C’est le docteur. Je tire dessus par politesse."
+   ],
+   "ouverture": "Tenez ce bout de ficelle. Tirez. Voilà, vous venez d’amarrer une barque.",
+   "choix": [
+    {
+     "vous": "Vous avez connu de gros temps ?",
+     "reponse": "Pas moi, ce jour-là. Mais j’étais sur le quai quand ils sont revenus, à pied sec, sans une barque. Personne ne parlait. On les comptait.",
+     "cle": "janvier_1904",
+     "consequence": "Justin se tait un moment. Toi aussi."
+    },
+    {
+     "vous": "Apprenez-moi ce nœud.",
+     "reponse": "Le lapin sort du puits, fait le tour de l’arbre, et rentre. Titin, lui, garde le lapin dehors.",
+     "cle": null,
+     "consequence": "Tu sais faire un nœud de chaise."
+    }
+   ],
+   "fin": "La mer donne, la mer reprend. On dit ça pour avoir l’air de comprendre.",
+   "echos": [
+    {
+     "si": "equipe_titin",
+     "texte": "Le petit dit qu’il a une équipe. Il vous a nommé matelot. Méfiez-vous, il vous fera chercher la roue."
+    }
+   ],
+   "sujets": [
+    "la mer",
+    "le sauvetage de janvier 1904"
+   ],
+   "sources": [
+    "HIST0411"
+   ]
+  },
+  "achille": {
+   "passant": [
+    "Vingt-six, vingt-sept… Celui-là fait la tête, il n’aime pas le vent d’ouest.",
+    "En bas, au casino de la plage, ils tournent un bouton. Et qui leur dit bonsoir ?"
+   ],
+   "ouverture": "Restez là, dans le rond. Voilà. Vous êtes la première personne éclairée de la soirée.",
+   "choix": [
+    {
+     "vous": "L’électricité viendra, vous savez.",
+     "reponse": "Elle viendra. Mais elle ne saura pas que la petite du numéro huit a peur du noir. Celui-là, je l’allume toujours en premier.",
+     "cle": "bec_huit",
+     "consequence": "Le bec du numéro huit, d’abord."
+    },
+    {
+     "vous": "Laissez-moi en allumer un.",
+     "reponse": "Tenez la perche. Doucement. Là ! Regardez-moi cette tête que vous faites. C’est la même que la mienne, il y a trente ans.",
+     "cle": null,
+     "consequence": "Tu as allumé un bec de gaz."
+    }
+   ],
+   "fin": "On me connaît par mes lumières, pas par mon visage. Bonsoir, quand même.",
+   "echos": [
+    {
+     "si": "sidonie_gaz",
+     "texte": "L’ancienne ouvreuse défend le gaz ? Je lui mettrai une flamme bien droite, ce soir. Elle le verra."
+    },
+    {
+     "si": "janvier_1904",
+     "texte": "Justin vous a parlé de janvier ? Il n’en parle à personne. Ce soir-là, j’avais laissé brûler tous les becs du quai."
+    }
+   ],
+   "sujets": [
+    "le gaz et l’électricité"
+   ],
+   "sources": [
+    "ELEC"
+   ]
+  },
+  "honore": {
+   "passant": [
+    "Après vous. Non, après vous. Un jour, on y passera la nuit.",
+    "Quarante parapluies. Et personne ne vient jamais quand il pleut."
+   ],
+   "ouverture": "Entrez, entrez. C’est grand, c’est chauffé, et l’on ne vous demandera pas pourquoi vous êtes là.",
+   "choix": [
+    {
+     "vous": "Il y a moins de monde qu’avant ?",
+     "reponse": "En bas, ils ont la lumière électrique et la mer. Nous, nous avons l’escalier. On n’entre pas ici : on arrive.",
+     "cle": null,
+     "consequence": "Honoré redresse les épaules."
+    },
+    {
+     "vous": "Un de ces parapluies est à moi.",
+     "reponse": "Lequel ? Le noir ? Ils sont tous noirs. Prenez le plus triste, il aura besoin de sortir.",
+     "cle": null,
+     "consequence": "Tu repars avec un parapluie imaginaire."
+    }
+   ],
+   "fin": "Si vous dansez, attention à la troisième latte. Je ne dis pas où : il faut un peu d’aventure.",
+   "echos": [
+    {
+     "si": "chalets_ouverts",
+     "texte": "Madame de Saint-Elme m’a dit « bonsoir ». Vingt ans que j’attends. Que lui avez-vous raconté ?"
+    },
+    {
+     "si": "gant_noemie",
+     "texte": "Noémie expose son gant samedi ? Alors je vais nettoyer la vitre. Et me tenir loin, ma tête coupe les élans."
+    }
+   ],
+   "sujets": [
+    "les deux casinos"
+   ],
+   "sources": [
+    "ELEC",
+    "JEUX"
+   ]
+  },
+  "firmin": {
+   "passant": [
+    "Un orgeat, un thé, un vermouth… et un sourire, c’est moi qui l’offre.",
+    "Onze francs. Il me manque les murs, le toit et les clients."
+   ],
+   "ouverture": "Une table ? Celle-ci voit la porte, celle-là voit les gens qui regardent la porte.",
+   "choix": [
+    {
+     "vous": "Comment s’appellera votre café ?",
+     "reponse": "« Chez Firmin ». Ou « Au Bon Retour ». Eugène propose « À la Monnaie ». Il a le sens du commerce, pas du rêve.",
+     "cle": "cafe_firmin",
+     "consequence": "Tu connais l’enseigne de Firmin."
+    },
+    {
+     "vous": "Vous êtes debout depuis longtemps ?",
+     "reponse": "Huit heures ce matin. Mes pieds en parlent entre eux. Je fais semblant de ne pas comprendre.",
+     "cle": null,
+     "consequence": "Firmin se redresse, plateau en l’air."
+    }
+   ],
+   "fin": "Regardez bien : je pose le verre, et l’on n’entend rien. Voilà. C’est tout mon art.",
+   "echos": [
+    {
+     "si": "dimanche_eugene",
+     "texte": "Eugène vous a parlé de son dimanche ? Il veut pêcher. Il n’a jamais pêché. Il veut pêcher quand même."
+    }
+   ],
+   "sujets": [
+    "le métier de garçon"
+   ],
+   "sources": [
+    "REPOS",
+    "JEUX"
+   ]
+  },
+  "prosper": {
+   "passant": [
+    "Je n’ai rien entendu. C’était très intéressant.",
+    "Une absinthe se verse lentement. Sinon, elle vous le rend plus tard."
+   ],
+   "ouverture": "Qu’est-ce que ce sera ? Ne vous pressez pas : ceux qui savent tout de suite ont un chagrin.",
+   "choix": [
+    {
+     "vous": "Un secret, sans glace.",
+     "reponse": "Une dame est arrivée fâchée, elle repart songeuse. C’est tout. Vous voyez, un secret sans nom, c’est encore du commerce honnête.",
+     "cle": null,
+     "consequence": "Prosper n’a rien dit."
+    },
+    {
+     "vous": "Quelque chose de doux.",
+     "reponse": "Orgeat, alors. C’est la boisson de ceux qui restent maîtres de leur chapeau.",
+     "cle": null,
+     "consequence": "Un orgeat imaginaire, sans danger."
+    }
+   ],
+   "fin": "On croit que je vends à boire. Je loue un bout de comptoir où poser les coudes.",
+   "echos": [
+    {
+     "si": "trahison_sidonie",
+     "texte": "L’ouvreuse chez les concurrents, avec un voile ? Elle me l’a dit hier. Je ne vous ai donc rien appris, ni vous à moi."
+    }
+   ],
+   "sujets": [
+    "le comptoir",
+    "la discrétion"
+   ],
+   "sources": [
+    "JEUX"
+   ]
+  },
+  "octave": {
+   "passant": [
+    "Les jeux sont faits. Et la soupe refroidit, chez vous, mon cher.",
+    "Ce monsieur-là a gagné. Il va revenir. Quel dommage."
+   ],
+   "ouverture": "Vous venez jouer, ou vous venez regarder ? Regarder est la seule martingale qui fonctionne.",
+   "choix": [
+    {
+     "vous": "Vous ne jouez jamais ?",
+     "reponse": "Jamais. Un confiseur ne mange pas de bonbons, et un croupier dort la nuit.",
+     "cle": null,
+     "consequence": "Octave approuve ta sagesse."
+    },
+    {
+     "vous": "Arrêtez donc Fonteneau.",
+     "reponse": "Je tousse. J’ai une toux par sorte d’erreur. La troisième veut dire : pensez à votre loyer. Il me croit enrhumé.",
+     "cle": "toux_octave",
+     "consequence": "Tu sais lire les toux d’Octave."
+    }
+   ],
+   "fin": "La maison ne pousse personne. Elle attend. C’est bien plus efficace, hélas.",
+   "echos": [
+    {
+     "si": "montre_fonteneau",
+     "texte": "Monsieur Fonteneau vous a dit, pour sa montre ? Ce soir, je tousserai avant qu’il s’asseye."
+    }
+   ],
+   "sujets": [
+    "le jeu et ses limites"
+   ],
+   "sources": [
+    "JEUX"
+   ]
+  },
+  "baptistin": {
+   "passant": [
+    "Allez, le cinq ! Un petit effort ! Tu es en plomb, je sais, moi aussi le lundi.",
+    "Neuf chevaux, pas un kilo de foin. C’est l’écurie idéale."
+   ],
+   "ouverture": "Penchez-vous : si vous soufflez sur le cinq, il avance. Mais c’est interdit. Je tourne la tête.",
+   "choix": [
+    {
+     "vous": "Souffler sur le cinq.",
+     "reponse": "Il a gagné ! Je n’ai rien vu, il y avait du vent. On vous interdira les courses de Bordeaux.",
+     "cle": null,
+     "consequence": "Le cinq gagne d’une narine."
+    },
+    {
+     "vous": "Vous auriez voulu être jockey ?",
+     "reponse": "Jusqu’à quatorze ans. Puis j’ai pris vingt centimètres en un hiver. Ma mère pleurait en rallongeant, moi en pesant.",
+     "cle": null,
+     "consequence": "Baptistin caresse le numéro cinq."
+    }
+   ],
+   "fin": "On court, on court, et l’on revient toujours au départ. C’est très reposant, quand on y pense.",
+   "echos": [],
+   "sujets": [
+    "les petits chevaux"
+   ],
+   "sources": [
+    "JEUX"
+   ]
+  },
+  "chef": {
+   "passant": [
+    "Un, deux, trois. Un, deux, trois. Le trois est en retard depuis mardi.",
+    "Ce n’est pas trop fort. C’est l’acoustique qui est trop près."
+   ],
+   "ouverture": "Silence ! Pardon. Je parlais au pigeon.",
+   "choix": [
+    {
+     "vous": "Votre second violon vous quitte ?",
+     "reponse": "On lui offre dix francs de plus et l’électricité pour lire. Je lui offre Strauss et mes colères. Il réfléchit.",
+     "cle": null,
+     "consequence": "Le chef surveille son second violon."
+    },
+    {
+     "vous": "Jouez une valse de plus, ce soir.",
+     "reponse": "Vous aussi ? Mademoiselle Hortense vous paie ! Bon. Une. Mais si le trombone s’endort, vous le réveillez.",
+     "cle": "valse_plus",
+     "consequence": "Il y aura une valse de plus."
+    }
+   ],
+   "fin": "Dans une valse, on tourne pour ne pas voir passer le temps. C’est pour cela que je bats la mesure : il faut bien que quelqu’un le voie.",
+   "echos": [
+    {
+     "si": "trahison_sidonie",
+     "texte": "L’ouvreuse à la Plage ! Avec un voile ! Elle a applaudi, au moins ? Beaucoup ? Oh."
+    }
+   ],
+   "sujets": [
+    "les deux casinos",
+    "la musique"
+   ],
+   "sources": [
+    "ELEC"
+   ]
+  },
+  "vauclair": {
+   "passant": [
+    "Discret, j’ai écrit « discret ». Trois fois. On ne me lit pas.",
+    "Travailler ! Et pourquoi pas monter à bicyclette ? … Elle y monte ? Asseyez-moi."
+   ],
+   "ouverture": "Vous avez du goût, cela se voit à votre silence. Trop de fleurs, est-ce possible ?",
+   "choix": [
+    {
+     "vous": "Jamais trop.",
+     "reponse": "Voilà ce que je répète à mon notaire. Je note votre nom. Il aura quelqu’un d’autre à gronder.",
+     "cle": null,
+     "consequence": "Le notaire entendra parler de toi."
+    },
+    {
+     "vous": "Laissez votre nièce écrire.",
+     "reponse": "Dans un journal ? Avec son nom dessus ? … J’ai écrit des vers, à son âge. Ils étaient très mauvais. Elle, c’est bon. C’est là le danger.",
+     "cle": "hortense_ecrire",
+     "consequence": "Madame Vauclair n’a pas dit non."
+    }
+   ],
+   "fin": "Si le sept gagne ce soir, je serai généreuse. S’il perd aussi, d’ailleurs, mais de moins bonne humeur.",
+   "echos": [
+    {
+     "si": "gabriel_part",
+     "texte": "Gabriel repart lundi, et il l’a dit au chien ? Je le sais depuis mardi. J’attendais qu’il ait le courage. Moi aussi, voyez-vous."
+    }
+   ],
+   "sujets": [
+    "ce qu’on attend d’une jeune fille"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "hortense": {
+   "passant": [
+    "« La station s’éveille à l’heure où les bains s’endorment. » Non. Trop de sommeil.",
+    "Une bourriche égarée, un piano perdu… Et l’on dit qu’il ne se passe rien ici !"
+   ],
+   "ouverture": "Ne bougez pas, vous êtes au milieu de ma phrase. Voilà. Vous étiez un très bon verbe.",
+   "choix": [
+    {
+     "vous": "Signez de votre vrai nom.",
+     "reponse": "« Hortense Vauclair. » C’est long. C’est clair. Cela fait un peu peur. Je crois que c’est bon signe.",
+     "cle": "hortense_signe",
+     "consequence": "Hortense pense à signer."
+    },
+    {
+     "vous": "Que direz-vous du bal ?",
+     "reponse": "Que les fleurs mentaient mieux que les invités. Et qu’il y avait quelqu’un, au fond, qui regardait vraiment. Vous.",
+     "cle": null,
+     "consequence": "Tu seras dans la chronique."
+    }
+   ],
+   "fin": "Un point, c’est tout. C’est ce que dit ma tante quand elle a encore trois choses à ajouter.",
+   "echos": [
+    {
+     "si": "hortense_ecrire",
+     "texte": "Vous avez parlé à ma tante ? Elle a posé un encrier neuf sur ma table. Sans un mot. Elle !"
+    },
+    {
+     "si": "bal_asters",
+     "texte": "Des asters mauves partout, assortis à ma tante. On la cherchera toute la soirée."
+    },
+    {
+     "si": "bal_dahlias",
+     "texte": "Des dahlias rouge sombre ! Enfin des fleurs qui n’ont pas l’air de demander pardon."
+    }
+   ],
+   "sujets": [
+    "les femmes et l’écriture"
+   ],
+   "sources": [
+    "VIE"
+   ]
+  },
+  "gabriel": {
+   "passant": [
+    "Une lettre ? Quelle lettre ? Je me gratte, voilà tout.",
+    "Quatre jours. À bord, c’est long. Ici, c’est un café et demi."
+   ],
+   "ouverture": "Asseyez-vous, vous me cacherez. Ma tante passe dans la rue avec sa liste.",
+   "choix": [
+    {
+     "vous": "Que cachez-vous ?",
+     "reponse": "Un article. D’un monsieur très doué, qui danse la valse et met des robes blanches. Je n’en dis pas plus.",
+     "cle": "hortense_devinee",
+     "consequence": "Tu as deviné qui écrit."
+    },
+    {
+     "vous": "Vous repartez bientôt ?",
+     "reponse": "Lundi. Je l’ai dit au garçon, au chien et à la marée. Pas encore à ma famille.",
+     "cle": "gabriel_part",
+     "consequence": "Gabriel n’ose pas annoncer son départ."
+    }
+   ],
+   "fin": "En mer, on rêve de rues. Dans la rue, on cherche la mer au bout. On est mal fichus.",
+   "echos": [
+    {
+     "si": "hortense_signe",
+     "texte": "Elle veut signer de son nom ? Alors je perds mon emploi de facteur. C’est la meilleure nouvelle du mois."
+    },
+    {
+     "si": "hortense_devinee",
+     "texte": "Vous n’avez rien dit pour l’article, j’espère ? Au cercle, on cherche déjà quel est ce monsieur. J’ai proposé trois noms."
+    }
+   ],
+   "sujets": [
+    "la marine",
+    "les départs"
+   ],
+   "sources": [
+    "HIST9603"
+   ]
+  },
+  "fonteneau": {
+   "passant": [
+    "Il est… Tiens. Ma montre est chez l’horloger. Depuis dimanche. Chez l’horloger.",
+    "J’ai un système. Il ne lui manque que de fonctionner."
+   ],
+   "ouverture": "Vous croyez à la chance ? Moi, je crois en elle. La réciproque tarde.",
+   "choix": [
+    {
+     "vous": "Votre montre est au mont-de-piété.",
+     "reponse": "… Chez l’horloger, avec beaucoup d’autres montres, et un guichet. Vous avez l’œil. Ma sœur aussi, hélas.",
+     "cle": "montre_fonteneau",
+     "consequence": "Fonteneau ne cherche plus à te tromper."
+    },
+    {
+     "vous": "Gardez de quoi payer l’hôtel.",
+     "reponse": "C’est ce que disent les gens raisonnables. J’en ai connu. Ils avaient de très belles montres.",
+     "cle": null,
+     "consequence": "Fonteneau range sa bourse. Pour ce soir."
+    }
+   ],
+   "fin": "Samedi, je serai un homme rangé. Il me reste donc deux jours. C’est court, une vie de garçon.",
+   "echos": [
+    {
+     "si": "toux_octave",
+     "texte": "Octave tousse… exprès ? La troisième toux, c’était mon loyer ? Moi qui lui offrais des pastilles !"
+    }
+   ],
+   "sujets": [
+    "le jeu qui coûte"
+   ],
+   "sources": [
+    "JEUX"
+   ]
+  },
+  "noemie": {
+   "passant": [
+    "Une fourrure, trois kilos. Il y a des soirs où je porte tout Bordeaux.",
+    "Un gant, gauche, chevreau, taille six. Depuis juin. Il commence à me connaître."
+   ],
+   "ouverture": "Votre numéro ? Pas encore ? Alors vous êtes une personne libre. Profitez.",
+   "choix": [
+    {
+     "vous": "Ce gant attend peut-être quelqu’un.",
+     "reponse": "J’y ai pensé. Je le laisse en vue, le samedi. S’il y a une histoire là-dessous, je veux être au premier rang.",
+     "cle": "gant_noemie",
+     "consequence": "Le gant sera en vue samedi."
+    },
+    {
+     "vous": "Que vous apprennent les manteaux ?",
+     "reponse": "Les poches des riches sont vides. Celles des danseurs ont des miettes. Et celles des tantes, des sels.",
+     "cle": null,
+     "consequence": "Tu vérifies tes poches."
+    }
+   ],
+   "fin": "Quand la musique s’arrête, tout le monde redevient un numéro. Moi, je leur rends leur nom avec leur chapeau.",
+   "echos": [
+    {
+     "si": "valse_plus",
+     "texte": "Une valse de plus ? C’est donc vous ! Les manteaux attendront. Moi aussi. J’aime bien celle-là, de loin."
+    }
+   ],
+   "sujets": [
+    "le travail des femmes au casino"
+   ],
+   "sources": [
+    "VIE",
+    "JEUX"
+   ]
+  }
+ }
+}

@@ -1,0 +1,22 @@
+// Outils communs des scènes de rue : attendre, faire jouer plusieurs acteurs ensemble, marcher le long de points, suivre le sol, s'arrêter devant le visiteur.
+import * as THREE from 'three';
+export const V = (x, y, z) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
+export function creerKit({ walker, collisions, camera, etat }) {
+  // Aucune hauteur fixe : le niveau de référence est le sol du portail des lacets (à ciel ouvert), tout le reste est lu sous chaque acteur et chaque objet.
+  const Y0 = collisions.floor(-7.5, -15, -83.7, 14) ?? -21.9, hauteur = (x, z, dessus = 1.3) => collisions.floor(x, Y0 + dessus, z, 5) ?? Y0;
+  // Les passants des autres équipes : on les contourne, on ne les pilote pas.
+  let voisins = [], tV = -1; const autres = () => { const n = performance.now(); if (n - tV > 90) { tV = n; const R = etat.rue && etat.rue.obstacles ? etat.rue.obstacles() || [] : []; voisins = R.filter((o) => (o.r || 0.3) < 0.7); } return voisins; };
+  function* attendre(s) { while (s > 0) s -= yield; }
+  function* ensemble(...F) { F = F.map((f) => [f, f.next().done]); while (F.some((f) => !f[1])) { const dt = yield; for (const f of F) if (!f[1]) f[1] = f[0].next(dt).done; } }
+  const sol = (A, dt) => { A.tSol = (A.tSol || 0) - dt; if (A.tSol <= 0) { A.tSol = 0.12; const y = collisions.floor(A.x, A.y + 0.55, A.z, 1.6); if (y != null) A.ySol = y; } if (A.ySol != null) A.y += borne(A.ySol - A.y, -0.9 * dt, 0.9 * dt); };
+  const genant = (A, x, z) => { const p = walker.pos; return Math.abs(p.y - A.y) < 1.5 && Math.hypot(p.x - x, p.z - z) < 0.75 && Math.hypot(p.x - x, p.z - z) < Math.hypot(p.x - A.x, p.z - A.z); };
+  // marche le long de points [x, z], ralentie à la fin, arrêtée si le visiteur barre le chemin
+  function* marcher(A, P, { v = 1, cote = 0, face = null, avance = () => 0 } = {}) { const vit = (A.vitesses.Marche || 0.9) * A.echelle, C = [[A.x, A.z], ...P].filter((p, i, T) => !i || Math.hypot(p[0] - T[i - 1][0], p[1] - T[i - 1][1]) > 0.05), U = [0]; for (let i = 1; i < C.length; i++) U.push(U[i - 1] + Math.hypot(C[i][0] - C[i - 1][0], C[i][1] - C[i - 1][1])); const T = U[U.length - 1]; let u = 0, i = 1, bl = 0, dev = 0;
+    const lire = (w) => { w = borne(w, 0, T); let k = 1; while (k < C.length - 1 && U[k] < w) k++; const f = (w - U[k - 1]) / (U[k] - U[k - 1] || 1), a = C[k - 1], b = C[k]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }; void i;
+    while (T - u > 0.03) { const dt = yield, a = lire(u - 0.35), b = lire(u + 0.6), y = Math.atan2(b[0] - a[0], b[1] - a[1]), c = lire(u), k = cote * Math.min(1, u / 1.5, (T - u) / 0.8 + (face == null ? 1 : 0)), vise = vit * v * (1 + borne(avance(u), -0.35, 0.25)) * borne((T - u) / 0.6, 0.2, 1); A.v += borne((bl > 0 ? 0 : vise) - A.v, -2.4 * dt, 1.2 * dt); let vd = 0; for (const o of autres()) { const ox = o.x - c[0], oz = o.z - c[1], f = ox * Math.sin(y) + oz * Math.cos(y), l = ox * Math.cos(y) - oz * Math.sin(y); if (f > -0.4 && f < 2.2 && Math.abs(l) < 0.62 && T - u > 1.2) { const e = (0.66 - Math.abs(l)) * (l > 0 ? -1 : 1); if (Math.abs(e) > Math.abs(vd)) vd = e; } } dev += borne(vd - dev, -0.55 * dt, 0.55 * dt); const kk = k + dev, n = lire(u + A.v * dt), nx = n[0] + Math.cos(y) * kk, nz = n[1] - Math.sin(y) * kk; if (genant(A, nx, nz)) { bl = 0.4; A.v = 0; } else { bl -= dt; u += A.v * dt; A.x += (nx - A.x) * Math.min(1, dt * 12); A.z += (nz - A.z) * Math.min(1, dt * 12); } A.u = u;
+      A.yaw += borne(wrap(y - A.yaw) * 5, -2.8, 2.8) * dt; if (A.v > 0.08) { A.jouer('Marche', 0.3); A.cur.timeScale = A.v / vit; } else A.jouer('Attente', 0.3); sol(A, dt); }
+    A.v = 0; A.jouer('Attente', 0.35); if (face != null) while (Math.abs(wrap(face - A.yaw)) > 0.03) { const dt = yield; A.yaw += borne(wrap(face - A.yaw) * 5, -2.4, 2.4) * dt; } }
+  function* pivoter(A, y) { while (Math.abs(wrap(y - A.yaw)) > 0.03) { const dt = yield; A.yaw += borne(wrap(y - A.yaw) * 5, -2.4, 2.4) * dt; } }
+  const _f = new THREE.Frustum(), _m = new THREE.Matrix4(), _s = new THREE.Sphere(), cadrer = () => { camera.updateMatrixWorld(); _m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _f.setFromProjectionMatrix(_m); }, champ = (p, r) => { _s.center.copy(p); _s.radius = r; return _f.intersectsSphere(_s); };
+  return { Y0, hauteur, attendre, ensemble, sol, genant, marcher, pivoter, cadrer, champ };
+}

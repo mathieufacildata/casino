@@ -7,6 +7,8 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { planter, matiereFeuille } from './arbres.js';
 import { createLointains } from './lointains.js';
+import { creerPlage, solPlage } from './plage-gens.js';
+import { creerMouettes } from './mouettes.js';
 export const POSE = { x: 0, y: -21.70, z: -262.4 }, COUPE = 55.9, NGF = 3.0;      // la rue du module « rue » s'arrête à s = 55,9 ; h = NGF - 3
 const S = (p) => -(p.z - POSE.z), crete = (t) => 247 - 0.10 * t, MER = -2.7;       // niveau moyen de la mer en h
 const BRUIT = `
@@ -18,7 +20,7 @@ const LIEUX = [ // [s min, s max, t min, t max, nom, note]
   [147, 244, -4.2, 4.4, 'Passage vers la plage', 'Dessiné sur le plan de 1870 ; son aspect est une évocation'], [217, 246, 4.4, 52, 'Jardin et terrasse du Grand Hôtel', "D'après une photo de Terpereau et une carte postale"],
   [236, 330, -140, 140, 'La plage', 'En 1905, la promenade n\u2019existe pas encore : le sable touche les perrés'] ];
 
-export function creerFront({ scene, renderer, camera, q = 'bas', base = '', baseRue = '../rue/', parc = null, rue = null, seuil = -18, bateaux = true }) {
+export function creerFront({ scene, renderer, camera, q = 'bas', base = '', baseRue = '../rue/', parc = null, rue = null, seuil = -18, bateaux = true, gens = true }) {
   const G = new THREE.Group(); G.name = 'Front_de_mer'; G.position.set(POSE.x, POSE.y, POSE.z); G.visible = false; scene.add(G);
   const tel = q === 'bas', U = { t: { value: 0 }, mer: { value: 0 } }, F = { groupe: G, pret: false, enCours: false, erreurs: [], maille: null, zones: {}, eteintRue: false, niveauMer: 0.25 }, attente = [], tl = new THREE.TextureLoader();
   const tx = (u, srgb, rep = true) => { const t = tl.load(u, undefined, undefined, () => F.erreurs.push('texture ' + u)); t.flipY = false; if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = tel ? 2 : 8; return t; };
@@ -58,12 +60,12 @@ export function creerFront({ scene, renderer, camera, q = 'bas', base = '', base
 
   // garde-corps, balustrade découpée et lambrequin : dessinés dans la matière (contours nets de près, voile régulier au loin)
   function ajour() {
-    const m = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.5 }); m.defines = { ...(m.defines || {}), USE_UV: '' };
+    const m = new THREE.MeshStandardMaterial({ roughness: 0.6, metalness: 0, vertexColors: true, side: THREE.DoubleSide, alphaTest: 0.12, transparent: true }); m.defines = { ...(m.defines || {}), USE_UV: '' };
     m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <alphatest_fragment>', `{ vec2 u = vUv; float a; float w = fwidth( u.x );
         if ( u.y < 1.5 ) { float x = abs( fract( u.x ) - 0.5 ), y = u.y; a = step( 0.40, x ) + step( y, 0.07 ) + step( abs( y - 0.80 ), 0.025 ); vec2 c = vec2( fract( u.x ) - 0.5, ( y - 0.89 ) * 5.2 ); float r = length( c ); a += step( abs( r - 0.38 ), 0.09 ); }
         else if ( u.y < 3.5 ) { float y = u.y - 2.0, x = abs( fract( u.x ) - 0.5 ), g = 0.075 + 0.16 * pow( abs( sin( y * 9.42 ) ), 2.0 ); a = step( g, x ) + step( y, 0.09 ) + step( 0.92, y ); }
         else { float y = u.y - 4.0, x = abs( fract( u.x ) - 0.5 ); a = step( 0.55 - sqrt( max( 0.0, 0.25 - x * x ) ) , y + 0.02 ); }
-        a = min( a, 1.0 ); if ( w > 0.55 ) a = step( h21( floor( gl_FragCoord.xy ) ), 0.42 ); diffuseColor.a = a; }\n#include <alphatest_fragment>`).replace('#include <common>', '#include <common>\n' + BRUIT); };
+        a = min( a, 1.0 ); a = mix( a, u.y < 1.5 ? ( abs( u.y - 0.80 ) < 0.04 ? 0.8 : 0.34 ) : 0.62, smoothstep( 0.30, 0.60, w ) ); diffuseColor.a = a; }\n#include <alphatest_fragment>`).replace('#include <common>', '#include <common>\n' + BRUIT); };
     m.customProgramCacheKey = () => 'front-ajour'; return m; }
   function volet() { const m = new THREE.MeshStandardMaterial({ roughness: 0.62, vertexColors: true }); m.defines = { ...(m.defines || {}), USE_UV: '' };
     m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
@@ -82,7 +84,7 @@ export function creerFront({ scene, renderer, camera, q = 'bas', base = '', base
     m.customProgramCacheKey = () => 'front-eau'; return m; }
 
   function matieres() { const T = {};
-    T.pierre = patine(R('enduit_clair', { n: 0.8 }), 'm'); T.blocs = patine(R('white_sandstone_blocks_02', { n: 0.9 }), 'm'); T.brique = patine(R('red_brick_03_clair', { n: 1.0 }), 'm'); T.tuile = patine(R('tuile', { n: 1.2 }), 'm'); T.ardoise = patine(R('ardoise', { n: 1.1, r: 0.55 }), 'm');
+    T.pierre = patine(R('enduit_clair', { n: 0.8 }), 'm'); T.blocs = patine(R('white_sandstone_blocks_02', { n: 0.9 }), 'm'); T.brique = patine(R('red_brick_03_clair', { n: 1.0 }), 'm'); T.brique.color.setRGB(0.80, 0.92, 0.95); T.tuile = patine(R('tuile', { n: 1.2 }), 'm'); T.ardoise = patine(R('ardoise', { n: 1.1, r: 0.55 }), 'm');
     T.bois = patine(R('bois_blanc', { r: 0.7, n: 0.8 }), 'b'); T.sol = patine(R('macadam', { n: 1.4 }), 's'); T.trottoir = patine(R('trottoir', { n: 1.2 }), 's'); T.terre = patine(R('sandy_gravel', { n: 1.0 }), 't'); T.toile_r = R('toile_rayee', { dbl: true }); T.toile_e = R('toile_ecrue', { dbl: true, n: 0.35 }); T.toile_e.color.setRGB(1.75, 1.68, 1.55);
     T.sable = patine(new THREE.MeshStandardMaterial({ map: tx(base + 'tex/sable_col.jpg', true), normalMap: tx(base + 'tex/sable_nrm.jpg'), roughness: 0.95, vertexColors: true }), 'p'); T.sable.normalScale.setScalar(0.45); T.sable.color.setRGB(1.25, 1.2, 1.12); T.enseigne = new THREE.MeshStandardMaterial({ map: tx(base + 'tex/enseignes.jpg', true, false), roughness: 0.65 });
     T.uni = patine(new THREE.MeshStandardMaterial({ roughness: 0.62, vertexColors: true, side: THREE.DoubleSide }), 's'); T.haie = patine(new THREE.MeshStandardMaterial({ color: new THREE.Color(0.11, 0.17, 0.045), roughness: 1, vertexColors: true }), 'm'); T.verre = vitre(); T.ajour = ajour(); T.volet = volet(); for (const k in T) T[k].name = k; return T; }
@@ -99,7 +101,8 @@ export function creerFront({ scene, renderer, camera, q = 'bas', base = '', base
   async function charger() {
     F.enCours = true; const [gl, col, info] = await Promise.all([new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + 'front.glb'), fetch(base + 'collision.bin').then((r) => r.arrayBuffer()), fetch(base + 'front.json').then((r) => r.json())]);
     if (rue && !rue.pret) await new Promise((ok) => rue.quandPrete(ok)); F.info = info; const T = F.mats = matieres();
-    for (const o of [...gl.scene.children]) { const [z, l, m] = o.name.split('|').length === 3 ? o.name.split('|') : o.name.split(/[|_]/); const Z = (F.zones[z] ??= { niv: [null, null, null], boite: new THREE.Box3() }), g = (Z.niv[l] ??= new THREE.Group()); g.name = 'Front_' + z + '_' + l; o.material = T[m] || T.uni; if (!T[m]) F.erreurs.push('matière ' + m); o.castShadow = !/^(sol|loin)$/.test(z) && !/^(verre|enseigne)$/.test(m); o.receiveShadow = true; g.add(o); }
+    for (const o of [...gl.scene.children]) { const [z, l, m] = o.name.split('|').length === 3 ? o.name.split('|') : o.name.split(/[|_]/); const Z = (F.zones[z] ??= { niv: [null, null, null], boite: new THREE.Box3() }), g = (Z.niv[l] ??= new THREE.Group()); g.name = 'Front_' + z + '_' + l; o.material = T[m] || T.uni; if (!T[m]) F.erreurs.push('matière ' + m); o.castShadow = !/^(sol|loin|cote)$/.test(z) && !/^(verre|enseigne)$/.test(m); o.receiveShadow = true; g.add(o); }
+    if (F.zones.pinasse) { F.pinasse = F.zones.pinasse.niv[0]; F.pinasse.visible = false; G.add(F.pinasse); delete F.zones.pinasse; }
     for (const z in F.zones) { const Z = F.zones[z]; Z.niv.forEach((g) => { if (g) { G.add(g); Z.boite.expandByObject(g); } }); }
     // Bassin : nappe serrée près du bord, immense au loin ; rives d'en face (Cap Ferret à l'ouest et au nord-ouest, île aux Oiseaux au nord) en silhouettes basses
     const gE = new THREE.PlaneGeometry(1, 1, 24, 24), P = gE.attributes.position; for (let i = 0; i < P.count; i++) { const u = P.getX(i) * 2, v = P.getY(i) + 0.5; P.setXYZ(i, Math.sign(u) * Math.abs(u) ** 2.2 * 8500, 0, -(222 + v ** 2.6 * 8200)); } gE.computeVertexNormals(); const nE = gE.attributes.normal; for (let i = 0; i < nE.count; i++) nE.setXYZ(i, 0, 1, 0); F.eau = new THREE.Mesh(gE, eau()); F.eau.name = 'Bassin_1905'; F.eau.renderOrder = 1; F.eau.receiveShadow = true; F.eau.frustumCulled = false; G.add(F.eau);
@@ -113,17 +116,26 @@ export function creerFront({ scene, renderer, camera, q = 'bas', base = '', base
 
   // marée : 0 basse mer, 1 pleine mer de vive-eau. Par défaut 0,25 : l'estran est découvert et marchable (choix de visite, pas l'heure réelle).
   F.maree = (k) => { F.niveauMer = k; const h = MER + (0.30 + 4.30 * k - 2.37); U.mer.value = h; if (F.eau) F.eau.position.y = h; };
+  // points d'arrivée contrôlés (repère de la page) : poser le visiteur à y, puis chercher le sol depuis y + 1,2. Au-dessus de y = -12,5 l'assemblage des collisions ignore ce lieu : ne pas sonder de plus haut.
+  const arr = (t, s, h, cap) => ({ x: t + POSE.x, y: +(h + 0.05 + POSE.y).toFixed(2), z: +(POSE.z - s).toFixed(1), cap }); F.arrivees = { rue: arr(0, 60, 0, 0), boulevard: arr(0, 133, 1.8, 0), hotel: arr(-1.5, 160, 1.6, -0.6), passage: arr(1.5, 238, 0.5, 0), terrasse: arr(22, 219, 3.18, 0), plage: arr(1.8, 262, -2.2, 0.35), eau: arr(0, 292, -3.2, 2.9) };
   F.quandPret = (f) => { if (F.pret) f(F.maille); else attente.push(f); };
   F.lieu = (p) => { if (p.y > -17) return null; const s = S(p), l = LIEUX.find((x) => s >= x[0] && s < x[1] && p.x >= x[2] && p.x < x[3] && !(x[4] === 'La plage' && s < crete(p.x) - 1)); return l ? { nom: l[4], note: l[5] } : null; };
+  F.obstacles = () => (F.plage?.obstacles && G.visible ? F.plage.obstacles().map((o) => ({ ...o, x: o.x + POSE.x, y: o.y + POSE.y, z: o.z + POSE.z })) : []);
+  F.presents = (p, r = 4) => (F.plage?.acteurs || []).filter((a) => Math.hypot(a.t + POSE.x - p.x, POSE.z - a.s - p.z) < r).map((a) => ({ nom: a.g.nom, fiche: a.g.fiche || null, role: a.g.role, but: a.g.but }));
   const pB = new THREE.Vector3(); let farAvant = null;
   F.maj = (dt, cam, p) => {
     const s = S(p), bas = p.y < -17; if (!F.enCours && bas && s > seuil) charger().catch((e) => { F.erreurs.push(e.message); console.error('front', e); }); if (!F.pret) return;
     if (!arbresVus) arbresRue(); U.t.value += dt; G.visible = bas && s > -60; const ici = G.visible && s > 40; F.eteintRue = bas && s > 152; if (rue && F.eteintRue) rue.groupe.visible = false;
     if (ici && farAvant == null) { farAvant = [cam.near, cam.far]; cam.near = 0.12; cam.far = 11000; cam.updateProjectionMatrix(); } else if (!ici && farAvant) { [cam.near, cam.far] = farAvant; farAvant = null; cam.updateProjectionMatrix(); }
     if (!G.visible) return; pB.copy(p); const D = tel ? [26, 80] : [48, 170];
-    for (const z in F.zones) { const Z = F.zones[z]; if (z === 'loin') { Z.niv[2].visible = F.eteintRue; continue; } if (z === 'sol') { Z.niv[0].visible = true; continue; } const d = Z.boite.distanceToPoint(pB), h = 1 + (Z.n != null ? 0.08 : 0); let n = d < D[0] * (Z.n === 0 ? h : 1) ? 0 : d < D[1] * (Z.n === 1 ? h : 1) ? 1 : 2; if (tel && /^bd[eo]$/.test(z)) n = Math.max(1, n); Z.n = n; Z.niv.forEach((g, i) => { if (g) g.visible = i === n; }); }
+    const rang = tel ? Object.entries(F.zones).filter(([k]) => /^(bd|rue|hotel|plage)$/.test(k)).map(([k, Z]) => [k, Z.boite.distanceToPoint(pB)]).sort((a, b) => a[1] - b[1]).map((q) => q[0]) : null;
+    for (const z in F.zones) { const Z = F.zones[z]; if (z === 'cote') { Z.niv[2].visible = s > 90; continue; } if (z === 'loin') { Z.niv[2].visible = F.eteintRue; continue; } if (z === 'sol') { Z.niv[0].visible = true; continue; } const d = Z.boite.distanceToPoint(pB), h = 1 + (Z.n != null ? 0.08 : 0); let n = d < D[0] * (Z.n === 0 ? h : 1) ? 0 : d < D[1] * (Z.n === 1 ? h : 1) ? 1 : 2; if (tel && /^bd[eo]$/.test(z)) n = Math.max(1, n); if (tel && n === 0 && rang.indexOf(z) > 0 && d > 6) n = 1; Z.n = n; Z.niv.forEach((g, i) => { if (g) g.visible = i === n; }); }
     if (F.arbres) F.arbres.visible = s > 20; F.eau.visible = F.rives.visible = s > -20;
     if (bateaux && ici && !F.lointains) try { F.lointains = createLointains(scene, { niveauMer: POSE.y + MER, zRivage: POSE.z - 262, nbVoiles: tel ? 6 : 9, nbRames: tel ? 2 : 4, nbChalands: tel ? 1 : 3, faune: '1900', pixelRatio: renderer.getPixelRatio() }); F.lointains.groupe?.traverse?.((o) => { o.castShadow = false; }); } catch (e) { F.erreurs.push('bateaux : ' + e.message); bateaux = false; }
+    if (gens && !F.plage && s > 150) { F.plage = 1; creerPlage({ groupe: G, baseRue, q, mer: U.mer, pinasse: F.pinasse }).then((P) => { F.plage = P; }).catch((e) => { F.erreurs.push('plage : ' + e.message); console.error('plage', e); }); }
+    if (F.plage?.maj) { F.plage.racine.visible = s > 142; if (s > 142) F.plage.maj(dt, cam, { x: p.x - POSE.x, z: p.z - POSE.z }); }
+    if (gens && !F.mouettes && s > 120) { F.mouettes = creerMouettes({ groupe: G, sol: solPlage, crete, n: tel ? 12 : 20 }); F.mouettes.surCri = (e) => { if (F.surCri) F.surCri({ ...e, x: e.x + POSE.x, y: e.y + POSE.y, z: e.z + POSE.z }); }; }
+    if (F.mouettes) { F.mouettes.maillage.visible = s > 110; if (s > 110) F.mouettes.maj(dt, { x: p.x - POSE.x, z: p.z - POSE.z }, F.plage?.acteurs || []); }
     if (F.lointains) { F.lointains.setVisible(ici && s > 100); if (ici && s > 100) F.lointains.update(dt, { date: new Date(1905, 6, 14, 15, 0), heure: 15, mois: 7, jour: 1, maree: F.niveauMer, meteo: { ventKmh: 14, ventDir: 270, pluie: 0, visibilite: 30000, temperature: 24 } }); } };
   return F;
 }

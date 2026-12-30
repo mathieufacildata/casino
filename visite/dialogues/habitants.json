@@ -1,0 +1,4547 @@
+{
+ "meta": {
+  "version": 1,
+  "jour": "jeudi 5 octobre 1905",
+  "pourquoi": "Les baigneurs partent, les malades arrivent ; c’est jeudi, les enfants n’ont pas classe ; la Chambre a voté la séparation, le Sénat pas encore. Choix de récit.",
+  "avertissement": "Personnages et propos imaginaires dans un décor documenté. Aucune parole n’est prêtée à une personne ayant existé. Les avis sont ceux des personnages."
+ },
+ "lieux": {
+  "poste": {
+   "nom": "Bureau de poste",
+   "repere": "hors visite"
+  },
+  "rue_haut": {
+   "nom": "Rue du Casino, vers la plage",
+   "repere": "t 0 s 40"
+  },
+  "fleurs": {
+   "nom": "La fleuriste, sous l’arche",
+   "repere": "t -4.1 s 20"
+  },
+  "cafe_angle": {
+   "nom": "Le café à l’angle du cours Lamarque",
+   "repere": "t -3.0 s 9.6"
+  },
+  "pharmacie": {
+   "nom": "La pharmacie d’angle",
+   "repere": "t 3.8 s 15.2"
+  },
+  "boucherie": {
+   "nom": "La boucherie, cours Lamarque",
+   "repere": "t 5.75 s -5.75"
+  },
+  "epicerie_haut": {
+   "nom": "L’épicerie du haut de la rue",
+   "repere": "t -3.95 s 45.4"
+  },
+  "boulangerie": {
+   "nom": "La boulangerie, près du boulevard",
+   "repere": "hors visite (n° 4, à modéliser)"
+  },
+  "cordonnerie": {
+   "nom": "L’échoppe du cordonnier, au pied de la dune",
+   "repere": "t -5 s -141"
+  },
+  "pianos": {
+   "nom": "Le magasin de pianos, angle du cours Tartas",
+   "repere": "t 6.6 s -72.6"
+  },
+  "pension": {
+   "nom": "La maison de famille",
+   "repere": "rue du Casino, place à choisir"
+  },
+  "epicerie_dune": {
+   "nom": "L’épicerie au pied de la dune",
+   "repere": "t 5 s -160"
+  },
+  "depot": {
+   "nom": "Le dépôt d’huîtres, bas de la rue",
+   "repere": "t 5 s -150"
+  },
+  "pied_dune": {
+   "nom": "Au pied de la dune",
+   "repere": "t 0 s -165"
+  },
+  "lacets": {
+   "nom": "Les lacets qui montent au casino",
+   "repere": "x 0 z -70"
+  },
+  "parvis": {
+   "nom": "Le parvis nord et les perrons",
+   "repere": "x 0 z -28"
+  },
+  "parc_allees": {
+   "nom": "Les allées du parc",
+   "repere": "x 10 z 24"
+  },
+  "parc_banc": {
+   "nom": "Les bancs du parc",
+   "repere": "x -2 z 40"
+  },
+  "parc_kiosque": {
+   "nom": "Le kiosque et le castelet",
+   "repere": "x 17.5 z 28"
+  },
+  "parc_serre": {
+   "nom": "La serre",
+   "repere": "place à choisir"
+  },
+  "parc_lisiere": {
+   "nom": "La lisière des pins, au sud",
+   "repere": "place à choisir"
+  },
+  "casino_cafe": {
+   "nom": "Les cafés du casino",
+   "repere": "rez-de-chaussée"
+  },
+  "casino_cuisine": {
+   "nom": "Les cuisines du casino",
+   "repere": "rez-de-chaussée"
+  },
+  "casino_cercle": {
+   "nom": "Le cercle et ses jeux",
+   "repere": "rez-de-chaussée"
+  },
+  "casino_bal": {
+   "nom": "La salle mauresque",
+   "repere": "étage"
+  },
+  "casino_vestiaire": {
+   "nom": "Le vestiaire",
+   "repere": "étage"
+  },
+  "casino_musique": {
+   "nom": "Le salon de musique",
+   "repere": "étage"
+  },
+  "casino_lecture": {
+   "nom": "Le salon de lecture",
+   "repere": "étage"
+  },
+  "grand_hotel": {
+   "nom": "Le Grand Hôtel, boulevard de la Plage",
+   "repere": "demandé par le client, à modéliser"
+  },
+  "plage": {
+   "nom": "La plage et sa promenade",
+   "repere": "demandé par le client, à modéliser"
+  },
+  "quai": {
+   "nom": "Le port de l’Aiguillon et le rivage",
+   "repere": "hors visite"
+  },
+  "parcs": {
+   "nom": "Les parcs à huîtres",
+   "repere": "visibles au loin"
+  },
+  "gare": {
+   "nom": "La gare",
+   "repere": "hors visite"
+  },
+  "halles": {
+   "nom": "Les halles, place de la Mairie",
+   "repere": "hors visite"
+  },
+  "remise": {
+   "nom": "La remise des voitures",
+   "repere": "hors visite"
+  },
+  "ville_hiver": {
+   "nom": "La Ville d’Hiver",
+   "repere": "en préparation (lot ville-hiver)"
+  },
+  "villa_vauclair": {
+   "nom": "La villa louée par madame Vauclair",
+   "repere": "Ville d'Hiver, fictive"
+  },
+  "hotel_midi": {
+   "nom": "Un hôtel de cure de la Ville d’Hiver",
+   "repere": "fictif"
+  },
+  "ecole": {
+   "nom": "L’école communale",
+   "repere": "hors visite"
+  },
+  "eglise": {
+   "nom": "L’église",
+   "repere": "hors visite"
+  },
+  "logis": {
+   "nom": "Chez soi",
+   "repere": "-"
+  }
+ },
+ "habitants": [
+  {
+   "id": "theodore",
+   "modele": "facteur",
+   "prenom": "Théodore",
+   "surnom": "Trois-Quarts-d’Heure",
+   "age": 44,
+   "enfant": false,
+   "metier": "facteur",
+   "logement": "une chambre et demie au-dessus d’une remise, cours Lamarque",
+   "veut": "finir sa tournée avant midi, pour la première fois de l’année",
+   "souci": "tout le monde lui raconte sa vie ; il aime cela, son receveur beaucoup moins",
+   "liens": {
+    "adele": "il lui apporte les lettres de son fils soldat, et attend qu’elle les ait lues",
+    "adrien": "le jeune malade guette sa sacoche depuis la véranda"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "poste",
+     "fait": "trie le courrier du premier train",
+     "avec": []
+    },
+    {
+     "heure": "8:15",
+     "lieu": "rue_haut",
+     "fait": "commence par les boutiques, côté pair",
+     "avec": []
+    },
+    {
+     "heure": "9:00",
+     "lieu": "fleurs",
+     "fait": "remet la lettre du régiment",
+     "avec": [
+      "adele"
+     ]
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "finit le haut de la rue",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "pied_dune",
+     "fait": "distribue aux boutiques du bas",
+     "avec": []
+    },
+    {
+     "heure": "11:15",
+     "lieu": "ville_hiver",
+     "fait": "monte aux villas des malades",
+     "avec": [
+      "adrien"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "logis",
+     "fait": "mange debout",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "poste",
+     "fait": "deuxième levée",
+     "avec": []
+    },
+    {
+     "heure": "17:00",
+     "lieu": "cafe_angle",
+     "fait": "un verre, un seul",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "lit les enveloppes qu’il n’a pas pu rendre, jamais les lettres",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "fouiller dans la sacoche",
+    "tendre une lettre",
+    "soulever sa casquette"
+   ],
+   "objet": "sacoche de cuir, liasse de lettres",
+   "statut": "évocation — les facteurs d’Arcachon sont attestés (banquet du 6 décembre 1903), leur tournée non",
+   "presences": [
+    "rue.haut facteur",
+    "rue.bas facteur"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "adele",
+   "modele": "fleuriste",
+   "prenom": "Adèle",
+   "surnom": "la Pensée",
+   "age": 47,
+   "enfant": false,
+   "metier": "fleuriste",
+   "logement": "l’arrière-boutique, sous l’arche",
+   "veut": "livrer les fleurs du bal sans rester éveillée toute la nuit",
+   "souci": "Julien, l’aîné, n’a fait qu’un an de caserne, comme fils de veuve ; Marcel, le cadet, en fera deux : la loi de mars a supprimé les dispenses",
+   "liens": {
+    "theodore": "il lui porte les lettres et fait semblant de regarder ailleurs",
+    "rosalie": "elle vient de la part de madame Vauclair pour les fleurs du bal"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "fleurs",
+     "fait": "lave ses seaux",
+     "avec": []
+    },
+    {
+     "heure": "8:00",
+     "lieu": "fleurs",
+     "fait": "garnit l’étal",
+     "avec": []
+    },
+    {
+     "heure": "9:00",
+     "lieu": "fleurs",
+     "fait": "lit la lettre de son fils",
+     "avec": [
+      "theodore"
+     ]
+    },
+    {
+     "heure": "10:00",
+     "lieu": "fleurs",
+     "fait": "prend la commande du bal",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "13:00",
+     "lieu": "fleurs",
+     "fait": "lie les bouquets",
+     "avec": []
+    },
+    {
+     "heure": "17:30",
+     "lieu": "parvis",
+     "fait": "monte les fleurs pour le bal",
+     "avec": [
+      "anselme"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "répond à son fils",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "couper une tige",
+    "lisser une lettre",
+    "choisir une fleur et la tendre"
+   ],
+   "objet": "seau d’eau, botte de dahlias, ciseaux au bout d’un ruban",
+   "statut": "évocation — une fleuriste sous une arche de la rue est attestée vers 1900 ; Adèle n’est pas elle",
+   "presences": [
+    "rue.haut fleuriste"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "gustave",
+   "modele": "boucher",
+   "prenom": "Gustave",
+   "surnom": "Gros-Sel",
+   "age": 51,
+   "enfant": false,
+   "metier": "boucher",
+   "logement": "au premier, au-dessus de la boutique ; l’été, l’odeur monte aussi",
+   "veut": "recevoir ses deux quartiers de bœuf avant les clientes, et le certificat du laboratoire avant les ragots",
+   "souci": "on chuchote que son bœuf hennissait ; il a refait peindre son enseigne deux fois",
+   "liens": {
+    "gaston": "il l’attend chaque matin, montre en main",
+    "victoire": "sa meilleure cliente, et la seule qui lui fasse peur"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "boucherie",
+     "fait": "affûte et répand la sciure",
+     "avec": []
+    },
+    {
+     "heure": "7:30",
+     "lieu": "boucherie",
+     "fait": "reçoit la viande",
+     "avec": [
+      "gaston"
+     ]
+    },
+    {
+     "heure": "9:30",
+     "lieu": "boucherie",
+     "fait": "sert, coupe, argumente",
+     "avec": [
+      "victoire"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "boucherie",
+     "fait": "ferme à demi et dort assis",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "boucherie",
+     "fait": "prépare les rôtis du casino",
+     "avec": []
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "compte sa caisse, puis recompte",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "aiguiser son couteau",
+    "peser",
+    "croiser les bras sur le seuil"
+   ],
+   "objet": "fusil à aiguiser à la ceinture, tablier taché",
+   "statut": "évocation — deux boucheries attestées sur cartes au cours Lamarque et au bas de la rue ; le personnage est inventé",
+   "presences": [
+    "rue.haut boucher",
+    "rue.bas boucher"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "gaston",
+   "modele": "ouvrier",
+   "prenom": "Gaston",
+   "surnom": "la Côte",
+   "age": 33,
+   "enfant": false,
+   "metier": "livreur de viande",
+   "logement": "un lit chez sa sœur, du côté de l’Aiguillon",
+   "veut": "monter toute la rue sans s’arrêter, parce qu’il a parié avec le boucher",
+   "souci": "ses genoux ; et le parieur compte ses haltes depuis le seuil",
+   "liens": {
+    "gustave": "il lui livre la viande et lui doit déjà deux tournées",
+    "leonce": "le cocher lui prend parfois son panier « pour soulager la bête, pas toi »"
+   },
+   "trajet": [
+    {
+     "heure": "5:30",
+     "lieu": "halles",
+     "fait": "charge la viande",
+     "avec": []
+    },
+    {
+     "heure": "7:00",
+     "lieu": "rue_haut",
+     "fait": "remonte la rue, une épaule après l’autre",
+     "avec": []
+    },
+    {
+     "heure": "7:30",
+     "lieu": "boucherie",
+     "fait": "livre et réclame son dû",
+     "avec": [
+      "gustave"
+     ]
+    },
+    {
+     "heure": "9:00",
+     "lieu": "rue_haut",
+     "fait": "deuxième voyage : les os et les abats",
+     "avec": []
+    },
+    {
+     "heure": "12:00",
+     "lieu": "cafe_angle",
+     "fait": "soupe et repos des genoux",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parvis",
+     "fait": "livre les rôtis aux cuisines du casino",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "logis",
+     "fait": "genoux dans l’eau chaude",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "porter à l’épaule",
+    "s’éponger le front",
+    "poser la charge"
+   ],
+   "objet": "quartier de viande enveloppé d’un linge, sur l’épaule",
+   "statut": "évocation — livraisons par charrettes attestées sur cartes ; livreur de viande : usage général",
+   "presences": [
+    "rue.haut ouvrier"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "edmond",
+   "modele": "epicier",
+   "prenom": "Edmond",
+   "surnom": "la Pesée",
+   "age": 55,
+   "enfant": false,
+   "metier": "épicier",
+   "logement": "derrière les sacs de café, avec deux chats salariés",
+   "veut": "vendre son café avant que les baigneurs ne soient tous partis",
+   "souci": "le Grand Hôtel commande à Bordeaux ; le train va plus vite que ses arguments",
+   "liens": {
+    "basile": "il lui prend douze pains le matin et discute le treizième",
+    "raoul": "son commis, qui fait les livraisons et bientôt le soldat"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "epicerie_haut",
+     "fait": "sort les caisses",
+     "avec": []
+    },
+    {
+     "heure": "8:00",
+     "lieu": "epicerie_haut",
+     "fait": "reçoit le pain",
+     "avec": [
+      "basile"
+     ]
+    },
+    {
+     "heure": "9:00",
+     "lieu": "epicerie_haut",
+     "fait": "sert les bonnes des villas",
+     "avec": []
+    },
+    {
+     "heure": "10:00",
+     "lieu": "epicerie_haut",
+     "fait": "envoie son commis en course",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "epicerie_haut",
+     "fait": "fait ses comptes",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "epicerie_haut",
+     "fait": "rentre les caisses",
+     "avec": [
+      "raoul"
+     ]
+    },
+    {
+     "heure": "20:00",
+     "lieu": "logis",
+     "fait": "lit la réclame, pour voir ce qu’on lui vole",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "peser",
+    "noter à crédit",
+    "redresser une caisse"
+   ],
+   "objet": "pelle à café, crayon sur l’oreille",
+   "statut": "évocation — épicerie de quartier citée vers 1900-1910 ; le personnage est inventé",
+   "presences": [
+    "rue.haut epicier"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "basile",
+   "modele": "boulanger",
+   "prenom": "Basile",
+   "surnom": "Mie-de-Nuit",
+   "age": 38,
+   "enfant": false,
+   "metier": "boulanger",
+   "logement": "au-dessus du four ; il n’a jamais acheté de charbon pour se chauffer",
+   "veut": "rendre son ardoise à zéro sans fâcher personne",
+   "souci": "le pain tourne autour de sept sous le kilo ; la farine monte, les paies non",
+   "liens": {
+    "perrine": "elle lui doit neuf pains ; il en a noté cinq",
+    "edmond": "il lui livre ses pains et entend compter jusqu’à douze"
+   },
+   "trajet": [
+    {
+     "heure": "2:00",
+     "lieu": "boulangerie",
+     "fait": "pétrit",
+     "avec": []
+    },
+    {
+     "heure": "6:45",
+     "lieu": "boulangerie",
+     "fait": "ouvre ; la queue va jusqu’au coin",
+     "avec": [
+      "perrine",
+      "antonin"
+     ]
+    },
+    {
+     "heure": "8:00",
+     "lieu": "epicerie_haut",
+     "fait": "livre douze pains",
+     "avec": [
+      "edmond"
+     ]
+    },
+    {
+     "heure": "8:30",
+     "lieu": "rue_haut",
+     "fait": "tournée des villas et des cafés",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "pied_dune",
+     "fait": "finit par le bas de la rue",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "logis",
+     "fait": "dort, volets fermés",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "boulangerie",
+     "fait": "prépare le levain",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "porter le panier",
+    "cocher l’ardoise",
+    "bâiller en s’excusant"
+   ],
+   "objet": "grand panier de pains, farine jusqu’aux sourcils",
+   "statut": "évocation — une boulangerie est citée au n° 4 de la rue ; le boulanger est inventé",
+   "presences": [
+    "rue.haut boulanger"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "blanche",
+   "modele": "dame_jeune",
+   "prenom": "Blanche",
+   "surnom": "Madame Il-fait-frais",
+   "age": 24,
+   "enfant": false,
+   "metier": "jeune mariée, venue de Bordeaux",
+   "logement": "une chambre d’hôtel jusqu’à samedi",
+   "veut": "louer un petit chalet au soleil avant la fin de la semaine",
+   "souci": "son mari tousse depuis juin ; elle a peur du mot, et peur qu’on leur ferme la porte",
+   "liens": {
+    "emile": "son mari ; elle marche moins vite exprès",
+    "docteur": "elle l’attend dans la rue pour lui parler sans que son mari entende tout"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "grand_hotel",
+     "fait": "compte ce qui reste pour la semaine",
+     "avec": [
+      "emile"
+     ]
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "demande les adresses à louer",
+     "avec": [
+      "emile"
+     ]
+    },
+    {
+     "heure": "10:20",
+     "lieu": "rue_haut",
+     "fait": "parle au docteur, à voix basse",
+     "avec": [
+      "docteur",
+      "emile"
+     ]
+    },
+    {
+     "heure": "11:30",
+     "lieu": "pharmacie",
+     "fait": "achète des pastilles",
+     "avec": [
+      "emile"
+     ]
+    },
+    {
+     "heure": "14:30",
+     "lieu": "ville_hiver",
+     "fait": "visite un chalet",
+     "avec": [
+      "anatole",
+      "emile"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_allees",
+     "fait": "marche au soleil, doucement",
+     "avec": [
+      "emile"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "grand_hotel",
+     "fait": "refait les comptes",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "arranger l’écharpe de son mari",
+    "ouvrir l’ombrelle",
+    "replier la liste"
+   ],
+   "objet": "ombrelle, et une liste d’adresses pliée en huit",
+   "statut": "évocation — venue des familles de malades attestée ; le couple est inventé",
+   "presences": [
+    "rue.haut dame_jeune",
+    "parc.1"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "emile",
+   "modele": "monsieur_canotier",
+   "prenom": "Émile",
+   "surnom": "Tout-va-bien",
+   "age": 27,
+   "enfant": false,
+   "metier": "employé d’assurances en congé",
+   "logement": "la même chambre, côté fenêtre",
+   "veut": "convaincre sa femme qu’il est ici pour rire",
+   "souci": "sa place à Bordeaux : on ne garde pas un bureau tout un hiver",
+   "liens": {
+    "blanche": "il plaisante pour elle, elle rit pour lui",
+    "theodore": "il attend la réponse de son chef de bureau"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "grand_hotel",
+     "fait": "fait semblant d’avoir faim",
+     "avec": [
+      "blanche"
+     ]
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "admire chaque vitrine, assis si possible",
+     "avec": [
+      "blanche"
+     ]
+    },
+    {
+     "heure": "10:20",
+     "lieu": "rue_haut",
+     "fait": "répond au docteur que tout va bien",
+     "avec": [
+      "docteur"
+     ]
+    },
+    {
+     "heure": "11:30",
+     "lieu": "pharmacie",
+     "fait": "choisit les pastilles au goût",
+     "avec": [
+      "blanche"
+     ]
+    },
+    {
+     "heure": "14:30",
+     "lieu": "ville_hiver",
+     "fait": "compte les marches du chalet",
+     "avec": [
+      "blanche"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_allees",
+     "fait": "dépasse un vieux monsieur, puis se fait dépasser",
+     "avec": [
+      "blanche"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "grand_hotel",
+     "fait": "écrit à son bureau",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "faire tourner sa canne",
+    "s’arrêter « pour admirer »",
+    "tenir le bras de sa femme"
+   ],
+   "objet": "canne qu’il tient comme une fleur, canotier",
+   "statut": "évocation",
+   "presences": [
+    "rue.haut monsieur_canotier",
+    "parc.0"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "docteur",
+   "modele": "medecin",
+   "prenom": "le docteur",
+   "surnom": null,
+   "age": 52,
+   "enfant": false,
+   "metier": "médecin de la Ville d’Hiver",
+   "logement": "une villa trop haute, « pour l’exemple », dit-il en soufflant",
+   "veut": "voir onze malades avant la nuit, et n’en effrayer aucun",
+   "souci": "les familles veulent une date de guérison ; il n’a que des conseils",
+   "liens": {
+    "peraud": "son malade le plus obéissant, donc le plus inquiétant",
+    "aurelie": "elle commente ses ordonnances à la pharmacie"
+   },
+   "trajet": [
+    {
+     "heure": "7:30",
+     "lieu": "ville_hiver",
+     "fait": "visites du matin",
+     "avec": []
+    },
+    {
+     "heure": "10:00",
+     "lieu": "pharmacie",
+     "fait": "dicte une ordonnance",
+     "avec": [
+      "aurelie"
+     ]
+    },
+    {
+     "heure": "10:20",
+     "lieu": "rue_haut",
+     "fait": "rassure un jeune couple",
+     "avec": [
+      "blanche",
+      "emile"
+     ]
+    },
+    {
+     "heure": "11:00",
+     "lieu": "ville_hiver",
+     "fait": "encore quatre villas",
+     "avec": []
+    },
+    {
+     "heure": "13:30",
+     "lieu": "logis",
+     "fait": "déjeune en lisant un rapport",
+     "avec": []
+    },
+    {
+     "heure": "15:30",
+     "lieu": "parc_banc",
+     "fait": "bavarde avec ses malades, sans trousse visible",
+     "avec": [
+      "peraud"
+     ]
+    },
+    {
+     "heure": "17:00",
+     "lieu": "ville_hiver",
+     "fait": "dernières visites",
+     "avec": []
+    },
+    {
+     "heure": "21:00",
+     "lieu": "casino_bal",
+     "fait": "écoute deux valses, compte les tousseurs",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "consulter sa montre",
+    "écrire sur son genou",
+    "écouter, tête penchée"
+   ],
+   "objet": "trousse, montre, canne",
+   "statut": "évocation — sans nom, pour ne ressembler à aucun médecin réel",
+   "presences": [
+    "rue.haut medecin",
+    "cafe.8"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "medecin"
+  },
+  {
+   "id": "aurelie",
+   "modele": "vieille_dame_noir",
+   "prenom": "Aurélie",
+   "surnom": "Trois-Cierges",
+   "age": 71,
+   "enfant": false,
+   "metier": "veuve de capitaine au long cours",
+   "logement": "deux pièces pleines de coquillages, près du cours Lamarque",
+   "veut": "faire signer sa lettre avant dimanche",
+   "souci": "elle craint pour son église depuis le vote de la Chambre, en juillet",
+   "liens": {
+    "hippolyte": "ils se disputent chaque jour à onze heures et s’inquiètent si l’autre manque",
+    "docteur": "elle juge ses ordonnances trop courtes"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "eglise",
+     "fait": "messe basse",
+     "avec": []
+    },
+    {
+     "heure": "8:30",
+     "lieu": "logis",
+     "fait": "recopie sa lettre",
+     "avec": []
+    },
+    {
+     "heure": "10:00",
+     "lieu": "pharmacie",
+     "fait": "fait remplir son ordonnance",
+     "avec": [
+      "docteur"
+     ]
+    },
+    {
+     "heure": "11:00",
+     "lieu": "rue_haut",
+     "fait": "discute avec monsieur Hippolyte",
+     "avec": [
+      "hippolyte"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "logis",
+     "fait": "déjeune avec le portrait du capitaine",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_banc",
+     "fait": "prend l’air et des nouvelles",
+     "avec": []
+    },
+    {
+     "heure": "17:30",
+     "lieu": "eglise",
+     "fait": "range les chaises",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "pointer sa canne",
+    "déplier sa feuille",
+    "tapoter une main"
+   ],
+   "objet": "canne à pommeau, réticule, feuille à signer",
+   "statut": "évocation — opinion d’un personnage, pas du récit",
+   "presences": [
+    "rue.haut vieille_dame_noir",
+    "rue.bas vieille_dame_noir",
+    "parc.5"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "rosalie",
+   "modele": "bonne_enfants",
+   "prenom": "Rosalie",
+   "surnom": null,
+   "age": 29,
+   "enfant": false,
+   "metier": "bonne d’enfants",
+   "logement": "une petite chambre sous le toit de la villa",
+   "veut": "porter le message de madame Vauclair, et revenir avec le même nombre d’enfants",
+   "souci": "ses gages vont à sa mère ; et Lucien veut apprendre la bicyclette avant samedi",
+   "liens": {
+    "adele": "elle lui apporte la commande du bal",
+    "lucien": "elle le garde, il lui échappe"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "villa_vauclair",
+     "fait": "lève les enfants",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "descend en ville",
+     "avec": [
+      "lucien",
+      "suzon"
+     ]
+    },
+    {
+     "heure": "10:00",
+     "lieu": "fleurs",
+     "fait": "remet le billet de madame Vauclair",
+     "avec": [
+      "adele"
+     ]
+    },
+    {
+     "heure": "10:45",
+     "lieu": "pied_dune",
+     "fait": "remonte vers les lacets",
+     "avec": [
+      "lucien",
+      "suzon"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "villa_vauclair",
+     "fait": "déjeuner",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "parc_allees",
+     "fait": "court derrière une bicyclette",
+     "avec": [
+      "lucien"
+     ]
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_banc",
+     "fait": "souffle avec la nurse",
+     "avec": [
+      "edith"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "Guignol",
+     "avec": [
+      "lucien",
+      "suzon"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "villa_vauclair",
+     "fait": "bains, prières, une histoire",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "compter les enfants",
+    "tendre un billet",
+    "retenir un chapeau"
+   ],
+   "objet": "billet plié dans la poche du tablier, panier",
+   "statut": "évocation — bonnes et enfants au parc : usage général",
+   "presences": [
+    "rue.haut bonne_enfants",
+    "parc.chute bonne",
+    "rue.bas bonne_enfants"
+   ],
+   "fiction": true,
+   "genre": "f",
+   "ancien_id": "bonne"
+  },
+  {
+   "id": "lucien",
+   "modele": "garcon_marin",
+   "prenom": "Lucien",
+   "surnom": "Commandant",
+   "age": 7,
+   "enfant": true,
+   "metier": "enfant, élève de petite classe",
+   "logement": "la villa louée par ses parents",
+   "veut": "savoir rouler en bicyclette avant samedi, quand papa arrive par le train",
+   "souci": "il est déjà tombé six fois ; il ne l’a dit qu’à Suzon, donc tout le monde le sait",
+   "liens": {
+    "rosalie": "elle court derrière lui",
+    "suzon": "sa petite sœur, porte-parole non autorisée"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "villa_vauclair",
+     "fait": "saute du lit",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "descend en ville, à contrecœur",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "10:45",
+     "lieu": "pied_dune",
+     "fait": "regarde jouer les grands",
+     "avec": [
+      "rosalie",
+      "petit-louis"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "villa_vauclair",
+     "fait": "mange vite",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "parc_allees",
+     "fait": "septième essai",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "15:30",
+     "lieu": "parc_allees",
+     "fait": "huitième essai",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "crie plus fort que Guignol",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "villa_vauclair",
+     "fait": "prépare samedi",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "imiter le guidon",
+    "montrer son genou",
+    "tirer une manche"
+   ],
+   "objet": "petite bicyclette ; genou couronné d’un mouchoir",
+   "statut": "évocation — bicyclette d’enfant : type attesté en France en 1904",
+   "presences": [
+    "rue.haut garcon_marin",
+    "parc.chute enfant"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "enfant"
+  },
+  {
+   "id": "suzon",
+   "modele": "fillette",
+   "prenom": "Suzon",
+   "surnom": "la Gazette",
+   "age": 5,
+   "enfant": true,
+   "metier": "enfant",
+   "logement": "la villa, avec trois poupées",
+   "veut": "une brioche, et que tout le monde sache tout",
+   "souci": "on lui dit toujours « plus tard »",
+   "liens": {
+    "lucien": "son frère, son principal sujet d’articles",
+    "rosalie": "elle lui tient le tablier"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "villa_vauclair",
+     "fait": "habille ses poupées",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "tient le tablier",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "10:45",
+     "lieu": "pied_dune",
+     "fait": "fait des révérences aux chiens",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "villa_vauclair",
+     "fait": "ne finit pas sa soupe",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "parc_banc",
+     "fait": "commente les chutes",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "prévient Guignol",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "villa_vauclair",
+     "fait": "dort avant la fin de l’histoire",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "tirer le tablier",
+    "montrer du doigt",
+    "bercer la poupée à l’envers"
+   ],
+   "objet": "poupée portée par un pied",
+   "statut": "évocation",
+   "presences": [
+    "rue.haut fillette"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "ferdinand",
+   "modele": "ostreiculteur",
+   "prenom": "Ferdinand",
+   "surnom": "Marée-Basse",
+   "age": 41,
+   "enfant": false,
+   "metier": "ostréiculteur",
+   "logement": "une maison basse près du port de l’Aiguillon",
+   "veut": "retrouver une bourriche de quatre douzaines, promise au Grand Hôtel pour midi",
+   "souci": "garder ses parcs : on parle à Paris de les reprendre à ceux qui ne sont pas inscrits maritimes",
+   "liens": {
+    "mariette": "sa sœur ; elle trie, il livre, ils se contredisent",
+    "eugene": "il lui livre les huîtres du café"
+   },
+   "trajet": [
+    {
+     "heure": "5:00",
+     "lieu": "parcs",
+     "fait": "relève les huîtres avec le jusant",
+     "avec": [
+      "mariette"
+     ]
+    },
+    {
+     "heure": "7:30",
+     "lieu": "depot",
+     "fait": "décharge et compte",
+     "avec": [
+      "mariette"
+     ]
+    },
+    {
+     "heure": "9:00",
+     "lieu": "cafe_angle",
+     "fait": "livre le café",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "9:45",
+     "lieu": "rue_haut",
+     "fait": "cherche sa bourriche",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "depot",
+     "fait": "accuse sa sœur",
+     "avec": [
+      "mariette"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "grand_hotel",
+     "fait": "livre en retard, ou s’excuse",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "quai",
+     "fait": "répare la coque",
+     "avec": []
+    },
+    {
+     "heure": "17:30",
+     "lieu": "cafe_angle",
+     "fait": "parle des parcs",
+     "avec": [
+      "eugene",
+      "theodore"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "dort d’un œil, l’autre sur le baromètre",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "poser le panier",
+    "compter sur ses doigts",
+    "regarder le ciel avant de parler"
+   ],
+   "objet": "panier d’huîtres, pantalon roulé, sabots",
+   "statut": "évocation — la menace sur les concessions est attestée (décembre 1903, avril 1904)",
+   "presences": [
+    "rue.haut ostreiculteur",
+    "rue.bas ostreiculteur"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "mariette",
+   "modele": "parqueuse",
+   "prenom": "Mariette",
+   "surnom": "l’Écaille",
+   "age": 26,
+   "enfant": false,
+   "metier": "parqueuse d’huîtres",
+   "logement": "chez son frère Ferdinand, chambre du fond",
+   "veut": "avoir trié ses paniers avant midi, et prouver qu’elle n’a pas perdu la bourriche",
+   "souci": "ses mains fendues par le sel ; et une concession ne se met pas au nom d’une fille",
+   "liens": {
+    "ferdinand": "son frère, qui sait tout sauf compter",
+    "jeannot": "il fait ses courses pour un sou et goûte la marchandise"
+   },
+   "trajet": [
+    {
+     "heure": "5:00",
+     "lieu": "parcs",
+     "fait": "marche sur la vase, patins aux pieds",
+     "avec": [
+      "ferdinand"
+     ]
+    },
+    {
+     "heure": "7:30",
+     "lieu": "depot",
+     "fait": "trie par tailles",
+     "avec": [
+      "ferdinand"
+     ]
+    },
+    {
+     "heure": "9:00",
+     "lieu": "depot",
+     "fait": "vend à la douzaine",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "depot",
+     "fait": "se défend",
+     "avec": [
+      "ferdinand"
+     ]
+    },
+    {
+     "heure": "13:30",
+     "lieu": "depot",
+     "fait": "raconte tout à Jeannot",
+     "avec": [
+      "jeannot"
+     ]
+    },
+    {
+     "heure": "16:00",
+     "lieu": "quai",
+     "fait": "charge les tuiles chaulées",
+     "avec": []
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "graisse ses mains",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "trier",
+    "cogner deux coquilles pour écouter",
+    "souffler dans ses mains"
+   ],
+   "objet": "panier, couteau, coiffe à visière",
+   "statut": "évocation — les parqueuses sont attestées ; ce qu’elle dit du nom sur la concession est une crainte de personnage",
+   "presences": [
+    "rue.haut parqueuse",
+    "rue.bas parqueuse"
+   ],
+   "fiction": true,
+   "genre": "f",
+   "ancien_id": "parqueuse"
+  },
+  {
+   "id": "eugene",
+   "modele": "garcon_cafe",
+   "prenom": "Eugène",
+   "surnom": "Garde-la-Monnaie",
+   "age": 36,
+   "enfant": false,
+   "metier": "garçon de café, à l’angle du cours Lamarque",
+   "logement": "une mansarde ; soixante-deux marches après la journée",
+   "veut": "placer une table au soleil sans que personne s’asseye dessus en politique",
+   "souci": "il travaille tous les jours ; à Paris on discute d’un repos par semaine, il en a parlé à son patron, qui a ri",
+   "liens": {
+    "firmin": "son beau-frère, garçon au casino, qui se croit à l’Opéra",
+    "ferdinand": "il lui prend ses huîtres et lui sert son verre"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "cafe_angle",
+     "fait": "déplie les tables",
+     "avec": []
+    },
+    {
+     "heure": "9:00",
+     "lieu": "cafe_angle",
+     "fait": "réceptionne les huîtres",
+     "avec": [
+      "ferdinand"
+     ]
+    },
+    {
+     "heure": "10:30",
+     "lieu": "cafe_angle",
+     "fait": "sert les deux messieurs du trottoir",
+     "avec": [
+      "gabriel",
+      "peraud"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "cafe_angle",
+     "fait": "soupe des livreurs",
+     "avec": [
+      "gaston"
+     ]
+    },
+    {
+     "heure": "15:00",
+     "lieu": "cafe_angle",
+     "fait": "essuie, écoute, n’a rien entendu",
+     "avec": []
+    },
+    {
+     "heure": "17:00",
+     "lieu": "cafe_angle",
+     "fait": "le coup de cinq heures",
+     "avec": [
+      "theodore"
+     ]
+    },
+    {
+     "heure": "22:30",
+     "lieu": "logis",
+     "fait": "les soixante-deux marches",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "essuyer une table",
+    "tenir le plateau",
+    "tendre l’oreille"
+   ],
+   "objet": "plateau, serviette, pièces dans le gousset",
+   "statut": "évocation — un café à cet angle est cité vers 1910",
+   "presences": [
+    "rue.haut garcon_cafe"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "victoire",
+   "modele": "dame_mure",
+   "prenom": "Victoire",
+   "surnom": "la Générale",
+   "age": 49,
+   "enfant": false,
+   "metier": "patronne d’une maison de famille",
+   "logement": "rez-de-chaussée de sa maison, clé de la cave au cou",
+   "veut": "nourrir douze pensionnaires à sept francs par jour, sans qu’on s’en plaigne ni qu’elle y perde",
+   "souci": "une pensionnaire tousse ; les autres comptent les quintes ; elle a changé tout le monde de table",
+   "liens": {
+    "gustave": "elle négocie sa viande comme un traité de paix",
+    "perrine": "elle lui confie le linge de la maison"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "pension",
+     "fait": "café, lait, bouillon",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "boucherie",
+     "fait": "négocie un gigot",
+     "avec": [
+      "gustave"
+     ]
+    },
+    {
+     "heure": "10:15",
+     "lieu": "rue_haut",
+     "fait": "légumes, pain, nouvelles",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "pension",
+     "fait": "tient sa cuisine",
+     "avec": []
+    },
+    {
+     "heure": "15:30",
+     "lieu": "pension",
+     "fait": "compte les draps",
+     "avec": [
+      "perrine"
+     ]
+    },
+    {
+     "heure": "17:00",
+     "lieu": "parc_allees",
+     "fait": "marche dix minutes seule : son luxe",
+     "avec": []
+    },
+    {
+     "heure": "19:00",
+     "lieu": "pension",
+     "fait": "sert à la grande table",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "soupeser",
+    "négocier deux doigts levés",
+    "noter dans son carnet"
+   ],
+   "objet": "panier du marché, carnet de ménage",
+   "statut": "évocation — maisons de famille à partir de 7 F par jour attestées par un guide de 1903",
+   "presences": [
+    "rue.haut dame_mure",
+    "parc.3"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "leonce",
+   "modele": "cocher",
+   "prenom": "Léonce",
+   "surnom": "Bas-de-Laine",
+   "age": 45,
+   "enfant": false,
+   "metier": "cocher de place",
+   "logement": "au-dessus de l’écurie ; Mistral, en dessous, ronfle moins que lui",
+   "veut": "une grande course avant ce soir : prendre une cliente au Grand Hôtel et la mener au casino",
+   "souci": "les hôtels ouvrent des garages à automobiles ; son cheval a quatorze ans, le métier peut-être moins à vivre",
+   "liens": {
+    "honore": "le portier ouvre la portière et lui souffle qui sort content",
+    "victor": "le mécanicien du Grand Hôtel, son ennemi, avec qui il déjeune"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "remise",
+     "fait": "panse Mistral",
+     "avec": []
+    },
+    {
+     "heure": "8:15",
+     "lieu": "gare",
+     "fait": "attend l’express",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "grand_hotel",
+     "fait": "attend une cliente qui « descend tout de suite »",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "rue_haut",
+     "fait": "remonte à vide, au pas",
+     "avec": []
+    },
+    {
+     "heure": "12:30",
+     "lieu": "remise",
+     "fait": "déjeune avec l’ennemi",
+     "avec": [
+      "victor"
+     ]
+    },
+    {
+     "heure": "14:15",
+     "lieu": "grand_hotel",
+     "fait": "la cliente est descendue",
+     "avec": [
+      "saint-elme"
+     ]
+    },
+    {
+     "heure": "14:40",
+     "lieu": "parvis",
+     "fait": "dépose au pied du casino",
+     "avec": [
+      "saint-elme",
+      "honore"
+     ]
+    },
+    {
+     "heure": "17:00",
+     "lieu": "gare",
+     "fait": "train du soir",
+     "avec": []
+    },
+    {
+     "heure": "22:30",
+     "lieu": "parvis",
+     "fait": "attend la sortie du bal",
+     "avec": [
+      "honore"
+     ]
+    }
+   ],
+   "gestes": [
+    "caler une roue",
+    "tendre la main à une dame",
+    "parler à l’oreille du cheval"
+   ],
+   "objet": "fouet qu’il ne claque jamais, chapeau haut",
+   "statut": "évocation — loueurs et stations de fiacres attestés ; banquet des cochers le 6 mai 1905 attesté",
+   "presences": [
+    "rue.haut cocher"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "cocher"
+  },
+  {
+   "id": "philomene",
+   "modele": "dame_mure",
+   "prenom": "Philomène",
+   "surnom": "Coup-de-Balai",
+   "age": 58,
+   "enfant": false,
+   "metier": "épicière au pied de la dune",
+   "logement": "derrière la boutique ; elle voit la rue par le trou du rideau",
+   "veut": "un trottoir propre au moins un quart d’heure",
+   "souci": "la dune descend chez elle, grain par grain, depuis vingt ans",
+   "liens": {
+    "urbain": "il décharge ses caisses au milieu de ce qu’elle vient de balayer",
+    "simeon": "le cordonnier d’en face, qui balaye son côté vers le sien"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "epicerie_dune",
+     "fait": "premier balayage",
+     "avec": []
+    },
+    {
+     "heure": "7:45",
+     "lieu": "epicerie_dune",
+     "fait": "deuxième balayage",
+     "avec": []
+    },
+    {
+     "heure": "8:30",
+     "lieu": "epicerie_dune",
+     "fait": "caisses, paille et colère",
+     "avec": [
+      "urbain"
+     ]
+    },
+    {
+     "heure": "10:45",
+     "lieu": "epicerie_dune",
+     "fait": "troisième balayage, conversation",
+     "avec": []
+    },
+    {
+     "heure": "13:00",
+     "lieu": "epicerie_dune",
+     "fait": "sieste de l’œil gauche",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "epicerie_dune",
+     "fait": "surveille les enfants qui jouent",
+     "avec": []
+    },
+    {
+     "heure": "19:00",
+     "lieu": "epicerie_dune",
+     "fait": "dernier balayage, pour la forme",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "balayer",
+    "s’appuyer au balai",
+    "menacer sans méchanceté"
+   ],
+   "objet": "balai de bouleau, tablier bleu",
+   "statut": "évocation — une épicerie au pied de la dune est attestée ; Philomène est inventée",
+   "presences": [
+    "rue.bas fleuriste"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "urbain",
+   "modele": "cocher",
+   "prenom": "Urbain",
+   "surnom": "Demi-Tour",
+   "age": 46,
+   "enfant": false,
+   "metier": "charretier",
+   "logement": "une grange qu’il appelle sa remise",
+   "veut": "livrer ses caisses et repartir avant le prochain coup de balai",
+   "souci": "il ne sait pas bien lire les étiquettes ; il a sa méthode, et pas envie d’en parler",
+   "liens": {
+    "philomene": "il lui livre ses caisses et ses excuses",
+    "ferdinand": "il a chargé devant le dépôt, ce matin, un peu vite"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "gare",
+     "fait": "charge les caisses de Bordeaux",
+     "avec": []
+    },
+    {
+     "heure": "7:15",
+     "lieu": "depot",
+     "fait": "charge devant le dépôt, un peu vite",
+     "avec": []
+    },
+    {
+     "heure": "8:30",
+     "lieu": "epicerie_dune",
+     "fait": "décharge treize caisses pour douze",
+     "avec": [
+      "philomene"
+     ]
+    },
+    {
+     "heure": "10:30",
+     "lieu": "pied_dune",
+     "fait": "donne à boire au cheval",
+     "avec": [
+      "basile"
+     ]
+    },
+    {
+     "heure": "13:00",
+     "lieu": "gare",
+     "fait": "deuxième voyage",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "grand_hotel",
+     "fait": "livre le charbon et le vin",
+     "avec": []
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "dételle",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "tirer une caisse",
+    "se gratter la tête",
+    "tourner une étiquette dans tous les sens"
+   ],
+   "objet": "rênes, casquette, brin de paille",
+   "statut": "évocation — charrettes à deux roues et caisses devant l’épicerie attestées sur cartes",
+   "presences": [
+    "rue.bas medecin",
+    "rue.bas cocher"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "anselme",
+   "modele": "jardinier",
+   "prenom": "Anselme",
+   "surnom": "le père Anselme",
+   "age": 63,
+   "enfant": false,
+   "metier": "aide-jardinier du casino",
+   "logement": "une cabane derrière la serre, avec un oranger pour voisin",
+   "veut": "une allée sans trace jusqu’au concert de quatre heures",
+   "souci": "les orangers à rentrer avant le premier froid, et son dos qui vote contre",
+   "liens": {
+    "arnaud": "ils partagent le pain et les nouvelles de la forêt à midi",
+    "adele": "elle monte ses fleurs, il porte les vases"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "parc_serre",
+     "fait": "ouvre les châssis",
+     "avec": []
+    },
+    {
+     "heure": "8:30",
+     "lieu": "parc_allees",
+     "fait": "ratisse",
+     "avec": []
+    },
+    {
+     "heure": "12:00",
+     "lieu": "parc_lisiere",
+     "fait": "déjeune avec le résinier",
+     "avec": [
+      "arnaud"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "parc_allees",
+     "fait": "recommence l’allée, à cause des bicyclettes",
+     "avec": []
+    },
+    {
+     "heure": "17:30",
+     "lieu": "parvis",
+     "fait": "porte les fleurs du bal",
+     "avec": [
+      "adele"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "parc_serre",
+     "fait": "écoute l’orchestre d’ici",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "ratisser",
+    "sentir une feuille",
+    "redresser le dos en deux fois"
+   ],
+   "objet": "râteau de bois, sécateur",
+   "statut": "évocation — le jardinier en titre a existé ; Anselme, son aide, est inventé",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "jardinier"
+  },
+  {
+   "id": "peraud",
+   "modele": "curiste",
+   "prenom": "Octavien Péraud",
+   "surnom": "le Lent",
+   "age": 48,
+   "enfant": false,
+   "metier": "négociant parisien en cure",
+   "logement": "une chambre au midi, dans un hôtel qui se dit sans malades",
+   "veut": "marcher jusqu’au kiosque et retour sans s’asseoir",
+   "souci": "ses affaires vont très bien sans lui ; c’est vexant",
+   "liens": {
+    "gabriel": "ils déjeunent de nouvelles à la même table",
+    "docteur": "il lui obéit en tout, sauf pour le journal"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "hotel_midi",
+     "fait": "fenêtre ouverte, lait, ennui",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "cafe_angle",
+     "fait": "lit le journal à voix haute",
+     "avec": [
+      "gabriel"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "hotel_midi",
+     "fait": "repos, sur ordre",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_banc",
+     "fait": "attend le docteur",
+     "avec": []
+    },
+    {
+     "heure": "15:30",
+     "lieu": "parc_banc",
+     "fait": "avoue le journal",
+     "avec": [
+      "docteur"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_allees",
+     "fait": "le kiosque et retour",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "hotel_midi",
+     "fait": "température, soupe, lampe",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "replier le journal",
+    "se couvrir les genoux",
+    "compter ses pas"
+   ],
+   "objet": "journal, plaid",
+   "statut": "évocation",
+   "presences": [
+    "rue.haut curiste",
+    "parc.2",
+    "cafe.4"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "curiste"
+  },
+  {
+   "id": "edith",
+   "modele": "bonne_enfants",
+   "prenom": "Miss Edith",
+   "surnom": "Tea-Time",
+   "age": 34,
+   "enfant": false,
+   "metier": "nurse anglaise",
+   "logement": "chez une famille anglaise de la Ville d’Hiver",
+   "veut": "trouver du vrai thé, et apprendre dix mots de français par jour",
+   "souci": "sa mère vieillit à Bath ; un an, c’est long, même avec des pins",
+   "liens": {
+    "rosalie": "elles échangent des mots contre des biscuits",
+    "edmond": "il lui a vendu du tilleul en jurant que c’était du thé"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "ville_hiver",
+     "fait": "breakfast",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "epicerie_haut",
+     "fait": "réclame du thé",
+     "avec": [
+      "edmond"
+     ]
+    },
+    {
+     "heure": "11:00",
+     "lieu": "parc_allees",
+     "fait": "tour du parc, à l’heure exacte",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_banc",
+     "fait": "leçon de mots",
+     "avec": [
+      "rosalie"
+     ]
+    },
+    {
+     "heure": "16:15",
+     "lieu": "ville_hiver",
+     "fait": "thé, ou tilleul",
+     "avec": []
+    },
+    {
+     "heure": "20:00",
+     "lieu": "ville_hiver",
+     "fait": "écrit à sa mère",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "noter un mot",
+    "ajuster un bonnet",
+    "rire derrière sa main"
+   ],
+   "objet": "petit carnet de vocabulaire, couverture d’enfant",
+   "statut": "évocation — la colonie britannique est attestée ; miss Edith est inventée",
+   "presences": [
+    "parc.17"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "nestor",
+   "modele": "habitue",
+   "prenom": "Nestor",
+   "surnom": "Ne-Bougeons-Plus",
+   "age": 50,
+   "enfant": false,
+   "metier": "photographe ambulant",
+   "logement": "une chambre noire où il dort aussi",
+   "veut": "réussir un portrait de famille où personne ne cligne",
+   "souci": "les cartes postales imprimées se vendent mieux que ses portraits",
+   "liens": {
+    "saint-elme": "elle a refusé trois épreuves : « ce n’est pas mon nez »",
+    "lucien": "il a voulu le photographier à bicyclette ; il a une très belle roue floue"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "parvis",
+     "fait": "cherche la lumière du nord",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "parvis",
+     "fait": "premier groupe",
+     "avec": []
+    },
+    {
+     "heure": "12:00",
+     "lieu": "logis",
+     "fait": "développe",
+     "avec": []
+    },
+    {
+     "heure": "14:45",
+     "lieu": "parvis",
+     "fait": "quatrième épreuve de la dame au chien",
+     "avec": [
+      "saint-elme"
+     ]
+    },
+    {
+     "heure": "16:00",
+     "lieu": "parc_kiosque",
+     "fait": "le public de Guignol",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "colle, retouche, soupire",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "se glisser sous le voile",
+    "lever la main",
+    "compter avec le doigt"
+   ],
+   "objet": "chambre de bois sur trépied, voile noir",
+   "statut": "probable — des cartes et des portraits ont été pris ici ; Nestor est inventé",
+   "presences": [
+    "parc.16"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "perrine",
+   "modele": "dame_jeune",
+   "prenom": "Perrine",
+   "surnom": "Main-Froide",
+   "age": 31,
+   "enfant": false,
+   "metier": "blanchisseuse",
+   "logement": "deux pièces sur cour, une corde à linge en guise de rideau",
+   "veut": "finir le linge du casino, être payée ce soir et régler le boulanger",
+   "souci": "neuf pains sur l’ardoise ; elle, elle a compté juste",
+   "liens": {
+    "basile": "elle lui doit neuf pains, il en réclame cinq, elle ne sait comment le remercier",
+    "marthe": "sa fille, première de la classe et déjà trop raisonnable"
+   },
+   "trajet": [
+    {
+     "heure": "5:00",
+     "lieu": "logis",
+     "fait": "met la lessive à bouillir",
+     "avec": []
+    },
+    {
+     "heure": "6:45",
+     "lieu": "boulangerie",
+     "fait": "fait la queue, dernière",
+     "avec": [
+      "basile"
+     ]
+    },
+    {
+     "heure": "8:00",
+     "lieu": "logis",
+     "fait": "frotte, tord, étend",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "cordonnerie",
+     "fait": "porte les souliers de Marthe",
+     "avec": [
+      "simeon"
+     ]
+    },
+    {
+     "heure": "15:30",
+     "lieu": "pension",
+     "fait": "rapporte les draps",
+     "avec": [
+      "victoire"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_vestiaire",
+     "fait": "livre les nappes",
+     "avec": [
+      "noemie"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "fait réciter Marthe",
+     "avec": [
+      "marthe"
+     ]
+    }
+   ],
+   "gestes": [
+    "caler le panier",
+    "souffler sur ses doigts",
+    "plier une nappe à deux temps"
+   ],
+   "objet": "panier de linge sur la hanche",
+   "statut": "évocation — usage général ; pas de source locale pour les blanchisseuses",
+   "presences": [
+    "rue.bas dame_jeune"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "antonin",
+   "modele": "ouvrier",
+   "prenom": "Antonin",
+   "surnom": "Fil-à-Plomb",
+   "age": 39,
+   "enfant": false,
+   "metier": "maçon",
+   "logement": "un garni près des halles ; il en voit surtout le plafond, et il le critique",
+   "veut": "finir une véranda au midi avant les premières pluies",
+   "souci": "on bâtit pour les malades ; lui, s’il tousse, il perd sa journée",
+   "liens": {
+    "anatole": "il lui commande des réparations « pour hier »",
+    "simeon": "vieux camarades ; ils ne sont d’accord que sur le vin"
+   },
+   "trajet": [
+    {
+     "heure": "6:45",
+     "lieu": "boulangerie",
+     "fait": "achète sa miche",
+     "avec": [
+      "basile"
+     ]
+    },
+    {
+     "heure": "7:15",
+     "lieu": "ville_hiver",
+     "fait": "monte la véranda",
+     "avec": []
+    },
+    {
+     "heure": "12:15",
+     "lieu": "cordonnerie",
+     "fait": "déjeune sur l’établi du cordonnier",
+     "avec": [
+      "simeon"
+     ]
+    },
+    {
+     "heure": "13:15",
+     "lieu": "ville_hiver",
+     "fait": "reprend la véranda",
+     "avec": []
+    },
+    {
+     "heure": "14:45",
+     "lieu": "ville_hiver",
+     "fait": "promet des délais au loueur",
+     "avec": [
+      "anatole"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "cafe_angle",
+     "fait": "un verre avant la soupe",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "19:30",
+     "lieu": "logis",
+     "fait": "s’endort sous le plafond",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "viser un mur d’un œil",
+    "s’essuyer les mains",
+    "tapoter une pierre"
+   ],
+   "objet": "truelle, fil à plomb, miche sous le bras",
+   "statut": "évocation — un repas offert à 58 ouvriers du bâtiment est attesté le 30 juillet 1905 ; Antonin est inventé",
+   "presences": [],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "anatole",
+   "modele": "medecin",
+   "prenom": "Anatole",
+   "surnom": "Vue-sur-Mer",
+   "age": 53,
+   "enfant": false,
+   "metier": "loueur de villas",
+   "logement": "un bureau où il loge aussi ; la plaque ne le dit pas",
+   "veut": "louer le dernier chalet avant que sa propriétaire ne vienne tout vérifier",
+   "souci": "il a écrit « vue sur mer » ; il faut monter sur la table",
+   "liens": {
+    "blanche": "il lui fait visiter le chalet au midi",
+    "saint-elme": "elle possède trois chalets et ne supporte pas qu’on y tousse"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "rue_haut",
+     "fait": "arpente le trottoir, guette les valises",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "conseille un monsieur, qui n’écoute pas",
+     "avec": [
+      "hippolyte"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "cafe_angle",
+     "fait": "déjeune en public, c’est commercial",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "14:30",
+     "lieu": "ville_hiver",
+     "fait": "ouvre les volets du chalet",
+     "avec": [
+      "blanche",
+      "emile"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_cafe",
+     "fait": "rend compte à la propriétaire",
+     "avec": [
+      "saint-elme"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "corrige ses annonces",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "faire sonner ses clés",
+    "ouvrir une fenêtre imaginaire",
+    "baisser la voix"
+   ],
+   "objet": "trousseau de clés, carnet de baux",
+   "statut": "évocation — loyers de 100 à 150 F par mois attestés en 1903",
+   "presences": [
+    "rue.haut causeur_a",
+    "parc.10",
+    "cafe.2"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "hippolyte",
+   "modele": "monsieur_canotier",
+   "prenom": "Hippolyte",
+   "surnom": "le Code",
+   "age": 66,
+   "enfant": false,
+   "metier": "ancien instituteur",
+   "logement": "un appartement tenu debout par les journaux",
+   "veut": "arriver à onze heures précises pour contredire madame Aurélie",
+   "souci": "il a attendu cette loi trente ans ; et il ne voudrait pas qu’elle fasse pleurer la seule personne qui l’écoute",
+   "liens": {
+    "aurelie": "son adversaire préférée ; il lui garde les timbres étrangers",
+    "eulalie": "son ancienne élève, institutrice à son tour"
+   },
+   "trajet": [
+    {
+     "heure": "7:30",
+     "lieu": "logis",
+     "fait": "lit trois journaux, en découpe deux",
+     "avec": []
+    },
+    {
+     "heure": "9:30",
+     "lieu": "rue_haut",
+     "fait": "n’écoute pas le loueur",
+     "avec": [
+      "anatole"
+     ]
+    },
+    {
+     "heure": "11:00",
+     "lieu": "rue_haut",
+     "fait": "contredit madame Aurélie",
+     "avec": [
+      "aurelie"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "logis",
+     "fait": "prépare les arguments de demain",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_allees",
+     "fait": "marche en récitant",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_cafe",
+     "fait": "lit les journaux des autres",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "logis",
+     "fait": "classe les timbres",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "pointer le journal",
+    "chercher ses lunettes sur son front",
+    "soulever son chapeau"
+   ],
+   "objet": "journal roulé, lorgnon",
+   "statut": "évocation — opinion d’un personnage, pas du récit",
+   "presences": [
+    "rue.haut causeur_b",
+    "parc.12",
+    "cafe.0"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "eulalie",
+   "modele": "dame_jeune",
+   "prenom": "Eulalie",
+   "surnom": "Mademoiselle",
+   "age": 28,
+   "enfant": false,
+   "metier": "institutrice",
+   "logement": "au-dessus de l’école ; elle entend les encriers la nuit",
+   "veut": "obtenir un piano pour la fête de l’école, sans argent",
+   "souci": "une élève douée va quitter la classe à douze ans pour un atelier",
+   "liens": {
+    "irene": "elle vient négocier un vieux piano",
+    "marthe": "la meilleure de sa classe"
+   },
+   "trajet": [
+    {
+     "heure": "7:30",
+     "lieu": "ecole",
+     "fait": "corrige quarante cahiers",
+     "avec": []
+    },
+    {
+     "heure": "10:00",
+     "lieu": "rue_haut",
+     "fait": "descend la rue, cahiers sous le bras",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "pianos",
+     "fait": "plaide pour un piano",
+     "avec": [
+      "irene"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "ecole",
+     "fait": "déjeune d’une pomme",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "cordonnerie",
+     "fait": "parle de l’avenir de Petit-Louis",
+     "avec": [
+      "simeon"
+     ]
+    },
+    {
+     "heure": "16:00",
+     "lieu": "parc_allees",
+     "fait": "marche, sans élèves, sans cahiers",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "ecole",
+     "fait": "prépare la leçon de vendredi",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "corriger en marchant",
+    "lever un doigt",
+    "remettre une mèche"
+   ],
+   "objet": "cahiers sous le bras, craie dans la poche",
+   "statut": "évocation — le jour raconté est un jeudi, sans classe",
+   "presences": [
+    "rue.haut dame_grise",
+    "parc.11",
+    "cafe.5"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "irene",
+   "modele": "fleuriste",
+   "prenom": "Irène",
+   "surnom": "la Tierce",
+   "age": 44,
+   "enfant": false,
+   "metier": "marchande de pianos",
+   "logement": "derrière les pianos ; elle dort sous les partitions",
+   "veut": "louer deux instruments pour l’hiver, et accorder celui du casino sans vexer le chef",
+   "souci": "les malades louent des pianos et n’ont pas la force d’en jouer ; elle leur garde le prix d’été",
+   "liens": {
+    "eulalie": "elle voudrait lui donner un piano, et cherche comment le lui vendre",
+    "chef": "ils n’entendent pas le même « la »"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "pianos",
+     "fait": "ouvre les couvercles",
+     "avec": []
+    },
+    {
+     "heure": "11:00",
+     "lieu": "pianos",
+     "fait": "écoute l’institutrice",
+     "avec": [
+      "eulalie"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "pianos",
+     "fait": "fait essayer un droit à une famille",
+     "avec": []
+    },
+    {
+     "heure": "15:30",
+     "lieu": "casino_musique",
+     "fait": "accorde le grand piano",
+     "avec": [
+      "chef"
+     ]
+    },
+    {
+     "heure": "17:30",
+     "lieu": "pianos",
+     "fait": "joue pour elle, porte fermée",
+     "avec": []
+    },
+    {
+     "heure": "19:30",
+     "lieu": "logis",
+     "fait": "recopie une valse",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "frapper le diapason",
+    "pencher l’oreille",
+    "essuyer une touche"
+   ],
+   "objet": "clé d’accord, diapason, chiffon",
+   "statut": "évocation — un magasin de pianos est attesté à l’angle du cours Tartas, vente et location",
+   "presences": [],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "raoul",
+   "modele": "epicier",
+   "prenom": "Raoul",
+   "surnom": "Deux-Ans",
+   "age": 19,
+   "enfant": false,
+   "metier": "commis d’épicerie",
+   "logement": "une soupente au-dessus des sacs ; il rêve en café",
+   "veut": "livrer trois commandes, et passer deux fois devant l’atelier de la modiste",
+   "souci": "il fera deux ans de service, comme tout le monde maintenant ; il voudrait se fiancer avant",
+   "liens": {
+    "edmond": "son patron, qui lui promet la boutique depuis quatre ans",
+    "eugene": "il lui livre le café et prend conseil, ce qui est une erreur"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "epicerie_haut",
+     "fait": "range les caisses",
+     "avec": []
+    },
+    {
+     "heure": "10:15",
+     "lieu": "cafe_angle",
+     "fait": "livre du café, prend un conseil",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "10:45",
+     "lieu": "rue_haut",
+     "fait": "passe devant chez la modiste",
+     "avec": []
+    },
+    {
+     "heure": "12:00",
+     "lieu": "epicerie_haut",
+     "fait": "mange un hareng, loin de la cravate",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "rue_haut",
+     "fait": "repasse devant chez la modiste",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "parvis",
+     "fait": "livre du sucre au casino",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "epicerie_haut",
+     "fait": "rentre les étalages",
+     "avec": [
+      "edmond"
+     ]
+    },
+    {
+     "heure": "20:00",
+     "lieu": "logis",
+     "fait": "compte : sept cent trente jours",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "rajuster sa cravate",
+    "changer la caisse d’épaule",
+    "compter sur ses doigts"
+   ],
+   "objet": "caisse à l’épaule, cravate du dimanche un jeudi",
+   "statut": "évocation",
+   "presences": [
+    "rue.haut commis"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "jeannot",
+   "modele": "garcon_marin",
+   "prenom": "Jeannot",
+   "surnom": "Deux-Sous",
+   "age": 10,
+   "enfant": true,
+   "metier": "enfant, coursier du jeudi",
+   "logement": "chez sa tante, avec quatre cousins et un seul oreiller",
+   "veut": "gagner six sous avant le soir, pour un vrai cerceau",
+   "souci": "il court avec une vieille roue de charrette ; elle tourne toujours à gauche",
+   "liens": {
+    "mariette": "il fait ses courses, elle le paie en sous et en huîtres",
+    "petit-louis": "son rival officiel et son meilleur ami"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "rue_haut",
+     "fait": "propose ses services à tout le monde",
+     "avec": []
+    },
+    {
+     "heure": "9:15",
+     "lieu": "cafe_angle",
+     "fait": "porte un mot pour le garçon",
+     "avec": [
+      "eugene"
+     ]
+    },
+    {
+     "heure": "11:30",
+     "lieu": "pied_dune",
+     "fait": "course de roues",
+     "avec": [
+      "petit-louis",
+      "titin"
+     ]
+    },
+    {
+     "heure": "13:30",
+     "lieu": "depot",
+     "fait": "prend la commande de Mariette",
+     "avec": [
+      "mariette"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "pied_dune",
+     "fait": "grande partie, règles discutées",
+     "avec": [
+      "petit-louis",
+      "marthe",
+      "titin"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "Guignol, sans payer sa chaise",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "compte ses sous sous l’oreiller des autres",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "pousser sa roue",
+    "faire sonner deux sous",
+    "siffler entre ses doigts"
+   ],
+   "objet": "vieille roue, bâton, poches pleines",
+   "statut": "évocation — jeu d’enfants dans la rue attesté par une carte ; petits services payés : usage général",
+   "presences": [
+    "rue.haut gamin",
+    "rue.bas garcon_marin 1"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "petit-louis",
+   "modele": "garcon_marin",
+   "prenom": "Petit-Louis",
+   "surnom": "Semelle",
+   "age": 11,
+   "enfant": true,
+   "metier": "enfant, fils du cordonnier",
+   "logement": "derrière l’échoppe ; ses devoirs sentent la poix",
+   "veut": "gagner la partie avant que son père l’appelle",
+   "souci": "son père le voudrait cordonnier ; lui veut réparer des automobiles",
+   "liens": {
+    "simeon": "son père, qui l’appelle toujours au mauvais moment",
+    "jeannot": "il conteste chacune de ses victoires"
+   },
+   "trajet": [
+    {
+     "heure": "7:30",
+     "lieu": "cordonnerie",
+     "fait": "balaie les clous",
+     "avec": [
+      "simeon"
+     ]
+    },
+    {
+     "heure": "10:30",
+     "lieu": "pied_dune",
+     "fait": "apprend à siffler à Lucien",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "pied_dune",
+     "fait": "course de roues",
+     "avec": [
+      "jeannot",
+      "titin"
+     ]
+    },
+    {
+     "heure": "12:15",
+     "lieu": "cordonnerie",
+     "fait": "mange, écoute les grands",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "pied_dune",
+     "fait": "grande partie",
+     "avec": [
+      "jeannot",
+      "marthe",
+      "titin"
+     ]
+    },
+    {
+     "heure": "16:15",
+     "lieu": "remise",
+     "fait": "regarde une automobile, sans toucher",
+     "avec": [
+      "victor"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "cordonnerie",
+     "fait": "devoirs, poix, soupe",
+     "avec": [
+      "simeon"
+     ]
+    }
+   ],
+   "gestes": [
+    "tracer une ligne au talon",
+    "lancer",
+    "lever les bras"
+   ],
+   "objet": "cinq osselets, clou dans la poche",
+   "statut": "évocation — jeu d’enfants dans la rue attesté par une carte (PP 17), règles inventées",
+   "presences": [
+    "rue.bas garcon_marin"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "marthe",
+   "modele": "fillette",
+   "prenom": "Marthe",
+   "surnom": "la Maîtresse",
+   "age": 11,
+   "enfant": true,
+   "metier": "enfant, première de sa classe",
+   "logement": "deux pièces sur cour ; elle révise sous le linge",
+   "veut": "que les règles du jeu soient écrites une bonne fois",
+   "souci": "son certificat est au printemps ; après, on parle d’un atelier de couture",
+   "liens": {
+    "perrine": "sa mère, à qui elle fait croire qu’elle déteste l’école",
+    "titin": "elle lui fait ses divisions contre des coquillages"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "logis",
+     "fait": "étend le petit linge",
+     "avec": []
+    },
+    {
+     "heure": "9:00",
+     "lieu": "rue_haut",
+     "fait": "rend les serviettes d’une cliente",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "cordonnerie",
+     "fait": "essaie ses souliers ressemelés",
+     "avec": [
+      "perrine",
+      "simeon"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "pied_dune",
+     "fait": "compte les points",
+     "avec": [
+      "jeannot",
+      "petit-louis",
+      "titin"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "Guignol, sur le côté",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "récite à sa mère",
+     "avec": [
+      "perrine"
+     ]
+    }
+   ],
+   "gestes": [
+    "écrire les points",
+    "croiser les bras",
+    "dicter"
+   ],
+   "objet": "ardoise, bout de craie, tresse défaite",
+   "statut": "évocation",
+   "presences": [
+    "rue.bas fillette"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "titin",
+   "modele": "garcon_marin",
+   "prenom": "Titin",
+   "surnom": "Pourquoi-Pas",
+   "age": 8,
+   "enfant": true,
+   "metier": "enfant, fils de pêcheur",
+   "logement": "une cabane où l’on entend la marée changer",
+   "veut": "être dans l’équipe de quelqu’un",
+   "souci": "il est le plus petit ; on le choisit toujours le dernier, juste avant le chien",
+   "liens": {
+    "marthe": "elle lui fait ses divisions",
+    "justin": "son grand-père, qui lui apprend les nœuds et les silences"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "quai",
+     "fait": "regarde rentrer les barques",
+     "avec": [
+      "justin"
+     ]
+    },
+    {
+     "heure": "11:30",
+     "lieu": "pied_dune",
+     "fait": "court derrière la course",
+     "avec": [
+      "jeannot",
+      "petit-louis"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "depot",
+     "fait": "mange une tartine sur les paniers",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "pied_dune",
+     "fait": "dernier choisi, premier arrivé",
+     "avec": [
+      "marthe",
+      "petit-louis"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "crie avant tout le monde",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "logis",
+     "fait": "dort dans sa soupe",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "faire un nœud",
+    "poser une question de trop",
+    "courir après les autres"
+   ],
+   "objet": "ficelle à nœuds, coquillages",
+   "statut": "évocation",
+   "presences": [
+    "rue.bas garcon_marin 2"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "simeon",
+   "modele": "officier",
+   "prenom": "Siméon",
+   "surnom": "le Clou",
+   "age": 57,
+   "enfant": false,
+   "metier": "cordonnier",
+   "logement": "derrière l’échoppe ; on passe par les bottes",
+   "veut": "faire tenir la semelle de tout le monde jusqu’au printemps",
+   "souci": "les chaussures d’usine coûtent moins cher que son cuir ; et son fils regarde les automobiles",
+   "liens": {
+    "petit-louis": "son fils, qu’il appelle dix fois avant midi",
+    "philomene": "ils se renvoient le même tas de sable depuis vingt ans"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "cordonnerie",
+     "fait": "ouvre, aligne les orphelines",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "cordonnerie",
+     "fait": "reçoit les souliers de Marthe",
+     "avec": [
+      "perrine"
+     ]
+    },
+    {
+     "heure": "12:15",
+     "lieu": "cordonnerie",
+     "fait": "déjeune avec le maçon",
+     "avec": [
+      "antonin"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "cordonnerie",
+     "fait": "coud une courroie d’automobile",
+     "avec": [
+      "victor"
+     ]
+    },
+    {
+     "heure": "14:30",
+     "lieu": "cordonnerie",
+     "fait": "écoute l’institutrice",
+     "avec": [
+      "eulalie"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "cordonnerie",
+     "fait": "fait lire son fils",
+     "avec": [
+      "petit-louis"
+     ]
+    }
+   ],
+   "gestes": [
+    "poser les mains sur les hanches",
+    "parler sans lâcher ses clous",
+    "examiner un talon"
+   ],
+   "objet": "alène, tablier de cuir, clous entre les lèvres",
+   "statut": "évocation — plusieurs cordonniers attestés dans la rue ; Siméon est inventé",
+   "presences": [
+    "rue.bas officier"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "victor",
+   "modele": "monsieur_canotier",
+   "prenom": "Victor",
+   "surnom": "Pétrole",
+   "age": 30,
+   "enfant": false,
+   "metier": "mécanicien au garage du Grand Hôtel",
+   "logement": "une chambre au-dessus du garage, parfum compris",
+   "veut": "une courroie neuve avant le départ d’un client pour Bordeaux",
+   "souci": "on applaudit la machine, on ne salue pas le mécanicien ; et il aime mieux déjeuner avec le cocher qu’avec les chauffeurs",
+   "liens": {
+    "leonce": "ennemis de métier, camarades de table",
+    "simeon": "il lui fait coudre ses courroies"
+   },
+   "trajet": [
+    {
+     "heure": "6:30",
+     "lieu": "grand_hotel",
+     "fait": "réveille les moteurs, et les clients",
+     "avec": []
+    },
+    {
+     "heure": "12:30",
+     "lieu": "remise",
+     "fait": "déjeune avec le cocher",
+     "avec": [
+      "leonce"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "cordonnerie",
+     "fait": "fait coudre une courroie",
+     "avec": [
+      "simeon"
+     ]
+    },
+    {
+     "heure": "15:00",
+     "lieu": "grand_hotel",
+     "fait": "remonte la courroie",
+     "avec": []
+    },
+    {
+     "heure": "16:15",
+     "lieu": "remise",
+     "fait": "montre l’engin à Petit-Louis",
+     "avec": [
+      "petit-louis"
+     ]
+    },
+    {
+     "heure": "17:30",
+     "lieu": "grand_hotel",
+     "fait": "lave la voiture d’un autre",
+     "avec": []
+    },
+    {
+     "heure": "20:30",
+     "lieu": "logis",
+     "fait": "lit un catalogue de pièces",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "tourner une manivelle dans le vide",
+    "essuyer ses mains",
+    "tendre l’oreille"
+   ],
+   "objet": "chiffon noir, lunettes de route sur la casquette",
+   "statut": "évocation — garage du Grand Hôtel attesté en mai 1904",
+   "presences": [
+    "rue.bas monsieur_canotier"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "saint-elme",
+   "modele": "dame_mure",
+   "prenom": "madame de Saint-Elme",
+   "surnom": "Trois-Malles",
+   "age": 61,
+   "enfant": false,
+   "metier": "rentière, propriétaire de chalets",
+   "logement": "le Grand Hôtel, côté mer, avec réclamations",
+   "veut": "s’assurer que ses chalets ne reçoivent que des gens bien portants, et obtenir un portrait flatteur",
+   "souci": "son neveu a passé un hiver ici autrefois ; elle n’en parle jamais, elle demande seulement où étaient ses fenêtres",
+   "liens": {
+    "anatole": "il gère ses chalets et sa mauvaise humeur",
+    "leonce": "elle trouve son cheval mieux élevé que les voyageurs"
+   },
+   "trajet": [
+    {
+     "heure": "9:00",
+     "lieu": "grand_hotel",
+     "fait": "« descend tout de suite »",
+     "avec": []
+    },
+    {
+     "heure": "14:15",
+     "lieu": "grand_hotel",
+     "fait": "descend",
+     "avec": [
+      "leonce"
+     ]
+    },
+    {
+     "heure": "14:40",
+     "lieu": "parvis",
+     "fait": "arrive au casino en voiture",
+     "avec": [
+      "leonce",
+      "honore"
+     ]
+    },
+    {
+     "heure": "14:45",
+     "lieu": "parvis",
+     "fait": "pose pour la quatrième fois",
+     "avec": [
+      "nestor"
+     ]
+    },
+    {
+     "heure": "15:30",
+     "lieu": "parc_allees",
+     "fait": "promène le chien, qui la promène",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_cafe",
+     "fait": "examine les comptes",
+     "avec": [
+      "anatole"
+     ]
+    },
+    {
+     "heure": "18:30",
+     "lieu": "grand_hotel",
+     "fait": "se plaint du potage",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "lever le face-à-main",
+    "donner son chien à tenir",
+    "relever sa voilette"
+   ],
+   "objet": "face-à-main, petit chien",
+   "statut": "évocation",
+   "presences": [
+    "parc.14"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "adrien",
+   "modele": "curiste",
+   "prenom": "Adrien",
+   "surnom": "le Télégraphe",
+   "age": 22,
+   "enfant": false,
+   "metier": "étudiant en cure",
+   "logement": "une chaise longue sous une véranda, à la Ville d’Hiver",
+   "veut": "descendre jusqu’au kiosque et rapporter trois nouvelles à ses voisins de véranda",
+   "souci": "ses examens attendent ; lui aussi ; il a trouvé que les mots croisent mieux que les jambes",
+   "liens": {
+    "theodore": "il attend sa tournée comme une marée",
+    "peraud": "son compagnon de cure ; ils parient sur les bateaux"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "ville_hiver",
+     "fait": "chaise longue, fenêtre ouverte",
+     "avec": []
+    },
+    {
+     "heure": "11:15",
+     "lieu": "ville_hiver",
+     "fait": "reçoit deux lettres et une anecdote",
+     "avec": [
+      "theodore"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "ville_hiver",
+     "fait": "déjeune, s’allonge",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_banc",
+     "fait": "collecte les nouvelles",
+     "avec": [
+      "peraud"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "Guignol, depuis le banc du fond",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "ville_hiver",
+     "fait": "fait son rapport aux chaises longues",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "noter",
+    "s’appuyer à un pin",
+    "saluer de loin"
+   ],
+   "objet": "carnet, crayon, couverture sur le bras",
+   "statut": "évocation — jeunes malades en cure attestés ; Adrien est inventé",
+   "presences": [
+    "parc.8"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "roche",
+   "modele": "officier",
+   "prenom": "le commandant Roche",
+   "surnom": "Recharge",
+   "age": 69,
+   "enfant": false,
+   "metier": "officier en retraite",
+   "logement": "une chambre d’hôtel rangée comme une cabine",
+   "veut": "gagner au whist sans élever la voix",
+   "souci": "il n’a plus personne à commander ; les serveurs sont très polis avec lui",
+   "liens": {
+    "fonteneau": "son partenaire de cartes, un désastre",
+    "raoul": "il lui donne des conseils pour la caserne"
+   },
+   "trajet": [
+    {
+     "heure": "7:00",
+     "lieu": "plage",
+     "fait": "marche à pas comptés",
+     "avec": []
+    },
+    {
+     "heure": "10:45",
+     "lieu": "rue_haut",
+     "fait": "forme la jeunesse",
+     "avec": [
+      "raoul"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "hotel_midi",
+     "fait": "déjeune à l’heure, seul",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "parc_allees",
+     "fait": "inspecte le parc",
+     "avec": []
+    },
+    {
+     "heure": "17:00",
+     "lieu": "casino_cercle",
+     "fait": "whist",
+     "avec": [
+      "fonteneau"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "bat la mesure du pied",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "consulter sa montre",
+    "faire le salut",
+    "ranger des objets invisibles"
+   ],
+   "objet": "canne tenue comme un sabre, montre de bord",
+   "statut": "évocation",
+   "presences": [
+    "parc.13",
+    "cafe.7"
+   ],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "sidonie",
+   "modele": "vieille_dame_noir",
+   "prenom": "Sidonie",
+   "surnom": "Premier-Balcon",
+   "age": 73,
+   "enfant": false,
+   "metier": "ancienne ouvreuse de théâtre à Bordeaux",
+   "logement": "une chambre chez sa nièce, avec dix-neuf programmes encadrés",
+   "veut": "être assise au premier rang avant l’orchestre",
+   "souci": "le casino d’en bas a un théâtre tout neuf et l’électricité ; elle y est allée une fois, en cachette",
+   "liens": {
+    "chef": "elle connaît ses fausses notes par leur prénom",
+    "sosthene": "elle lui garde sa caisse pendant la séance"
+   },
+   "trajet": [
+    {
+     "heure": "9:00",
+     "lieu": "logis",
+     "fait": "époussette ses programmes",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "parc_kiosque",
+     "fait": "choisit sa chaise",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "parc_kiosque",
+     "fait": "tient la caisse de Guignol",
+     "avec": [
+      "sosthene"
+     ]
+    },
+    {
+     "heure": "17:15",
+     "lieu": "casino_musique",
+     "fait": "donne son avis sur la répétition",
+     "avec": [
+      "chef"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "logis",
+     "fait": "raconte tout à sa nièce",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "ouvrir son éventail",
+    "placer les gens",
+    "regarder à la lorgnette"
+   ],
+   "objet": "éventail, lorgnette de théâtre",
+   "statut": "évocation — le théâtre du Casino de la Plage a ouvert le 12 août 1905 avec Carmen",
+   "presences": [
+    "parc.15"
+   ],
+   "fiction": true,
+   "genre": "f"
+  },
+  {
+   "id": "sosthene",
+   "modele": "habitue",
+   "prenom": "Sosthène",
+   "surnom": "Deux-Mains",
+   "age": 48,
+   "enfant": false,
+   "metier": "montreur de marionnettes",
+   "logement": "une roulotte derrière la remise ; Guignol a la bonne couchette",
+   "veut": "une séance de quatre heures pleine de bruit",
+   "souci": "la saison finit ; les enfants des baigneurs partent, ceux des malades n’ont pas le droit de crier",
+   "liens": {
+    "sidonie": "elle tient la caisse et corrige ses entrées",
+    "suzon": "elle prévient toujours Guignol, à la même seconde"
+   },
+   "trajet": [
+    {
+     "heure": "9:00",
+     "lieu": "remise",
+     "fait": "recoud le gendarme",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "parc_kiosque",
+     "fait": "monte le castelet",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "parc_kiosque",
+     "fait": "compte la recette d’avance",
+     "avec": [
+      "sidonie"
+     ]
+    },
+    {
+     "heure": "16:30",
+     "lieu": "parc_kiosque",
+     "fait": "séance : La bourriche",
+     "avec": [
+      "suzon"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "parc_kiosque",
+     "fait": "plie la toile",
+     "avec": []
+    },
+    {
+     "heure": "19:30",
+     "lieu": "remise",
+     "fait": "soupe, à côté du gendarme",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "parler avec la marionnette",
+    "saluer à trois",
+    "frapper les coups"
+   ],
+   "objet": "marionnette sur la main gauche, foulard pour la voix",
+   "statut": "évocation — la séance de Guignol au parc est attestée par une carte ; Sosthène est inventé",
+   "presences": [],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "joseph",
+   "modele": "garcon_cafe",
+   "prenom": "Joseph",
+   "surnom": "Voilà-Voilà",
+   "age": 42,
+   "enfant": false,
+   "metier": "marchand de gâteaux ambulant",
+   "logement": "au-dessus d’un fournil ; il ne supporte plus la vanille",
+   "veut": "vendre son plateau avant la pluie",
+   "souci": "son cri s’use ; il en cherche un autre, celui-ci appartient à tout le métier",
+   "liens": {
+    "lucien": "son meilleur client, une brioche par chute",
+    "basile": "il lui prend ses brioches à crédit et le rembourse en miettes"
+   },
+   "trajet": [
+    {
+     "heure": "6:45",
+     "lieu": "boulangerie",
+     "fait": "charge ses brioches",
+     "avec": [
+      "basile"
+     ]
+    },
+    {
+     "heure": "10:00",
+     "lieu": "plage",
+     "fait": "vend aux derniers baigneurs",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "parvis",
+     "fait": "monte avec le plateau plein",
+     "avec": []
+    },
+    {
+     "heure": "15:45",
+     "lieu": "parc_allees",
+     "fait": "console les cyclistes",
+     "avec": [
+      "lucien"
+     ]
+    },
+    {
+     "heure": "16:15",
+     "lieu": "parc_kiosque",
+     "fait": "sortie et entrée de Guignol",
+     "avec": []
+    },
+    {
+     "heure": "18:30",
+     "lieu": "logis",
+     "fait": "mange une soupe, très salée",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "porter le plateau sur la tête",
+    "soulever le linge",
+    "rendre la monnaie d’une main"
+   ],
+   "objet": "grand plateau couvert d’un linge",
+   "statut": "évocation — pâtissiers ambulants attestés jusqu’au casino ; Joseph est inventé",
+   "presences": [],
+   "fiction": true,
+   "genre": "h"
+  },
+  {
+   "id": "arnaud",
+   "modele": "ouvrier",
+   "prenom": "Arnaud",
+   "surnom": "Dix-Barreaux",
+   "age": 40,
+   "enfant": false,
+   "metier": "résinier",
+   "logement": "une maison basse dans la forêt, dont le parc a mangé le bord",
+   "veut": "relever ses pots avant midi et rapporter une poignée de cèpes",
+   "souci": "la récolte finit en novembre ; l’hiver, on répare, on attend, on compte",
+   "liens": {
+    "anselme": "ils déjeunent ensemble, l’un peigne le sable, l’autre blesse les pins",
+    "victor": "il lui vend sa résine en paroles : « sans moi, pas de vernis sur vos autos »"
+   },
+   "trajet": [
+    {
+     "heure": "6:00",
+     "lieu": "parc_lisiere",
+     "fait": "commence sa tournée",
+     "avec": []
+    },
+    {
+     "heure": "12:00",
+     "lieu": "parc_lisiere",
+     "fait": "déjeune avec Anselme",
+     "avec": [
+      "anselme"
+     ]
+    },
+    {
+     "heure": "13:30",
+     "lieu": "parc_lisiere",
+     "fait": "deuxième rangée",
+     "avec": []
+    },
+    {
+     "heure": "16:15",
+     "lieu": "remise",
+     "fait": "livre un pot de résine",
+     "avec": [
+      "victor"
+     ]
+    },
+    {
+     "heure": "17:30",
+     "lieu": "logis",
+     "fait": "rentre par la forêt",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "rafraîchir l’entaille",
+    "grimper",
+    "sentir ses doigts"
+   ],
+   "objet": "petite hache, pot de terre",
+   "statut": "évocation — gemmage de mars à novembre attesté",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "resinier"
+  },
+  {
+   "id": "justin",
+   "modele": "ostreiculteur",
+   "prenom": "Justin",
+   "surnom": "Cap-au-Lit",
+   "age": 64,
+   "enfant": false,
+   "metier": "marin-pêcheur",
+   "logement": "une cabane près du port, tournée vers le large",
+   "veut": "apprendre un nœud à Titin, et ne pas parler de janvier de l’an passé",
+   "souci": "en janvier 1904, cent cinquante et un hommes sont revenus sur un vapeur, sans leurs barques ; il en connaissait beaucoup",
+   "liens": {
+    "titin": "son petit-fils, un moulin à questions",
+    "vauclair": "il est le parrain d’Hortense, sa nièce ; il ne sait jamais où mettre ses mains devant elle"
+   },
+   "trajet": [
+    {
+     "heure": "4:30",
+     "lieu": "quai",
+     "fait": "rentre avec la marée",
+     "avec": []
+    },
+    {
+     "heure": "7:00",
+     "lieu": "quai",
+     "fait": "montre un nœud à Titin",
+     "avec": [
+      "titin"
+     ]
+    },
+    {
+     "heure": "10:30",
+     "lieu": "casino_cuisine",
+     "fait": "monte le poisson",
+     "avec": []
+    },
+    {
+     "heure": "11:15",
+     "lieu": "casino_cafe",
+     "fait": "un café debout",
+     "avec": [
+      "firmin"
+     ]
+    },
+    {
+     "heure": "12:00",
+     "lieu": "parc_banc",
+     "fait": "regarde les voiles d’en haut",
+     "avec": []
+    },
+    {
+     "heure": "14:30",
+     "lieu": "quai",
+     "fait": "ravaude les filets",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "logis",
+     "fait": "se couche avec les poules, et le leur reproche",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "nouer sans regarder",
+    "plisser les yeux",
+    "tirer sur une pipe vide"
+   ],
+   "objet": "bourriche de poisson, pipe éteinte",
+   "statut": "évocation — le sauvetage du 3 janvier 1904 est attesté",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "marin_pecheur"
+  },
+  {
+   "id": "achille",
+   "modele": "ouvrier",
+   "prenom": "Achille",
+   "surnom": "Clair-de-Lune",
+   "age": 52,
+   "enfant": false,
+   "metier": "allumeur de réverbères",
+   "logement": "une chambre sans rideaux ; le noir, il l’a toute la journée",
+   "veut": "allumer le dernier bec avant que la première valse commence",
+   "souci": "on parle d’électricité à la mairie ; un bouton, et plus personne dans les rues",
+   "liens": {
+    "honore": "le portier lui signale le bec qui boude, au perron",
+    "adrien": "le jeune malade compte ses lumières depuis la véranda"
+   },
+   "trajet": [
+    {
+     "heure": "5:45",
+     "lieu": "rue_haut",
+     "fait": "éteint, à rebours",
+     "avec": []
+    },
+    {
+     "heure": "7:30",
+     "lieu": "logis",
+     "fait": "dort",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "remise",
+     "fait": "nettoie les verres",
+     "avec": []
+    },
+    {
+     "heure": "17:40",
+     "lieu": "pied_dune",
+     "fait": "allume le premier bec",
+     "avec": []
+    },
+    {
+     "heure": "18:15",
+     "lieu": "parvis",
+     "fait": "allume les perrons",
+     "avec": [
+      "honore"
+     ]
+    },
+    {
+     "heure": "19:00",
+     "lieu": "ville_hiver",
+     "fait": "fait briller les virages",
+     "avec": [
+      "adrien"
+     ]
+    },
+    {
+     "heure": "21:00",
+     "lieu": "parc_banc",
+     "fait": "écoute le bal, perche au repos",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "lever la perche",
+    "protéger la flamme",
+    "compter à voix basse"
+   ],
+   "objet": "longue perche, boîte d’allumettes",
+   "statut": "évocation — ville encore éclairée au gaz en 1905, attesté",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "allumeur"
+  },
+  {
+   "id": "honore",
+   "modele": "officier",
+   "prenom": "Honoré",
+   "surnom": "Après-Vous",
+   "age": 58,
+   "enfant": false,
+   "metier": "portier du casino",
+   "logement": "une loge où tiennent un lit, un poêle et quarante parapluies perdus",
+   "veut": "ouvrir la porte à tout le monde sans rien laisser entrer de fâcheux",
+   "souci": "le casino de la plage a pris du monde cet été ; il compte les entrées et n’aime pas le chiffre",
+   "liens": {
+    "leonce": "il ouvre ses portières",
+    "noemie": "elle garde les manteaux, lui les secrets"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "parvis",
+     "fait": "balaie les marches",
+     "avec": []
+    },
+    {
+     "heure": "14:40",
+     "lieu": "parvis",
+     "fait": "ouvre les portières",
+     "avec": [
+      "leonce",
+      "saint-elme"
+     ]
+    },
+    {
+     "heure": "17:30",
+     "lieu": "parvis",
+     "fait": "fait passer les vases",
+     "avec": [
+      "adele",
+      "anselme"
+     ]
+    },
+    {
+     "heure": "18:15",
+     "lieu": "parvis",
+     "fait": "surveille l’allumage",
+     "avec": [
+      "achille"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "parvis",
+     "fait": "accueille le bal",
+     "avec": []
+    },
+    {
+     "heure": "22:30",
+     "lieu": "parvis",
+     "fait": "siffle les voitures",
+     "avec": [
+      "leonce"
+     ]
+    },
+    {
+     "heure": "23:45",
+     "lieu": "logis",
+     "fait": "dort debout, puis couché",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "ouvrir une portière",
+    "s’effacer d’un pas",
+    "toucher sa casquette"
+   ],
+   "objet": "gants blancs, trousseau, sifflet",
+   "statut": "évocation",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "portier"
+  },
+  {
+   "id": "firmin",
+   "modele": "garcon_cafe",
+   "prenom": "Firmin",
+   "surnom": "l’Opéra",
+   "age": 34,
+   "enfant": false,
+   "metier": "garçon de café au casino",
+   "logement": "la même maison qu’Eugène, un étage plus haut, il y tient",
+   "veut": "servir la table de madame Vauclair sans rien renverser devant sa nièce",
+   "souci": "il rêve d’ouvrir un café ; il a la carafe, l’enseigne et onze francs",
+   "liens": {
+    "eugene": "son beau-frère, qui sert dehors, « au vent, comme les plantes »",
+    "prosper": "le barman, qui lui apprend le silence"
+   },
+   "trajet": [
+    {
+     "heure": "8:00",
+     "lieu": "casino_cafe",
+     "fait": "dresse les tables",
+     "avec": []
+    },
+    {
+     "heure": "11:15",
+     "lieu": "casino_cafe",
+     "fait": "un café pour Justin",
+     "avec": [
+      "justin"
+     ]
+    },
+    {
+     "heure": "16:00",
+     "lieu": "casino_cafe",
+     "fait": "un orgeat, un thé",
+     "avec": [
+      "vauclair",
+      "hortense"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "casino_cafe",
+     "fait": "apéritif, plateau à bout de bras",
+     "avec": [
+      "prosper"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "passe les rafraîchissements",
+     "avec": []
+    },
+    {
+     "heure": "23:30",
+     "lieu": "logis",
+     "fait": "enlève ses chaussures en premier",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "glisser entre les tables",
+    "annoncer une commande comme un air",
+    "redresser un verre"
+   ],
+   "objet": "plateau, serviette pliée en trois",
+   "statut": "évocation — deux cafés attestés au rez-de-chaussée",
+   "presences": [
+    "cafe.garcon"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "garcon_cafe"
+  },
+  {
+   "id": "prosper",
+   "modele": "barman",
+   "prenom": "Prosper",
+   "surnom": "Bouche-Cousue",
+   "age": 50,
+   "enfant": false,
+   "metier": "barman du casino",
+   "logement": "une chambre derrière l’office ; il la dit « à deux verres du comptoir »",
+   "veut": "que son comptoir brille et que personne n’y pleure avant sept heures",
+   "souci": "il entend tout ; il a promis à cinq personnes de n’en rien dire à la sixième",
+   "liens": {
+    "firmin": "il lui apprend à poser un verre et à se taire",
+    "fonteneau": "il lui compte ses verres, discrètement"
+   },
+   "trajet": [
+    {
+     "heure": "9:00",
+     "lieu": "casino_cafe",
+     "fait": "aligne les bouteilles",
+     "avec": []
+    },
+    {
+     "heure": "11:30",
+     "lieu": "casino_cafe",
+     "fait": "premiers accoudés",
+     "avec": []
+    },
+    {
+     "heure": "18:00",
+     "lieu": "casino_cafe",
+     "fait": "le coup de feu",
+     "avec": [
+      "firmin"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "tient le buffet",
+     "avec": []
+    },
+    {
+     "heure": "23:30",
+     "lieu": "casino_cafe",
+     "fait": "rince le dernier verre et l’écoute",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "essuyer",
+    "pencher la tête",
+    "pousser une soucoupe"
+   ],
+   "objet": "torchon, verre levé à la lumière",
+   "statut": "évocation",
+   "presences": [
+    "cafe.barman"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "barman"
+  },
+  {
+   "id": "octave",
+   "modele": "habitue",
+   "prenom": "Octave",
+   "surnom": "Rien-ne-Va",
+   "age": 47,
+   "enfant": false,
+   "metier": "croupier",
+   "logement": "une chambre d’une propreté inquiétante",
+   "veut": "une soirée sans un joueur de trop",
+   "souci": "il sait qui devrait rentrer chez soi ; le métier interdit de le dire, pas de tousser",
+   "liens": {
+    "baptistin": "il trouve ses petits chevaux bruyants",
+    "fonteneau": "un habitué qui perd avec élégance, et trop souvent"
+   },
+   "trajet": [
+    {
+     "heure": "11:00",
+     "lieu": "logis",
+     "fait": "amidonne ses manchettes",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "casino_cercle",
+     "fait": "contrôle les jetons",
+     "avec": [
+      "baptistin"
+     ]
+    },
+    {
+     "heure": "17:30",
+     "lieu": "casino_cercle",
+     "fait": "ouvre la table",
+     "avec": [
+      "fonteneau"
+     ]
+    },
+    {
+     "heure": "21:00",
+     "lieu": "casino_cercle",
+     "fait": "les sérieux arrivent, on ferme les rideaux",
+     "avec": []
+    },
+    {
+     "heure": "24:00",
+     "lieu": "logis",
+     "fait": "marche un peu, sans compter",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "ramener les jetons",
+    "lisser le tapis",
+    "tousser à propos"
+   ],
+   "objet": "râteau, manchettes blanches",
+   "statut": "évocation",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "croupier"
+  },
+  {
+   "id": "baptistin",
+   "modele": "garcon_cafe",
+   "prenom": "Baptistin",
+   "surnom": "Galop",
+   "age": 29,
+   "enfant": false,
+   "metier": "employé des petits chevaux",
+   "logement": "un cabinet meublé et la photographie d’un vrai cheval",
+   "veut": "réparer le numéro cinq, qui s’arrête où il veut",
+   "souci": "il voulait être jockey ; il a grandi",
+   "liens": {
+    "octave": "son voisin de salle, qui réclame du silence",
+    "vauclair": "elle joue toujours le sept et parle au cheval"
+   },
+   "trajet": [
+    {
+     "heure": "13:00",
+     "lieu": "casino_cercle",
+     "fait": "démonte le cinq",
+     "avec": []
+    },
+    {
+     "heure": "15:00",
+     "lieu": "casino_cercle",
+     "fait": "prête ses pinces, rend ses jetons",
+     "avec": [
+      "octave"
+     ]
+    },
+    {
+     "heure": "17:15",
+     "lieu": "casino_cercle",
+     "fait": "fait courir le sept",
+     "avec": [
+      "vauclair"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_cercle",
+     "fait": "courses du soir",
+     "avec": []
+    },
+    {
+     "heure": "23:30",
+     "lieu": "logis",
+     "fait": "rêve à la dernière ligne droite",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "huiler",
+    "annoncer une course",
+    "retenir son souffle"
+   ],
+   "objet": "burette d’huile, petit cheval de métal",
+   "statut": "évocation — petits chevaux probables au Mauresque vers 1905",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "employe_chevaux"
+  },
+  {
+   "id": "chef",
+   "modele": "medecin",
+   "prenom": "le chef d’orchestre",
+   "surnom": "Encore-Une-Fois",
+   "age": 55,
+   "enfant": false,
+   "metier": "chef d’orchestre du casino",
+   "logement": "une chambre avec un lit et un métronome ; ils ne s’entendent pas",
+   "veut": "que la valse de ce soir finisse ensemble",
+   "souci": "son second violon hésite à rejoindre l’orchestre du casino de la plage",
+   "liens": {
+    "irene": "ils se disputent un quart de ton",
+    "hortense": "elle réclame toujours une valse de plus"
+   },
+   "trajet": [
+    {
+     "heure": "9:30",
+     "lieu": "logis",
+     "fait": "corrige les cuivres au crayon",
+     "avec": []
+    },
+    {
+     "heure": "15:30",
+     "lieu": "casino_musique",
+     "fait": "défend son « la »",
+     "avec": [
+      "irene"
+     ]
+    },
+    {
+     "heure": "17:15",
+     "lieu": "casino_musique",
+     "fait": "répète la valse",
+     "avec": [
+      "sidonie"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "premier coup de baguette",
+     "avec": [
+      "hortense"
+     ]
+    },
+    {
+     "heure": "23:30",
+     "lieu": "logis",
+     "fait": "entend encore la valse",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "battre la mesure",
+    "arrêter l’air d’un doigt",
+    "tendre l’oreille"
+   ],
+   "objet": "baguette, partitions",
+   "statut": "évocation — sans nom : celui du chef réel n’a pas été trouvé",
+   "presences": [],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "chef_orchestre"
+  },
+  {
+   "id": "vauclair",
+   "modele": "dame_mure",
+   "prenom": "madame Vauclair",
+   "surnom": "le Sept",
+   "age": 56,
+   "enfant": false,
+   "metier": "dame de la bourgeoisie bordelaise",
+   "logement": "une villa louée pour l’hiver, trop de cheminées, pas assez de ramoneurs",
+   "veut": "un bal réussi pour sa nièce, avec des fleurs « discrètes » en grand nombre",
+   "souci": "sa nièce veut travailler, écrire dans un journal, et peut-être les deux",
+   "liens": {
+    "hortense": "sa nièce ; elle la surveille avec tendresse et un face-à-main",
+    "baptistin": "il fait courir le sept pour elle"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "villa_vauclair",
+     "fait": "écrit des billets, trois brouillons",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "parc_serre",
+     "fait": "choisit des yeux les orangers",
+     "avec": [
+      "hortense"
+     ]
+    },
+    {
+     "heure": "12:30",
+     "lieu": "villa_vauclair",
+     "fait": "déjeuner, plan de table",
+     "avec": []
+    },
+    {
+     "heure": "16:00",
+     "lieu": "casino_cafe",
+     "fait": "un thé",
+     "avec": [
+      "firmin",
+      "hortense"
+     ]
+    },
+    {
+     "heure": "17:15",
+     "lieu": "casino_cercle",
+     "fait": "joue le sept",
+     "avec": [
+      "baptistin"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "préside sa banquette",
+     "avec": [
+      "hortense"
+     ]
+    }
+   ],
+   "gestes": [
+    "rayer un nom",
+    "ajuster un gant",
+    "parler au cheval numéro sept"
+   ],
+   "objet": "réticule mauve, liste d’invités",
+   "statut": "évocation",
+   "presences": [
+    "parc.9"
+   ],
+   "fiction": true,
+   "genre": "f",
+   "ancien_id": "dame"
+  },
+  {
+   "id": "hortense",
+   "modele": "dame_jeune",
+   "prenom": "Hortense Vauclair",
+   "surnom": "Un-Point-C’est-Tout",
+   "age": 21,
+   "enfant": false,
+   "metier": "demoiselle, et chroniqueuse en secret",
+   "logement": "la villa de sa tante, chambre avec encrier caché",
+   "veut": "raconter le bal dans un journal, sous un nom de monsieur",
+   "souci": "on lui a répondu : « Cher monsieur, continuez »",
+   "liens": {
+    "vauclair": "sa tante ; elle devine tout et ne dit rien, elles attendent",
+    "gabriel": "son cousin, qui porte ses articles à la poste"
+   },
+   "trajet": [
+    {
+     "heure": "9:00",
+     "lieu": "villa_vauclair",
+     "fait": "recopie son article",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "parc_serre",
+     "fait": "sent les orangers, note l’odeur",
+     "avec": [
+      "vauclair"
+     ]
+    },
+    {
+     "heure": "14:00",
+     "lieu": "parc_allees",
+     "fait": "observe, l’air de ne pas",
+     "avec": [
+      "gabriel"
+     ]
+    },
+    {
+     "heure": "16:00",
+     "lieu": "casino_cafe",
+     "fait": "écoute les tables voisines",
+     "avec": [
+      "vauclair"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "danse et compte les fausses notes",
+     "avec": [
+      "chef",
+      "vauclair"
+     ]
+    },
+    {
+     "heure": "23:50",
+     "lieu": "villa_vauclair",
+     "fait": "écrit jusqu’à la bougie",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "noter sans regarder",
+    "relever la tête d’un coup",
+    "cacher le carnet"
+   ],
+   "objet": "carnet, crayon dans le gant",
+   "statut": "évocation",
+   "presences": [
+    "cafe.1",
+    "parc.7"
+   ],
+   "fiction": true,
+   "genre": "f",
+   "ancien_id": "jeune_fille"
+  },
+  {
+   "id": "gabriel",
+   "modele": "officier",
+   "prenom": "Gabriel Daste",
+   "surnom": "Marée-Haute",
+   "age": 26,
+   "enfant": false,
+   "metier": "enseigne de vaisseau en permission",
+   "logement": "une chambre chez sa tante Vauclair, trop courte pour lui",
+   "veut": "poster l’article de sa cousine sans se faire prendre",
+   "souci": "il repart dans quatre jours ; il voudrait le dire et parle du temps",
+   "liens": {
+    "hortense": "sa cousine ; il est son facteur secret",
+    "peraud": "ils se partagent un journal et leurs départs"
+   },
+   "trajet": [
+    {
+     "heure": "8:30",
+     "lieu": "plage",
+     "fait": "marche le long de l’eau",
+     "avec": []
+    },
+    {
+     "heure": "10:30",
+     "lieu": "cafe_angle",
+     "fait": "boit un café, garde l’enveloppe",
+     "avec": [
+      "peraud"
+     ]
+    },
+    {
+     "heure": "11:45",
+     "lieu": "poste",
+     "fait": "envoie l’article, l’air de rien",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "parc_allees",
+     "fait": "prête son bras à sa cousine",
+     "avec": [
+      "hortense"
+     ]
+    },
+    {
+     "heure": "17:00",
+     "lieu": "casino_cercle",
+     "fait": "regarde jouer",
+     "avec": [
+      "roche"
+     ]
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_bal",
+     "fait": "danse trop peu, au goût des tantes",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "tâter sa poche",
+    "saluer",
+    "regarder la mer entre deux toits"
+   ],
+   "objet": "enveloppe dans la vareuse, casquette",
+   "statut": "évocation — réceptions d’officiers de marine au casino attestées avant 1905",
+   "presences": [
+    "rue.haut officier",
+    "cafe.3",
+    "parc.6"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "officier"
+  },
+  {
+   "id": "fonteneau",
+   "modele": "monsieur_canotier",
+   "prenom": "monsieur Fonteneau",
+   "surnom": "Jamais-Deux",
+   "age": 41,
+   "enfant": false,
+   "metier": "rentier, pour l’instant",
+   "logement": "une chambre d’hôtel qu’il appelle « mes appartements »",
+   "veut": "regagner avant dîner ce qu’il a perdu avant-hier",
+   "souci": "sa sœur gère l’argent et arrive samedi par le même train que tout le monde",
+   "liens": {
+    "roche": "son partenaire de whist, qui ne crie jamais, ce qui est pire",
+    "octave": "le croupier, qui tousse à chaque fois"
+   },
+   "trajet": [
+    {
+     "heure": "11:00",
+     "lieu": "hotel_midi",
+     "fait": "petit déjeuner, dit-il",
+     "avec": []
+    },
+    {
+     "heure": "14:00",
+     "lieu": "parc_allees",
+     "fait": "marche en calculant",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_cafe",
+     "fait": "un verre, une théorie",
+     "avec": []
+    },
+    {
+     "heure": "17:00",
+     "lieu": "casino_cercle",
+     "fait": "whist, courage, billard",
+     "avec": [
+      "roche"
+     ]
+    },
+    {
+     "heure": "20:45",
+     "lieu": "casino_bal",
+     "fait": "fait danser les tantes",
+     "avec": []
+    },
+    {
+     "heure": "23:45",
+     "lieu": "hotel_midi",
+     "fait": "compte à l’envers",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "chercher sa montre",
+    "faire tourner sa canne",
+    "saluer trop bas"
+   ],
+   "objet": "canne à pommeau, montre absente",
+   "statut": "évocation",
+   "presences": [
+    "parc.4",
+    "cafe.6"
+   ],
+   "fiction": true,
+   "genre": "h",
+   "ancien_id": "monsieur_habit"
+  },
+  {
+   "id": "noemie",
+   "modele": "bonne_enfants",
+   "prenom": "Noémie",
+   "surnom": "Numéro-Douze",
+   "age": 37,
+   "enfant": false,
+   "metier": "dame du vestiaire",
+   "logement": "deux pièces rangées par numéros",
+   "veut": "ne perdre aucun manteau et découvrir à qui est le gant orphelin",
+   "souci": "elle garde les fourrures des autres et raccommode son châle",
+   "liens": {
+    "perrine": "elle compte les nappes avec elle et lui fait payer le soir même",
+    "honore": "il lui envoie les manteaux et les potins"
+   },
+   "trajet": [
+    {
+     "heure": "14:00",
+     "lieu": "logis",
+     "fait": "raccommode",
+     "avec": []
+    },
+    {
+     "heure": "16:30",
+     "lieu": "casino_vestiaire",
+     "fait": "reçoit les nappes et paie",
+     "avec": [
+      "perrine"
+     ]
+    },
+    {
+     "heure": "18:00",
+     "lieu": "casino_vestiaire",
+     "fait": "brosse, numérote",
+     "avec": []
+    },
+    {
+     "heure": "20:30",
+     "lieu": "casino_vestiaire",
+     "fait": "quatre-vingts manteaux en un quart d’heure",
+     "avec": []
+    },
+    {
+     "heure": "23:15",
+     "lieu": "casino_vestiaire",
+     "fait": "rend tout, sauf le gant",
+     "avec": []
+    },
+    {
+     "heure": "24:00",
+     "lieu": "logis",
+     "fait": "pose son châle au numéro un",
+     "avec": []
+    }
+   ],
+   "gestes": [
+    "tendre un jeton",
+    "brosser une épaule",
+    "peser un manteau du bras"
+   ],
+   "objet": "jetons numérotés, brosse",
+   "statut": "évocation — vestiaire attesté par le plan ; son personnel est inconnu",
+   "presences": [],
+   "fiction": true,
+   "genre": "f"
+  }
+ ]
+}

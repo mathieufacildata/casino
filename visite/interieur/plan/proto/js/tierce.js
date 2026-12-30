@@ -1,0 +1,55 @@
+// tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
+// Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
+import * as THREE from 'three';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js';
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
+const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
+
+export function brancherTierce(monde) {
+  const { scene, camera, walker, collisions, etat, WALK } = monde, tel = matchMedia('(pointer:coarse)').matches || /[?&]qualite=bas/.test(location.search), stage = document.getElementById('stage');
+  let qui = visiteur.id || 'jeune', actif = souvenir.lire('vue') === '3', P = null, demande = 0;
+  const css = document.createElement('style'); css.textContent = '#bVue{position:absolute;left:12px;top:290px;min-height:44px;min-width:112px;border-radius:12px;border:0;background:#1f4d3a;color:#fff;font:600 15px system-ui}'; document.head.append(css); const b = document.createElement('button'); b.id = 'bVue'; b.type = 'button'; stage.append(b);
+  const nommer = () => { b.textContent = actif ? 'Par mes yeux' : 'Me voir'; b.setAttribute('aria-pressed', actif); }; nommer();
+  // ---- personnage
+  const tacheGeo = new THREE.CircleGeometry(0.42, 20).rotateX(-Math.PI / 2); let tacheMat = null; const tache = () => { if (!tacheMat) { const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,.72)'); g.addColorStop(0.5, 'rgba(0,0,0,.36)'); g.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64); tacheMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, color: 0x1a120a, polygonOffset: true, polygonOffsetFactor: -2 }); } const m = new THREE.Mesh(tacheGeo, tacheMat); m.renderOrder = 1; return m; };
+  async function incarner(nom) { const n = ++demande, c = await creerCorps(nom, { ombres: !tel }); if (n !== demande) return; if (P) P.holder.removeFromParent(); P = Object.assign(c, { nom, yaw: walker.state.yaw + Math.PI, v: 0, x: walker.pos.x, z: walker.pos.z }); P.holder.add(tache()); P.holder.visible = false; scene.add(P.holder); }
+  const accueil = () => { const a = document.getElementById('aide'); return !!a && !a.hidden && a.classList.contains('acc'); }; let charge = null; // tant que l'accueil est ouvert, il tient les modèles
+  const choisir = (nom) => { if (!PERSONNAGES[nom]) return; qui = nom; if (visiteur.id !== nom) choisirVisiteur(nom); if (!actif || accueil()) return; return charge = incarner(nom).catch((e) => etat.erreurs.push('personnage : ' + e.message)).finally(() => { charge = null; }); };
+  function basculer(v = !actif) { actif = v; souvenir.ecrire('vue', v ? '3' : '1'); nommer(); } b.onclick = () => basculer(); addEventListener('keydown', (e) => { if (e.code === 'KeyC' && !e.repeat && !e.ctrlKey && !e.metaKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName || '')) basculer(); });
+  addEventListener('visiteur:choix', (e) => { if (e.detail.id !== qui) choisir(e.detail.id); });
+  // ---- bicyclette de deplacements.js : retrouvée par son pédalier
+  let velo = null; const lireVelo = () => { if (velo) return velo; const p = scene.getObjectByName('Pedalier'); if (!p) return null; let r = p; while (r.parent && r.parent !== scene) r = r.parent; const n = (k) => r.getObjectByName(k); return (velo = { r, cadre: p.parent, guidon: n('Guidon'), pg: n('Pedale_g'), pd: n('Pedale_d'), ped: p }); };
+  const _a = V(), _b = V(), _c = V(), _m = new THREE.Matrix4(), X = V(1, 0, 0), Y = V(0, 1, 0);
+  // Cavalier : bassin sur la selle, mains aux poignées, plantes sur les pédales (repère du vélo : -Z devant).
+  function chevaucher(dt) { const v = lireVelo(); if (!v) return false; const S = P.S, k = P.tete / 1.575, enfant = k < 0.85, ech = enfant ? 0.72 : 1; if (v.cadre.scale.x !== ech) v.cadre.scale.setScalar(ech); v.r.updateMatrixWorld(true); P.holder.position.set(0, 0, 0); P.holder.quaternion.identity(); _m.copy(v.cadre.matrixWorld); // origine du personnage : au sol, à l'aplomb du pédalier, dos tourné à +Z
+    P.holder.matrixAutoUpdate = true; _m.decompose(P.holder.position, P.holder.quaternion, _c); P.holder.quaternion.multiply(_q.setFromAxisAngle(Y, Math.PI)); P.holder.updateMatrixWorld(true); const inv = _m.copy(P.holder.matrixWorld).invert(), loc = (o, x, y, z, t) => o.localToWorld(t.set(x, y, z)).applyMatrix4(inv);
+    S.repos(); const hanche = loc(v.cadre, 0, 1.075, 0.245, V()), d = S.g('thigh_l').P0, p0 = S.g('pelvis').P0; S.setP('pelvis', V(0, hanche.y + (p0.y - d.y), hanche.z - 0.02)); S.tourner('pelvis', X, 14); S.tourner('spine_01', X, 7); S.tourner('spine_02', X, 6); S.tourner('spine_03', X, 3); S.tourner('neck_01', X, -10); S.tourner('head', X, -16); let r = wrap(walker.state.yaw - v.r.rotation.y); r = borne(r, -1.1, 1.1); S.tourner('neck_01', Y, r * 20); S.tourner('head', Y, r * 34);
+    for (const s of ['l', 'r']) { const g = s === 'l' ? 1 : -1, pe = s === 'l' ? v.pg : v.pd, main = v.guidon && loc(v.guidon, v.guidon.worldToLocal(v.cadre.localToWorld(_a.set(-g * 0.208, 0.997, -0.215))).x, 0, 0, _b) && null; void main; loc(v.cadre, -g * 0.208, 1.0, -0.20, _b); if (v.guidon) { const a = v.guidon.rotation.y, o = loc(v.cadre, 0, 1.0, -0.42, V()); _b.sub(o).applyAxisAngle(Y, a).add(o); }
+      S.bras(s, _b.clone().add(V(0, 0.028, 0.0)), V(-g * 0.12, -0.25, 1), V(0, -1, -0.15), V(g * 0.55, -0.6, -0.4)); S.plier(s, P.ref, [44, 52, 34], 26, 0.85);
+      if (pe) { pe.getWorldPosition(_a).applyMatrix4(inv); const B = S.g('ball_' + s).P0, A = S.g('foot_' + s).P0; _a.x = Math.sign(_a.x || g) * Math.max(Math.abs(_a.x), 0.10); const inc = 0.22, off = V(0, A.y, A.z - B.z).applyAxisAngle(X, inc); S.ik('thigh_' + s, 'calf_' + s, 'foot_' + s, _a.clone().add(off).add(V(0, 0.03, 0)), V(g * 0.12, 0.1, 1)); S.setQ('foot_' + s, new THREE.Quaternion().setFromAxisAngle(X, inc).multiply(S.g('foot_' + s).Q0)); } }
+    P.J && P.J.maj(dt); return true; }
+  const _q = new THREE.Quaternion();
+  // ---- caméra
+  let k = actif ? 1 : 0, dist = 0, etroit = 0, large = 1, cy = null, hy = 0; const tete = V(), but = V();
+  const touche = (ax, ay, az, bx, by, bz) => collisions.blocked(ax, ay, az, bx, by, bz);
+  // Plus long recul libre de la tête vers la caméra, à 4 cm près ; un rayon central et quatre rayons voisins.
+  function libre(o, dx, dy, dz, max) { let m = max; const rx = -dz, rz = dx, l = Math.hypot(rx, rz) || 1; for (const [c, h] of [[0, 0], [0.17, 0], [-0.17, 0], [0, 0.14], [0, -0.14]]) { const ox = rx / l * c, oz = rz / l * c, t = (d) => touche(o.x, o.y, o.z, o.x + dx * d + ox, o.y + dy * d + h, o.z + dz * d + oz); if (!t(m + 0.12)) continue; let a = 0, b_ = m; for (let i = 0; i < 6; i++) { const q = (a + b_) / 2; if (t(q + 0.12)) b_ = q; else a = q; } m = a; } return m; }
+  function maj(dt) {
+    dt = Math.min(dt, 0.1); const st = walker.state, p = walker.pos, aVelo = !!(etat.depl && etat.depl.aVelo), pret = P && P.nom === qui; const v3 = actif && pret; if (actif && !pret && !charge && !accueil()) choisir(qui); if (!aVelo) WALK.eye = PERSONNAGES[qui].yeux;
+    if (!pret || (!v3 && k <= 0)) { if (P) P.holder.visible = false; { const c = etat.depl && etat.depl.cycliste; if (c && c.racine && !c.racine.visible) c.racine.visible = true; } dist = 0; cy = null; if (!aVelo && velo && velo.cadre.scale.x !== 1) velo.cadre.scale.setScalar(1); return; }
+    // le corps : il se tourne vers où il va ; à l'arrêt il garde son cap
+    const saut = Math.hypot(p.x - P.x, p.z - P.z), dx = p.x - P.x, dz = p.z - P.z; if (saut > 1.5) { P.yaw = st.yaw + Math.PI; cy = null; P.v = 0; } P.x = p.x; P.z = p.z; const brut = saut > 1.5 ? 0 : saut / Math.max(dt, 1e-3); P.v += (brut - P.v) * (1 - Math.exp(-dt * 11)); if (brut < 0.02 && P.v < 0.12) P.v = 0;
+    { const c = etat.depl && etat.depl.cycliste; if (c && c.racine) c.racine.visible = !(v3 && k > 0.02); } // le corps vu à la première personne (équipe humains) laisse la place au personnage choisi
+    if (aVelo) chevaucher(dt); else { if (P.v > 0.15 && saut > 1e-4) { const vise = Math.atan2(dx, dz), e = wrap(vise - P.yaw); P.yaw += e * (1 - Math.exp(-dt * (Math.abs(e) > 2 ? 7 : 9))); } const S = P.S; P.mx.update(dt); S.fk(); if (P.v > 0.12) for (const s of ['l', 'r']) S.plier(s, P.ref, [15, 22, 15], 9, 0.75);
+      P.M.maj(dt, { x: p.x, y: p.y, z: p.z, yaw: P.yaw, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => collisions.floor(x, y + 0.5, z, 1.1) }); P.holder.position.set(p.x, p.y, p.z); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }
+    // la caméra : hauteur amortie (marches), recul amorti, jamais à travers un mur
+    const h = aVelo ? P.epaule + 0.15 : P.epaule; if (cy == null) cy = p.y; cy += (p.y - cy) * Math.min(1, dt * 7); hy += ((aVelo ? 0.12 : 0) - hy) * Math.min(1, dt * 4); const pi = borne(st.pitch, -1.1, 0.9), cp = Math.cos(pi), fx = -Math.sin(st.yaw) * cp, fy = Math.sin(pi), fz = -Math.cos(st.yaw) * cp, rx = Math.cos(st.yaw), rz = -Math.sin(st.yaw);
+    tete.set(p.x, cy + h + 0.12, p.z); const voulu = DOS + (aVelo ? 0.7 : 0); // de la tête : en arrière, au-dessus de l'épaule, un peu à droite
+    but.set(-fx * voulu + rx * COTE, -fy * voulu * 0.9 + EPAULE - 0.12, -fz * voulu + rz * COTE); const lg = but.length(), ux = but.x / lg, uy = but.y / lg, uz = but.z / lg, m = libre(tete, ux, uy, uz, lg);
+    // couloir étroit : retour doux aux yeux du personnage, et l'inverse seulement quand il y a vraiment la place
+    if (m < 1.05) { etroit += dt; if (etroit > 0.25) large = 0; } else { etroit = 0; if (m > 1.7) large = Math.min(1, large + dt * 1.6); } const vk = v3 ? (large > 0.6 ? 1 : 0) : 0; k += borne(vk - k, -dt * 2.6, dt * 1.7);
+    dist = dist > m ? Math.max(m, dist - dt * 9 - (dist - m) * Math.min(1, dt * 16)) : dist + (m - dist) * (1 - Math.exp(-dt * 3.2)); if (dist > m) dist = m; // rapide pour se rapprocher, lent pour s'éloigner
+    const e = doux(k), d = dist * e; _a.copy(camera.position); _b.set(tete.x + ux * d, tete.y + uy * d, tete.z + uz * d); camera.position.lerpVectors(_a, _b, doux(k * 2.5)); camera.rotateX(-0.14 * e * Math.min(1, dist / 1.6)); /* un peu plus bas : on voit ses pieds */ const rec = camera.position.distanceTo(tete); P.holder.visible = e > 0.02 && rec > 0.62;
+    if (k <= 0) { P.holder.visible = false; if (!v3) dist = 0; } void hy; camera.updateMatrixWorld(); }
+  return { maj, basculer, choisir, PERSONNAGES, suivant() { const n = Object.keys(PERSONNAGES); return choisir(n[(n.indexOf(qui) + 1) % n.length]); }, get actif() { return actif; }, get qui() { return qui; }, get personnage() { return P; }, get recul() { return dist * doux(k); } };
+}

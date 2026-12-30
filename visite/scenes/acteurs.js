@@ -6,7 +6,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
 import { Squelette, creerHumains, basques } from '../casino/js/humains.js';
 import { adapterClip } from '../casino/js/peau.js';
+import { creerJupe } from './jupe.js'; // équipe humains : la jupe est poussée par les jambes (COORDINATION § 28)
 
+import { charger as chargerDemarche, greffer } from './demarche.js'; // équipe démarche : marches tirées de vraies captures
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const QT = () => new THREE.Quaternion(), X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), RAD = Math.PI / 180;
 export const borne = THREE.MathUtils.clamp;
@@ -50,16 +52,20 @@ export function creerTroupe({ base = '', registre = {}, ombre = null, greffe = n
   const L = new GLTFLoader(), memo = {}; const lire = (u) => memo[u] || (memo[u] = L.loadAsync(base + u));
   return { registre, lire,
     async engager(id, options = {}) {
-      const m = registre[id]; if (!m) throw new Error('personnage inconnu : ' + id);
+      const m = registre[id]; if (!m) throw new Error('personnage inconnu : ' + id); if (options.demarche !== false) await chargerDemarche(new URL('./modeles/demarche.json', import.meta.url).href).catch((e) => console.warn('démarche : ' + e.message));
       if (m.humain) { usine = usine || creerHumains({ base: '/casino/models/humains/', niveau: 'haut', ...(humains || {}) }); const H = await usine.creer(m.humain, m.genre); for (const n of options.clips || ['Marche', 'Discute']) await H.clip(n); H.sq.repos(); const clips = {}; Object.values(H.clips).forEach((c) => { if (c) clips[c.name === 'Attente_naturelle' ? 'Attente' : c.name] = c; }); if (options.proche) await H.chargerA(), H.montrer('a');
         const holder = new THREE.Group(); holder.name = 'Scene_' + id; holder.add(H.groupe); H.groupe.traverse((k) => { if (k.isMesh) { k.castShadow = !k.material.transparent; k.receiveShadow = true; } }); const r = H.sq.g('pelvis').P0.y / 0.93, A = new Acteur({ id, genre: m.genre, holder, inst: H.racine, vitesses: { Marche: 0.9 * r, Sert: 0.9 * r }, ...options, clips }); A.H = H; A.ref = H.ref;
         if (options.assise) { const u = H.jupe; u.jRayon.value = 0.12; u.jAssis.value.set(1, A.sq.L.thigh_l, 0, 0); u.jSiege.value.set(0.45, 0.2); }
         A.suites = [() => { for (const o of H.sq.os) { const n = A.sq.os[A.sq.i[o.b.name]]; o.P.copy(n.P); o.Q.copy(n.Q); } H.jambes(); if (H.genre === 'h' && H.sq.g('pans_l1')) basques(H, A.v > 0.1 ? 0.5 : 0, 0, 0, !!options.assise); }]; const lib = A.liberer.bind(A); A.liberer = () => { lib(); H.liberer(); }; return A; }
-      const [g, l] = await Promise.all([lire(m.url), m.lib ? lire(m.lib) : null]); const inst = cloner(g.scene), clips = {}; g.animations.forEach((c) => { clips[c.name] = c; }); if (m.adapte && l) { const h = l.scene.getObjectByName('pelvis').position.length(); l.animations.forEach((c) => { const d = adapterClip(c, inst, h); d.tracks = d.tracks.filter((t) => inst.getObjectByName(t.name.slice(0, t.name.lastIndexOf('.')))); clips[c.name] = d; }); clips.Attente = clips.Attente_naturelle || clips.Attente; } else if (m.adapte) clips.Attente = clips.Attente_naturelle; else if (l) l.animations.forEach((c) => { clips[c.name] = c; });
+      const [g, l] = await Promise.all([lire(m.url), m.lib ? lire(m.lib) : null]); const inst = cloner(g.scene), clips = {}; g.animations.forEach((c) => { clips[c.name] = c; }); if (m.adapte && l) { const h = l.scene.getObjectByName('pelvis').position.length(); l.animations.forEach((c) => { const d = adapterClip(c, inst, h); d.tracks = d.tracks.filter((t) => inst.getObjectByName(t.name.slice(0, t.name.lastIndexOf('.')))); if (!clips[c.name]) clips[c.name] = d; }); clips.Attente = clips.Attente_naturelle || clips.Attente; } else if (m.adapte) clips.Attente = clips.Attente_naturelle; else if (l) l.animations.forEach((c) => { clips[c.name] = c; });
       inst.traverse((o) => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = ombres; o.receiveShadow = true; if (m.adapte) { o.material = o.material.clone(); if (options.teinte) o.material.color.set(options.teinte); o.material.transparent = false; o.material.roughness = 0.82; o.material.shadowSide = THREE.BackSide; } if (greffe) greffe(o); });
       if (options.chapeau) { const t = inst.getObjectByName('head'), h = options.chapeau(); inst.updateMatrixWorld(true); const w = t.getWorldPosition(V()), q = t.getWorldQuaternion(QT()).invert(); h.position.copy(V(0, 0.17, -0.005).applyQuaternion(q)); h.quaternion.copy(q); void w; t.add(h); }
-      const holder = new THREE.Group(); holder.name = 'Scene_' + id; holder.add(inst); const tache = ombre ? ombre() : null; if (tache) holder.add(tache);
-      return new Acteur({ id, tache, genre: m.genre, holder, inst, vitesses: m.vitesses || {}, ...options, clips });
+      const holder = new THREE.Group(); holder.name = 'Scene_' + id; holder.add(inst); const tache = ombre ? ombre() : null; if (tache) holder.add(tache); let vit = m.vitesses || {}; inst.traverse((k) => { if (k.userData.vitesses) vit = { ...vit, ...k.userData.vitesses }; });
+      const A = new Acteur({ id, tache, genre: m.genre, holder, inst, vitesses: vit, ...options, clips });
+      if (m.adapte) { const at = g.animations.find((c) => c.name === 'Attente_naturelle'); if (at && A.sq.i.index_01_l != null) { A.ref = {}; at.tracks.forEach((t) => { if (/\.quaternion$/.test(t.name)) A.ref[t.name.slice(0, -11)] = QT().fromArray(t.values, 0); }); }
+        const j = creerJupe(inst); if (j) { A.jupe = j; A.suites = [...(A.suites || []), (a, dt) => j.maj(dt)]; } }
+      if (options.demarche !== false) greffer(A, { nom: id, ...(options.demarche || {}) });
+      return A;
     } };
 }
 
@@ -156,6 +162,11 @@ export class Acteur {
     { const a = 1 - Math.exp(-dt * 6); this.sec = (this.sec || 0) + ((this.secousse || 0) - (this.sec || 0)) * a; this.bon = (this.bon || 0) + ((this.bond || 0) - (this.bon || 0)) * a; this.rec = (this.rec || 0) + ((this.recul || 0) - (this.rec || 0)) * a;
       if (this.sec > 0.02) { const h = Math.sin(this.t * 14 + this.x * 5); S.tourner('spine_02', X, 2.2 * this.sec * h - 2 * this.sec); S.tourner('head', X, -5 * this.sec); } if (this.rec > 0.02) { S.tourner('spine_01', X, -9 * this.rec); S.tourner('head', X, 6 * this.rec); }
       if (this.bon > 0.02) { const p = S.g('pelvis').P.clone(); p.y += 0.035 * this.bon * Math.abs(Math.sin(this.t * 8 + this.z * 3)); if (this.leger && !this.assis) { this.saute = p.y - S.g('pelvis').P.y; } else S.setP('pelvis', p); } else this.saute = 0; }
+    // course d'enfant : buste penché, bras pliés, petit envol à chaque foulée (accordé à la marche accélérée, donc pas de pied qui glisse)
+    this.crs = (this.crs || 0) + ((this.course || 0) - (this.crs || 0)) * (1 - Math.exp(-dt * 5)); if (this.crs > 0.02) { const c = this.crs, u = this.cur ? this.cur.time / this.cur.getClip().duration * 2 * Math.PI : 0; S.tourner('spine_01', X, 7 * c); S.tourner('spine_02', X, 4 * c); S.tourner('head', X, -8 * c);
+      this.tangage = this.tangage || { l: 0, r: 0 }; for (const s of COTES) { const h = S.g('thigh_' + s).P, n = S.g('calf_' + s).P, a = Math.atan2(n.z - h.z, h.y - n.y), va = dt > 0 ? (a - this.tangage[s]) / dt : 0; this.tangage[s] = a; S.tourner('thigh_' + s, X, -a / RAD * 0.7 * c - 6 * c * Math.max(0, a)); S.tourner('calf_' + s, X, 46 * c * borne(va / 3.5, 0, 1) * (1 - borne(a / 0.6, 0, 1) * 0.5)); }
+      this.saute = Math.max(this.saute || 0, 0.045 * c * this.k * Math.max(0, Math.sin(2 * u + 0.6)) ** 1.2);
+      for (const s of COTES) { if (this.mains[s].w > 0.3) continue; const g = s === 'l' ? 1 : -1, b = Math.sin(u + (g > 0 ? 0 : Math.PI)), e = S.g('upperarm_' + s).P, r = 0.72 * this.k, p = V(e.x + g * 0.05 * r, e.y - (0.27 - 0.06 * b) * r, e.z + (0.12 + 0.20 * b) * r), n = S.lireMain(s); p.lerpVectors(n.P, p, c); S.poserMain(s, p, V(-g * 0.3, 0.35, 1), V(-g, 0, 0), V(g * 0.4, -0.5, -1), 'prise'); } }
     if (this.sanglot > 0) { const h = Math.max(0, Math.sin(this.t * 7.5)) * this.sanglot; S.tourner('spine_03', X, 3.5 * h); S.tourner('head', X, 2.5 * h); }
     // 2. pieds plantés
     if (!this.leger) this.planterPieds(dt);
@@ -171,7 +182,7 @@ export class Acteur {
       m.k = Math.min(1, m.k + dt / m.duree); const g = s === 'l' ? 1 : -1; let T = m.cible(); if (m.de && m.k < 1) { const e = doux(m.k), D = m.de; T = { P: D.P.clone().lerp(T.P, e).add(V(0, 0.03 * Math.sin(Math.PI * e), 0)), F: D.F.clone().lerp(T.F, e), N: D.N.clone().lerp(T.N, e), pole: T.pole, c: T.c }; } m.derniere = { P: T.P.clone(), F: T.F.clone(), N: T.N.clone() };
       const c = T.c || 'prise', p = this.versLocal(T.P), F = this.dirLocal(T.F), N = this.dirLocal(T.N), pole = T.pole ? this.dirLocal(T.pole) : V(g * 0.45, -0.8, -0.55);
       if (m.w < 1) { const b = S.lireMain(s, c), e = doux(m.w); p.lerpVectors(b.P, p, e); F.lerpVectors(b.F, F, e); N.lerpVectors(b.N, N, e); if (F.lengthSq() < 0.01) F.set(0, -0.3, 1); } m.ecart = S.poserMain(s, p, F, N, pole, c); m.contact = c; }
-    if (this.ref) for (const s of COTES) { const m = this.mains[s], c = m.w > 0.4 ? m.contact : 'repos', [d, t] = ({ prise: [[34, 44, 28], 26], bout: [[44, 34, 16], 30], plat: [[5, 8, 6], 4], dessous: [[1, 2, 1], 0] })[c] || [[14, 20, 14], 8], D = m.doigts || (m.doigts = { d: [...d], t }), k = 1 - Math.exp(-dt * 9); for (let i = 0; i < 3; i++) D.d[i] += (d[i] - D.d[i]) * k; D.t += (t - D.t) * k; S.plier(s, this.ref, D.d, D.t, 0.7); }
+    if (this.ref && !this.leger) for (const s of COTES) { const m = this.mains[s], c = m.w > 0.4 ? m.contact : 'repos', [d, t] = ({ prise: [[34, 44, 28], 26], bout: [[44, 34, 16], 30], plat: [[5, 8, 6], 4], dessous: [[1, 2, 1], 0] })[c] || [[14, 20, 14], 8], D = m.doigts || (m.doigts = { d: [...d], t }), k = 1 - Math.exp(-dt * 9); for (let i = 0; i < 3; i++) D.d[i] += (d[i] - D.d[i]) * k; D.t += (t - D.t) * k; S.plier(s, this.ref, D.d, D.t, 0.7); }
     // 5. jupe : elle se tasse quand le corps descend, au lieu de traverser le sol
     const j = S.g('jupe'); if (j) { const h = borne(S.g('pelvis').P.y / S.haut, 0.2, 1), e = h < 0.985 ? borne((h - 0.02) / 0.98, 0.2, 1) : 1; j.b.scale.set(1 + (1 - e) * 0.35, e, 1 + (1 - e) * 0.35); if (e < 1) S.setQ('jupe', S.g('jupe').Q0); }
     if (this.tache) { const p = S.g('pelvis').P, b = 1 - borne(p.y / S.haut, 0, 1); this.tache.position.set(p.x, 0.012 - (this.saute || 0), p.z); this.tache.scale.setScalar(1 + 0.35 * b); }

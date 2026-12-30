@@ -40,6 +40,7 @@ export function creerCycliste({ parent, base, erreurs = [], fichier = 'corps_cyc
       const fm = membre('Bras_' + c, 'AvantBras_' + c, 'Main_' + c, 'Bassin', ep, m, pole); poser('Main_' + c, 'AvantBras_' + c, fm, qG.clone().multiply(R0['Main_' + c].q)); api['ecart_' + c] = fm.distanceTo(m);
     }
     if (mail.Buste) { const o = loin ? 1 : doux(.80, .98, f); mail.Buste.visible = o > .01; mail.Buste.material.opacity = o; mail.Buste.material.transparent = o < .999; if (mail.Col) mail.Col.visible = o > .5; }
+    if (camera && !loin && camera.aspect < .75) { const r = .17 * Math.min(1, (.75 - camera.aspect) / .25) * (1 - .6 * f); camera.position.x += Math.sin(cap) * r; camera.position.z += Math.cos(cap) * r; }      // ecran etroit : un peu de recul, les deux mains entrent dans le cadre
     if (camera && !loin && f > .001) { const av = (OEIL_DEVANT.z - api.oeil.z) * f; camera.position.x -= Math.sin(cap) * av; camera.position.z -= Math.cos(cap) * av; camera.position.y += (api.oeil.y - OEIL_DEVANT.y) * f; }
   };
   return api;

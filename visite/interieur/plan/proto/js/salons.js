@@ -12,7 +12,7 @@ const DAME = /^(bal_(noire|ciel|verte|grise|nuit|corail|perle|paille|rose|eau|ma
 // luxe : absent sur téléphone.
 export const SALLES = {
   musique: { piece: 'musique', centre: [10.4, -2.2], gens: [
-    { h: 'bal_habit_b', p: 'Ancre_pianiste', a: 'Pianiste' }, { h: 'bal_mus_a', p: 'Ancre_violoniste', a: 'Violoniste' },
+    { h: 'bal_habit_b', p: 'Ancre_pianiste', a: 'Pianiste', recul: 0.06 }, { h: 'bal_mus_a', p: 'Ancre_violoniste', a: 'Violoniste' },
     { h: 'dame_mure', p: 'Ancre_assis_musique_02', a: 'Assis_cafe' }, { h: 'medecin', p: 'Ancre_assis_musique_03', a: 'Assis_cafe' }, { h: 'bal_habit_h', p: 'Ancre_assis_musique_10', a: 'Assis_discute', luxe: 1 }] },
   lecture: { piece: 'lecture', centre: [-10.8, 0], gens: [
     { h: 'sal_lecteur_a', p: 'Ancre_assis_lecture_02', a: 'Assis_cafe', g: 'lire' }, { h: 'sal_lecteur_b', p: 'Ancre_assis_lecture_06', a: 'Assis_cafe', g: 'lire', ph: 9 }, { h: 'sal_dormeur', p: 'Ancre_fauteuil_lecture_01', a: 'Assis_cafe', g: 'dormir' },
@@ -28,7 +28,7 @@ export function peupler(monde) {
   const { scene, camera, walker, etat, pieces, PIECES } = monde, tel = matchMedia('(pointer:coarse)').matches || /bas/.test(new URLSearchParams(location.search).get('qualite') || '');
   const G = new THREE.Group(); G.name = 'Salons'; scene.add(G); const charge = new GLTFLoader(); charge.setMeshoptDecoder(MeshoptDecoder);
   let env = null, t = 0, violon = null, image = 0, occupe = false; const lumiere = (m) => { m.envMap = env; m.envMapIntensity = 0.42; m.needsUpdate = true; return m; };
-  let U = null; const S0 = {}; for (const n in SALLES) S0[n] = { n, d: SALLES[n], gens: [], etat: 0, g: null, objets: null };
+  let U = null; const S0 = {}; for (const n in SALLES) { const q = PIECES[SALLES[n].piece]; if (q.certitude && !/personnages/.test(q.certitude)) q.certitude = /décor : évocation/.test(q.certitude) ? q.certitude.replace('jeux et décor', 'jeux, décor').replace('décor : évocation', 'décor et personnages : évocation') : q.certitude + ' ; personnages : évocation'; } for (const n in SALLES) S0[n] = { n, d: SALLES[n], gens: [], etat: 0, g: null, objets: null };
   const mat = (c, r = 0.8, m = 0, o = {}) => lumiere(new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o })), dessin = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const x = new THREE.CanvasTexture(c); x.colorSpace = THREE.SRGBColorSpace; x.anisotropy = 4; return x; };
 
   // ---- ombres et accessoires
@@ -57,10 +57,12 @@ export function peupler(monde) {
   async function figurant(s, S) {
     let nom = s.h, H; try { H = await U.creer(nom, DAME.test(nom) ? 'f' : 'h'); } catch (e) { if (!s.de) throw e; H = await U.creer(s.de, DAME.test(s.de) ? 'f' : 'h'); }
     let p = s.p; if (typeof p === 'string') { const o = pieces[S.d.piece].g.getObjectByName(p) ; if (!o) throw new Error('ancre absente : ' + p); o.updateWorldMatrix(true, false); const w = V(), q = new THREE.Quaternion(), e = V(); o.matrixWorld.decompose(w, q, e); const f = V(0, 0, 1).applyQuaternion(q); w.sub(S.g.position); p = [w.x, w.y, w.z, Math.atan2(f.x, f.z)]; }
-    const A = { s, H, x: p[0], y: p[1], z: p[2], yaw: p[3], holder: new THREE.Group(), acc: 0, tete: 0, dist: 9, ph: s.ph || 0 }; A.holder.add(H.groupe); A.holder.position.set(A.x, A.y, A.z); A.holder.rotation.y = A.yaw;
+    if (s.recul) p = [p[0] - Math.sin(p[3]) * s.recul, p[1], p[2] - Math.cos(p[3]) * s.recul, p[3]];
+    const A = { s, H, g: S.g, x: p[0], y: p[1], z: p[2], yaw: p[3], holder: new THREE.Group(), acc: 0, tete: 0, dist: 9, ph: s.ph || 0 }; A.holder.add(H.groupe); A.holder.position.set(A.x, A.y, A.z); A.holder.rotation.y = A.yaw;
     await H.clip(s.a); H.sq.repos(); H.sq.doigts('l', H.ref, 1); H.sq.doigts('r', H.ref, 1); A.mixer = new THREE.AnimationMixer(H.racine); A.cur = A.mixer.clipAction(H.clips[s.a]); A.cur.play(); A.cur.time = Math.random() * A.cur.getClip().duration;
     if (s.a === 'Violoniste') { violon = violon || charge.loadAsync(HUM + 'violon.glb'); const o = cloner((await violon).scene), os = {}, L = []; H.racine.traverse((b) => { if (b.isBone) os[b.name] = b; }); o.traverse((m) => { if (m.isMesh) L.push(m); }); L.forEach((m) => { m.frustumCulled = false; m.material = lumiere(m.material.clone()); H.racine.add(m); if (m.isSkinnedMesh) m.bind(new THREE.Skeleton(m.skeleton.bones.map((b) => os[b.name] || os.head), m.skeleton.boneInverses), m.bindMatrix); }); }
     A.assise = /Assis|Pianiste/.test(s.a); if (A.assise) { const u = H.jupe; if (H.genre === 'h') u.jRayon.value = 0.12; u.jAssis.value.set(1, H.sq.L.thigh_l, 0, 0); u.jSiege.value.set(0.45, 0.2); }
+    if (/remuer|couper|laver/.test(s.g || '') && H.genre === 'h') H.jupe.jRayon.value = 0.15;
     const m = (o) => { A.holder.add(o); return o; }; if (s.g === 'lire' || s.g === 'dormir') A.o = m(journal()); if (s.g === 'cartes') { A.o = m(eventail()); A.q = m(carte()); } if (s.g === 'couper') { A.o = m(new THREE.Group()); { const f = new THREE.Mesh(new THREE.BoxGeometry(0.0025, 0.042, 0.20), mat(0xb9bcbd, 0.28, 0.9)), k = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.026, 0.11), mat(0x2f1d12, 0.6)); f.position.set(0, -0.012, 0.10); k.position.z = -0.05; A.o.add(f, k); } A.q = m(new THREE.Mesh(new THREE.ConeGeometry(0.017, 0.15, 10), mat(0xb5571f, 0.7))); A.q.rotation.z = PI / 2; } if (s.g === 'remuer') { A.o = m(baton(0.010, 0.40, mat(0x9a7444, 0.8))); } if (s.g === 'laver') { A.o = m(tour([[0, 0], [0.075, 0], [0.118, 0.014], [0.116, 0.018], [0.07, 0.006], [0, 0.006]], mat(0xe9e4d6, 0.25), 26)); } if (s.g === 'ratisser') { A.o = m(new THREE.Group()); const b = baton(0.008, 0.95, mat(0x3a2114, 0.5)), t = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.028, 0.012), b.material); b.rotation.x = PI / 2; b.position.z = 0.40; t.position.z = 0.875; A.o.add(b, t); }
     A.holder.add(ombre(A.assise ? 1.5 : 1.6, A.assise ? 1.7 : 1.4, A.assise ? 0.12 : 0)); A.mixer.update(0); poser(A, 0); return A;
   }
@@ -83,8 +85,8 @@ export function peupler(monde) {
   async function installer(S) {
     S.etat = 1; const P = pieces[S.d.piece]; P.g.traverse((o) => { if (!env && o.isMesh && o.material && o.material.envMap) env = o.material.envMap; }); if (!U) U = creerHumains({ base: HUM, niveau: tel ? 'moyen' : 'haut', greffe: lumiere });
     S.g = new THREE.Group(); S.g.name = 'Salon_' + S.n; S.g.position.set(...PIECES[S.d.piece].pos); G.add(S.g); if (DECORS[S.n]) { S.objets = DECORS[S.n](); S.g.add(S.objets); }
-    for (const s of S.d.gens) { if (tel && s.luxe) continue; try { const A = await figurant(s, S); A.g = S.g; S.gens.push(A); S.g.add(A.holder); } catch (e) { etat.erreurs.push('salons : ' + s.h + ' ' + e.message); console.warn('salons', e); } await new Promise((r) => setTimeout(r, tel ? 60 : 20)); }
-    const q = PIECES[S.d.piece]; if (q.certitude && !/personnages/.test(q.certitude)) q.certitude += ' ; personnages : évocation'; S.etat = 2;
+    for (const s of S.d.gens) { if (tel && s.luxe) continue; try { const A = await figurant(s, S); S.gens.push(A); S.g.add(A.holder); } catch (e) { etat.erreurs.push('salons : ' + s.h + ' ' + e.message); console.warn('salons', e); } await new Promise((r) => setTimeout(r, tel ? 60 : 20)); }
+    S.etat = 2;
   }
   // obstacles : on contourne les gens debout
   { const poserPlace = walker.setPlace, miens = () => { const L = []; for (const n in S0) { const S = S0[n]; if (S.etat && S.g.visible) for (const A of S.gens) if (!A.assise) L.push({ x: A.x + S.g.position.x, y: A.y + S.g.position.y, z: A.z + S.g.position.z, r: 0.3, state: '' }); } return L; }; walker.setPlace = (c, o, f) => poserPlace(c, o, () => [...(f ? f() || [] : []), ...miens()]); if (walker.collider) walker.setPlace(walker.collider, null, etat.rue ? etat.rue.obstacles : null); }
