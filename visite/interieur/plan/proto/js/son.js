@@ -1,9 +1,9 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js?v=12301602').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12301607').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301602';
-import { creerPhonographe } from './phonographe.js?v=12301602';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301607';
+import { creerPhonographe } from './phonographe.js?v=12301607';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers
@@ -24,7 +24,7 @@ const TYPES = {
   pins: { genre: 'boucle', son: 'pins', vent: true, ref: 6, max: 75, gain: 1.25, prio: 1.2, salle: 0 }, feuillus: { genre: 'boucle', son: 'feuillus', vent: true, ref: 5, max: 60, gain: 1.25, prio: 1.2, salle: 0 },
   oiseau: { genre: 'aleatoire', sons: ['oiseau'], tous: [5, 16], jour: true, farouche: 7, ref: 5, max: 65, gain: 1.0, prio: 1.1, salle: 0.3 },
   caleche: { genre: 'boucle', son: 'fiacre', roulant: true, hasard: ['cheval', 60], ref: 5, max: 45, gain: 0.5, prio: 2.4, salle: 0.3 },
-  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 60], ref: 5, max: 45, gain: 0.45, prio: 2.4, salle: 0.3 },
+  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 60], ref: 5, max: 45, gain: 0.34, prio: 2.4, salle: 0.3 },
   causeurs: { genre: 'boucle', son: 'murmure', ref: 1.5, max: 12, gain: 0.5, prio: 1.2, salle: 0.6 },          // aucune phrase reconnaissable : les vraies répliques passeront par playAt, près du personnage qui parle
   rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 0.8, prio: 1.4, salle: 0.5 },
   comptoir: { genre: 'aleatoire', sons: ['verre', 'trinquer', 'verre_servi', 'verre', 'couverts', 'verre', 'tasse', 'bouchon'], tous: [1.2, 4.2], ref: 1.6, max: 20, gain: 0.48, prio: 1.3 },
@@ -136,7 +136,7 @@ export function brancherSon(monde, opt = {}) {
   const pneu = { gravier: S.boucleDeSoi('velo_gravier'), terre: S.boucleDeSoi('velo_terre'), dur: S.boucleDeSoi('velo_dur') }, chaine = S.boucleDeSoi('velo_chaine'); let vMoy = 0, calme = 1, grince = 5, dernierCoup = -9;
   function rouler(dt, a) { const v = a ? st.speedNow || 0 : 0, k = borne(v / 5.2, 0, 1.4), n = v > 0.2 ? sol(walker.pos) : '', t = n === 'gravillons' ? 'gravier' : /pierre|trottoir|bois/.test(n) ? 'dur' : 'terre'; if (n) api.dernierSol = n;
     vMoy += (v - vMoy) * Math.min(1, dt * 1.5); calme += ((v > 1 && Math.abs(v - vMoy) < 0.4 ? 0.6 : 1) - calme) * Math.min(1, dt * 0.7);          // à allure régulière, l'oreille s'habitue : le roulement s'efface
-    for (const q in pneu) pneu[q].regler(q === t ? 0.21 * calme * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.36 * calme * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
+    for (const q in pneu) pneu[q].regler(q === t ? 0.16 * calme * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.27 * calme * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
     if (v > 1 && (grince -= dt * k) < 0) { grince = 3 + 9 * alea(); S.deSoi('velo_grincement', { gain: 0.04 + 0.03 * alea(), rate: 0.9 + 0.2 * alea(), salle: 0.1 }); } }
   const sonner = () => { if (!marche) allumer(true); const t = performance.now(); if (t - dernierCoup > 350) { dernierCoup = t; S.deSoi('sonnette', { gain: 0.32, salle: 0.3 }); } };
   addEventListener('keydown', (e) => { if (e.code === 'KeyB' && etat.depl && etat.depl.aVelo) sonner(); });
