@@ -5,13 +5,14 @@
 //  - Cornee additive ; cils, sourcils, dentelle en fondu ; cheveux et barbes en alpha decoupe + alphaToCoverage
 import * as THREE from 'three';
 const details = {};
-export const NOMS = ['toile', 'lin', 'drap', 'soie', 'satin', 'velours', 'feutre', 'coton', 'cuir', 'chevreau', 'tricot', 'paille', 'pores'];
+export const NOMS = ['toile', 'lin', 'drap', 'soie', 'satin', 'velours', 'feutre', 'coton', 'cuir', 'chevreau', 'tricot', 'paille', 'imprime', 'raye', 'pores'];
 export async function chargerDetails(base, aniso = 8) {
   const L = new THREE.TextureLoader();
-  await Promise.all(NOMS.map(async n => {
+  await Promise.all(NOMS.map(async n => { try {
     const [c, m] = await Promise.all([L.loadAsync(base + n + '_c.jpg'), L.loadAsync(base + n + '_n.jpg')]);
     for (const t of [c, m]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; }
     c.colorSpace = THREE.SRGBColorSpace; details[n] = { c, m };
+  } catch (e) { console.warn('tuile de tissu absente :', n); }
   }));
 }
 const enveloppe = THREE.ShaderChunk.lights_physical_pars_fragment.replace(

@@ -1,6 +1,7 @@
 // brins.js — cheveux, barbe, moustache, sourcils en vraie geometrie (rubans effiles tournes vers l'oeil), attaches a l'os de tete.
 // const d = await chargerBrins(url); const g = poserBrins(racine, d, 'film'); g.niveau('pres') ; aucune texture, aucune transparence.
 import * as THREE from 'three';
+// distances conseillees : film < 1,5 m ; pres < 4 m ; moyen de 4 a 12 m (au-dela : _lod2, sans brins). « moyen » ne doit pas etre montre de pres.
 export const NIVEAUX = { film: { part: 1, saut: 1, larg: 1.0 }, pres: { part: 0.40, saut: 2, larg: 1.75 }, moyen: { part: 0.12, saut: 3, larg: 3.6 } };
 export async function chargerBrins(url) {
   const b = await (await fetch(url)).arrayBuffer(), v = new DataView(b), n = v.getUint32(4, true), j = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 8, n))); return { b, base: 8 + n, ...j };
@@ -27,7 +28,7 @@ function geometrie(d, c, niv) {
   const P = new Uint16Array(d.b, d.base + c.pos, c.brins * c.points * 3), N = new Int8Array(d.b, d.base + c.nor, c.brins * c.points * 3), C = new Uint8Array(d.b, d.base + c.col, c.brins * 4);
   const V = n * m * 2, pos = new Float32Array(V * 3), nor = new Int8Array(V * 4), tan = new Int8Array(V * 4), col = new Uint8Array(V * 4), cl = new Float32Array(V * 2), I = new Uint32Array(n * (m - 1) * 6), e = d.echelle / 65535; let v = 0, q = 0; const S = c2 => c2;
   for (let s = 0; s < n; s++) {
-    const w = C[4 * s + 3] / 255 * d.larg * (c.mini > niv.part ? 1.5 : niv.larg);
+    const w = C[4 * s + 3] / 255 * d.larg * (c.mini > niv.part ? 1.3 : niv.larg);
     for (let j = 0; j < m; j++) {
       const a = (s * c.points + id[j]) * 3, p0 = (s * c.points + id[Math.max(j - 1, 0)]) * 3, p1 = (s * c.points + id[Math.min(j + 1, m - 1)]) * 3; let tx = P[p1] - P[p0], ty = P[p1 + 1] - P[p0 + 1], tz = P[p1 + 2] - P[p0 + 2]; const l = Math.hypot(tx, ty, tz) || 1, t = j / (m - 1), ef = Math.min(1, 0.55 + 3 * t) * Math.pow(1 - t, 0.45), om = 0.78 + 0.26 * Math.min(1, t * 1.6);
       for (let k = 0; k < 2; k++, v++) {
@@ -43,7 +44,7 @@ function geometrie(d, c, niv) {
 }
 export function poserBrins(racine, d, niveau = 'pres', seulement = null) {
   let sk = null; racine.traverse(o => { if (o.isSkinnedMesh && !sk) sk = o; }); const i = sk.skeleton.bones.findIndex(b => b.name === 'head'), g = new THREE.Group(); g.name = 'Brins'; g.matrixAutoUpdate = false; g.matrix.copy(sk.skeleton.boneInverses[i]).multiply(sk.bindMatrix); sk.skeleton.bones[i].add(g);
-  if (d.cats.sourcils) d.cats.sourcils.mini = 0.55;
-  g.niveau = n => { racine.traverse(o => { const m = o.material && o.material.name || ''; if (m === 'Poil_Sourcils') o.visible = !NIVEAUX[n]; else if (m.startsWith('Pileux_')) o.visible = n !== 'film'; }); for (const m of [...g.children]) g.remove(m); g.userData = { tris: 0, octets: 0 }; const L = NIVEAUX[n]; if (!L) return g; for (const [nom, c] of Object.entries(d.cats)) { if (seulement && !seulement.includes(nom)) continue; const m = new THREE.Mesh(geometrie(d, c, L), mat(nom === 'cheveux' ? 0.5 : 0.65)); m.name = 'Brins_' + nom; m.frustumCulled = false; m.receiveShadow = false; g.add(m); g.userData.tris += m.geometry.userData.tris; g.userData.octets += m.geometry.userData.octets; } return g; };
+  if (d.cats.sourcils) d.cats.sourcils.mini = 1; if (d.cats.barbe && niveau !== 'moyen') d.cats.barbe.mini = 0.62;
+  g.niveau = n => { racine.traverse(o => { const m = o.material && o.material.name || ''; if (m.startsWith('Pileux_')) o.visible = n !== 'film'; }); for (const m of [...g.children]) g.remove(m); g.userData = { tris: 0, octets: 0 }; const L = NIVEAUX[n]; if (!L) return g; for (const [nom, c] of Object.entries(d.cats)) { if (seulement && !seulement.includes(nom)) continue; const m = new THREE.Mesh(geometrie(d, c, L), mat(nom === 'cheveux' ? 0.5 : 0.65)); m.name = 'Brins_' + nom; m.frustumCulled = false; m.receiveShadow = false; g.add(m); g.userData.tris += m.geometry.userData.tris; g.userData.octets += m.geometry.userData.octets; } return g; };
   return g.niveau(niveau);
 }
