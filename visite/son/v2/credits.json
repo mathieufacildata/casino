@@ -591,6 +591,12 @@
    "source": "kokoro",
    "licence": "Apache-2.0",
    "octets": 39490
+  },
+  "goutte": {
+   "contenu": "eau de la fontaine ou de la carafe qui goutte sur le sucre (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 40535
   }
  }
 }
