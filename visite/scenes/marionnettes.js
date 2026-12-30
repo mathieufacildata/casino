@@ -2,11 +2,11 @@
 // montre le public et le kiosque, PAS le castelet). Personnages traditionnels ; visages stylisés, aucun modèle copié. Origine : au sol, sous l'ouverture ; +Z vers le public.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { V, borne } from './acteurs.js?v=12301607';
-import { Objet } from './objets.js?v=12301607';
+import { V, borne } from './acteurs.js?v=12301624';
+import { Objet } from './objets.js?v=12301624';
 
 // ---- MATIÈRES (pour l'équipe objets) : aucune surface n'est anonyme. Chaque maille est nommée d'après sa matière et porte des UV en mètres (1 unité = 1 m, projection par face).
-// Habiller tout le théâtre : import { MATIERES } from './marionnettes.js?v=12301607'; puis remplacer ou compléter MATIERES.<nom> AVANT castelet(), ou après coup : objet.habiller((nom, materiau, maille) => nouveauMateriau || null).
+// Habiller tout le théâtre : import { MATIERES } from './marionnettes.js?v=12301624'; puis remplacer ou compléter MATIERES.<nom> AVANT castelet(), ou après coup : objet.habiller((nom, materiau, maille) => nouveauMateriau || null).
 // La couleur de chaque pièce est dans les sommets (vertexColors) : une texture claire la module sans la perdre.
 const MS = (r, m = 0, o = {}) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: r, metalness: m, side: THREE.DoubleSide, ...o });
 export const MATIERES = { bois_peint: MS(0.5), bois_tourne: MS(0.55), visage_bois: MS(0.38), feutre: MS(0.96), drap: MS(0.92), toile: MS(0.95), cuir: MS(0.6), laiton: MS(0.32, 0.85), osier: MS(0.8), nacre: MS(0.3), crin: MS(0.75), toile_rayee: MS(0.95, 0, { vertexColors: false }), velours_rideau: MS(0.85, 0, { vertexColors: false, color: 0x8c1f22 }), fronton_peint: MS(0.55, 0, { vertexColors: false }), toile_de_fond: MS(1, 0, { vertexColors: false }) };

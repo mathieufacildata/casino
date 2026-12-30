@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { chargerDetails, habiller } from './peau.js?v=12301607';
+import { chargerDetails, habiller } from './peau.js?v=12301624';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = (x = 0, y = 0, z = 0, w = 1) => new THREE.Quaternion(x, y, z, w);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), PI = Math.PI, clamp = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep;
@@ -172,14 +172,14 @@ export function basques(H, elan = 0, bal = 0, cote = 0, assise = false) {
 // Repère du couple : le cavalier est en -Z et regarde +Z, la dame en +Z et regarde -Z ; chacun est décalé vers sa gauche.
 // chemin(t) -> { x, z, yaw } : position du couple, fonction du seul temps de danse. Les pieds sont posés aux points que le chemin donne d'avance :
 // ils restent donc fixes au sol entre deux pas, quels que soient la vitesse et le trajet. temps : durée d'un temps de la mesure (s).
-export function creerCouple(m, f, { temps = 0.66, graine = 0 } = {}) {
+export function creerCouple(m, f, { temps = 0.66, graine = 0, ecartMin = 0, lat = 0.085, dosX = 0.095, avance = 0 } = {}) {
   const G = new THREE.Group(); G.add(m.groupe, f.groupe);
-  const avant = (H, n, dx, dy) => H.dos(dx, H.sq.g(n).P0.y + dy, 1), vM = Math.max(avant(m, 'spine_01', 0, 0.03), avant(m, 'spine_03', 0, 0.02)), vF = avant(f, 'spine_03', 0.075, 0.06), ecart = 0.5 * (vM + vF) + 0.004, LAT = 0.085;
+  const avant = (H, n, dx, dy) => H.dos(dx, H.sq.g(n).P0.y + dy, 1), vM = Math.max(avant(m, 'spine_01', 0, 0.03), avant(m, 'spine_03', 0, 0.02)), vF = avant(f, 'spine_03', 0.075, 0.06), ecart = Math.max(ecartMin, 0.5 * (vM + vF) + 0.004), LAT = lat; // ecartMin : demi-distance imposée entre les axes des bustes
   m.groupe.position.set(LAT, 0, -ecart); f.groupe.position.set(-LAT, 0, ecart); f.groupe.rotation.y = PI;
-  const Mf = new THREE.Matrix4(), Mm = new THREE.Matrix4(), Mmf = new THREE.Matrix4(); const C = { G, m, f, ecart, vM, vF, tors: 0, vt: 0, tr: new THREE.Vector2(), vtr: new THREE.Vector2(), tp: null, glisse: 0 };
+  const Mf = new THREE.Matrix4(), Mm = new THREE.Matrix4(), Mmf = new THREE.Matrix4(); const C = { G, m, f, ecart, vM, vF, lat: LAT, tors: 0, vt: 0, tr: new THREE.Vector2(), vtr: new THREE.Vector2(), tp: null, glisse: 0 };
   const D = [{ H: m, w: 0.095, pied: 0, x: LAT, z: -ecart, r: 0 }, { H: f, w: 0.075, pied: 1, x: -LAT, z: ecart, r: PI }];
   for (const d of D) { const S = d.H.sq; d.inf = {}; for (const s of ['l', 'r']) { const b = S.g('ball_' + s).P0, a = S.g('foot_' + s).P0; d.inf[s] = { b: b.clone(), a: a.clone().sub(b), Qf: S.g('foot_' + s).Q0.clone(), Qb: S.g('ball_' + s).Q0.clone() }; } }
-  const dosY = f.sq.g('spine_03').P0.y + 0.085, dosX = 0.095, dosZ = f.dos(dosX, dosY, -1); C.dosZ = dosZ;
+  const dosY = f.sq.g('spine_03').P0.y + 0.085, dosZ = f.dos(dosX, dosY, -1); C.dosZ = dosZ;
   const racine = (d, c, dt = 0) => { void dt; const s = Math.sin(c.yaw), k = Math.cos(c.yaw); return { x: c.x + d.x * k + d.z * s, z: c.z - d.x * s + d.z * k, yaw: c.yaw + d.r }; };
   // Pied s du danseur d au temps de danse t.
   function pied(d, s, t, chemin, K) {
@@ -206,7 +206,7 @@ export function creerCouple(m, f, { temps = 0.66, graine = 0 } = {}) {
     }
     m.groupe.updateMatrix(); f.groupe.updateMatrix(); Mm.copy(m.groupe.matrix); Mf.copy(f.groupe.matrix); const versM = Mm.clone().invert(), versF = Mf.clone().invert(), Rm = QT().setFromRotationMatrix(versM), Rf = QT().setFromRotationMatrix(versF), dm = (x, y, z) => V(x, y, z).applyQuaternion(Rm), df = (x, y, z) => V(x, y, z).applyQuaternion(Rf); // du couple vers chacun
     // Épaules
-    m.sq.tourner('clavicle_l', Z, 5); m.sq.tourner('clavicle_r', Z, -4); f.sq.tourner('clavicle_r', Z, -4); f.sq.tourner('clavicle_l', Z, 6);
+    m.sq.tourner('clavicle_l', Z, 5); m.sq.tourner('clavicle_r', Z, -4); if (avance) m.sq.tourner('clavicle_r', Y, avance); // l'épaule va chercher le dos f.sq.tourner('clavicle_r', Z, -4); f.sq.tourner('clavicle_l', Z, 6);
     // Main dans la main, à hauteur d'épaule de la dame
     const eF = f.sq.g('upperarm_r').P.clone().applyMatrix4(Mf), eM = m.sq.g('upperarm_l').P.clone().applyMatrix4(Mm), hy = eF.y * 0.5 + eM.y * 0.5 - 0.055 + 0.012 * bal, bras = f.sq.L.upperarm_r + f.sq.L.lowerarm_r, H = V(eF.x + bras * 0.93, hy, (eF.z + eM.z) * 0.5 - 0.02);
     const Nm = V(-0.18, 0.84, 0.42).normalize(), Fm = V(0.66, 0.05, 0.62), Nf = Nm.clone().negate(), Ff = V(0.80, 0.18, -0.42); // sa main repose, paume en bas, dans la sienne, paume en haut

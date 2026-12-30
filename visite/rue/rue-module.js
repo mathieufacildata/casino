@@ -7,14 +7,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerPatch, vitre } from './matiere.js?v=12301607';
-import { creerGens } from './gens.js?v=12301607';
-import { creerMaisons } from './maisons/maisons.js?v=12301607';
-import { dz } from './pente.js?v=12301607';
-import { planter, matiereFeuille } from './arbres.js?v=12301607';
-import { obstacles, LIEUX } from './visite.js?v=12301607';
-import { poserVelos, poserBacs } from './figurants.js?v=12301607';
-import { sol } from './ballet.js?v=12301607';
+import { creerPatch, vitre } from './matiere.js?v=12301624';
+import { creerGens } from './gens.js?v=12301624';
+import { creerMaisons } from './maisons/maisons.js?v=12301624';
+import { dz } from './pente.js?v=12301624';
+import { planter, matiereFeuille } from './arbres.js?v=12301624';
+import { obstacles, LIEUX } from './visite.js?v=12301624';
+import { poserVelos, poserBacs } from './figurants.js?v=12301624';
+import { sol } from './ballet.js?v=12301624';
 export const POSE = { x: 0, y: -21.70, z: -262.4 }, PIED = -84;      // rue : t = x, s = -(z + 262,4)
 export const versRue = (p) => ({ t: p.x - POSE.x, s: -(p.z - POSE.z), h: p.y - POSE.y });
 

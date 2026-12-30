@@ -1,6 +1,6 @@
 // Paysage sonore spatialisé du Casino Mauresque — module ES, dépend seulement de three (Web Audio natif).
 //
-//   import { createSoundscape } from './son/v2/audio3d.js?v=12301607';
+//   import { createSoundscape } from './son/v2/audio3d.js?v=12301624';
 //   const son = createSoundscape({ camera, scene });        // rien ne se charge, rien ne joue : COUPÉ par défaut
 //   bouton.onclick = () => son.setEnabled(true);            // dans un geste de l'utilisateur
 //   son.addSource(estrade, 'orchestre', { place: 'bal' });  // une source = un objet de la scène (ou une position)
@@ -269,7 +269,8 @@ export function createSoundscape(options = {}) {
   }
   // Orchestre : le morceau avance sur l'horloge même quand la source n'est pas jouée ; on la rejoint en cours de route.
   function trackState(s, now) {
-    const name = s.def.pistes[s.ti % s.def.pistes.length], m = info(name);
+    let name = s.def.pistes[s.ti % s.def.pistes.length]; if (typeof name !== 'string') name = types[s.type].pistes[0];          // un appelant peut se tromper de champ : on joue le morceau par défaut plutôt que rien
+    const m = info(name);
     return { name, dur: m ? m.duree : 90, t: now - s.t0 };
   }
   function startTrack(s, now) {
