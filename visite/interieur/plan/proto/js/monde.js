@@ -10,6 +10,7 @@ import { PIECES, LIEUX, visibles, NON_SOLIDES, SOUS } from './pieces.js';
 import { creerPlan } from './plan.js';
 import { brancherDeplacements } from './deplacements.js'; // radar, clic sur la carte, vélo
 import { fusionner } from './fusion.js';
+import * as MATIERES from '../../../../matieres/appliquer.js'; // bois, métaux, verres, tissus (lot « objets »)
 import { creerRue } from '../../../../rue/rue-module.js'; // la rue du Casino (lot ville-gen)
 let rue = null;
 
@@ -55,10 +56,12 @@ async function piece(nom) {
   const cuit = !!(B && rendu.habiller(root, gl.parser, B)); g.add(root); g.position.fromArray(D.pos); if (D.tour) g.rotation.y = Math.PI; scene.add(g); g.updateMatrixWorld(true);
   for (const q of D.objets || []) try { const a = root.getObjectByName(q.ancre), o = (await charger(q.tel && /bas|moyen/.test(principal.niveau) ? q.tel : q.url)).scene; o.name = 'Objet_' + q.ancre.slice(13); o.position.copy(a.position); o.quaternion.copy(a.quaternion); root.add(o); o.traverse((m) => { if (m.isMesh) { m.userData.objet = true; m.material.envMap = envDehors; } }); } catch (e) { etat.erreurs.push(q.url + ' : ' + e.message); }
   g.updateMatrixWorld(true); if (D.deplacer) { const l = []; root.traverse((o) => { if (D.deplacer.si.test(o.name) && !(o.parent && D.deplacer.si.test(o.parent.name))) l.push(o); }); l.forEach((o) => { o.position.z += D.deplacer.dz; }); const src = []; root.traverse((o) => { let h = o; while (h && !D.deplacer.copie.test(h.name)) h = h.parent; if (o.isMesh && h) src.push(o); }); src.forEach((o) => { const c = o.clone(false); c.name = 'Copie_mur_nord'; o.parent.add(c); c.updateWorldMatrix(true, false); if (!decouper(c, D.deplacer.oter) || !c.geometry.attributes.position.count) { c.removeFromParent(); return; } c.position.z += D.deplacer.dz; }); g.updateMatrixWorld(true); }
+  if (D.ecarter) { const vus = new Set(); root.traverse((o) => { let h = o; while (h && !D.ecarter.test(h.name)) h = h.parent; if (!o.isMesh || !h || vus.has(o.geometry)) return; vus.add(o.geometry); const P = o.geometry.attributes.position; for (let i = 0; i < P.count; i++) if (P.getY(i) < 2.5) { const x = P.getX(i); P.setX(i, x < 0 ? -0.7 + (x + 0.7) * 0.36 : 0.7 - (0.7 - x) * 0.6); } P.needsUpdate = true; o.geometry.computeVertexNormals(); }); }
   const aCacher = []; root.traverse((o) => { if (D.cacher && D.cacher.test(o.name)) aCacher.push(o); }); aCacher.forEach((o) => o.removeFromParent());
   const mailles = []; root.traverse((o) => { if (o.isMesh) mailles.push(o); });
   for (const p of D.percer || []) for (const m of mailles) { let n = m; if (p.sauf) { let h = m; while (h && !p.sauf.test(h.name)) h = h.parent; if (h) continue; } if (p.si) { while (n && !p.si.test(n.name)) n = n.parent; if (!n) continue; } decouper(m, p.b); }
   mailles.forEach((m) => (Array.isArray(m.material) ? m.material : [m.material]).forEach((q) => { if (/^Vitrage/.test(q.name)) transparent(q, 0.22); if (!cuit) { q.envMap = envDehors; q.envMapIntensity = 0.5; q.emissive && q.emissiveIntensity > 6 && (q.emissiveIntensity = 6); } }));
+  if (/^(cafe|cercle)/.test(nom)) await MATIERES.piece(g, renderer, cuit);
   if (B) rendu.activer(B, g.position); g.visible = false; const cB = new THREE.Box3().setFromObject(g), c = buildCollider([g], null, { skip: NON_SOLIDES, posts: /^Palmier/ });
   const lots = QS.get('fusion') === '0' ? { gros: g, detail: new THREE.Group() } : fusionner(g); // une maille par matière : gros œuvre d'un côté, meubles et lustres de l'autre
   const miroirs = []; if (!cuit) g.traverse((o) => { if (o.isMesh && o.material.name === 'Miroir') { o.material = new THREE.MeshBasicMaterial({ name: 'Miroir', color: 0xa39a88 }); miroirs.push(o); } });
@@ -96,6 +99,7 @@ function image(now = performance.now(), dtForce, sansDessin) {
   const dedans = !!PIECES[etat.lieu]; { if (forceSoleil == null) forceSoleil = soleil.intensity; const k = Math.min(1, dt * 3); appoint.intensity += ((AMB[etat.lieu] ?? 1.7) * (QS.get('amb') || 1) - appoint.intensity) * k; appoint.color.lerp(dedans ? GAZ : JOUR, k); soleil.intensity += ((dedans ? forceSoleil * 0.12 : forceSoleil) - soleil.intensity) * k; const l = LAMPE[etat.lieu]; if (l) { lampe.position.set(l[0], l[1], l[2]); } if (!dedans && etat.lieu === 'parc' && walker.pos.z < -8) appoint.intensity = Math.min(3, appoint.intensity + k * 2.2); lampe.intensity += ((l ? l[3] : 0) - lampe.intensity) * k; } etat.expo += ((dedans ? EXPO.dedans : EXPO.dehors) - etat.expo) * Math.min(1, dt * 2.6); renderer.toneMappingExposure = etat.expo; // l'oeil s'habitue en une demi-seconde
   { const q = pieces[etat.lieu]; tMiroir = q && q.miroirs.length ? tMiroir + dt : 0; if (tMiroir > 1.2 && !sansDessin) { tMiroir = 0; refleter(q); } } // la lumière est installée : on prend le reflet
   plan.maj(walker.pos.x, -walker.pos.z, walker.pos.y > 2 ? 1 : 0, walker.state.yaw); if (etat.depl) etat.depl.maj(dt); if (etat.vie) etat.vie.maj(dt); if (etat.parc) etat.parc.update(camera); images++;
+  if (etat.son) etat.son.maj(dt); // son (lot « son »)
   if (!sansDessin) principal.dessiner(scene, camera, true, dt); if (dtForce == null) regler(now);
 }
 // Finesse automatique : baisse la résolution si le téléphone peine, la remonte doucement s'il est à l'aise.
@@ -105,7 +109,7 @@ async function lancer() {
   $('etatc').textContent = 'Le casino ouvre ses portes…'; scene.add(sol); sol.updateMatrixWorld(true); Object.keys(PIECES).forEach((n) => bouchon(n, true));
   if (QS.get('parc') === '1') try { // le vrai parc de l'équipe paysage, lu dans casino/ (jamais modifié)
     const { loadLandscape } = await import('../../../../casino/js/landscape.js'), L = await loadLandscape('../../../casino/models/paysage/', renderer);
-    if (L) { const lune = new THREE.DirectionalLight(0x9fb4ff, 0); scene.add(lune, L.root); const h = 34, S = new THREE.Vector3(-0.52, 0.56, 0.64).normalize(); EXPO.dehors = 0.32 * L.regler({ sun: soleil, moonL: lune, hemi: ciel, dirSoleil: S, dirLune: S, h, phase: 0.5, lune: 0, couvert: 0.1, brume: 0, mois: 6, fog: null }); scene.environment = L.env; scene.fog = null; scene.background = null; L.root.updateMatrixWorld(true); if (QS.get('rue') !== '0') { rue = creerRue({ scene, renderer, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../rue/', parc: L }); rue.degager(); rue.quandPrete((m) => collisions.ajouter('rue', buildCollider([m], null))); } collisions.ajouter('parc', buildCollider(L.colliders, null, { skip: /^(Coupole|Figurant|Nappes|Lumiere|Arbres)/ })); scene.remove(sol); etat.parc = L; }
+    if (L) { const lune = new THREE.DirectionalLight(0x9fb4ff, 0); scene.add(lune, L.root); const h = 34, S = new THREE.Vector3(-0.52, 0.56, 0.64).normalize(); EXPO.dehors = 0.32 * L.regler({ sun: soleil, moonL: lune, hemi: ciel, dirSoleil: S, dirLune: S, h, phase: 0.5, lune: 0, couvert: 0.1, brume: 0, mois: 6, fog: null }); scene.environment = L.env; MATIERES.parc(L.mats); scene.fog = null; scene.background = null; L.root.updateMatrixWorld(true); if (QS.get('rue') !== '0') { rue = creerRue({ scene, renderer, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../rue/', parc: L }); rue.degager(); rue.quandPrete((m) => collisions.ajouter('rue', buildCollider([m], null))); } collisions.ajouter('parc', buildCollider(L.colliders, null, { skip: /^(Coupole|Figurant|Nappes|Lumiere|Arbres)/ })); scene.remove(sol); etat.parc = L; }
   } catch (e) { etat.erreurs.push('parc : ' + e.message); }
   if (!etat.parc) collisions.ajouter('parc', buildCollider([sol], null));
   await batiment(); walker.setPlace(collisions, null, rue ? rue.obstacles : null); walker.enable(true); etat.pret = true; aller('parc'); etat.depl = brancherDeplacements(window.__monde, WALK); $('etatc').textContent = ''; stage.dataset.pret = '1';
@@ -115,4 +119,5 @@ async function lancer() {
 }
 renderer.setAnimationLoop((t) => { if (!etat.manuel) image(performance.now()); });
 window.__monde = { THREE, scene, camera, renderer, walker, etat, pieces, collisions, PIECES, LIEUX, aller, image, lieuDe, buildCollider, WALK, plan, perf, principal };
+import('./son.js').then((m) => { etat.son = m.brancherSon(window.__monde); }).catch((e) => { etat.erreurs.push('son : ' + e.message); console.error(e); }); // rien n'est lu avant le premier geste
 lancer().catch((e) => { $('etatc').textContent = 'Chargement impossible.'; etat.erreurs.push(e.message); console.error(e); });

@@ -11,6 +11,7 @@ export const PIECES = {
   lecture: { url: P + 'lecture.glb', cuisson: 'lecture', pos: [0, 3.7 + S, 0], nom: 'Salon de lecture', certitude: 'attesté ; ' + D, depart: [-7.3, 5.6, 0.9, 3.72] },
   bal: { url: '../../bal2/bal2.glb', tel: P + 'bal_tel.glb', cuisson: 'bal2', pos: [0, 3.7 + S, 0], nom: 'Salle mauresque', certitude: 'attestée, d’après une photo d’époque ; couleurs : hypothèse', depart: [0, 6.2, Math.PI, 3.72],
     // Raccord au plan : le mur d'entrée de bal2 est à Y 9,70, celui du bâtiment à 7,80. Mur et portes reculés de 1,90 m, le reste coupé à 7,80 (moitié nord : évocation, non montrée par la photo).
+    ecarter: /^Portiere/, // rideaux des portes latérales serrés contre les montants : on passe entre la salle et les salons
     deplacer: { si: /^(Mur_nord|Porte_N)/, dz: 1.9, copie: /^Coque$/, oter: B(-8, 8, -14, 9.62, 3, 22) }, cacher: /^(Colonnes_jumelees_0[34]|Fond_porte_.*)$/, percer: [{ b: B(-7, 7, 7.8, 10.5, 3.5, 21), sauf: /^(Mur_nord|Porte_N|Copie_)/ }] },
 };
 export const LIEUX = [ // le premier volume qui contient les pieds gagne ; sous-lieux des passages d'abord

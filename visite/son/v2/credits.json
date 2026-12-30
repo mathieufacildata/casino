@@ -1,0 +1,596 @@
+{
+ "projet": "Casino Mauresque — sons de la visite (version 3)",
+ "date": "2026-12-30",
+ "regle": "Domaine public, CC0 ou création du projet. Deux exceptions à crédit obligatoire, signalées : Oculus Audio Pack 01 (CC BY 4.0) et, pour les voix, le modèle Kokoro (Apache-2.0).",
+ "mention_a_afficher": "Sons : « Oculus Audio Pack 01 » par Oculus VR, LLC, CC BY 4.0 (fichiers convertis et montés) ; Kenney (kenney.nl), OwlishMedia et kaydinhamby, CC0. Musique : J. Strauss fils et J. Brahms (domaine public), gravures CC0 du projet Mutopia, instruments VSCO-2 CE (Versilian Studios, CC0). Voix de synthèse : Kokoro-82M (Apache-2.0).",
+ "sources": {
+  "oculus": {
+   "nom": "Oculus Audio Pack 01, Oculus VR, LLC",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "url": "https://github.com/facebookincubator/Meta-open-sound (corpora/oculus-audio-pack)"
+  },
+  "kenney": {
+   "nom": "Kenney (kenney.nl) : Impact Sounds, Casino Audio, RPG Audio",
+   "licence": "CC0 1.0",
+   "url": "https://github.com/ETdoFresh/kenney.nl ; https://github.com/Boyquotes/kenney-rpg-audio-for-godot"
+  },
+  "owlish": {
+   "nom": "OwlishMedia, Sound Effects Pack (OpenGameArt)",
+   "licence": "CC0 1.0",
+   "url": "https://github.com/EternityForest/Free-SFX (Owlish/)"
+  },
+  "synthese": {
+   "nom": "Synthèse numérique écrite pour le projet",
+   "licence": "création du projet, équivalent CC0",
+   "url": "son/v2/src/make_assets_v2.py ; son/v3/src/fabrique.py"
+  },
+  "musique": {
+   "nom": "Œuvres du domaine public, interprétation programmée, instruments VSCO-2 CE (CC0)",
+   "licence": "domaine public + CC0",
+   "url": "src/make_music_v2.py"
+  },
+  "kokoro": {
+   "nom": "Voix de synthèse Kokoro-82M v1.0",
+   "licence": "Apache-2.0",
+   "url": "https://github.com/k2-fsa/sherpa-onnx/releases (kokoro-multi-lang-v1_0)"
+  }
+ },
+ "musique": {
+  "valse": {
+   "oeuvre": "Johann Strauss fils (1825-1899), An der schönen blauen Donau op. 314 (1867), valse n° 1, premier thème ; intermède en sol majeur écrit pour le projet",
+   "notes": "notées de mémoire, puis recoupées avec la réduction pour piano du projet Mutopia (blue_danube.ly, CC BY-SA 4.0, consultée pour contrôle seulement, rien n'en est copié) : mélodie identique sauf une réponse aux mesures 15-16, corrigée ; l'harmonie des mesures 25-27 et 30 reste la mienne",
+   "instruments": "VSCO-2 CE (CC0)"
+  },
+  "polka": {
+   "oeuvre": "Johann Strauss fils, Unter Donner und Blitz op. 324 (1868), polka rapide — extrait (les 96 premières secondes de la gravure, jouées un peu plus vite)",
+   "partition": "Mutopia, ftp/StraussJJ/O324/blitz/blitz.ly, licence CC0-1.0 indiquée dans le fichier ; convertie en MIDI par LilyPond",
+   "instruments": "VSCO-2 CE (CC0) : piano, violons sur le chant, contrebasse pincée"
+  },
+  "piano_brahms": {
+   "oeuvre": "Johannes Brahms (1833-1897), valse op. 39 n° 15 (1865)",
+   "partition": "Mutopia, ftp/BrahmsJ/O39/waltz-op39-15/waltz-op39-15.ly, licence CC0-1.0 indiquée dans le fichier",
+   "instruments": "piano droit VSCO-2 CE (CC0)"
+  }
+ },
+ "voix": {
+  "moteur": "Kokoro-82M v1.0, licence Apache-2.0 (fichier LICENSE de l'archive kokoro-multi-lang-v1_0 des versions GitHub de k2-fsa/sherpa-onnx)",
+  "phonetisation": "espeak-ng (GPL-3, outil de fabrication seulement)",
+  "voix_utilisees": [
+   "bf_emma",
+   "bm_daniel",
+   "bm_george",
+   "ef_dora",
+   "em_alex",
+   "if_sara",
+   "im_nicola",
+   "pf_dora",
+   "pm_alex"
+  ],
+  "reserve": "Aucune voix n'imite une personne nommée. Les voix masculines ne sont pas françaises d'origine : un accent est possible, à juger à l'écoute.",
+  "ecartees": "Toute voix « siwis » (Piper et Kokoro) et toutes les voix Piper : aucune n’entre dans ces fichiers."
+ },
+ "fichiers": {
+  "pas_parquet": {
+   "contenu": "pas, chaussure sur plancher de bois (5 prises)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 16241
+  },
+  "pas_gravier": {
+   "contenu": "pas sur terre et gravillons (5 prises) — le plus proche disponible d'une allée de gravier",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 29302
+  },
+  "pas_herbe": {
+   "contenu": "pas dans l'herbe (5 prises)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 32176
+  },
+  "pas_pave": {
+   "contenu": "pas sur sol dur (5 prises) — tient lieu de pavé",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 15196
+  },
+  "pas_sable": {
+   "contenu": "pas feutrés et crissants (5 prises de neige Kenney + 1 pas de sable Superpowers, CC0) — tient lieu de sable",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 23294
+  },
+  "froufrou": {
+   "contenu": "étoffe en mouvement (4 prises Oculus + 4 Kenney)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 52551
+  },
+  "verre": {
+   "contenu": "verre heurté légèrement (5 prises)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 14412
+  },
+  "trinquer": {
+   "contenu": "deux verres qui trinquent (montage de deux chocs de verre)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 10494
+  },
+  "couverts": {
+   "contenu": "assiette heurtée (5 prises Kenney) et cuiller (Oculus)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 37661
+  },
+  "tasse": {
+   "contenu": "petite céramique heurtée",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 26951
+  },
+  "verre_servi": {
+   "contenu": "liquide versé puis verre posé (montage : eau du robinet OwlishMedia + choc de verre Kenney)",
+   "source": "owlish",
+   "licence": "CC0 1.0",
+   "octets": 23033
+  },
+  "cartes_battre": {
+   "contenu": "cartes battues, cartes en éventail",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 54380
+  },
+  "carte_poser": {
+   "contenu": "carte posée, carte glissée (8 prises)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 47065
+  },
+  "jeton_poser": {
+   "contenu": "jeton posé sur le tapis (3 prises)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 9972
+  },
+  "jetons": {
+   "contenu": "jetons entrechoqués, empilés, maniés (11 prises)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 39751
+  },
+  "page": {
+   "contenu": "page tournée (3 prises Kenney + 2 OwlishMedia)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 37661
+  },
+  "pieces": {
+   "contenu": "pièces de monnaie",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 19898
+  },
+  "craquement": {
+   "contenu": "bois qui craque (chaise, parquet)",
+   "source": "kenney",
+   "licence": "CC0 1.0",
+   "octets": 20943
+  },
+  "oiseau": {
+   "contenu": "chants d'oiseaux de forêt (3 prises ; espèces non identifiées)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 156780
+  },
+  "cheval": {
+   "contenu": "hennissement (2 prises)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 30870
+  },
+  "rire": {
+   "contenu": "rire (une prise réelle)",
+   "source": "owlish",
+   "licence": "CC0 1.0",
+   "octets": 12584
+  },
+  "toux": {
+   "contenu": "toux discrète (3 prises)",
+   "source": "owlish",
+   "licence": "CC0 1.0",
+   "octets": 31653
+  },
+  "applaudissements": {
+   "contenu": "applaudissements d'une douzaine de personnes (montage à partir d'un battement de mains réel)",
+   "source": "owlish",
+   "licence": "CC0 1.0",
+   "octets": 43931
+  },
+  "mer": {
+   "contenu": "vagues (enregistrement)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 318843
+  },
+  "grillons": {
+   "contenu": "grillons, la nuit (enregistrement)",
+   "source": "owlish",
+   "licence": "CC0 1.0",
+   "octets": 174960
+  },
+  "pins": {
+   "contenu": "vent dans les pins : sifflement continu des aiguilles (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 198784
+  },
+  "feuillus": {
+   "contenu": "vent dans les feuillus : bruissement plus grave et battu (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 198784
+  },
+  "fiacre": {
+   "contenu": "sabots au trot et roues ferrées sur l'allée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 64306
+  },
+  "cloche": {
+   "contenu": "cloche d'église, un coup (synthèse additive)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 66919
+  },
+  "billard": {
+   "contenu": "billes de billard (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 32698
+  },
+  "petits_chevaux": {
+   "contenu": "appareil des petits chevaux : roulement qui ralentit (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 66919
+  },
+  "bouchon": {
+   "contenu": "bouchon qui saute (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 13367
+  },
+  "chaise": {
+   "contenu": "chaise tirée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 19898
+  },
+  "valse": {
+   "contenu": "Johann Strauss fils, Le Beau Danube bleu op. 314 (1867), thème n° 1, avec un intermède original ; piano et cordes",
+   "source": "musique",
+   "licence": "domaine public + CC0",
+   "octets": 1221008
+  },
+  "polka": {
+   "contenu": "Johann Strauss fils, Unter Donner und Blitz op. 324 (1868), polka rapide, extrait ; d'après la gravure CC0 du projet Mutopia",
+   "source": "musique",
+   "licence": "domaine public + CC0",
+   "octets": 1042330
+  },
+  "piano_brahms": {
+   "contenu": "Johannes Brahms, valse op. 39 n° 15 (1865), piano seul ; d'après la gravure CC0 du projet Mutopia",
+   "source": "musique",
+   "licence": "domaine public + CC0",
+   "octets": 892492
+  },
+  "brouhaha_bal": {
+   "contenu": "brouhaha de grande salle : 150 phrases de synthèse superposées (sans siwis)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 225743
+  },
+  "brouhaha_cafe": {
+   "contenu": "salle de café : 64 phrases de synthèse superposées (sans siwis), vaisselle Kenney et Oculus au loin",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 246745
+  },
+  "brouhaha_jeux": {
+   "contenu": "murmures de salle de jeux (sans siwis)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 185776
+  },
+  "bribes_bm_daniel": {
+   "contenu": "petites phrases de conversation, voix de synthèse « bm_daniel » (7 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 113519
+  },
+  "bribes_ef_dora": {
+   "contenu": "petites phrases de conversation, voix de synthèse « ef_dora » (7 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 86979
+  },
+  "bribes_em_alex": {
+   "contenu": "petites phrases de conversation, voix de synthèse « em_alex » (8 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 105369
+  },
+  "bribes_if_sara": {
+   "contenu": "petites phrases de conversation, voix de synthèse « if_sara » (8 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 107041
+  },
+  "bribes_im_nicola": {
+   "contenu": "petites phrases de conversation, voix de synthèse « im_nicola » (8 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 111221
+  },
+  "bribes_pf_dora": {
+   "contenu": "petites phrases de conversation, voix de synthèse « pf_dora » (8 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 109549
+  },
+  "bribes_pm_alex": {
+   "contenu": "petites phrases de conversation, voix de synthèse « pm_alex » (7 phrases)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 90532
+  },
+  "pas_gravillons": {
+   "contenu": "pas sur allée de gravier : quelques centaines de petits cailloux, talon, déroulé, poussée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 44871
+  },
+  "pas_sablon": {
+   "contenu": "pas sur sable tassé et aiguilles de pin (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 29825
+  },
+  "pas_carrelage": {
+   "contenu": "pas de semelle de cuir sur tomettes : prise sur sol dur (Oculus) et claquement de talon (synthèse)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 20943
+  },
+  "pas_pierre": {
+   "contenu": "pas sur dalle ou marche de pierre, un peu de sable sous la semelle (prise Oculus ralentie, grains de synthèse)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 27474
+  },
+  "pas_bois": {
+   "contenu": "pas sur plancher creux ou marche de bois (prise Oculus et résonance de synthèse)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 27474
+  },
+  "pas_tapis": {
+   "contenu": "pas étouffé sur un tapis (prise Oculus filtrée)",
+   "source": "oculus",
+   "licence": "CC BY 4.0 (crédit obligatoire)",
+   "octets": 13000
+  },
+  "velo_gravier": {
+   "contenu": "pneus sur le gravier (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 90951
+  },
+  "velo_terre": {
+   "contenu": "pneus sur la terre battue (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 75800
+  },
+  "velo_dur": {
+   "contenu": "pneus sur un sol dur (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 65612
+  },
+  "velo_chaine": {
+   "contenu": "chaîne sur son pignon fixe, 18 maillons par tour de pédalier (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 45759
+  },
+  "velo_grincement": {
+   "contenu": "selle ou pédalier qui grince (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 8821
+  },
+  "sonnette": {
+   "contenu": "sonnette de bicyclette à molette (synthèse modale)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 68694
+  },
+  "velo_tombe": {
+   "contenu": "petite bicyclette qui tombe, la roue tourne encore (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 17808
+  },
+  "charrette": {
+   "contenu": "cheval au pas, roues ferrées sur la terre, harnais, essieu (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 102863
+  },
+  "trois_coups": {
+   "contenu": "les trois coups du brigadier sur le plancher (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 15719
+  },
+  "rideau": {
+   "contenu": "petit rideau tiré, anneaux sur la tringle (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 24861
+  },
+  "baton": {
+   "contenu": "bâton de marionnette (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 14412
+  },
+  "horloge": {
+   "contenu": "pendule de cheminée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 20524
+  },
+  "phono_souffle": {
+   "contenu": "surface d'un cylindre de cire : souffle, craquements (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 65612
+  },
+  "phono_depart": {
+   "contenu": "phonographe remonté à la manivelle, puis pointe posée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 27735
+  },
+  "bribes_parc_bm_george": {
+   "contenu": "phrases de conversation (parc), voix de synthèse « bm_george »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 80710
+  },
+  "bribes_parc_if_sara": {
+   "contenu": "phrases de conversation (parc), voix de synthèse « if_sara »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 58767
+  },
+  "bribes_parc_im_nicola": {
+   "contenu": "phrases de conversation (parc), voix de synthèse « im_nicola »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 57722
+  },
+  "bribes_parc_pf_dora": {
+   "contenu": "phrases de conversation (parc), voix de synthèse « pf_dora »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 57722
+  },
+  "bribes_rue_bf_emma": {
+   "contenu": "phrases de conversation (rue), voix de synthèse « bf_emma »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 52706
+  },
+  "bribes_rue_bm_daniel": {
+   "contenu": "phrases de conversation (rue), voix de synthèse « bm_daniel »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 53333
+  },
+  "bribes_rue_ef_dora": {
+   "contenu": "phrases de conversation (rue), voix de synthèse « ef_dora »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 53960
+  },
+  "bribes_rue_em_alex": {
+   "contenu": "phrases de conversation (rue), voix de synthèse « em_alex »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 44347
+  },
+  "bribes_cafe_em_alex": {
+   "contenu": "phrases de conversation (cafe), voix de synthèse « em_alex »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 54796
+  },
+  "bribes_cafe_if_sara": {
+   "contenu": "phrases de conversation (cafe), voix de synthèse « if_sara »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 44974
+  },
+  "bribes_cafe_pf_dora": {
+   "contenu": "phrases de conversation (cafe), voix de synthèse « pf_dora »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 49154
+  },
+  "bribes_cafe_pm_alex": {
+   "contenu": "phrases de conversation (cafe), voix de synthèse « pm_alex »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 46228
+  },
+  "bribes_garcon_bm_daniel": {
+   "contenu": "phrases de conversation (garcon), voix de synthèse « bm_daniel »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 56050
+  },
+  "bribes_garcon_im_nicola": {
+   "contenu": "phrases de conversation (garcon), voix de synthèse « im_nicola »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 47482
+  },
+  "bribes_croupier_bm_george": {
+   "contenu": "phrases de conversation (croupier), voix de synthèse « bm_george »",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 64827
+  },
+  "rumeur_rue": {
+   "contenu": "rumeur de rue commerçante : passants à distance (sans siwis)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 205629
+  },
+  "public_rire": {
+   "contenu": "enfants au Guignol : rire (voix de synthèse accélérées)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 17286
+  },
+  "public_bras": {
+   "contenu": "enfants au Guignol : bras (voix de synthèse accélérées)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 9710
+  },
+  "public_cri": {
+   "contenu": "enfants au Guignol : cri (voix de synthèse accélérées)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 21204
+  },
+  "public_peur": {
+   "contenu": "enfants au Guignol : peur (voix de synthèse accélérées)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 10233
+  },
+  "public_applaudir": {
+   "contenu": "enfants et parents applaudissent (voix de synthèse, applaudissements OwlishMedia)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 39490
+  }
+ }
+}
