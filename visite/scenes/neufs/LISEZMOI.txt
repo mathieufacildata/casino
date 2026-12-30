@@ -1,1 +1,4 @@
 Tetes et mains : MHR (Meta, Apache 2.0) par humanLab (Apache 2.0), modifiees : identite inventee, allegement, conversion glTF, greffe sur un autre squelette.
+
+Armand (armand*.glb), Auguste (auguste*.glb), Jeanne (jeanne*.glb) : memes tetes et mains MHR modifiees, visages inventes ; vetements, coiffes, chaussures, canne et panier fabriques pour le projet. Jambes nues de Jeanne et squelette : MakeHuman (CC0). Tissus lin et toile : ambientCG (CC0), via le meme miroir que les tissus de Louise.
+Jeanne : benaize, pantalon de flanelle rouge, panier d'osier = attestes ; corsage et pantalon retrousse = probables ; couleurs du corsage et du foulard, planchettes a bride de cuir = evocation (tenues-1900.md, C01).

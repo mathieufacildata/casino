@@ -13,7 +13,7 @@ async function planche(url, n, cote) {
 
 export async function creerBoutiques({ groupe, maisons, base, basePl = base, tel = false, gi, nuit = { value: 0 }, orig, bascule }) {
   const flux = (await fetch(base + 'boutiques.bin.gz')).body.pipeThrough(new DecompressionStream('gzip')), B = new Uint8Array(await new Response(flux).arrayBuffer()), nj = new DataView(B.buffer).getUint32(0, true), J = JSON.parse(new TextDecoder().decode(B.subarray(4, 4 + nj))), D0 = 4 + nj;
-  const LOIN = tel ? [10, 12] : [15, 17], PRES = tel ? 4.5 : 6.5, tex = await planche(basePl + (tel ? 'planche_tel.webp' : 'planche.webp'), J.planche.noms.length, tel ? 256 : 512), IMPR = J.planche.noms.indexOf('jeux');
+  const LOIN = tel ? [8, 9.5] : [15, 17], PRES = tel ? 4.5 : 6.5, tex = await planche(basePl + (tel ? 'planche_tel.webp' : 'planche.webp'), J.planche.noms.length, tel ? 256 : 512), IMPR = J.planche.noms.indexOf('jeux');
 
   // ------------------------------------------------------------ décodage à la demande
   const lire = (o, n, k) => { const r = new Uint32Array(n); for (let j = 0; j < k; j++) for (let i = 0; i < n; i++) r[i] |= B[o + j * n + i] << (8 * j); return r; };
@@ -30,7 +30,7 @@ export async function creerBoutiques({ groupe, maisons, base, basePl = base, tel
       .replace('#include <normal_fragment_maps>', `{ float dv = length( vViewPosition ), f = smoothstep( 4.5, 0.8, dv ); if ( f > 0.0 && vB.x < ${(IMPR - 0.5).toFixed(1)} ) { vec3 a = dFdx( - vViewPosition ), b = dFdy( - vViewPosition ), r1 = cross( b, normal ), r2 = cross( normal, a ); float det = dot( a, r1 ); vec3 g = sign( det ) * ( dFdx( bH ) * r1 + dFdy( bH ) * r2 ); normal = normalize( abs( det ) * normal - g * 0.0022 * f ); } }`)
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         { float so = smoothstep( -2.4, -0.4, vPb.z ); reflectedLight.directDiffuse *= so; reflectedLight.directSpecular *= so; }`)
-      .replace('#include <aomap_fragment>', `{ float l = vL; vec3 jour = vec3( 1.0, 0.97, 0.91 ) * ( 0.19 + 2.9 * pow( l, 0.72 ) ), gaz = vec3( 1.0, 0.72, 0.42 ) * ( 0.10 + 0.55 * min( 1.0, l * 6.0 ) ) * ( 0.34 + 1.6 * bNuit ); vec3 L = min( jour, vec3( 1.25 ) ) * ( 1.0 - 0.8 * bNuit ) + gaz;
+      .replace('#include <aomap_fragment>', `{ float l = vL; vec3 jour = vec3( 1.0, 0.97, 0.91 ) * ( 0.26 + 3.3 * pow( l, 0.72 ) ), gaz = vec3( 1.0, 0.72, 0.42 ) * ( 0.10 + 0.55 * min( 1.0, l * 6.0 ) ) * ( 0.55 + 1.4 * bNuit ); vec3 L = min( jour, vec3( 1.25 ) ) * ( 1.0 - 0.8 * bNuit ) + gaz;
         reflectedLight.indirectDiffuse = material.diffuseColor * L * gi; reflectedLight.indirectSpecular *= min( 1.0, 0.12 + 2.2 * l ) * ( 1.0 - roughnessFactor * 0.5 ); reflectedLight.indirectDiffuse += material.specularColor * vB.z * L * gi * 0.55 * ( 1.0 - 0.6 * roughnessFactor ); }`); };
   M.customProgramCacheKey = () => 'boutiques-1';
 
@@ -69,16 +69,16 @@ export async function creerBoutiques({ groupe, maisons, base, basePl = base, tel
     const p = [], n = [], u = [], i = []; L.forEach(([P, k], j) => { P.forEach((c, r) => { p.push(...c); n.push(...k); u.push(r === 1 || r === 2 ? 1 : 0, r > 1 ? 1 : 0); }); const b = j * 4; i.push(b, b + 1, b + 2, b, b + 2, b + 3); }); const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); G.setAttribute('aQ', new THREE.Float32BufferAttribute(u, 2)); G.setIndex(i); G.computeBoundingSphere(); const o = new THREE.Mesh(G, MV); o.renderOrder = 3; o.matrixAutoUpdate = false; return o; }
 
   const c = new THREE.Vector3(), l = new THREE.Vector3(), o3 = new THREE.Vector3(), R = { groupe, magasins: S, matiere: M, vitre: MV, triangles: 0, ici: null };
-  const dist = (s, p) => Math.hypot(Math.max(s.x[0] - p.x, p.x - s.x[1], 0), Math.max(p.z, -s.P - p.z, 0), Math.max(0, p.y - 3)), niv = (d, h) => { const s = tel ? [-1, 2.4] : [1.7, 3.6]; const f = (k) => s[k] + (h >= 0 && h <= k ? 0.5 : 0); return d < f(0) ? 0 : d < f(1) ? 1 : 2; };
+  const dist = (s, p) => Math.hypot(Math.max(s.x[0] - p.x, p.x - s.x[1], 0), Math.max(p.z, -s.P - p.z, 0), Math.max(0, p.y - 3)), niv = (d, h) => { const s = tel ? [-1, 1.5] : [1.7, 3.6]; const f = (k) => s[k] + (h >= 0 && h <= k ? 0.5 : 0); return d < f(0) ? 0 : d < f(1) ? 1 : 2; };
   /** Choisit, et assemble au plus un lot par image (tous d'un coup avec force = true). */
   R.maj = (camera, force = false) => { c.copy(camera.position); groupe.worldToLocal(c); let reste = force ? 1e9 : 1; const V = []; R.ici = null;
     for (const s of S) { l.copy(c).applyMatrix4(s.inv); s.d = dist(s, l); s.l = (s.l || new THREE.Vector3()).copy(l); if (s.ouvert && l.z < -0.35 && l.z > -s.P && l.x > s.x[0] && l.x < s.x[1]) R.ici = s; V.push(s); }
     V.sort((a, b) => a.d - b.d); let ch = false;
-    for (const s of V) { const lim = R.ici && s !== R.ici ? 0.6 : 1, cible = s.d < PRES * lim + (s.mode === 2 ? 0.8 : 0) ? 2 : s.d < LOIN[s.mode ? 1 : 0] * lim ? 1 : 0;          /* dedans : les voisins s'effacent plus tôt */
+    for (const s of V) { const lim = R.ici && s !== R.ici ? (tel ? 0.25 : 0.6) : 1, cible = s.d < PRES * lim + (s.mode === 2 ? 0.8 : 0) ? 2 : s.d < LOIN[s.mode ? 1 : 0] * lim ? 1 : 0;          /* dedans : les voisins s'effacent plus tôt */
       if (cible === 0) { if (s.mode) { s.mode = 0; s.g.visible = false; jeter(s.tout); s.tout = null; for (const k of s.cases) { jeter(k.o); k.o = null; k.n = -1; } jeter(s.murs); jeter(s.v); s.murs = s.v = null; bascule(s, false); ch = true; } continue; }
       if (!reste) continue;
       if (!s.v) { s.v = vitres(s); s.g.add(s.v); }
-      if (cible === 1) { if (!s.tout) { reste--; s.tout = assembler(s.I.map((x) => [x, x[3] > -0.68 && !tel ? 1 : 2]), s.piece); s.g.add(s.tout); } if (s.mode !== 1) { for (const k of s.cases) { jeter(k.o); k.o = null; k.n = -1; } jeter(s.murs); s.murs = null; } }
+      if (cible === 1) { if (!s.tout) { reste--; s.tout = assembler(s.I.filter((x, i) => !tel || x[3] > -0.68 || i % 2).map((x) => [x, x[3] > -0.68 && !tel ? 1 : 2]), s.piece); s.g.add(s.tout); } if (s.mode !== 1) { for (const k of s.cases) { jeter(k.o); k.o = null; k.n = -1; } jeter(s.murs); s.murs = null; } }
       else { if (!s.murs) { s.murs = assembler([], s.piece); s.g.add(s.murs); reste--; } let finis = true; for (const k of s.cases) { const n = niv(k.c.distanceTo(s.l) - (k.vitrine ? 0.4 : 0.8), k.n); if (n !== k.n) { if (reste > 0) { reste--; const o = assembler(k.L.map((x) => [x, n])); jeter(k.o); k.o = o; k.n = n; s.g.add(o); if (s.tout) o.visible = false; } else if (k.n < 0) finis = false; } } if (finis && s.tout) { jeter(s.tout); s.tout = null; for (const k of s.cases) k.o.visible = true; } if (s.murs) s.murs.visible = !s.tout; if (!finis && !s.tout) continue; }
       if (s.mode !== cible) { if (!s.mode) { s.g.visible = true; bascule(s, true); ch = true; } s.mode = cible; } }
     R.triangles = 0; for (const s of S) if (s.mode) s.g.traverse((o) => { if (o.isMesh && o.visible) R.triangles += o.geometry.index.count / 3; }); return ch; };
@@ -95,7 +95,7 @@ export async function creerBoutiques({ groupe, maisons, base, basePl = base, tel
     const n = new Float32Array(K2.length + K.length); n.set(K2); n.set(K, K2.length); maille.geometry.dispose(); maille.geometry = new THREE.BufferGeometry(); maille.geometry.setAttribute('position', new THREE.BufferAttribute(n, 3)); return { ote, total: n.length / 9 }; };
   // la personne qui tient le magasin (chargée à part : sans elle, tout le reste marche)
   R.gerants = null; R.personnes = () => (R.gerants ? R.gerants.personnes() : []); { let t0 = 0; const maj1 = R.maj; R.maj = (camera, force) => { const r = maj1(camera, force), t = performance.now(), dt = Math.min(0.1, (t - (t0 || t)) / 1000); t0 = t; if (R.gerants) R.gerants.maj(dt, camera); return r; }; }
-  fetch(base + 'gerants.json').then((r) => r.json()).then(async (f) => { const { creerGerants } = await import('../rue/boutiques/gerants.js?v=12302143'); R.gerants = creerGerants({ magasins: S, groupe, base: new URL('../rue/gens/', import.meta.url).href, tel, fiches: f.fiches }); }).catch((e) => console.error('gérants', e.message));
+  fetch(base + 'gerants.json').then((r) => r.json()).then(async (f) => { const { creerGerants } = await import('../rue/boutiques/gerants.js?v=12302226'); R.gerants = creerGerants({ magasins: S, groupe, base: new URL('../rue/gens/', import.meta.url).href, tel, fiches: f.fiches }); }).catch((e) => console.error('gérants', e.message));
   R.dispose = () => { for (const s of S) { jeter(s.tout); jeter(s.murs); jeter(s.v); s.cases.forEach((k) => jeter(k.o)); } M.dispose(); MV.dispose(); tex.dispose(); };
   return R;
 }

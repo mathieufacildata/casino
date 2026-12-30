@@ -2,8 +2,8 @@
 // Deux vues : de trois quarts depuis le milieu de la piste (par défaut), ou par ses yeux. La valse se fait seule ; « Rythme » donne un élan, jamais d'échec.
 // Lot « fête », source dans /home/claude/fete. Le corps vient de personnage.js (ou de tierce.js s'il l'a déjà chargé : il le lit par etat.fete.corps et se met en pause).
 import * as THREE from 'three';
-import { creerCouple } from '../../../../casino/js/humains.js?v=12302143';
-import { creerCorps } from './personnage.js?v=12302143';
+import { creerCouple } from '../../../../casino/js/humains.js?v=12302226';
+import { creerCorps } from './personnage.js?v=12302226';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y_ = V(0, 1, 0);
 
 // Tourne la nuque puis la tête vers un point du monde, sans dépasser ce qu'un cou permet. force : 0 à 1.

@@ -2,8 +2,8 @@
 // Vit dans visite-essai/dialogues/. Modèles : scenes/modeles (niveau « loin »), acteurs : scenes/acteurs.js, matières : matieres/matieres.js ; aucun de ces fichiers n'est modifié.
 // Rien n'est chargé avant qu'on s'approche ; rien n'est animé hors du champ. Places et gestes : ÉVOCATION.
 import * as THREE from 'three';
-import { creerTroupe } from '../scenes/acteurs.js?v=12302143';
-import { matiere } from '../matieres/matieres.js?v=12302143';
+import { creerTroupe } from '../scenes/acteurs.js?v=12302226';
+import { matiere } from '../matieres/matieres.js?v=12302226';
 const M = new URL('../scenes/modeles/', import.meta.url).href, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, Y = V(0, 1, 0), wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const maille = (g, m) => { const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; };
 const tube = (a, b, r, r2 = r, n = 8) => { const p = V(...a), q = V(...b), g = new THREE.CylinderGeometry(r2, r, p.distanceTo(q), n); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(Y, q.clone().sub(p).normalize())); return g.translate((p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2); };

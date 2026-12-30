@@ -4,7 +4,7 @@
 //   Passerelle : 32 m, tablier mince légèrement cintré, tirants et garde-corps à fils (carte postale MD 230).
 // ÉVOCATION : rayon, nombre de marches (124 de 20 cm), dessin des garde-corps, teinte, forme de la mâture, place de l'entrée.
 import * as THREE from 'three';
-import { Maille } from './kit.js?v=12302143';
+import { Maille } from './kit.js?v=12302226';
 export const COTES = { R: 1.56, H: 25, N: 124, PAS: 14, RP: 2.75, RM: 1.32, ENTREE: 63.6 * Math.PI / 180 };
 const { R, H, N, PAS, RP, RM, ENTREE } = COTES, D = 2 * Math.PI / PAS, A0 = ENTREE + 0.27, HM = H / (N + 1), PALIER = 2.6 * D; // le palier d'arrivée se trouve au-dessus de l'entrée
 const pol = (r, a, y) => [r * Math.cos(a), y, r * Math.sin(a)], coin = (k) => ENTREE + Math.PI / 6 + k * Math.PI / 3, col = (k, y, r = R) => pol(r, coin(k), y);

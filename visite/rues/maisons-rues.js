@@ -3,7 +3,7 @@
 // Repère : celui de la rue (x = t vers l'est, y = haut, z = -s). Mode d'emploi : A-LIRE-RUE.md.
 //   const M = await creerMaisons({ parent, base: 'maisons/', tel: true, gi });      M.maj(camera)  à chaque image ;      M.degager(objetRue) retire les anciennes façades
 import * as THREE from 'three';
-import { creerBoutiques } from './boutiques-rues.js?v=12302143';
+import { creerBoutiques } from './boutiques-rues.js?v=12302226';
 const V3 = THREE.Vector3;
 
 const BRUIT = `
@@ -113,5 +113,6 @@ export async function creerMaisons({ parent, base = 'maisons/', tel = false, gi 
   /** Retire d'un modèle de la rue tout ce que les nouvelles maisons remplacent (façades, balcons, stores), sauf les becs de gaz et le mobilier au sol. */
   R.degager = (objet, becs = []) => { let n = 0; const p = new V3(), inv = groupe.matrixWorld.clone().invert(), E = J.maisons.map((m) => [m.O[0] > 0 ? 1 : -1, m.s[0], m.s[1], m.D]); objet.updateMatrixWorld(true); objet.traverse((o) => { if (!o.isMesh || !o.geometry.index || /^(chaussee|trottoir|bordure|caniveau|terre|crottin)/.test(o.material.name)) return; const g = o.geometry, P = g.attributes.position, I = g.index, K = [], mw = inv.clone().multiply(o.matrixWorld), q = [0, 1, 2].map(() => new V3()); let x = 0;
       for (let i = 0; i < I.count; i += 3) { for (let j = 0; j < 3; j++) q[j].fromBufferAttribute(P, I.getX(i + j)).applyMatrix4(mw); const t = (q[0].x + q[1].x + q[2].x) / 3, s = -(q[0].z + q[1].z + q[2].z) / 3, y = (q[0].y + q[1].y + q[2].y) / 3, a = Math.abs(t), e = E.find((e) => e[0] * t > 0 && s > e[1] - 0.25 && s < e[2] + 0.25 && a < 4.8 + e[3] + 0.8); let r = false; if (e) { const mur = s > e[1] - 0.02 && s < e[2] + 0.02; r = a > 4.72 ? (mur || y > 2.6) : a > 2.9 && y > 2.15 && !becs.some((b) => Math.hypot(t - b[0], s - b[1]) < 0.5); if (!r && a > 4.4 && y < 2.2 && /^(enduit|pierre|brique|seuil|bois_devanture|bois_porte)/.test(o.material.name)) r = true; } if (r) x++; else K.push(I.getX(i), I.getX(i + 1), I.getX(i + 2)); } if (x) { o.geometry = g.clone(); o.geometry.setIndex(K); n += x; } }); return n; };
+  if (R.boutiques) { const c0 = R.collisions; R.collisions = () => { const o = c0(); try { R.boutiques.percer(o); } catch (e) { console.error('boutiques', e); } return o; }; }          /* le front de mer lit ces murs : portes ouvertes là aussi */
   return R;
 }

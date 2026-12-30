@@ -5,10 +5,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { planter, matiereFeuille } from './arbres.js?v=12302143';
-import { createLointains } from './lointains.js?v=12302143';
-import { creerPlage, solPlage } from './plage-gens.js?v=12302143';
-import { creerMouettes } from './mouettes.js?v=12302143';
+import { planter, matiereFeuille } from './arbres.js?v=12302226';
+import { createLointains } from './lointains.js?v=12302226';
+import { creerPlage, solPlage } from './plage-gens.js?v=12302226';
+import { creerMouettes } from './mouettes.js?v=12302226';
 export const POSE = { x: 0, y: -21.70, z: -262.4 }, COUPE = 55.9, NGF = 3.0;      // la rue du module « rue » s'arrête à s = 55,9 ; h = NGF - 3
 const S = (p) => -(p.z - POSE.z), crete = (t) => 247 - 0.10 * t, MER = -2.7;       // niveau moyen de la mer en h
 const BRUIT = `

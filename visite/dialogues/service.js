@@ -2,9 +2,9 @@
 // Pendant qu'on parle au garçon ou qu'il sert, un double prend sa place exacte (même modèle) ; sa scène attend, puis reprend au même endroit.
 // Boissons : usage général de l'époque (probable). Rituel de l'absinthe : attesté (scenes/SCENES.md, scène 2). Fontaine : modèle simple, évocation.
 import * as THREE from 'three';
-import { creerTroupe } from '../scenes/acteurs.js?v=12302143';
-import { verreAbsinthe, verreSimple, cuillere, sucre, plateau } from '../scenes/objets.js?v=12302143';
-import { matiere } from '../matieres/matieres.js?v=12302143';
+import { creerTroupe } from '../scenes/acteurs.js?v=12302226';
+import { verreAbsinthe, verreSimple, cuillere, sucre, plateau } from '../scenes/objets.js?v=12302226';
+import { matiere } from '../matieres/matieres.js?v=12302226';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const maille = (g, m) => new THREE.Mesh(g, m), tour = (P, m, n = 32) => maille(new THREE.LatheGeometry(P.map(([r, y]) => new THREE.Vector2(r, y)), n), m);
 const M = new URL('../scenes/modeles/', import.meta.url).href;

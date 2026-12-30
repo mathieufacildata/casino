@@ -2,7 +2,7 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCycliste } from './cycliste.js?v=12302143';
+import { creerCycliste } from './cycliste.js?v=12302226';
 const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -400, x1: 330, z0: -545, z1: 440 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const PORTES_VILLE = (c, u, v, r) => { c.fillStyle = '#1f4d3a'; c.beginPath(); c.arc(u, v, r, 0, 7); c.fill(); c.lineWidth = r * 0.14; c.strokeStyle = '#fff4df'; c.stroke(); c.lineWidth = r * 0.2; c.beginPath(); c.moveTo(u - r * 0.45, v + r * 0.5); c.lineTo(u - r * 0.45, v - r * 0.1); c.arc(u, v - r * 0.1, r * 0.45, Math.PI, 0); c.lineTo(u + r * 0.45, v + r * 0.5); c.stroke(); }; /* repère « porte » du parc, carte et radar */
@@ -37,6 +37,10 @@ export function brancherDeplacements(monde, WALK) {
   const p = new THREE.Vector3();
   function sol(x, z) { const rue = z < -88 && Math.abs(x) < 16; if (rue) return -21.7; const L = etat.parc; return L ? L.height(x, z) : 0; }
   function libre(x, z) { const h = sol(x, z), y = collisions.floor(x, h + 1.4, z, 6); if (y == null) return null; p.set(x, y, z); return collisions.free(p, WALK.radius + 0.05, 0.25 + WALK.radius + 0.1, 1.5) ? y : null; }
+  // Rues commerçantes : chargées à l'approche du boulevard ; on descend d'abord, on se pose ensuite.
+  function allerRues(but) { if (matchMedia('(pointer:coarse)').matches && !/rues=1/.test(location.search)) { dire('Cette rue s’ouvre sur ordinateur pour l’instant.'); return false; } let fini = false, pas = 0, n = 0;
+    const poser = () => { const A = etat.rues && etat.rues.pret && etat.rues.arrivees[but]; if (A) { fini = true; walker.pos.y = A.y; walker.teleport(A.x, A.z, A.cap, A.y); walker.state.pitch = 0; return true; } const B = etat.front && etat.front.pret && etat.front.arrivees.boulevard; if (B && !pas) { pas = 1; walker.pos.y = B.y; walker.teleport(B.x, B.z, B.cap, B.y); } return false; };
+    const ouvre = () => { if (!etat.rues && etat.ouvrirRues && etat.front && etat.front.pret) etat.ouvrirRues(); }; ouvre(); if (poser()) return true; if (!pas) { walker.pos.y = -21.6; walker.teleport(0, -300, 0, -21.6); } const t = setInterval(() => { ouvre(); if (fini || poser() || ++n > 240) clearInterval(t); }, 500); dire('On ouvre les boutiques…'); return true; }
   function allerA(x, z) {
     for (const q of (etat.ville && etat.ville.portes) || []) if (Math.hypot(x - q.seuil[0], z - q.seuil[1]) < 8) { const y = libre(q.x, q.z); if (y != null) { walker.pos.y = y + 0.02; walker.teleport(q.x, q.z, q.cap, y + 0.02); walker.state.pitch = 0.05; dire(q.nom); return true; } }
     if (Math.abs(x) < 17 && z > -18 && z < 15) { aller('passages'); return true; }
@@ -71,7 +75,7 @@ export function brancherDeplacements(monde, WALK) {
   // crédits repliés : l'image d'abord
   setTimeout(() => { const b = $('bas'); if (!b || $('credB')) return; const cv = document.createElement('div'); cv.textContent = 'Relief et bâti daté : BD TOPO et RGE ALTI, © IGN, Licence Ouverte 2.0. Centre-ville : © les contributeurs OpenStreetMap, ODbL. Plan de la ville : Marcel Ormières, 1896.'; b.append(cv); const c = document.createElement('div'), q = document.createElement('button'); [...b.childNodes].forEach((x) => { if (x.id !== 'ips' && x.id !== 'charge') c.append(x); }); c.hidden = true; q.id = 'credB'; q.type = 'button'; q.textContent = 'Version d’essai, avec l’IA. Crédits'; /* habillage : css/style.css */ q.onclick = () => { c.hidden = !c.hidden; }; b.append(q, c); }, 9000);
   const r = rc.getContext('2d'); let n = 0;
-  const api = { ouvrir, allerA, monter, cycliste, get aVelo() { return aVelo; }, maj(dt) {
+  const api = { ouvrir, allerA, allerRues, monter, cycliste, get aVelo() { return aVelo; }, maj(dt) {
     if (finNote && performance.now() > finNote) { note.style.opacity = 0; finNote = 0; }
     if (aVelo && etat.lieu !== 'parc') { monter(false); dire('Tu laisses ton vélo dehors.'); }
     if (aVelo) { const S = walker.state, st = walker.stick;

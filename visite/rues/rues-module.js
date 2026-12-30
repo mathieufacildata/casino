@@ -4,8 +4,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerMaisons } from './maisons-rues.js?v=12302143';
-import { planter, matiereFeuille } from '../rue/arbres.js?v=12302143';
+import { creerMaisons } from './maisons-rues.js?v=12302226';
+import { planter, matiereFeuille } from '../rue/arbres.js?v=12302226';
 export const POSE = { x: 0, y: -21.70, z: -262.4 };
 const T0 = 22.35;          // le premier immeuble du front de mer gardé finit à t = 22,3
 const G0 = [299.2, 175], GU = [0.1794, -0.9838];
@@ -44,7 +44,9 @@ export function creerRues({ scene, q = 'bas', base = '', baseRue = '../rue/', fr
     if (s < a - 5.5 && g > 4 && Math.abs(w) < 12) return { nom: 'Avenue Gambetta', note: 'Trac\u00e9 attest\u00e9 en 1883' }; if (Math.abs(s - a) < 6.5) return { nom: 'Boul. de la Plage', note: 'Commerces d\u2019apr\u00e8s l\u00e9gendes' }; if (s < a && t > 200 && t < 216) return { nom: 'Rue de la Mairie', note: 'Vers les halles de 1885' }; if (s > a && s < 231 && t > 262 && t < 322) return { nom: 'Place Thiers', note: 'Cr\u00e9\u00e9e vers 1883' }; if (s > 231 && t > 140) return { nom: 'La plage', note: 'Sans promenade en 1905' }; return null; };
   /** Gérants visibles, au format « personne » de dialogues.js ; textes : gerants.json (habitants, dialogues). */
   R.personnes = () => (R.boutiques && R.boutiques.personnes && G.visible ? R.boutiques.personnes() : []);
-  R.maj = (dt, camera, p) => { const t = p.x - POSE.x, s = -(p.z - POSE.z), bas = p.y < -14; if (!R.enCours && !R.rate && bas && front && front.pret && s > 104 && t > -26) charger().catch((e) => { R.rate = true; R.erreurs.push(e.message); console.error('rues', e); }); if (!R.pret) return;
+  // Loin de la rue du Casino (t > 170), ce qu'on ne peut plus voir ne se dessine plus : la rue, les gens et les arbres du parc. Tout revient en repartant.
+  let caches = null; function alleger(oui) { if (oui) { if (rue && rue.groupe) rue.groupe.visible = false; caches ||= [scene.getObjectByName('Vie_du_parc'), parc ? parc.root.getObjectByName('Arbres') : null].filter((o) => o && o.visible); for (const o of caches) o.visible = false; } else if (caches) { for (const o of caches) o.visible = true; caches = null; if (rue && rue.groupe) rue.groupe.visible = true; } }
+  R.maj = (dt, camera, p) => { const t = p.x - POSE.x, s = -(p.z - POSE.z), bas = p.y < -14; if (!R.enCours && !R.rate && bas && front && front.pret && s > 104 && t > -26) charger().catch((e) => { R.rate = true; R.erreurs.push(e.message); console.error('rues', e); }); if (!R.pret) return; alleger(bas && t > (caches ? 160 : 172) && s > 40);
     G.visible = bas && s > 60 && t > -70; if (!G.visible) return; const loin = Math.hypot(Math.max(0, 140 - t), 0) > (tel ? 90 : 140); R.sol.visible = !loin || s > 128; R.jetee.visible = true; if (R.arbres) R.arbres.visible = t > 20; R.maisons.maj(camera); };
   return R;
 }

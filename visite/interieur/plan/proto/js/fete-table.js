@@ -1,7 +1,7 @@
 // fete-table.js — tables du banquet (évocation) : nappes, couverts, trois verres, pain, bouteilles, hortensias, chandeliers. Lot « fête ».
 import * as THREE from 'three';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { matiere, verre } from '../../../../matieres/matieres.js?v=12302143';
+import { matiere, verre } from '../../../../matieres/matieres.js?v=12302226';
 const PI = Math.PI, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), H = 0.76, P = 0.80;
 // U ouvert au nord, vers la porte. couverts : [x, z, cap du convive]
 export const TABLES = [{ x: 0, z: 2.72, l: 5.3, sens: 0 }, { x: -2.25, z: -0.55, l: 5.1, sens: 1 }, { x: 2.25, z: -0.55, l: 5.1, sens: 1 }];
