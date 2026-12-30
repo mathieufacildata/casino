@@ -22,11 +22,11 @@ export function cloison(de, vers) {
 const TYPES = {
   pins: { genre: 'boucle', son: 'pins', vent: true, ref: 6, max: 75, gain: 1.25, prio: 1.2, salle: 0 }, feuillus: { genre: 'boucle', son: 'feuillus', vent: true, ref: 5, max: 60, gain: 1.25, prio: 1.2, salle: 0 },
   oiseau: { genre: 'aleatoire', sons: ['oiseau'], tous: [5, 16], jour: true, farouche: 7, ref: 5, max: 65, gain: 1.0, prio: 1.1, salle: 0.3 },
-  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5.5, max: 75, gain: 1.1, prio: 2.4, salle: 0.3 },
+  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5, max: 75, gain: 0.9, prio: 2.4, salle: 0.3 },
   rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 1.3, prio: 1.4, salle: 0.5 },
   garcon: { genre: 'aleatoire', sons: ['bribes_garcon_bm_daniel', 'bribes_garcon_im_nicola'], tous: [8, 20], ref: 1.6, max: 18, gain: 0.8, prio: 1.9, voix: true },
   croupier: { genre: 'aleatoire', sons: ['bribes_croupier_bm_george'], tous: [11, 24], ref: 1.5, max: 14, gain: 0.7, prio: 1.8, voix: true },
-  comptoir: { genre: 'aleatoire', sons: ['verre', 'trinquer', 'verre_servi', 'verre', 'couverts', 'verre', 'tasse', 'bouchon'], tous: [1.2, 4.2], ref: 1.6, max: 20, gain: 0.6, prio: 1.3 },
+  comptoir: { genre: 'aleatoire', sons: ['verre', 'trinquer', 'verre_servi', 'verre', 'couverts', 'verre', 'tasse', 'bouchon'], tous: [1.2, 4.2], ref: 1.6, max: 20, gain: 0.48, prio: 1.3 },
   table: { genre: 'aleatoire', sons: ['trinquer', 'tasse', 'verre', 'couverts', 'chaise'], tous: [3, 9], ref: 1.4, max: 16, gain: 0.5, prio: 1.1 },
   cuisine: { genre: 'aleatoire', sons: ['couverts', 'tasse', 'couverts', 'verre'], tous: [1.2, 5], ref: 1.8, max: 16, gain: 0.55, prio: 1.1 },
   pages: { genre: 'aleatoire', sons: ['page', 'page', 'toux', 'craquement'], tous: [5, 14], ref: 1.3, max: 11, gain: 0.45, prio: 1.1 },
@@ -130,7 +130,7 @@ export function brancherSon(monde, opt = {}) {
     S.deSoi(NOM[n] || NOM.gravillons, { gain: NIV[n] * borne(0.55 + v * 0.18, 0.5, 1.15) * (0.85 + 0.3 * alea()), rate: (1 + 0.025 * pied) * (0.96 + 0.08 * alea()), salle: DEDANS[etat.lieu] ? 0.55 : 0.25 }); }
   const pneu = { gravier: S.boucleDeSoi('velo_gravier'), terre: S.boucleDeSoi('velo_terre'), dur: S.boucleDeSoi('velo_dur') }, chaine = S.boucleDeSoi('velo_chaine'); let grince = 5, dernierCoup = -9;
   function rouler(dt, a) { const v = a ? st.speedNow || 0 : 0, k = borne(v / 5.2, 0, 1.4), n = v > 0.2 ? sol(walker.pos) : '', t = n === 'gravillons' ? 'gravier' : /pierre|trottoir|bois/.test(n) ? 'dur' : 'terre'; if (n) api.dernierSol = n;
-    for (const q in pneu) pneu[q].regler(q === t ? 0.62 * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.75 * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
+    for (const q in pneu) pneu[q].regler(q === t ? 0.42 * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.75 * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
     if (v > 1 && (grince -= dt * k) < 0) { grince = 3 + 9 * alea(); S.deSoi('velo_grincement', { gain: 0.10 + 0.06 * alea(), rate: 0.9 + 0.2 * alea(), salle: 0.1 }); } }
   const sonner = () => { if (!marche) allumer(true); const t = performance.now(); if (t - dernierCoup > 350) { dernierCoup = t; S.deSoi('sonnette', { gain: 0.32, salle: 0.3 }); } };
   addEventListener('keydown', (e) => { if (e.code === 'KeyB' && etat.depl && etat.depl.aVelo) sonner(); });
