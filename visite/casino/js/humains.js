@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { chargerDetails, habiller } from './peau.js?v=12302051';
+import { chargerDetails, habiller } from './peau.js?v=12302133';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = (x = 0, y = 0, z = 0, w = 1) => new THREE.Quaternion(x, y, z, w);
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), PI = Math.PI, clamp = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep;

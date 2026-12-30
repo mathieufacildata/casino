@@ -104,13 +104,21 @@ function mechesM(src) {
 // une copie de matiere (salle de bal, lieux eclaires a part) garde ses nuanceurs : sans cela la peau et les etoffes redeviennent du plastique
 const fidele = m => { m.clone = function () { const n = Object.getPrototypeOf(this).clone.call(this); n.onBeforeCompile = this.onBeforeCompile; n.customProgramCacheKey = this.customProgramCacheKey; if (this.defines) n.defines = { ...n.defines, ...this.defines }; return fidele(n); }; return m; };
 export function rendreFidele(racine) { racine.traverse(o => { if (o.isMesh) fidele(o.material); }); }
+// objet tenu a la main (os « accessoire », enfant de la main) : il pend d'aplomb, avec un leger balancement qui suit le pas
+export function tenirObjets(racine) {
+  let b = null, inv = null; racine.traverse(o => { if (o.isSkinnedMesh && !inv) { const i = o.skeleton.bones.findIndex(q => q.name === 'accessoire'); if (i >= 0) { b = o.skeleton.bones[i]; inv = o.skeleton.boneInverses[i]; } } }); if (!b || b.userData.tenu) return; b.userData.tenu = true;
+  const p = new THREE.Vector3(), s = new THREE.Vector3(1, 1, 1), h = new THREE.Vector3(), q = new THREE.Quaternion(), qR = new THREE.Quaternion(), qr = new THREE.Quaternion(), e = new THREE.Euler(), bassin = racine.getObjectByName('pelvis'); inv.clone().invert().decompose(p, qr, s); s.set(1, 1, 1); let bal = 0;
+  b.updateMatrixWorld = function () { this.matrixWorldNeedsUpdate = false; p.copy(this.position).applyMatrix4(this.parent.matrixWorld); racine.getWorldQuaternion(qR); if (bassin) { h.setFromMatrixPosition(bassin.matrixWorld).sub(p).applyQuaternion(q.copy(qR).invert()); bal += (THREE.MathUtils.clamp(h.z * .55, -.22, .22) - bal) * .25; } racine.getWorldScale(s); this.matrixWorld.compose(p, q.copy(qR).multiply(_qt.setFromEuler(e.set(bal, 0, .05))).multiply(qr), s); };
+}
+const _qt = new THREE.Quaternion();
 export function habiller(racine, opts = {}) {
+  tenirObjets(racine);
   const doublures = [];
   racine.traverse(m => {
     if (!m.isMesh) return;
     const src = m.material, n = src.name || '';
-    if (n === 'PeauM') { m.material = peauM(src); }
-    else if (n === 'Volume_Meches') { m.material = mechesM(src); }
+    if (n.startsWith('PeauM')) { m.material = peauM(src); }
+    else if (n.startsWith('Volume_Meches')) { m.material = mechesM(src); }
     else if (n === 'OeilM') { m.material = oeilM(src); m.castShadow = false; }
     else if (n === 'Poil3D') { src.side = THREE.DoubleSide; src.roughness = .62; src.envMapIntensity = .4; src.metalness = 0; m.castShadow = false; }
     else if (n === 'Peau') {
@@ -163,6 +171,7 @@ export function adapterClip(clip, racine, hancheClip) {
 export function animerVisage(racine, graine = Math.random()) {
   const peaux = [], yeux = [], q0 = [], tete = racine.getObjectByName('head'); racine.traverse(o => { if (o.morphTargetDictionary && 'clignement' in o.morphTargetDictionary) peaux.push(o); });
   { const b = racine.getObjectByName('head'); if (b) { racine.updateMatrixWorld(true); const v0 = new THREE.Vector3(); b.getWorldPosition(v0); racine.worldToLocal(v0); if (v0.y < 1.28) peaux.forEach(m => { m.userData.enfant = true; }); } }
+  const suivent = []; racine.traverse(o => { if (o.morphTargetDictionary && 'sourire' in o.morphTargetDictionary && !('clignement' in o.morphTargetDictionary)) suivent.push(o); });      // barbe et moustache suivent la bouche
   for (const n of ['oeil_l', 'oeil_r']) { const b = racine.getObjectByName(n); if (b) { yeux.push(b); q0.push(b.quaternion.clone()); } }
   let so = 0, sc = .3, tso = 1; let t = 0, tc = 1 + 4 * graine, ts = graine, lx = 0, ly = 0, cx = 0, cy = 0, sx = 0, sy = 0; const q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3();
   return { maj(dt, cible) {
@@ -179,5 +188,6 @@ export function animerVisage(racine, graine = Math.random()) {
       if ('regard_bas' in D) { I[D.clignement] = c; f('regard_bas', -ly * 2.2 * (1 - c)); f('regard_haut', ly * 2.2 * (1 - c)); f('sourcils', .10 + .14 * der(.31, 1) + Math.max(0, ly) * .8 + .25 * Math.max(0, so - .6)); f('plisse', .06 + .10 * der(.19, 2)); f('pince', Math.max(0, .22 * der(.17, 5)) * (1 - so)); f('bouche', Math.max(0, .05 + .06 * Math.sin(t * 1.55)) + .10 * Math.max(0, so - .5)); }
       else I[D.clignement] = Math.min(1, c + Math.max(0, -ly) * 0.8); }
     for (const m of peaux) if ('sourire' in m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary.sourire] = so * (m.userData.enfant ? .35 : 1);
+    if (suivent.length && peaux[0]) for (const m of suivent) for (const n in m.morphTargetDictionary) m.morphTargetInfluences[m.morphTargetDictionary[n]] = peaux[0].morphTargetInfluences[peaux[0].morphTargetDictionary[n]] || 0;
   } };
 }

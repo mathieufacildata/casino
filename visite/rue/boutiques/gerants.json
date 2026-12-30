@@ -40,7 +40,7 @@
   },
   "SE5a": {
    "id": "fulgence",
-   "modele": "officier",
+   "modele": "monsieur_canotier",
    "genre": "h"
   },
   "SO6": {
@@ -57,11 +57,20 @@
    "surnom": "",
    "age": 41,
    "enfant": false,
+   "genre": "f",
    "metier": "marchande de jouets",
+   "logement": "au-dessus du magasin",
+   "veut": "vendre le cheval à bascule à quelqu’un qui montera dessus",
+   "souci": "le prix du mohair, et les seaux qui partent avec la marée",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.NE5"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "barnabe",
@@ -70,11 +79,20 @@
    "surnom": "",
    "age": 33,
    "enfant": false,
+   "genre": "h",
    "metier": "glacier",
+   "logement": "au-dessus du magasin",
+   "veut": "finir la glace avant que la glace ne finisse",
+   "souci": "la livraison de la glacière, toujours en retard d’une fonte",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.NO4a"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "onesime",
@@ -83,11 +101,20 @@
    "surnom": "",
    "age": 52,
    "enfant": false,
+   "genre": "h",
    "metier": "épicier et brûleur de café",
+   "logement": "au-dessus du magasin",
+   "veut": "réussir sa brûlée du matin sans parler à personne",
+   "souci": "le neveu tourne la manivelle en rêvant",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.SE5b"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "apolline",
@@ -96,11 +123,20 @@
    "surnom": "",
    "age": 46,
    "enfant": false,
+   "genre": "f",
    "metier": "marchande de chaussures",
+   "logement": "au-dessus du magasin",
+   "veut": "faire essayer du trente-neuf à une dame qui chausse du trente-huit",
+   "souci": "les vernis qui craquent au sel",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.E3"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "hermance",
@@ -109,11 +145,20 @@
    "surnom": "",
    "age": 29,
    "enfant": false,
+   "genre": "f",
    "metier": "modiste",
+   "logement": "au-dessus du magasin",
+   "veut": "livrer trois chapeaux avant le concert",
+   "souci": "le vent d’ouest, ennemi des plumes",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.E4"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "ambroise",
@@ -122,11 +167,20 @@
    "surnom": "",
    "age": 57,
    "enfant": false,
+   "genre": "h",
    "metier": "tailleur pour hommes",
+   "logement": "au-dessus du magasin",
+   "veut": "obtenir une troisième séance d’essayage",
+   "souci": "sa vue qui baisse, et le fil noir qui le sait",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.O2"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "leocadie",
@@ -135,24 +189,42 @@
    "surnom": "",
    "age": 66,
    "enfant": false,
+   "genre": "f",
    "metier": "mercière",
+   "logement": "au-dessus du magasin",
+   "veut": "retrouver un bouton de nacre parti en 1889",
+   "souci": "ses doigts, moins vifs que ses souvenirs",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.SO7b"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "fulgence",
-   "modele": "officier",
+   "modele": "monsieur_canotier",
    "prenom": "Fulgence",
    "surnom": "",
    "age": 61,
    "enfant": false,
+   "genre": "h",
    "metier": "marchand d’antiquités",
+   "logement": "au-dessus du magasin",
+   "veut": "ne rien vendre avant midi, pour garder ses pensées",
+   "souci": "une pendule qui a cessé de retarder",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.SE5a"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   },
   {
    "id": "zelie",
@@ -161,11 +233,20 @@
    "surnom": "",
    "age": 35,
    "enfant": false,
+   "genre": "f",
    "metier": "pâtissière",
+   "logement": "au-dessus du magasin",
+   "veut": "tenir la pièce montée debout jusqu’à samedi",
+   "souci": "les mouches, et les cousins du marié",
+   "liens": {},
+   "trajet": [],
+   "gestes": [],
+   "objet": "",
+   "fiction": true,
    "presences": [
     "magasin.SO6"
    ],
-   "certitude": "évocation : personne inventée"
+   "statut": "évocation, personne inventée"
   }
  ],
  "dialogues": {
