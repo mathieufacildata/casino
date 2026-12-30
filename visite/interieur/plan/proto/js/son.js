@@ -22,10 +22,9 @@ export function cloison(de, vers) {
 const TYPES = {
   pins: { genre: 'boucle', son: 'pins', vent: true, ref: 6, max: 75, gain: 1.25, prio: 1.2, salle: 0 }, feuillus: { genre: 'boucle', son: 'feuillus', vent: true, ref: 5, max: 60, gain: 1.25, prio: 1.2, salle: 0 },
   oiseau: { genre: 'aleatoire', sons: ['oiseau'], tous: [5, 16], jour: true, farouche: 7, ref: 5, max: 65, gain: 1.0, prio: 1.1, salle: 0.3 },
-  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5, max: 75, gain: 0.72, prio: 2.4, salle: 0.3 },
-  rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 1.3, prio: 1.4, salle: 0.5 },
-  garcon: { genre: 'aleatoire', sons: ['bribes_garcon_bm_daniel', 'bribes_garcon_im_nicola'], tous: [8, 20], ref: 1.6, max: 18, gain: 0.8, prio: 1.9, voix: true },
-  croupier: { genre: 'aleatoire', sons: ['bribes_croupier_bm_george'], tous: [11, 24], ref: 1.5, max: 14, gain: 0.7, prio: 1.8, voix: true },
+  charrette: { genre: 'boucle', son: 'charrette', roulant: true, hasard: ['cheval', 50], ref: 5, max: 75, gain: 0.45, prio: 2.4, salle: 0.3 },
+  causeurs: { genre: 'boucle', son: 'murmure', ref: 1.5, max: 12, gain: 0.5, prio: 1.2, salle: 0.6 },          // aucune phrase reconnaissable : les vraies répliques passeront par playAt, près du personnage qui parle
+  rumeur: { genre: 'boucle', son: 'rumeur_rue', ref: 16, max: 95, gain: 0.8, prio: 1.4, salle: 0.5 },
   comptoir: { genre: 'aleatoire', sons: ['verre', 'trinquer', 'verre_servi', 'verre', 'couverts', 'verre', 'tasse', 'bouchon'], tous: [1.2, 4.2], ref: 1.6, max: 20, gain: 0.48, prio: 1.3 },
   table: { genre: 'aleatoire', sons: ['trinquer', 'tasse', 'verre', 'couverts', 'chaise'], tous: [3, 9], ref: 1.4, max: 16, gain: 0.5, prio: 1.1 },
   cuisine: { genre: 'aleatoire', sons: ['couverts', 'tasse', 'couverts', 'verre'], tous: [1.2, 5], ref: 1.8, max: 16, gain: 0.55, prio: 1.1 },
@@ -106,13 +105,13 @@ export function brancherSon(monde, opt = {}) {
   }
 
   // ================================================================ rue et salles : sources fixes
-  let rueFaite = false; const meubler = () => { rueFaite = true; R(V(0, RUE.y + 1.6, RUE.z), 'rumeur', deh); R(V(0, RUE.y + 1.6, RUE.z + 118), 'rumeur', { ...deh, gain: 0.7 }); R(V(3, RUE.y + 1.6, RUE.z + 62), 'rumeur', { ...deh, gain: 0.6 }); const T = V(-4.6, RUE.y + 1, RUE.z - 9.6); R(T, 'table', { ...deh, def: { tous: [3, 8] } }); R(T, 'garcon', { ...deh, def: { tous: [14, 30] } });
+  let rueFaite = false; const meubler = () => { rueFaite = true; R(V(0, RUE.y + 1.6, RUE.z), 'rumeur', deh); R(V(0, RUE.y + 1.6, RUE.z + 118), 'rumeur', { ...deh, gain: 0.7 }); R(V(3, RUE.y + 1.6, RUE.z + 62), 'rumeur', { ...deh, gain: 0.6 }); const T = V(-4.6, RUE.y + 1, RUE.z - 9.6); R(T, 'table', { ...deh, def: { tous: [3, 8] } });
     R(V(-7.5, RUE.y + 1.4, RUE.z + 59), 'piano', { ...deh, gain: 0.4, def: { max: 26 } });          // le magasin de pianos, attesté : on y essaie un instrument
     for (const [x, z] of [[9, -196], [-9, -236], [8, -292]]) R(V(x, RUE.y + 9, z), 'oiseau', { ...deh, def: { tous: [9, 24] } }); };
   const SALLES = {
-    cafe_est: [['comptoir', 11.4, 1.15, -10.15], ['garcon', 10.4, 1.6, -11.6], ['table', 7.14, 0.8, -13.9], ['table', 12.6, 0.8, -15.7], ['causeurs', 11.5, 1.2, -13.3, ['cafe_pf_dora', 'cafe_pm_alex']], ['causeurs', 7.5, 1.2, -11.7, ['cafe_if_sara', 'cafe_em_alex']], ['causeurs', 15.6, 1.2, -16.1, ['cafe_pm_alex', 'cafe_if_sara']]],
-    cafe_ouest: [['billard', -11.5, 0.9, -10.35], ['cartes', -11.5, 0.8, -13.9], ['table', -7.17, 0.8, -13.5], ['garcon', -9.2, 1.6, -12.4], ['causeurs', -10.15, 1.2, -15.7, ['cafe_em_alex', 'cafe_pf_dora']], ['causeurs', -11.5, 1.2, -13.9, ['cafe_pm_alex', 'cafe_em_alex']]],
-    cercle: [['jetons', -9, 0.8, -2.35], ['cartes', -9, 0.8, -2.0], ['croupier', -9, 1.6, -3.13], ['petits_chevaux', -12.55, 1, -5.25], ['cartes', -9, 0.8, -5.45], ['causeurs', -9, 1.3, -5.6, ['bm_daniel', 'em_alex']]],
+    cafe_est: [['comptoir', 11.4, 1.15, -10.15], ['table', 7.14, 0.8, -13.9], ['table', 12.6, 0.8, -15.7], ['causeurs', 11.5, 1.2, -13.3, ['cafe_pf_dora', 'cafe_pm_alex']], ['causeurs', 7.5, 1.2, -11.7, ['cafe_if_sara', 'cafe_em_alex']], ['causeurs', 15.6, 1.2, -16.1, ['cafe_pm_alex', 'cafe_if_sara']]],
+    cafe_ouest: [['billard', -11.5, 0.9, -10.35], ['cartes', -11.5, 0.8, -13.9], ['table', -7.17, 0.8, -13.5], ['causeurs', -10.15, 1.2, -15.7, ['cafe_em_alex', 'cafe_pf_dora']], ['causeurs', -11.5, 1.2, -13.9, ['cafe_pm_alex', 'cafe_em_alex']]],
+    cercle: [['jetons', -9, 0.8, -2.35], ['cartes', -9, 0.8, -2.0], ['petits_chevaux', -12.55, 1, -5.25], ['cartes', -9, 0.8, -5.45], ['causeurs', -9, 1.3, -5.6, ['bm_daniel', 'em_alex']]],
     passages: [['cuisine', 10.9, 1, -1.5]],
     musique: [['piano', 12.45, ETAGE + 1, -2.15], ['public', 9.2, ETAGE + 1, -2.3]],
     lecture: [['pages', -11, ETAGE + 0.9, -3.35], ['horloge', -14.2, ETAGE + 1.3, -3], ['pages', -10.7, ETAGE + 0.8, -0.5]],
@@ -128,11 +127,12 @@ export function brancherSon(monde, opt = {}) {
   function marcher() {
     const db = borne(st.bob - bob, 0, 3), dy = Math.abs(walker.pos.y - yp), v = st.speedNow || 0; bob = st.bob; yp = walker.pos.y; if (v < 0.15) { acc = 2; return; }          // le premier pas vient vite
     acc += Math.max(db, dy < 1 ? dy / 0.34 * Math.PI : 0); const seuil = v > 2.9 ? 2 * Math.PI : Math.PI; if (acc < seuil) return; acc = Math.min(acc - seuil, 0.5); pied = -pied; const n = sol(walker.pos); api.dernierSol = n; api.pas++;
-    S.deSoi(NOM[n] || NOM.gravillons, { gain: NIV[n] * borne(0.55 + v * 0.18, 0.5, 1.15) * (0.85 + 0.3 * alea()), rate: (1 + 0.025 * pied) * (0.96 + 0.08 * alea()), salle: DEDANS[etat.lieu] ? 0.55 : 0.25 }); }
-  const pneu = { gravier: S.boucleDeSoi('velo_gravier'), terre: S.boucleDeSoi('velo_terre'), dur: S.boucleDeSoi('velo_dur') }, chaine = S.boucleDeSoi('velo_chaine'); let grince = 5, dernierCoup = -9;
+    S.deSoi(NOM[n] || NOM.gravillons, { gain: 0.5 * NIV[n] * borne(0.55 + v * 0.18, 0.5, 1.15) * (0.85 + 0.3 * alea()), rate: (1 + 0.025 * pied) * (0.96 + 0.08 * alea()), salle: DEDANS[etat.lieu] ? 0.55 : 0.25 }); }
+  const pneu = { gravier: S.boucleDeSoi('velo_gravier'), terre: S.boucleDeSoi('velo_terre'), dur: S.boucleDeSoi('velo_dur') }, chaine = S.boucleDeSoi('velo_chaine'); let vMoy = 0, calme = 1, grince = 5, dernierCoup = -9;
   function rouler(dt, a) { const v = a ? st.speedNow || 0 : 0, k = borne(v / 5.2, 0, 1.4), n = v > 0.2 ? sol(walker.pos) : '', t = n === 'gravillons' ? 'gravier' : /pierre|trottoir|bois/.test(n) ? 'dur' : 'terre'; if (n) api.dernierSol = n;
-    for (const q in pneu) pneu[q].regler(q === t ? 0.42 * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.75 * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
-    if (v > 1 && (grince -= dt * k) < 0) { grince = 3 + 9 * alea(); S.deSoi('velo_grincement', { gain: 0.10 + 0.06 * alea(), rate: 0.9 + 0.2 * alea(), salle: 0.1 }); } }
+    vMoy += (v - vMoy) * Math.min(1, dt * 1.5); calme += ((v > 1 && Math.abs(v - vMoy) < 0.4 ? 0.6 : 1) - calme) * Math.min(1, dt * 0.7);          // à allure régulière, l'oreille s'habitue : le roulement s'efface
+    for (const q in pneu) pneu[q].regler(q === t ? 0.21 * calme * k ** 0.8 : 0, 0.72 + 0.32 * k); chaine.regler(v > 0.2 ? 0.36 * calme * Math.min(1, 0.3 + k) : 0, Math.max(0.15, k));
+    if (v > 1 && (grince -= dt * k) < 0) { grince = 3 + 9 * alea(); S.deSoi('velo_grincement', { gain: 0.04 + 0.03 * alea(), rate: 0.9 + 0.2 * alea(), salle: 0.1 }); } }
   const sonner = () => { if (!marche) allumer(true); const t = performance.now(); if (t - dernierCoup > 350) { dernierCoup = t; S.deSoi('sonnette', { gain: 0.32, salle: 0.3 }); } };
   addEventListener('keydown', (e) => { if (e.code === 'KeyB' && etat.depl && etat.depl.aVelo) sonner(); });
 

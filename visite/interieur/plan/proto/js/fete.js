@@ -20,18 +20,18 @@ const TEMPS = 1.031 / 3; // un temps de la valse jouée (s) : le Beau Danube ble
 // ---- programme. Attesté = cité par les sources du dossier (casino/histoire.md, recherche-style/typicite-bassin.md) ; le reste est une évocation.
 // Placements en repère de la salle (x est, z sud, sol à 0). luxe : retiré sur téléphone.
 export const PROGRAMME = {
-  bal: { nom: 'La fête de la Marine : le bal', note: 'D’après la fête du 5 août 1904, donnée pour les officiers du croiseur « Cassini » et des contre-torpilleurs « Baliste » et « Bombarde » : banquet, concert et bal au Casino Mauresque (attesté, Société historique d’Arcachon). Décor, huîtres, invités et musique : évocation.', mobilier: 'mobilier-bal.glb', danse: true, table: [-2.5, 0, 4.12],
+  bal: { nom: 'La fête de la Marine : le bal', note: 'Attesté : banquet, concert et bal donnés ici le 5 août 1904, en l’honneur du « Cassini », de la « Baliste » et de la « Bombarde ». Évocation : invités, décor, huîtres, musique.', mobilier: 'mobilier-bal.glb', danse: true, table: [-2.5, 0, 4.12],
     piste: { cx: 0, cz: -0.05, rx: 2.62, rz: 2.95 },
-    couples: [['bal_habit_jeune', 'bal_ivoire'], ['bal_habit_a', 'bal_rose'], ['bal_habit_c', 'bal_eau'], ['bal_habit_b', 'bal_mauve'], ['bal_habit_mur', 'bal_paille'], ['bal_habit_e', 'bal_perle', 1], ['bal_habit_f', 'bal_corail', 1]],
+    couples: [['bal_habit_jeune', 'bal_ivoire'], ['fete_officier_a', 'bal_rose'], ['bal_habit_c', 'bal_eau'], ['fete_officier_b', 'bal_mauve'], ['bal_habit_mur', 'bal_paille'], ['bal_habit_e', 'bal_perle', 1], ['bal_habit_f', 'bal_corail', 1]],
     gens: [
       { h: 'croupier', p: [3.02, 0, 4.55, 0], a: 'Pianiste' }, { h: 'bal_mus_a', p: [-1.1, 0.75, 6.82, 2.95], a: 'Violoniste' }, { h: 'bal_mus_b', p: [-2.12, 0.75, 6.9, 2.75], a: 'Violoniste' },
       { h: 'bal_noire', p: [4.55, 0, -6.98, -PI / 2], a: 'Assis_discute', applaudit: 1 }, { h: 'bal_ciel', p: [4.55, 0, -6.28, -PI / 2], a: 'Assis_cafe', applaudit: 1 },
       { h: 'fete_ecailler_a', p: [-2.95, 0, 4.80, PI], a: 'Attente', ouvre: 0 }, { h: 'fete_ecailler_b', p: [-1.95, 0, 4.80, PI], a: 'Attente', ouvre: 1.9, luxe: 1 },
       { h: 'fete_garcon_b', p: [3.8, 0, -3.4, PI], luxe: 1, sert: [[3.95, -3.5, -PI / 2, 5], [3.95, 3.3, -PI / 2, 5]] }, { h: 'fete_garcon_c', p: [-0.6, 0, 4.45, PI], luxe: 1, a: 'Attente', plateau: 1 },
       { h: 'garcon_cafe', p: [-2.75, 0, -5.9, PI / 2], sert: [[-2.75, -5.9, PI / 2, 5], [-3.95, -3.6], [-3.95, 2.0, 0.5, 4], [-3.95, -3.6], [-1.9, -5.1], [2.0, -5.1], [3.7, -5.6, 1.9, 5], [2.0, -5.1]] },
-      { h: 'bal_nuit', p: [2.05, 0, -6.55, 0.9], a: 'Discute', applaudit: 1 },
+      { h: 'bal_nuit', p: [2.05, 0, -6.55, 0.9], a: 'Discute', applaudit: 1, luxe: 1 },
       { h: 'bal_habit_age', p: [2.8, 0, -6.0, -2.35], a: 'Attente', applaudit: 1, luxe: 1 }, { h: 'bal_maitre', p: [-4.52, 0, -6.2, PI / 2], a: 'Attente', luxe: 1 }, { h: 'bal_habit_d', p: [-4.6, 0, -1.45, PI / 2], a: 'Assis_discute', luxe: 1 },
-      { h: 'bal_habit_h', p: [-3.55, 0, 3.22, 0.75], a: 'Discute', applaudit: 1, luxe: 1 }, { h: 'bal_verte', p: [-2.72, 0, 3.30, -0.9], a: 'Rit', applaudit: 1, luxe: 1 },
+      { h: 'fete_officier_c', p: [-3.55, 0, 3.22, 0.75], a: 'Discute', applaudit: 1, luxe: 1 }, { h: 'bal_verte', p: [-2.72, 0, 3.30, -0.9], a: 'Rit', applaudit: 1, luxe: 1 },
       { h: 'bal_habit_g', p: [-1.75, 0, -7.1, 0.3], a: 'Attente', applaudit: 1, luxe: 1 }, { h: 'bal_grise', p: [-1.5, 0, -6.25, -2.9], a: 'Discute', applaudit: 1, luxe: 1 }],
     sieges: [[4.6, -1.45, -PI / 2], [4.6, 1.45, -PI / 2], [-4.6, 1.45, PI / 2], [-4.6, 1.95, PI / 2]] },
 };
@@ -123,7 +123,7 @@ export function brancherFete(monde) {
 
   // ---- le visiteur : danser, s'asseoir
   const css = document.createElement('style'); css.textContent = `#feteB{position:absolute;top:134px;right:12px;display:flex;flex-direction:column;gap:8px;align-items:flex-end}#feteB[hidden],#feteP[hidden],#feteI[hidden]{display:none}#feteB button,#feteP button,#feteI button{min-height:50px;padding:0 16px;border:0;border-radius:12px;background:#7a2a1e;color:#fff4df;font:700 17px system-ui,sans-serif;box-shadow:0 2px 8px #0006}#feteB button.s{background:#1a120cd9;font-weight:600;font-size:15px}
-#feteI{position:absolute;left:12px;right:12px;bottom:176px;margin:auto;max-width:430px;background:#1a120ce6;color:#fff4df;border-radius:14px;padding:12px 16px;font-size:16px}#feteI b{display:block;font-size:19px;margin-bottom:2px}#feteI div{display:flex;gap:8px;margin-top:10px}#feteI div:empty{display:none}#feteI button{flex:1}#feteI button.s{background:#fff4df;color:#2a211c}
+#feteI{position:absolute;left:12px;right:12px;bottom:176px;margin:auto;max-width:400px;background:#1a120cd9;color:#fff4df;border-radius:12px;padding:9px 14px;font-size:14px;line-height:1.35}@media (pointer:fine){#feteI{bottom:18px}}#feteI b{display:block;font-size:16px;margin-bottom:2px}#feteI div{display:flex;gap:8px;margin-top:10px}#feteI div:empty{display:none}#feteI button{flex:1}#feteI button.s{background:#fff4df;color:#2a211c}
 #feteN{position:absolute;inset:0;background:#0d0906;opacity:0;transition:opacity .35s;pointer-events:none}@media (prefers-reduced-motion:reduce){#feteN{transition:none}}`; document.head.append(css);
   const stage = document.getElementById('stage'), el = (id, h = '') => { const d = document.createElement('div'); d.id = id; d.innerHTML = h; stage.append(d); return d; }, nuit = el('feteN'), B = el('feteB'), I = el('feteI'); I.setAttribute('role', 'status'); B.hidden = I.hidden = true; let tI = 0, offre = null;
   const bouton = (txt, f, c, ou = B) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = txt; if (c) b.className = c; b.onclick = f; ou.append(b); return b; };
@@ -136,7 +136,7 @@ export function brancherFete(monde) {
   const fondu = async (f) => { nuit.style.opacity = 1; await pause(calme ? 30 : 380); f(); await pause(60); nuit.style.opacity = 0; };
   let soi = null, regard0 = 0, lent = null, retour = null, bouge = 0;
   async function danser(role) {
-    const A = couples.find((c) => !c.i); if (!A || mode) return; retour = [walker.pos.x, walker.pos.z, walker.state.yaw]; const H = A.H[role === 'dame' ? 1 : 0], P = A.H[role === 'dame' ? 0 : 1]; H.chargerA(); P.partenaire = true; await fondu(() => { mode = role; soi = { A, H, P }; H.soi = true; lent = null; regard0 = walker.state.yaw = 0; walker.state.pitch = role === 'dame' ? 0.06 : -0.16; bouge = 0; I.hidden = true; peindre(); });
+    const A = couples.find((c) => !c.i); if (!A || mode) return; retour = [walker.pos.x, walker.pos.z, walker.state.yaw]; const H = A.H[role === 'dame' ? 1 : 0], P = A.H[role === 'dame' ? 0 : 1]; H.chargerA(); P.partenaire = true; await fondu(() => { mode = role; soi = { A, H, P }; H.soi = true; lent = null; regard0 = walker.state.yaw = role === 'dame' ? -0.30 : -0.24; walker.state.pitch = role === 'dame' ? 0.06 : -0.16; bouge = 0; I.hidden = true; peindre(); });
   }
   const MOI = /^(Gants|Veste|Manche(?!ron)|Mancheron)/; // en vue subjective : seulement les bras
   function voirSoi() { const H = soi.H; H.b.forEach((m) => { m.visible = false; }); H.c.forEach((m) => { m.visible = false; }); (H.a || []).forEach((m) => { m.visible = MOI.test(m.name); }); H.niveau = 'soi'; }
@@ -145,7 +145,7 @@ export function brancherFete(monde) {
   const _h = V(), clavier = new Set(); addEventListener('keydown', (e) => { if (/^(KeyW|KeyS|ArrowUp|ArrowDown)$/.test(e.code)) clavier.add(e.code); }); addEventListener('keyup', (e) => clavier.delete(e.code)); addEventListener('blur', () => clavier.clear());
   function conduire(dt) { // la caméra suit la tête du danseur ou la chaise ; le doigt ou la souris tournent toujours le regard
     const st = walker.state; bouge = Math.abs(walker.stick.y) > 0.5 || clavier.size ? bouge + dt : 0; if (bouge > 0.55) { bouge = -9; quitter(); }
-    if (mode === 'assis') { const q = soi.q; walker.pos.set(q[0], Y0, q[1]); camera.position.set(q[0] + Math.sin(q[2]) * 0.10, Y0 + 1.17, q[1] + Math.cos(q[2]) * 0.10); camera.rotation.set(st.pitch, st.yaw, 0, 'YXZ'); soi.depuis += dt; if (!soi.offre && soi.depuis > 9 && prog.danse && !silence && couples.some((c) => !c.i)) { soi.offre = true; dire('Un monsieur s’incline devant toi', '« Mademoiselle, voulez-vous me faire l’honneur de cette valse ? »', 14, [['Accepter', () => { quitter(true); danser('dame'); }], ['Merci, une autre fois', null, 's']]); } return; }
+    if (mode === 'assis') { const q = soi.q; walker.pos.set(q[0], Y0, q[1]); camera.position.set(q[0] + Math.sin(q[2]) * 0.10, Y0 + 1.17, q[1] + Math.cos(q[2]) * 0.10); camera.rotation.set(st.pitch, st.yaw, 0, 'YXZ'); soi.depuis += dt; if (!soi.offre && soi.depuis > 9 && prog.danse && !silence && couples.some((c) => !c.i)) { soi.offre = true; dire('On t’invite à danser', '« Mademoiselle, voulez-vous me faire l’honneur de cette valse ? »', 14, [['Accepter', () => { quitter(true); danser('dame'); }], ['Plus tard', null, 's']]); } return; }
     const { A, H } = soi; voirSoi(); H.sq.g('head').b.getWorldPosition(_h); const c = A.chemin(u * TEMPS), dos = mode === 'dame' ? c.yaw : c.yaw + PI, rec = 0.10; const X = _h.x + Math.sin(dos) * rec, Z = _h.z + Math.cos(dos) * rec, Y = _h.y + 0.095; if (!lent) lent = { x: X, y: Y, z: Z, yaw: dos }; const k = 1 - Math.exp(-dt * 9), kr = 1 - Math.exp(-dt * 5); lent.x += (X - lent.x) * k; lent.y += (Y - lent.y) * k; lent.z += (Z - lent.z) * k; lent.yaw += wrap(dos - lent.yaw) * kr;
     st.yaw = borne(st.yaw, -1.9, 1.9); camera.position.set(lent.x, lent.y, lent.z); camera.rotation.set(st.pitch, lent.yaw + st.yaw, 0, 'YXZ'); walker.pos.set(c.x, Y0, c.z); st.speedNow = 0; }
 
@@ -160,7 +160,7 @@ export function brancherFete(monde) {
     if (!nomProg) { attente += dt; if (dedans || (etat.vie && attente > 3) || attente > 45) monter(auProgramme()).catch((e) => etat.erreurs.push('fête : ' + e.message)); return; }
     G.visible = q.g.visible; B.hidden = !dedans; if (!dedans) { I.hidden = true; annonce = false; if (mode) quitter(true); }
     if (!G.visible) return; if (tI > 0 && (tI -= dt) <= 0) I.hidden = true; if (dedans && !annonce && prog) { annonce = true; dire(titre, prog.note, 9); peindre(); }
-    if (decor) decor.userData.maj(t); if (prog.danse) battre(dt); regler(dt); if (mode) { camera.updateMatrixWorld(); } _m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _f.setFromProjectionMatrix(_m); const cam = camera.position;
+    if (decor) decor.userData.maj(t); if (prog.danse) battre(dt); regler(dt); camera.updateMatrixWorld(); _m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _f.setFromProjectionMatrix(_m); const cam = camera.position;
     for (const A of couples) { const c = A.chemin(u * TEMPS); A.x = c.x; A.z = c.z; _s.center.set(A.x, Y0 + 0.9, A.z); _s.radius = 1.5; const moi = soi && soi.A === A, on = moi || _f.intersectsSphere(_s); A.dist = _s.center.distanceTo(cam); A.holder.visible = on; A.acc += dt; if (!on) { A.acc = Math.min(A.acc, 0.1); continue; } if (!moi && tel && A.dist > 3.5 && (image + A.i) % 2) continue; A.C.maj(u * TEMPS, A.chemin, Math.min(A.acc, 0.1), Math.min(1, allure)); A.H.forEach(suivreOmbres); A.acc = 0; }
     acteurs.forEach((A, i) => { if (A.s.sert) { servir(A, dt); A.holder.position.set(A.x, A.y, A.z); A.holder.rotation.y = A.yaw; } _s.center.set(A.x, Y0 + A.y + 0.9, A.z); _s.radius = 1.2; const on = _f.intersectsSphere(_s); A.dist = _s.center.distanceTo(cam); A.holder.visible = on; A.acc += dt; if (!on) return; if ((image + i) % (A.dist < 3.5 && !tel ? 1 : A.dist < 6 ? 2 : 3)) return; A.mixer.update(Math.min(A.acc, 0.25)); A.acc = 0; poser(A); });
     if ((tD += dt) > 0.15) { tD = 0; detail(); } if (mode) conduire(dt);

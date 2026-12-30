@@ -55,17 +55,7 @@
  "voix": {
   "moteur": "Kokoro-82M v1.0, licence Apache-2.0 (fichier LICENSE de l'archive kokoro-multi-lang-v1_0 des versions GitHub de k2-fsa/sherpa-onnx)",
   "phonetisation": "espeak-ng (GPL-3, outil de fabrication seulement)",
-  "voix_utilisees": [
-   "bf_emma",
-   "bm_daniel",
-   "bm_george",
-   "ef_dora",
-   "em_alex",
-   "if_sara",
-   "im_nicola",
-   "pf_dora",
-   "pm_alex"
-  ],
+  "voix_utilisees": [],
   "reserve": "Aucune voix n'imite une personne nommée. Les voix masculines ne sont pas françaises d'origine : un accent est possible, à juger à l'écoute.",
   "ecartees": "Toute voix « siwis » (Piper et Kokoro) et toutes les voix Piper : aucune n’entre dans ces fichiers."
  },
@@ -304,48 +294,6 @@
    "licence": "Apache-2.0",
    "octets": 185776
   },
-  "bribes_bm_daniel": {
-   "contenu": "petites phrases de conversation, voix de synthèse « bm_daniel » (7 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 113519
-  },
-  "bribes_ef_dora": {
-   "contenu": "petites phrases de conversation, voix de synthèse « ef_dora » (7 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 86979
-  },
-  "bribes_em_alex": {
-   "contenu": "petites phrases de conversation, voix de synthèse « em_alex » (8 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 105369
-  },
-  "bribes_if_sara": {
-   "contenu": "petites phrases de conversation, voix de synthèse « if_sara » (8 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 107041
-  },
-  "bribes_im_nicola": {
-   "contenu": "petites phrases de conversation, voix de synthèse « im_nicola » (8 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 111221
-  },
-  "bribes_pf_dora": {
-   "contenu": "petites phrases de conversation, voix de synthèse « pf_dora » (8 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 109549
-  },
-  "bribes_pm_alex": {
-   "contenu": "petites phrases de conversation, voix de synthèse « pm_alex » (7 phrases)",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 90532
-  },
   "pas_gravillons": {
    "contenu": "pas sur allée de gravier : quelques centaines de petits cailloux, talon, déroulé, poussée (synthèse)",
    "source": "synthese",
@@ -466,96 +414,6 @@
    "licence": "création du projet, équivalent CC0",
    "octets": 27735
   },
-  "bribes_parc_bm_george": {
-   "contenu": "phrases de conversation (parc), voix de synthèse « bm_george »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 80710
-  },
-  "bribes_parc_if_sara": {
-   "contenu": "phrases de conversation (parc), voix de synthèse « if_sara »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 58767
-  },
-  "bribes_parc_im_nicola": {
-   "contenu": "phrases de conversation (parc), voix de synthèse « im_nicola »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 57722
-  },
-  "bribes_parc_pf_dora": {
-   "contenu": "phrases de conversation (parc), voix de synthèse « pf_dora »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 57722
-  },
-  "bribes_rue_bf_emma": {
-   "contenu": "phrases de conversation (rue), voix de synthèse « bf_emma »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 52706
-  },
-  "bribes_rue_bm_daniel": {
-   "contenu": "phrases de conversation (rue), voix de synthèse « bm_daniel »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 53333
-  },
-  "bribes_rue_ef_dora": {
-   "contenu": "phrases de conversation (rue), voix de synthèse « ef_dora »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 53960
-  },
-  "bribes_rue_em_alex": {
-   "contenu": "phrases de conversation (rue), voix de synthèse « em_alex »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 44347
-  },
-  "bribes_cafe_em_alex": {
-   "contenu": "phrases de conversation (cafe), voix de synthèse « em_alex »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 54796
-  },
-  "bribes_cafe_if_sara": {
-   "contenu": "phrases de conversation (cafe), voix de synthèse « if_sara »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 44974
-  },
-  "bribes_cafe_pf_dora": {
-   "contenu": "phrases de conversation (cafe), voix de synthèse « pf_dora »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 49154
-  },
-  "bribes_cafe_pm_alex": {
-   "contenu": "phrases de conversation (cafe), voix de synthèse « pm_alex »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 46228
-  },
-  "bribes_garcon_bm_daniel": {
-   "contenu": "phrases de conversation (garcon), voix de synthèse « bm_daniel »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 56050
-  },
-  "bribes_garcon_im_nicola": {
-   "contenu": "phrases de conversation (garcon), voix de synthèse « im_nicola »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 47482
-  },
-  "bribes_croupier_bm_george": {
-   "contenu": "phrases de conversation (croupier), voix de synthèse « bm_george »",
-   "source": "kokoro",
-   "licence": "Apache-2.0",
-   "octets": 64827
-  },
   "rumeur_rue": {
    "contenu": "rumeur de rue commerçante : passants à distance (sans siwis)",
    "source": "kokoro",
@@ -597,6 +455,12 @@
    "source": "synthese",
    "licence": "création du projet, équivalent CC0",
    "octets": 40535
+  },
+  "murmure": {
+   "contenu": "murmure indistinct de quelques personnes (voix de synthèse, sans siwis)",
+   "source": "kokoro",
+   "licence": "Apache-2.0",
+   "octets": 132537
   }
  }
 }

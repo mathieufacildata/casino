@@ -2,6 +2,7 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { creerCycliste } from './cycliste.js';
 const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -330, x1: 330, z0: -545, z1: 215 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const VITESSES = { pied: [2.1, 4], velo: [5.2, 7] };
@@ -52,6 +53,7 @@ export function brancherDeplacements(monde, WALK) {
   const N = {}, AVANCE = -0.34; corps.position.z = AVANCE; const telephone = matchMedia('(pointer:coarse)').matches || /[?&]qualite=bas/.test(location.search);
   new GLTFLoader().load(new URL(`../../../../objets/glb/velo_1900${telephone ? '_lod1' : ''}.glb`, import.meta.url).href, (G) => { corps.add(G.scene); for (const n of ['Guidon', 'Roue_avant', 'Roue_arriere', 'Pedalier', 'Pedale_g', 'Pedale_d']) N[n] = G.scene.getObjectByName(n); G.scene.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); const t = timbre(); t.position.set(-0.105, 0.098, -0.053); (N.Guidon || corps).add(t); }, undefined, (e) => etat.erreurs.push('vélo : ' + (e.message || e)));
   const note = document.createElement('div'); note.style.cssText = 'position:absolute;left:50%;top:40%;transform:translateX(-50%);background:#1a120cd9;color:#fff4df;border-radius:12px;padding:10px 16px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center'; stage.append(note); let finNote = 0; const dire = (t) => { note.textContent = t; note.style.opacity = 1; finNote = performance.now() + 2600; };
+  const cycliste = creerCycliste({ parent: corps, base: new URL('../../../../objets/glb/', import.meta.url).href, erreurs: etat.erreurs });
   function monter(v) { if (v && etat.lieu !== 'parc') return dire('Le vélo reste dehors.'); aVelo = v; velo.visible = v; bV.textContent = v ? 'À pied' : 'À vélo'; [WALK.speed, WALK.run] = VITESSES[v ? 'velo' : 'pied']; elan = 0; hauteur = null; roulis = 0; cap = null; braque = 0; if (v) WALK.speed = WALK.run = 0; WALK.eye = v ? 1.52 : 1.6; if (v) walker.state.pitch = Math.min(walker.state.pitch, -0.2); } bV.onclick = () => monter(!aVelo); monter(false);
   const touches = new Set(), T = /^(KeyW|KeyA|KeyS|KeyD|ArrowUp|ArrowDown|ArrowLeft|ArrowRight|ShiftLeft|ShiftRight)$/; addEventListener('keydown', (e) => { if (T.test(e.code)) touches.add(e.code); }); addEventListener('keyup', (e) => touches.delete(e.code)); addEventListener('blur', () => touches.clear());
   // sonnette nickelée à gauche du guidon (le son vient de son.js : bouton « Sonnette » ou touche B)
@@ -65,7 +67,7 @@ export function brancherDeplacements(monde, WALK) {
   // crédits repliés : l'image d'abord
   setTimeout(() => { const b = $('bas'); if (!b || $('credB')) return; const c = document.createElement('div'), q = document.createElement('button'); [...b.childNodes].forEach((x) => { if (x.id !== 'ips' && x.id !== 'charge') c.append(x); }); c.hidden = true; q.id = 'credB'; q.type = 'button'; q.textContent = 'Version d’essai, avec l’IA. Crédits'; q.style.cssText = 'border:0;background:none;color:#fff4df;font:11px system-ui;text-decoration:underline;padding:8px 0;min-height:32px;cursor:pointer'; q.onclick = () => { c.hidden = !c.hidden; }; b.append(q, c); }, 9000);
   const r = rc.getContext('2d'); let n = 0;
-  const api = { ouvrir, allerA, monter, get aVelo() { return aVelo; }, maj(dt) {
+  const api = { ouvrir, allerA, monter, cycliste, get aVelo() { return aVelo; }, maj(dt) {
     if (finNote && performance.now() > finNote) { note.style.opacity = 0; finNote = 0; }
     if (aVelo && etat.lieu !== 'parc') { monter(false); dire('Tu laisses ton vélo dehors.'); }
     if (aVelo) { const S = walker.state, st = walker.stick;
@@ -82,6 +84,7 @@ export function brancherDeplacements(monde, WALK) {
       S.bob = 0; S.bobAmp = 0; if (hauteur == null || Math.abs(hauteur - walker.pos.y) > 0.8) hauteur = walker.pos.y; hauteur += (walker.pos.y - hauteur) * Math.min(1, dt * 7);
       roulis += (braque * Math.min(1, Math.abs(elan) / 3) * 0.22 - roulis) * Math.min(1, dt * 5); camera.position.set(walker.pos.x, hauteur + WALK.eye, walker.pos.z); camera.rotation.set(S.pitch, S.yaw, roulis * Math.cos(tete), 'YXZ');
       velo.position.set(walker.pos.x, hauteur, walker.pos.z); velo.rotation.set(0, cap, roulis, 'YXZ'); if (N.Guidon) { const a = elan * dt / 0.355; N.Guidon.rotation.y = braque; N.Roue_avant.rotation.x -= a; N.Roue_arriere.rotation.x -= a; if (av > 0.1 || elan < 0) tour += a / 2.5; N.Pedalier.rotation.x = -tour; N.Pedale_g.rotation.x = N.Pedale_d.rotation.x = tour; }
+      cycliste.maj({ N, pitch: S.pitch, tete, cap, camera }, dt); // corps du cycliste : pieds sur les pédales, mains sur les poignées
       if (tinte > 0) { tinte = Math.max(0, tinte - dt); if (levier) levier.rotation.y = Math.sin(tinte * 60) * 0.5 * tinte; } } else cap = null;
     if (n++ % 6 === 0 && !ouvert) { const k = 2 / E; r.setTransform(1, 0, 0, 1, 0, 0); r.fillStyle = '#cbb994'; r.fillRect(0, 0, 224, 224); r.translate(112, 112); r.rotate(walker.state.yaw); r.scale(k, k); r.drawImage(fond, -X(walker.pos.x), -Y(walker.pos.z)); r.setTransform(1, 0, 0, 1, 0, 0); const a0 = -Math.PI / 2, ouv = 0.62, gr = r.createRadialGradient(112, 112, 6, 112, 112, 100); gr.addColorStop(0, 'rgba(255,255,255,.65)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); r.fillStyle = gr; r.beginPath(); r.moveTo(112, 112); r.arc(112, 112, 100, a0 - ouv, a0 + ouv); r.fill();
       const cy = Math.cos(walker.state.yaw), sy = Math.sin(walker.state.yaw), e2 = E * 2 / E, place = (x, z, bord) => { const dx = (x - walker.pos.x) * e2, dz = (z - walker.pos.z) * e2; let u = dx * cy - dz * sy, v = dx * sy + dz * cy; const d = Math.hypot(u, v); if (d > 92) { if (!bord) return null; u *= 92 / d; v *= 92 / d; } return [112 + u, 112 + v]; };
