@@ -7,15 +7,16 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { choisirQualite } from './rendu.js?v=12301542';
-import { creerCiel } from './ciel-parc.js?v=12301542';
+import { choisirQualite } from './rendu.js?v=12301602';
+import { creerCiel } from './ciel-parc.js?v=12301602';
+import { creerFeuilles, GLSL_CEL, GLSL_FONDU } from './feuilles3d.js?v=12301602';
 
 const NIVEAU = choisirQualite(new URLSearchParams(location.search));
 const REG = {
-  bas: { jeu: 'tel', lod: [9, 34], petits: [4.5, 24], sol: 18, ombre: 1024, portee: 34, bloqueurs: 4, taps: 6, relief: false, ciel: 512, cadence: 4, aniso: 2 },
-  moyen: { jeu: 'tel', lod: [12, 42], petits: [6, 30], sol: 22, ombre: 1536, portee: 42, bloqueurs: 5, taps: 10, relief: false, ciel: 768, cadence: 3, aniso: 4 },
-  haut: { jeu: 'normal', lod: [16, 56], petits: [9, 42], sol: 28, ombre: 2048, portee: 52, bloqueurs: 8, taps: 22, relief: true, ciel: 1024, cadence: 2, aniso: 8 },
-  film: { jeu: 'normal', lod: [28, 90], petits: [16, 60], sol: 34, ombre: 4096, portee: 60, bloqueurs: 12, taps: 24, relief: true, ciel: 1024, cadence: 1, aniso: 16 },
+  bas: { jeu: 'tel', feuilles: { budget: 12000, rayon: 3, fin: false }, lod: [7, 26], petits: [3.5, 17], sol: 18, ombre: 1024, portee: 34, bloqueurs: 4, taps: 6, relief: false, ciel: 512, cadence: 4, aniso: 2 },
+  moyen: { jeu: 'tel', feuilles: { budget: 40000, rayon: 5, fin: false }, lod: [12, 42], petits: [6, 30], sol: 22, ombre: 1536, portee: 42, bloqueurs: 5, taps: 10, relief: false, ciel: 768, cadence: 3, aniso: 4 },
+  haut: { jeu: 'normal', feuilles: { budget: 130000, rayon: 8, fin: true }, lod: [16, 56], petits: [9, 42], sol: 28, ombre: 2048, portee: 52, bloqueurs: 8, taps: 22, relief: true, ciel: 1024, cadence: 2, aniso: 8 },
+  film: { jeu: 'normal', feuilles: { budget: 600000, rayon: 12, fin: true }, lod: [28, 90], petits: [16, 60], sol: 34, ombre: 4096, portee: 60, bloqueurs: 12, taps: 24, relief: true, ciel: 1024, cadence: 1, aniso: 16 },
 }[NIVEAU];
 // --- Ombres à pénombre vraie : le bord s'élargit avec la distance entre la branche et le sol (diamètre apparent du soleil, adouci). C'est ce qui
 // supprime les rayures dures de l'allée. Remplace le filtre de three.js pour les matériaux compilés ensuite.
@@ -39,6 +40,9 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), get = (f) => new Promise((res) => loader.load(base + f, res, undefined, () => res(null)));
   const [G, L, O, CL] = await Promise.all([get('parc.glb'), get('lointains.glb'), get('observatoire.glb'), get('casino_loin.glb')]); if (!G) return null;
   const root = new THREE.Group(); root.name = 'Paysage'; root.add(G.scene); [L, O].forEach((x) => x && root.add(x.scene));
+  // Normales du terrain en flottants : elles arrivent en octets compressés, et computeVertexNormals() (module Ville d'Hiver) réécrit dans ce même tableau, qui
+  // déborde ; le sol se croyait alors à l'ombre par grands polygones bruns, et quelques normales nulles donnaient des pixels invalides.
+  G.scene.traverse((o) => { if (!o.isMesh || !(o.name === 'Terrain' || (o.parent && o.parent.name === 'Terrain'))) return; const N = o.geometry.attributes.normal; if (!N || N.array instanceof Float32Array) return; const F = new Float32Array(N.count * 3); for (let i = 0; i < N.count; i++) { F[i * 3] = N.getX(i); F[i * 3 + 1] = N.getY(i); F[i * 3 + 2] = N.getZ(i); } o.geometry.setAttribute('normal', new THREE.BufferAttribute(F, 3)); });
   const mats = {}; root.traverse((o) => { if (o.isMesh) { const k = o.material.name; if (mats[k]) o.material = mats[k]; else mats[k] = o.material; } });
 
   // ---------------------------------------------------------------- textures
@@ -49,12 +53,12 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
   Object.entries(cartes).forEach(([n, [c, r, k]]) => { const m = mats[n]; if (!m) return; m.map = C(c, true); if (r) { m.normalMap = C(r, false); m.normalScale = new THREE.Vector2(k, k); } });
 
   // ---------------------------------------------------------------- feuillages : vent, lumière traversante, bords nets de près et tramés de loin
-  const uni = { uTime: { value: 0 }, uWind: { value: 0.2 }, uSunDirV: { value: new V3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) } };
+  const uni = { uTime: { value: 0 }, uWind: { value: 0.2 }, uSunDirV: { value: new V3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) }, uR3d: { value: 0 } };
   const alphaNet = (sh, res) => { sh.fragmentShader = 'float aCouv = 1.0;\n' + sh.fragmentShader.replace('#include <alphatest_fragment>', `
         { vec2 dx = dFdx(vMapUv * ${res}.0), dy = dFdy(vMapUv * ${res}.0); float ml = max(0.0, 0.5 * log2(max(dot(dx, dx), dot(dy, dy)))), a0 = diffuseColor.a, net = clamp((a0 - 0.4) / max(fwidth(a0), 0.0001) + 0.5, 0.0, 1.0);
           float tr = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
           diffuseColor.a = clamp(mix(net, a0 * 1.12 + tr * 0.3 * step(0.05, a0), clamp(ml - 0.3, 0.0, 1.0)), 0.0, 1.0); if (diffuseColor.a < 0.1) discard; aCouv = diffuseColor.a; }`).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.a = aCouv;'); };
-  const feuille = (m, res, trans, brillant) => { m.onBeforeCompile = (sh) => {
+  const feuille = (m, res, trans, brillant, rameaux = false) => { m.onBeforeCompile = (sh) => {
     Object.assign(sh.uniforms, uni);
     sh.vertexShader = 'attribute vec4 _wind;\nuniform float uTime;\nuniform float uWind;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
         float wph = _wind.w * 6.283;
@@ -64,14 +68,15 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
         float wsway = _wind.x * (sin(uTime * 0.9 + wph) * 0.5 + sin(uTime * 1.7 + wph * 1.3) * 0.25) * uWind * 0.35, wflex = _wind.y * sin(uTime * 2.3 + wph * 2.0) * uWind * 0.12, wflut = _wind.z * sin(uTime * 7.0 + wph * 5.0 + position.y * 3.0) * uWind * 0.03;
         transformed += vec3(wsway + wflex + wflut, wflut * 0.5, (wsway + wflex) * 0.6 + wflut);`);
     if (!res) return; alphaNet(sh, res);
+    if (rameaux) sh.fragmentShader = `uniform float uR3d;\n${GLSL_CEL}\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n if (uR3d > 0.0 && aRameau(vMapUv)) { ${GLSL_FONDU} if (ign3d >= loin3d) discard; }`);
     sh.fragmentShader = 'uniform vec3 uSunDirV;\nuniform vec3 uSunCol;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `
         #include <lights_fragment_end>
         { float ao_ = dot(vColor.rgb, vec3(0.333)), omb_ = clamp(dot(reflectedLight.directDiffuse, vec3(1.0)) * 4.0, 0.0, 1.0);
           reflectedLight.directDiffuse += diffuseColor.rgb * uSunCol * ${trans.toFixed(2)} * pow(max(dot(-normal, uSunDirV), 0.0), 1.5) * mix(0.35, 1.0, omb_);
           reflectedLight.directSpecular *= ${brillant.toFixed(2)}; reflectedLight.indirectDiffuse *= mix(0.5, 1.0, smoothstep(0.4, 0.85, ao_)); reflectedLight.indirectSpecular *= ${(brillant * 0.6).toFixed(2)}; }`);
-  }; m.customProgramCacheKey = () => 'parc-f' + res + trans + brillant; };
+  }; m.customProgramCacheKey = () => 'parc-f' + res + trans + brillant + rameaux; };
   const decoupe = (m, seuil) => { m.transparent = false; m.alphaToCoverage = true; m.alphaTest = seuil; m.side = m.shadowSide = THREE.DoubleSide; };
-  if (mats.Feuillage) { const m = mats.Feuillage; decoupe(m, 0.6); m.color.set(0xffecca); m.roughness = 0.85; if (REG.relief) { m.normalMap = C('feuillage_nrm', false); m.normalScale = new THREE.Vector2(0.8, 0.8); } feuille(m, REG.jeu === 'tel' ? 1024 : 2048, 0.35, 0.06); }
+  if (mats.Feuillage) { const m = mats.Feuillage; decoupe(m, 0.6); m.color.set(0xffecca); m.roughness = 0.85; if (REG.relief) { m.normalMap = C('feuillage_nrm', false); m.normalScale = new THREE.Vector2(0.8, 0.8); } feuille(m, REG.jeu === 'tel' ? 1024 : 2048, 0.35, 0.06, true); }
   if (mats.Plantes) { const m = mats.Plantes; decoupe(m, 0.45); m.roughness = 1; feuille(m, REG.jeu === 'tel' ? 512 : 1024, 0.5, 0.0); }       // aucun reflet : c'est lui qui donnait l'air de plastique
   ['Ecorce_pin', 'Ecorce_chene', 'Agave', 'Haie'].forEach((n) => mats[n] && feuille(mats[n], 0, 0, 0));
   if (mats.Pomme_pin) { mats.Pomme_pin.color.setRGB(0.75, 0.62, 0.5); mats.Pomme_pin.roughness = 1; }
@@ -99,10 +104,10 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
           vec2 sp = vec2(vWp.x, -vWp.z), mu = (sp - uExt.xy) / uExt.z, bd = min(mu, 1.0 - mu); float dans = smoothstep(0.0, 0.03, min(bd.x, bd.y)), nz = texture2D(tBruit, sp / ${P.sol.bruit.metres.toFixed(1)}).r;
           vec3 mk = mix(vec3(0.0, 0.8, 0.0), texture2D(tMask, mu).rgb, dans); mk.g = max(mk.g, max(smoothstep(150.0, 175.0, vWp.z), smoothstep(100.0, 125.0, abs(vWp.x))) * (1.0 - mk.r) * 0.85); // sous-bois : litière
           vec3 c0 = couche(tC0, sp, uMet.x, nz).rgb, c1 = couche(tC1, sp, uMet.y, nz).rgb, c2 = couche(tC2, sp, uMet.z, nz).rgb, c3 = couche(tC3, sp, uMet.w, nz).rgb;
-          c0 *= vec3(0.80, 0.74, 0.66); float wl = smoothstep(0.32, 0.68, mk.g + (nz - 0.5) * 0.7), wp = smoothstep(0.40, 0.60, mk.b + (dot(c2, vec3(0.2126, 0.7152, 0.0722)) - 0.5) * 0.3), wa = smoothstep(0.40, 0.60, mk.r + (nz - 0.5) * 0.25);
+          c0 *= vec3(0.80, 0.74, 0.66); c2 *= vec3(1.08, 1.0, 0.72); float wl = smoothstep(0.36, 0.64, mk.g + (nz - 0.5) * 0.25), wp = smoothstep(0.42, 0.58, mk.b + (dot(c2, vec3(0.2126, 0.7152, 0.0722)) - 0.5) * 0.12), wa = smoothstep(0.44, 0.56, mk.r + (nz - 0.5) * 0.03);
           vec3 sc = mix(mix(mix(c0, c1, wl), c2, wp), c3, wa) * mix(vec3(1.0), texture2D(tMacro, mu).rgb * 2.0, dans); diffuseColor.rgb *= mix(vec3(dot(sc, vec3(0.2126, 0.7152, 0.0722))), sc, 0.92) * 0.96;
           ${R ? `vec3 nd = mix(mix(mix(texture2D(tN0, sp / uMet.x).xyz, texture2D(tN1, sp / uMet.y).xyz, wl), texture2D(tN2, sp / uMet.z).xyz, wp), texture2D(tN3, sp / uMet.w).xyz, wa) * 2.0 - 1.0, nm = mix(vec3(0.0, 0.0, 1.0), texture2D(tMacroN, mu).xyz * 2.0 - 1.0, dans); solNrm = vec3(nd.xy * 0.8 + nm.xy * 0.9, nd.z + nm.z);` : ''}`)
-            .replace('#include <normal_fragment_maps>', R ? '{ vec3 gw = normalize((vec4(normal, 0.0) * viewMatrix).xyz), nb = normalize(vec3(solNrm.x + gw.x, solNrm.y - gw.z, solNrm.z + gw.y - 1.0)); normal = normalize((viewMatrix * vec4(nb.x, nb.z, -nb.y, 0.0)).xyz); }' : ''); };
+            .replace('#include <normal_fragment_maps>', R ? '{ if (!(dot(normal, normal) > 0.5)) normal = normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz); vec3 gw = normalize((vec4(normal, 0.0) * viewMatrix).xyz), nb = normalize(vec3(solNrm.x + gw.x, solNrm.y - gw.z, solNrm.z + gw.y - 1.0)); if (!(dot(nb, nb) > 0.5)) nb = vec3(0.0, 0.0, 1.0); normal = normalize((viewMatrix * vec4(nb.x, nb.z, -nb.y, 0.0)).xyz); }' : ''); };
       m.customProgramCacheKey = () => 'parc-sol' + R; }); }
 
   // ---------------------------------------------------------------- objets en place
@@ -118,14 +123,15 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
 
   // ---------------------------------------------------------------- végétation et petits objets : jeux d'instances
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new V3(0, 1, 0), p0 = new V3(), s0 = new V3(), arbres = new THREE.Group(); arbres.name = 'Arbres'; root.add(arbres);
-  const BAS = /^(Litiere|Feuilles_mortes|Brindilles|Pomme_pin|Racines)/, PETIT = /^(Fougere|Herbe|Bruyere|Ajonc|Rosier|Fleurs|Agave)/, jeux = [], parModele = P.noms.map(() => []); P.instances.forEach((i) => parModele[i[0]].push(i));
+  const BAS = /^(Litiere|Feuilles_mortes|Brindilles|Pomme_pin|Racines)/, PETIT = /^(Fougere|Herbe|Bruyere|Ajonc|Rosier|Fleurs|Agave)/, jeux = [], parModele = P.noms.map(() => []); if (REG.jeu === 'tel') P.instances = P.instances.filter((i) => !(i[6] & 2)); P.instances.forEach((i) => parModele[i[0]].push(i));
   const instances = (src, n, nom, ombre) => src.map((c) => { const im = new THREE.InstancedMesh(c.geometry, c.material, n); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.count = 0; im.frustumCulled = false; im.name = nom; im.castShadow = !!ombre; im.receiveShadow = !ombre; if (ombre) { im.userData.n = 0; im.onBeforeShadow = () => { im.count = im.userData.n; }; im.onAfterShadow = () => { im.count = 0; }; } arbres.add(im); return im; });
   P.noms.forEach((nom, k) => { const list = parModele[k], inf = P.modeles[nom] || {}, lods = [0, 1, 2].map((l) => lib[`${nom}_LOD${l}`] || null); if (!lods[0] || !list.length) return;
     const bas = BAS.test(nom), petit = PETIT.test(nom), n = list.length, m = new Float32Array(n * 16), c = new Float32Array(n * 4), R = Math.max(inf.rayon || 1, 0.5), H = inf.hauteur || 2;
     list.forEach((i, j) => { M4.compose(p0.set(i[1], i[2], i[3]), Q.setFromAxisAngle(Y, i[4]), s0.setScalar(i[5])).toArray(m, j * 16); c[j * 4] = i[1]; c[j * 4 + 1] = i[2]; c[j * 4 + 2] = i[3]; c[j * 4 + 3] = i[5]; });
-    const fin = nom === 'Chaise_paillee_01' ? 55 : /^(Cloture|Barriere)/.test(nom) ? 95 : bas ? (/^Racines/.test(nom) ? 45 : /^Brindilles|^Pomme/.test(nom) ? REG.sol * 0.6 : REG.sol) : petit ? REG.petits[1] : 1e9, D = nom === 'Cloture_01' ? [13, 1e9] : bas ? [1e9, 1e9] : petit ? [REG.petits[0], 1e9] : REG.lod;
+    const fin = nom === 'Chaise_paillee_01' ? 55 : /^(Cloture|Barriere)/.test(nom) ? 95 : bas ? (/^Racines/.test(nom) ? 45 : /^Brindilles|^Pomme/.test(nom) ? REG.sol * 0.6 : REG.sol) : petit ? REG.petits[1] : 1e9, D = /^Cloture/.test(nom) ? [13, 1e9] : bas ? [1e9, 1e9] : petit ? [REG.petits[0], 1e9] : /^(Arbuste|Arbousier)/.test(nom) ? [REG.lod[0] * 0.6, REG.lod[1] * 0.5] : REG.lod;
     const ombre = bas ? null : petit ? (/Fougere|Bruyere|Ajonc|Rosier|Agave/.test(nom) ? lods[1] || lods[0] : null) : lods[1] || lods[0];
-    jeux.push({ nom, n, m, c, so: Uint8Array.from(list, (i) => i[6] || 0), R, H, D, fin, petit, lods: lods.map((s, l) => s && instances(s, n, nom + '_i' + l)), ombre: ombre && instances(ombre, n, nom + '_o', true) }); });
+    jeux.push({ nom, n, m, c, carte: !petit && !bas && !/^(Feuillu|Tamaris|Oranger)/.test(nom) ? (lods[0].find((q) => q.material.name === 'Feuillage') || {}).geometry : null, so: Uint8Array.from(list, (i) => i[6] & 1), R, H, D, fin, petit, lods: lods.map((s, l) => s && instances(s, n, nom + '_i' + l)), ombre: ombre && instances(ombre, n, nom + '_o', true) }); });
+  const feuilles = creerFeuilles(arbres, jeux, uni, REG.feuilles);
   const der = { p: new V3(1e9, 0, 0), d: new V3() }, dir = new V3(), centreOmbre = new V3(1e9, 0, 0);
   // Remplit les instances visibles : champ de vision élargi de quelques degrés, puis niveau de détail selon la distance.
   function trier(cam) {
@@ -134,8 +140,9 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
     for (const s of jeux) { const nb = [0, 0, 0], { c, m, R, H, D, fin } = s;
       for (let i = 0; i < s.n; i++) { const e = c[i * 4 + 3], r = Math.hypot(R, H / 2) * e, dx = c[i * 4] - cx, dy = c[i * 4 + 1] + H * e / 2 - cy, dz = c[i * 4 + 2] - cz, d = Math.hypot(dx, dy, dz), dh = Math.hypot(dx, dz); if (dh > fin * k) continue;
         if (d > r) { const a = Math.acos(Math.min(1, Math.max(-1, (dx * dir.x + dy * dir.y + dz * dir.z) / d))); if (a > demi + Math.asin(r / d)) continue; }
-        let l = dh < D[0] * k * e ? 0 : dh < D[1] * k * e ? 1 : 2; while (l > 0 && !s.lods[l]) l--; const I = s.lods[l]; for (const im of I) im.instanceMatrix.array.set(m.subarray(i * 16, i * 16 + 16), nb[l] * 16); nb[l]++; }
+        let l = dh < Math.max(D[0] * k * e, s.carte ? REG.feuilles.rayon + 1 + Math.min(R, 6) * e : 0) ? 0 : dh < D[1] * k * e ? 1 : 2; while (l > 0 && !s.lods[l]) l--; const I = s.lods[l]; for (const im of I) im.instanceMatrix.array.set(m.subarray(i * 16, i * 16 + 16), nb[l] * 16); nb[l]++; }
       s.lods.forEach((I, l) => I && I.forEach((im) => { im.count = nb[l]; im.visible = nb[l] > 0; if (nb[l]) { im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0, nb[l] * 16); im.instanceMatrix.needsUpdate = true; } })); }
+    feuilles.maj(cam, dir, demi);
   }
   // Porteurs d'ombre : tout ce qui peut projeter dans le carré éclairé, y compris derrière le visiteur.
   function trierOmbres(S) { const R0 = REG.portee, C = centreOmbre, sx = S.x / Math.max(S.y, 0.12), sz = S.z / Math.max(S.y, 0.12);
@@ -177,6 +184,8 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
     const { sun, moonL, hemi, h } = c, couv = THREE.MathUtils.clamp(c.couvert, 0, 1), voile = 1 - 0.96 * ss(couv, 0.4, 0.95); lum = c; S.copy(c.dirSoleil); setMonth(c.mois);
     teinteSoleil(h, sun.color); sun.intensity = 13.5 * ss(h, -1.2, 9) * voile * (1 - 0.7 * c.brume); moonL.intensity = 0.55 * (1 - ss(h, -8, -2)) * c.lune * (0.15 + 0.85 * c.phase) * (1 - 0.85 * couv); moonL.color.set(0x9fb8ff); hemi.intensity = 0.0;
     sun.castShadow = sun.intensity > 0.05; moonL.castShadow = !sun.castShadow && moonL.intensity > 0.02; porte.copy(sun.castShadow || !moonL.castShadow ? S : c.dirLune);
+    // Sol provisoire de la page (plan à -4 mm) : inutile sous le parc.
+    if (sun.parent) sun.parent.children.forEach((o) => { if (o.name === 'Sol' && o.isMesh) o.visible = false; });
     [sun, moonL].forEach((l) => { if (l.userData.parc) return; l.userData.parc = true; l.shadow.mapSize.set(REG.ombre, REG.ombre); if (l.shadow.map) { l.shadow.map.dispose(); l.shadow.map = null; } const q = l.shadow.camera; Object.assign(q, { left: -REG.portee, right: REG.portee, top: REG.portee, bottom: -REG.portee, near: 10, far: 10 + PROF }); q.updateProjectionMatrix(); l.shadow.bias = -0.0004; l.shadow.normalBias = 0.05; l.shadow.autoUpdate = false; l.parent.add(l.target); });
     uni.uSunCol.value.copy(sun.color).multiplyScalar(sun.intensity * 0.13); if (ciel) { ciel.peindre({ S, h, couv, brume: c.brume, soleil: cSol.copy(sun.color).multiplyScalar(sun.intensity) }); if (c.fog) c.fog.color.copy(ciel.couleurBrume(h, couv)); }
     if (mats.Eau_bassin && ciel) { mats.Eau_bassin.roughness = 0.12; }
@@ -194,7 +203,7 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
   }
   const boucles = Object.values(P.chemins || {}).map((c) => { const pts = c.points.map(([x, , z]) => ({ x, z })); return c.boucle ? pts : pts.concat(pts.slice(1, -1).reverse()); }), Tr = P.terrain; setMonth(new Date().getMonth() + 1);
   return {
-    root, mats, loops: boucles, names: Object.keys(P.chemins || {}), update, wind: uni, observatoire, lamps: P.lumieres, skip: /^$/, placement: P, niveau: NIVEAU, regler, oracle, trier, jeux, depart: P.depart, ciel,
+    root, mats, loops: boucles, names: Object.keys(P.chemins || {}), update, wind: uni, observatoire, lamps: P.lumieres, skip: /^$/, placement: P, niveau: NIVEAU, regler, oracle, trier, jeux, depart: P.depart, ciel, feuilles,
     get colliders() { return colliders(); }, get env() { return ciel ? ciel.env : null; }, tons: THREE.AgXToneMapping,
     height(x, z) { const fx = Math.min(Math.max((x - Tr.x0) / Tr.pas, 0), Tr.nx - 1.001), fz = Math.min(Math.max((z - Tr.z0) / Tr.pas, 0), Tr.nz - 1.001), i = fx | 0, j = fz | 0, u = fx - i, v = fz - j; return (Tr.h[j][i] * (1 - u) + Tr.h[j][i + 1] * u) * (1 - v) + (Tr.h[j + 1][i] * (1 - u) + Tr.h[j + 1][i + 1] * u) * v; },
     ancres: P.ancres || {}, get version() { return version; },

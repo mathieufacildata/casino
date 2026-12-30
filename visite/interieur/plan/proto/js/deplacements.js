@@ -2,7 +2,7 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCycliste } from './cycliste.js?v=12301542';
+import { creerCycliste } from './cycliste.js?v=12301602';
 const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -330, x1: 330, z0: -545, z1: 215 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const VITESSES = { pied: [2.1, 4], velo: [5.2, 7] };

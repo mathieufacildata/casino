@@ -1,7 +1,7 @@
 // tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
 // Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
 import * as THREE from 'three';
-import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301542';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301602';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
 
@@ -28,23 +28,29 @@ export function brancherTierce(monde) {
       S.bras(s, _b.clone().add(V(0, 0.028, 0.0)), V(-g * 0.12, -0.25, 1), V(0, -1, -0.15), V(g * 0.55, -0.6, -0.4)); S.plier(s, P.ref, [44, 52, 34], 26, 0.85);
       if (pe) { pe.getWorldPosition(_a).applyMatrix4(inv); const B = S.g('ball_' + s).P0, A = S.g('foot_' + s).P0; _a.x = Math.sign(_a.x || g) * Math.max(Math.abs(_a.x), 0.10); const inc = 0.22, off = V(0, A.y, A.z - B.z).applyAxisAngle(X, inc); S.ik('thigh_' + s, 'calf_' + s, 'foot_' + s, _a.clone().add(off).add(V(0, 0.03, 0)), V(g * 0.12, 0.1, 1)); S.setQ('foot_' + s, new THREE.Quaternion().setFromAxisAngle(X, inc).multiply(S.g('foot_' + s).Q0)); } }
     P.J && P.J.maj(dt); return true; }
-  const _q = new THREE.Quaternion();
+  const _q = new THREE.Quaternion(); let mien = false; const brutal = (p, P) => { const d = Math.hypot(p.x - (P.ax ?? p.x), p.z - (P.az ?? p.z)); P.ax = p.x; P.az = p.z; return d > 1e-4; }; // le visiteur avance-t-il à cette image ?
   // ---- caméra
   let k = actif ? 1 : 0, dist = 0, etroit = 0, large = 1, cy = null, hy = 0; const tete = V(), but = V();
   const touche = (ax, ay, az, bx, by, bz) => collisions.blocked(ax, ay, az, bx, by, bz);
   // Plus long recul libre de la tête vers la caméra, à 4 cm près ; un rayon central et quatre rayons voisins.
   function libre(o, dx, dy, dz, max) { let m = max; const rx = -dz, rz = dx, l = Math.hypot(rx, rz) || 1; for (const [c, h] of [[0, 0], [0.17, 0], [-0.17, 0], [0, 0.14], [0, -0.14]]) { const ox = rx / l * c, oz = rz / l * c, t = (d) => touche(o.x, o.y, o.z, o.x + dx * d + ox, o.y + dy * d + h, o.z + dz * d + oz); if (!t(m + 0.12)) continue; let a = 0, b_ = m; for (let i = 0; i < 6; i++) { const q = (a + b_) / 2; if (t(q + 0.12)) b_ = q; else a = q; } m = a; } return m; }
   function maj(dt) { if (etat.fete && etat.fete.corps) return; // pendant la danse, fete-danse.js tient le personnage et la caméra (lot « fête »)
-    dt = Math.min(dt, 0.1); const st = walker.state, p = walker.pos, aVelo = !!(etat.depl && etat.depl.aVelo), pret = P && P.nom === qui; const v3 = actif && pret; if (actif && !pret && !charge && !accueil()) choisir(qui); if (!aVelo) WALK.eye = PERSONNAGES[qui].yeux;
+    const reel = dt; dt = Math.min(dt, 0.1); const st = walker.state, p = walker.pos, aVelo = !!(etat.depl && etat.depl.aVelo), pret = P && P.nom === qui; const v3 = actif && pret; if (actif && !pret && !charge && !accueil()) choisir(qui); if (!aVelo) WALK.eye = PERSONNAGES[qui].yeux;
     if (!pret || (!v3 && k <= 0)) { if (P) P.holder.visible = false; { const c = etat.depl && etat.depl.cycliste; if (c && c.racine && !c.racine.visible) c.racine.visible = true; } dist = 0; cy = null; if (!aVelo && velo && velo.cadre.scale.x !== 1) velo.cadre.scale.setScalar(1); return; }
     // le corps : il se tourne vers où il va ; à l'arrêt il garde son cap
-    const saut = Math.hypot(p.x - P.x, p.z - P.z), dx = p.x - P.x, dz = p.z - P.z; if (saut > 1.5) { P.yaw = st.yaw + Math.PI; cy = null; P.v = 0; } P.x = p.x; P.z = p.z; const brut = saut > 1.5 ? 0 : saut / Math.max(dt, 1e-3); P.v += (brut - P.v) * (1 - Math.exp(-dt * 11)); if (brut < 0.02 && P.v < 0.12) P.v = 0;
+    // Le corps suit le visiteur avec un peu de souplesse : il part, tourne et s'arrête sans à-coup, même si la marche, elle, est immédiate.
+    const saut = Math.hypot(p.x - P.x, p.z - P.z) > 1.5 || P.cx == null; if (saut) { P.yaw = st.yaw + Math.PI; cy = null; P.v = 0; P.cx = p.x; P.cz = p.z; P.vx = P.vz = 0; P.sens = 'av'; P.M.remettre(); } P.x = p.x; P.z = p.z;
+    { const om = 15, n = Math.max(1, Math.ceil(dt / 0.02)), h = dt / n; for (let i = 0; i < n; i++) { P.vx += ((p.x - P.cx) * om * om - 2 * om * P.vx) * h; P.vz += ((p.z - P.cz) * om * om - 2 * om * P.vz) * h; P.cx += P.vx * h; P.cz += P.vz * h; } } P.v = Math.hypot(P.vx, P.vz); if (P.v < 0.1) P.v = 0; void reel;
+    // Sens : devant, il se tourne vers où il va ; derrière, il recule ; sur le côté, il fait des pas chassés. Marges larges pour ne pas hésiter entre deux.
+    if (!aVelo) { const vers = Math.atan2(P.vx, P.vz), dos = st.yaw + Math.PI, d = wrap(vers - dos), ad = Math.abs(d); if (P.v > 0.2) { const s = P.sens; P.sens = ad < (s === 'av' ? 1.2 : 0.95) ? 'av' : ad > (s === 're' ? 1.95 : 2.2) ? 're' : 'co'; const vise = P.sens === 'av' ? vers : P.sens === 're' ? vers + Math.PI : dos, e = wrap(vise - P.yaw), mx = (P.M.w < 0.5 ? 5 : 3.4) * dt; P.yaw += borne(e * (1 - Math.exp(-dt * 8)), -mx, mx); P.dir = wrap(vers - P.yaw); if (P.sens === 'av') P.dir = borne(P.dir, -1.05, 1.05); } }
+    // Allure humaine quand on se voit marcher : 1,55 m/s, course 3,3 ; moins vite de côté et à reculons ; un tiers de seconde pour se lancer.
+    if (v3 && !aVelo && k > 0.4) { const f = !P.v || P.sens === 'av' ? 1 : P.sens === 're' ? 0.62 : 0.55, enf = PERSONNAGES[qui].genre === 'e' ? 0.85 : 1; P.elan = Math.min(1, Math.max(0.45, brutal(p, P, dt) ? (P.elan || 0.45) + dt / 0.35 : 0.45)); WALK.speed = 1.55 * enf * f * P.elan; WALK.run = P.sens === 'av' ? 3.3 * enf * P.elan : WALK.speed; mien = true; } else if (mien) { mien = false; if (!aVelo) { WALK.speed = 2.1; WALK.run = 4; } }
     { const c = etat.depl && etat.depl.cycliste; if (c && c.racine) c.racine.visible = !(v3 && k > 0.02); } // le corps vu à la première personne (équipe humains) laisse la place au personnage choisi
-    if (aVelo) chevaucher(dt); else { if (P.v > 0.15 && saut > 1e-4) { const vise = Math.atan2(dx, dz), e = wrap(vise - P.yaw); P.yaw += e * (1 - Math.exp(-dt * (Math.abs(e) > 2 ? 7 : 9))); } const S = P.S; P.mx.update(dt); S.fk(); if (P.v > 0.12) for (const s of ['l', 'r']) S.plier(s, P.ref, [15, 22, 15], 9, 0.75);
-      P.M.maj(dt, { x: p.x, y: p.y, z: p.z, yaw: P.yaw, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => collisions.floor(x, y + 0.5, z, 1.1) }); P.holder.position.set(p.x, p.y, p.z); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }
+    if (aVelo) chevaucher(dt); else { const S = P.S; P.mx.update(dt); S.fk(); if (P.v > 0.12) for (const s of ['l', 'r']) S.plier(s, P.ref, [15, 22, 15], 9, 0.75);
+      P.M.maj(dt, { x: P.cx, y: p.y, z: P.cz, yaw: P.yaw, dir: P.dir || 0, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => collisions.floor(x, y + 0.5, z, 1.1) }); P.holder.position.set(P.cx, p.y, P.cz); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }
     // la caméra : hauteur amortie (marches), recul amorti, jamais à travers un mur
     const h = aVelo ? P.epaule + 0.15 : P.epaule; if (cy == null) cy = p.y; cy += (p.y - cy) * Math.min(1, dt * 7); hy += ((aVelo ? 0.12 : 0) - hy) * Math.min(1, dt * 4); const pi = borne(st.pitch, -1.1, 0.9), cp = Math.cos(pi), fx = -Math.sin(st.yaw) * cp, fy = Math.sin(pi), fz = -Math.cos(st.yaw) * cp, rx = Math.cos(st.yaw), rz = -Math.sin(st.yaw);
-    tete.set(p.x, cy + h + 0.12, p.z); const voulu = DOS + (aVelo ? 0.7 : 0); // de la tête : en arrière, au-dessus de l'épaule, un peu à droite
+    tete.set(aVelo ? p.x : P.cx, cy + h + 0.12, aVelo ? p.z : P.cz); const voulu = DOS + (aVelo ? 0.7 : 0); // de la tête : en arrière, au-dessus de l'épaule, un peu à droite
     but.set(-fx * voulu + rx * COTE, -fy * voulu * 0.9 + EPAULE - 0.12, -fz * voulu + rz * COTE); const lg = but.length(), ux = but.x / lg, uy = but.y / lg, uz = but.z / lg, m = libre(tete, ux, uy, uz, lg);
     // couloir étroit : retour doux aux yeux du personnage, et l'inverse seulement quand il y a vraiment la place
     if (m < 1.05) { etroit += dt; if (etroit > 0.25) large = 0; } else { etroit = 0; if (m > 1.7) large = Math.min(1, large + dt * 1.6); } const vk = v3 ? (large > 0.6 ? 1 : 0) : 0; k += borne(vk - k, -dt * 2.6, dt * 1.7);
