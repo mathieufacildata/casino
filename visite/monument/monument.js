@@ -9,7 +9,7 @@ const CSS = `#bMerci{position:absolute;left:50%;bottom:176px;transform:translate
 #merci header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 -16px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:#fbf7ee;border-bottom:1px solid #d9ccb4}#merci h2{margin:0;font:700 21px/1.2 Georgia,'Times New Roman',serif;color:#5d1f16}#merci header button{flex:none;min-height:48px;padding:0 16px;border:1px solid #b9ab93;border-radius:10px;background:#fff;color:inherit;font:600 16px system-ui,sans-serif}
 #merci p{margin:12px 0 0}#merci details{margin-top:12px;border-radius:12px;background:#efe5d2}#merci summary{min-height:54px;box-sizing:border-box;padding:14px;cursor:pointer;font-weight:700}#merci summary small{font-weight:500;color:#6b5a4a}#merci ul{list-style:none;margin:0;padding:0 14px 8px}#merci li{padding:10px 0 12px;border-top:1px solid #d3c5a9;overflow-wrap:anywhere}#merci a{display:inline-block;padding:8px 0;color:#7a2a1e;font-weight:600;text-underline-offset:3px}#merci li b{display:inline-block;padding:8px 0}#merci li span{display:block}#merci li span+span{margin-top:3px;font-size:15px;color:#5d5047}
 #merci :focus-visible,#bMerci:focus-visible{outline:3px solid #7a2a1e;outline-offset:2px}`;
-function style() { if (document.getElementById('merciCss')) return; const s = el('style', '', CSS); s.id = 'merciCss'; document.head.append(s); }
+function style() { if (document.getElementById('merciCss') || document.querySelector('link[href$="css/style.css"]')) return; const s = el('style', '', CSS); s.id = 'merciCss'; document.head.append(s); }
 
 /** Ouvre le panneau des remerciements. Utilisable du menu comme de la pierre. */
 export async function ouvrirSources(monde) {

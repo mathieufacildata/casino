@@ -1,0 +1,1 @@
+Tetes et mains : MHR (Meta, Apache 2.0) par humanLab (Apache 2.0), modifiees : identite inventee, allegement, conversion glTF, greffe sur un autre squelette.

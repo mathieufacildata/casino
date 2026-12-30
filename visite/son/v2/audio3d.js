@@ -1,6 +1,6 @@
 // Paysage sonore spatialisé du Casino Mauresque — module ES, dépend seulement de three (Web Audio natif).
 //
-//   import { createSoundscape } from './son/v2/audio3d.js?v=12301746';
+//   import { createSoundscape } from './son/v2/audio3d.js?v=12301921';
 //   const son = createSoundscape({ camera, scene });        // rien ne se charge, rien ne joue : COUPÉ par défaut
 //   bouton.onclick = () => son.setEnabled(true);            // dans un geste de l'utilisateur
 //   son.addSource(estrade, 'orchestre', { place: 'bal' });  // une source = un objet de la scène (ou une position)

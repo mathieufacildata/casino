@@ -1,0 +1,4 @@
+Polices sous licence SIL OFL 1.1 (textes joints), réduites au latin et converties en woff2 par interface/polices.py.
+fraunces, fraunces-italique : Fraunces. poppins-500, poppins-700 : Poppins.
+limelight.woff2 : version modifiée de « Limelight » ; josefin.woff2 : version modifiée de « Josefin Sans ».
+Leurs noms étant réservés par la licence, les fichiers modifiés s'appellent « Soir Titre » et « Soir Texte ».

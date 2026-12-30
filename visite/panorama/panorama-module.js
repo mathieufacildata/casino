@@ -3,10 +3,10 @@
 //   pano.collisions.forEach((m, i) => collisions.ajouter('observatoire' + i, buildCollider([m], null)));
 //   pano.maj(dt, camera, walker);   // à chaque image, après walker.update
 import * as THREE from 'three';
-import { creerObservatoire, COTES } from './observatoire.js?v=12301746';
-import { creerVilleLoin } from './ville-loin.js?v=12301746';
-import { monuments } from './monuments.js?v=12301746';
-import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301746';
+import { creerObservatoire, COTES } from './observatoire.js?v=12301921';
+import { creerVilleLoin } from './ville-loin.js?v=12301921';
+import { monuments } from './monuments.js?v=12301921';
+import { creerRelief, creerSol, creerArbres, creerForet, creerBassin, MER } from './paysage-loin.js?v=12301921';
 export function creerPanorama({ scene, renderer, camera, q = 'bas', base = '', parc = null, ville = null, front = null }) {
   const R = { erreurs: [], q }; parc?.root.updateMatrixWorld(true);
   const terrains = []; parc?.root.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && (o.name === 'Terrain' || o.parent?.name === 'Terrain')) terrains.push(o); });

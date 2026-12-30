@@ -4,11 +4,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import * as V1 from './humains.js?v=12301746';
-import * as peau from './peau2.js?v=12301746';
-import * as brins from './brins.js?v=12301746';
-import { creerJupe } from './jupe.js?v=12301746';
-export * from './humains.js?v=12301746';
+import * as V1 from './humains.js?v=12301921';
+import * as peau from './peau2.js?v=12301921';
+import * as brins from './brins.js?v=12301921';
+import { creerJupe } from './jupe.js?v=12301921';
+export * from './humains.js?v=12301921';
 const QT = () => new THREE.Quaternion();
 // vitesse nominale des anciens clips (m/s a la taille de reference) : le nouveau pas est mis a cette vitesse, donc les reglages des appelants restent justes
 const NOMINAL = { f: { Marche: .886, h: .87 }, h: { Marche: .9, Marche_naturelle: 1.514, h: .93 } };

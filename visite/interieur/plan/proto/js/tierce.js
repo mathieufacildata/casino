@@ -1,14 +1,14 @@
 // tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
 // Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
 import * as THREE from 'three';
-import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301746';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301921';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
 
 export function brancherTierce(monde) {
   const { scene, camera, walker, collisions, etat, WALK } = monde, tel = matchMedia('(pointer:coarse)').matches || /[?&]qualite=bas/.test(location.search), stage = document.getElementById('stage');
   let qui = visiteur.id || 'jeune', actif = souvenir.lire('vue') === '3', P = null, demande = 0;
-  const css = document.createElement('style'); css.textContent = '#bVue{position:absolute;left:12px;top:290px;min-height:44px;min-width:112px;border-radius:12px;border:0;background:#1f4d3a;color:#fff;font:600 15px system-ui}'; document.head.append(css); const b = document.createElement('button'); b.id = 'bVue'; b.type = 'button'; stage.append(b);
+  const css = document.createElement('style'); css.textContent = '/* styles : css/style.css */'; document.head.append(css); const b = document.createElement('button'); b.id = 'bVue'; b.type = 'button'; stage.append(b);
   const nommer = () => { b.textContent = actif ? 'Par mes yeux' : 'Me voir'; b.setAttribute('aria-pressed', actif); }; nommer();
   // ---- personnage
   const tacheGeo = new THREE.CircleGeometry(0.42, 20).rotateX(-Math.PI / 2); let tacheMat = null; const tache = () => { if (!tacheMat) { const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 2, 32, 32, 32); g.addColorStop(0, 'rgba(0,0,0,.72)'); g.addColorStop(0.5, 'rgba(0,0,0,.36)'); g.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = g; k.fillRect(0, 0, 64, 64); tacheMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, color: 0x1a120a, polygonOffset: true, polygonOffsetFactor: -2 }); } const m = new THREE.Mesh(tacheGeo, tacheMat); m.renderOrder = 1; return m; };

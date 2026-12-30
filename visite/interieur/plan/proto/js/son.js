@@ -1,9 +1,9 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js?v=12301746').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12301921').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301746';
-import { creerPhonographe } from './phonographe.js?v=12301746';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301921';
+import { creerPhonographe } from './phonographe.js?v=12301921';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers
@@ -47,7 +47,7 @@ export function brancherSon(monde, opt = {}) {
   // ================================================================ boutons
   const memo = (v) => { try { if (v === undefined) return localStorage.getItem('casino-son'); localStorage.setItem('casino-son', v); } catch (e) { return null; } return v; };
   const stage = document.getElementById('stage'), css = document.createElement('style'), boite = document.createElement('div'), bs = {}; let marche = false, voulu = memo() !== '0';
-  css.textContent = '#sonB{position:absolute;right:12px;top:226px;display:flex;gap:8px}#sonB button,#bSonnette{min-width:48px;min-height:48px;padding:0 11px;border-radius:12px;border:1px solid #fff4df66;background:#1a120cd0;color:#fff4df;font:600 14px system-ui,sans-serif;display:flex;align-items:center;gap:8px;justify-content:center;cursor:pointer}#sonB button[aria-pressed=true]{background:#fff4df;color:#2a211c}#bSonnette{position:absolute;left:132px;top:236px}#bSonnette[hidden]{display:none}#sonB button:focus-visible,#bSonnette:focus-visible{outline:3px solid #f0b35a;outline-offset:2px}';
+  css.textContent = '/* styles : css/style.css */';
   const bouton = (id, html, titre, f, ou) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.innerHTML = html; b.title = titre; b.setAttribute('aria-label', titre); b.onclick = f; ou.append(b); return b; };
   if (stage) { document.head.append(css); boite.id = 'sonB'; stage.append(boite); bs.son = bouton('bSon', COUPE, 'Son', () => allumer(!marche), boite); bs.phono = bouton('bPhono', PAVILLON + '<span>Phonographe</span>', 'Phonographe : musique de l’époque', () => { if (!marche) allumer(true); phono.basculer(); peindre(); }, boite); bs.clo = bouton('bSonnette', CLOCHE, 'Sonnette', () => sonner(), stage); bs.clo.hidden = true;
     const bas = document.getElementById('bas'); if (bas) { const c = document.createElement('div'); c.innerHTML = `Sons : « Oculus Audio Pack 01 », Oculus VR, CC BY 4.0, modifiés ; Kenney, OwlishMedia. <a style="color:inherit" target="_blank" rel="noopener" href="${new URL('../../../../son/v2/credits.html', import.meta.url).href}">Tous les crédits des sons</a>`; bas.append(c); } }

@@ -22,9 +22,9 @@ const CSS = `.dlg-b{position:absolute;left:0;top:0;max-width:min(260px,70vw);bac
 /** personnes() est relu 5 fois par seconde ; visiteur() rend { x, y, z, regard:[x,z] } ; camera : une PerspectiveCamera de three. */
 export function creerDialogues({ habitants, dialogues, hote, personnes, visiteur, camera, libre = () => true, voix = null, surEvenement = null, memoire = creerMemoire() }) {
   const H = Object.fromEntries(habitants.habitants.map((h) => [h.id, h])), D = dialogues.dialogues, AN = dialogues.anonymes || {}, el = (t, c, p = hote) => { const e = document.createElement(t); e.className = c; p.append(e); return e; };
-  if (!document.getElementById('dlg-css')) { const s = document.createElement('style'); s.id = 'dlg-css'; s.textContent = CSS; document.head.append(s); }
+  if (!document.getElementById('dlg-css') && !document.querySelector('link[href$="css/style.css"]')) { const s = document.createElement('style'); s.id = 'dlg-css'; s.textContent = CSS; document.head.append(s); }
   const bulle = el('div', 'dlg-b'), bouton = el('button', 'dlg-p'), carte = el('section', 'dlg-c'); bulle.setAttribute('aria-hidden', 'true'); bouton.type = 'button'; bouton.hidden = carte.hidden = true; carte.setAttribute('role', 'dialog'); carte.setAttribute('aria-label', 'Conversation');
-  const E = { cible: null, conv: null, dit: null, liste: [], age: 9, horloge: 0 }, repos = new Map(), dernier = new Map(); let son = null, vu = null, va = 0;
+  const API = {}; const E = { cible: null, conv: null, dit: null, liste: [], age: 9, horloge: 0 }, repos = new Map(), dernier = new Map(); let son = null, vu = null, va = 0;
   const evt = (type, o = {}) => { if (surEvenement) try { surEvenement({ type, ...o }); } catch (e) { console.error('dialogues', e); } };
   const parler = (id, partie, texte) => { try { son && son.arreter && son.arreter(); son = voix ? voix({ id, partie, texte }) || null : null; } catch { son = null; } evt('parole', { id, partie, texte }); };
   const cle = (p) => p.cle || p.id || p.modele;
@@ -39,11 +39,11 @@ export function creerDialogues({ habitants, dialogues, hote, personnes, visiteur
   }
   // --- la conversation
   const ferme = () => { carte.hidden = true; carte.replaceChildren(); };
-  function finir(raison = 'fin') { const c = E.conv; if (!c) return; E.conv = null; ferme(); try { c.p.relacher && c.p.relacher(); } catch (e) { console.error('dialogues', e); } try { son && son.arreter && son.arreter(); } catch { /* rien */ } son = null; repos.set(cle(c.p), E.horloge + 25); evt('fin', { id: c.id, raison }); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }
+  function finir(raison = 'fin') { const c = E.conv; if (!c) return; E.conv = null; ferme(); if (API.surFin) API.surFin(); try { c.p.relacher && c.p.relacher(); } catch (e) { console.error('dialogues', e); } try { son && son.arreter && son.arreter(); } catch { /* rien */ } son = null; repos.set(cle(c.p), E.horloge + 25); evt('fin', { id: c.id, raison }); if (document.activeElement && document.activeElement !== document.body) document.activeElement.blur(); }
   function peindre(texte, note, choix) {
     const c = E.conv, h = H[c.id], tete = document.createElement('header'), qui = document.createElement('div'), b = document.createElement('b'), s = document.createElement('small'), x = document.createElement('button'), t = document.createElement('p'), n = document.createElement('p');
     b.textContent = h.prenom.charAt(0).toUpperCase() + h.prenom.slice(1) + (h.surnom && h.surnom !== h.prenom ? `, dit${h.genre === 'f' ? 'e' : ''} « ${h.surnom} »` : ''); s.textContent = `${h.metier.charAt(0).toUpperCase() + h.metier.slice(1)}. Aujourd’hui : ${h.veut}.`; x.type = 'button'; x.textContent = '×'; x.setAttribute('aria-label', 'Reprendre ma promenade'); x.onclick = () => finir('visiteur'); qui.append(b, s); tete.append(qui, x); t.className = 't'; t.setAttribute('role', 'status'); t.textContent = `« ${texte} »`; n.className = 'n'; n.textContent = note || '';
-    c.choix = choix; carte.replaceChildren(tete, t, n, ...choix.map(([libelle, f], i) => { const q = document.createElement('button'), k = document.createElement('kbd'); q.type = 'button'; k.textContent = choix.length > 1 ? i + 1 : 'E'; q.append(k, libelle); q.onclick = f; return q; })); carte.hidden = false; carte.scrollTop = 0;
+    c.choix = choix; carte.replaceChildren(tete, t, n, ...choix.map(([libelle, f], i) => { const q = document.createElement('button'), k = document.createElement('kbd'); q.type = 'button'; k.textContent = choix.length > 1 ? i + 1 : 'E'; q.append(k, libelle); q.onclick = f; return q; })); carte.hidden = false; carte.scrollTop = 0; c.vu = [texte, note, choix]; if (API.surCarte) API.surCarte(carte, c);
   }
   function commencer(p = E.cible) {
     if (!p || !p.id || p.texteSeul || E.conv || !D[p.id]) return false; const d = D[p.id], M = memoire.m, fait = (M.echos[p.id] ||= {}), echo = d.echos.find((e) => M.cles[e.si] && !fait[e.si]); E.conv = { id: p.id, p, etape: 0 }; E.dit = null; bulle.style.opacity = 0; bouton.hidden = true; try { p.figer && p.figer(); } catch (e) { console.error('dialogues', e); }
@@ -62,7 +62,7 @@ export function creerDialogues({ habitants, dialogues, hote, personnes, visiteur
       E.cible = m; if (m && !E.dit && va < 3.2) entendre(m); const peut = !!(m && m.id && !m.texteSeul && va < 3.2); if (peut) { const n = H[m.id].prenom, t = 'Parler à ' + n; if (bouton.dataset.t !== t) { bouton.dataset.t = t; const k = document.createElement('kbd'); k.textContent = 'E'; bouton.replaceChildren(k, t.replace('à le ', 'au ')); } } bouton.hidden = !peut; }
     if (E.dit) { const q = E.liste.find((p) => cle(p) === cle(E.dit.p)) || E.dit.p; if (E.horloge > E.dit.fin || dist(q) > PRES + 2.5 || !placer(q)) { bulle.style.opacity = 0; E.dit = null; } }
   }
-  return { maj, etat: E, _tous: () => personnes(), commencer, repondre, saluer, finir, memoire, H, D, detruire() { finir('fermeture'); removeEventListener('keydown', touche); bulle.remove(); bouton.remove(); carte.remove(); } };
+  return Object.assign(API, { dire(t) { const c = E.conv; if (!c) return; parler(c.id, 'libre', t); peindre(t, '', c.vu[2]); }, redire() { if (E.conv) peindre(...E.conv.vu); }, maj, etat: E, _tous: () => personnes(), commencer, repondre, saluer, finir, memoire, H, D, detruire() { finir('fermeture'); removeEventListener('keydown', touche); bulle.remove(); bouton.remove(); carte.remove(); } });
 }
 
 // ---- adaptateurs : ils lisent la visite et retiennent les gens, sans modifier aucun fichier des autres équipes ------------------------------------
@@ -98,9 +98,9 @@ export function gensDuParc(vie, ids, camera) {
 }
 
 /** Les deux lignes de monde.js : voir INTEGRATION.md. */
-export async function brancher(monde, options = {}) {
+export async function brancher(monde, options = {}) { const { brancherMicro } = await import('./micro.js?v=12301921');
   const base = new URL('./', import.meta.url), lire = async (f) => { const r = await fetch(new URL(f, base)); if (!r.ok) throw new Error(f + ' : ' + r.status); return r.json(); }, [habitants, dialogues] = await Promise.all([lire('habitants.json'), lire('dialogues.json')]), ids = {}; for (const h of habitants.habitants) for (const p of h.presences) ids[p] = h.id;
   const { etat, walker, camera } = monde, hote = document.getElementById('stage') || document.body, cache = () => ['plan', 'aide'].some((i) => { const e = document.getElementById(i); return e && !e.hidden && e.getClientRects().length; });
-  return creerDialogues({ habitants, dialogues, hote, camera, libre: () => !cache(), visiteur: () => { const p = walker.pos, y = walker.state.yaw; return { x: p.x, y: p.y, z: p.z, regard: [-Math.sin(y), -Math.cos(y)] }; },
-    personnes: () => { const bas = walker.pos.y < -12, L = []; try { if (bas && etat.rue) L.push(...gensDeLaRue(etat.rue, ids)); else if (!bas && etat.vie) L.push(...gensDuParc(etat.vie, ids, camera)); } catch (e) { if (!etat.erreurs.includes('dialogues : ' + e.message)) etat.erreurs.push('dialogues : ' + e.message); } return L; }, ...options });
+  const Dia = creerDialogues({ habitants, dialogues, hote, camera, libre: () => !cache(), visiteur: () => { const p = walker.pos, y = walker.state.yaw; return { x: p.x, y: p.y, z: p.z, regard: [-Math.sin(y), -Math.cos(y)] }; },
+    personnes: () => { const bas = walker.pos.y < -12, L = []; try { if (bas && etat.rue) L.push(...gensDeLaRue(etat.rue, ids)); else if (!bas && etat.vie) L.push(...gensDuParc(etat.vie, ids, camera)); } catch (e) { if (!etat.erreurs.includes('dialogues : ' + e.message)) etat.erreurs.push('dialogues : ' + e.message); } return L; }, ...options }); Dia.micro = brancherMicro(Dia); return Dia;
 }
