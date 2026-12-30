@@ -10,6 +10,7 @@ import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
 import { buildCollider } from '../../../../casino/js/walk.js';
 import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js';
 import { fusionner } from './fusion.js';
+import { decorMarine, tableHuitres, couteau } from './fete-decor.js';
 
 const ICI = import.meta.url, HUM = new URL('../../../../casino/models/humains/', ICI).href, MOB = new URL('../../../fete/', ICI).href;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y0 = 3.714;
@@ -19,16 +20,18 @@ const TEMPS = 1.031 / 3; // un temps de la valse jouée (s) : le Beau Danube ble
 // ---- programme. Attesté = cité par les sources du dossier (casino/histoire.md, recherche-style/typicite-bassin.md) ; le reste est une évocation.
 // Placements en repère de la salle (x est, z sud, sol à 0). luxe : retiré sur téléphone.
 export const PROGRAMME = {
-  bal: { nom: 'Bal du soir', note: 'Attesté : bals au casino, gala suivi d’un bal le 3 septembre 1899. Évocation : danseurs, toilettes, orchestre et buffet.', mobilier: 'mobilier-bal.glb', danse: true,
+  bal: { nom: 'La fête de la Marine : le bal', note: 'D’après la fête du 5 août 1904, donnée pour les officiers du croiseur « Cassini » et des contre-torpilleurs « Baliste » et « Bombarde » : banquet, concert et bal au Casino Mauresque (attesté, Société historique d’Arcachon). Décor, huîtres, invités et musique : évocation.', mobilier: 'mobilier-bal.glb', danse: true, table: [-2.5, 0, 4.12],
     piste: { cx: 0, cz: -0.05, rx: 2.62, rz: 2.95 },
     couples: [['bal_habit_jeune', 'bal_ivoire'], ['bal_habit_a', 'bal_rose'], ['bal_habit_c', 'bal_eau'], ['bal_habit_b', 'bal_mauve'], ['bal_habit_mur', 'bal_paille'], ['bal_habit_e', 'bal_perle', 1], ['bal_habit_f', 'bal_corail', 1]],
     gens: [
       { h: 'croupier', p: [3.02, 0, 4.55, 0], a: 'Pianiste' }, { h: 'bal_mus_a', p: [-1.1, 0.75, 6.82, 2.95], a: 'Violoniste' }, { h: 'bal_mus_b', p: [-2.12, 0.75, 6.9, 2.75], a: 'Violoniste' },
       { h: 'bal_noire', p: [4.55, 0, -6.98, -PI / 2], a: 'Assis_discute', applaudit: 1 }, { h: 'bal_ciel', p: [4.55, 0, -6.28, -PI / 2], a: 'Assis_cafe', applaudit: 1 },
-      { h: 'garcon_cafe', p: [-2.75, 0, -5.9, PI / 2], sert: [[-2.75, -5.9, PI / 2, 5], [-3.95, -3.6], [-3.95, 3.4, PI / 2, 4], [-3.95, -3.6], [-1.9, -5.1], [2.0, -5.1], [3.7, -5.6, 1.9, 5], [2.0, -5.1]] },
+      { h: 'fete_ecailler_a', p: [-2.95, 0, 4.80, PI], a: 'Attente', ouvre: 0 }, { h: 'fete_ecailler_b', p: [-1.95, 0, 4.80, PI], a: 'Attente', ouvre: 1.9, luxe: 1 },
+      { h: 'fete_garcon_b', p: [3.8, 0, -3.4, PI], luxe: 1, sert: [[3.95, -3.5, -PI / 2, 5], [3.95, 3.3, -PI / 2, 5]] }, { h: 'fete_garcon_c', p: [-0.6, 0, 4.45, PI], luxe: 1, a: 'Attente', plateau: 1 },
+      { h: 'garcon_cafe', p: [-2.75, 0, -5.9, PI / 2], sert: [[-2.75, -5.9, PI / 2, 5], [-3.95, -3.6], [-3.95, 2.0, 0.5, 4], [-3.95, -3.6], [-1.9, -5.1], [2.0, -5.1], [3.7, -5.6, 1.9, 5], [2.0, -5.1]] },
       { h: 'bal_nuit', p: [2.05, 0, -6.55, 0.9], a: 'Discute', applaudit: 1 },
       { h: 'bal_habit_age', p: [2.8, 0, -6.0, -2.35], a: 'Attente', applaudit: 1, luxe: 1 }, { h: 'bal_maitre', p: [-4.52, 0, -6.2, PI / 2], a: 'Attente', luxe: 1 }, { h: 'bal_habit_d', p: [-4.6, 0, -1.45, PI / 2], a: 'Assis_discute', luxe: 1 },
-      { h: 'bal_habit_h', p: [-3.62, 0, 4.6, 0.85], a: 'Discute', applaudit: 1, luxe: 1 }, { h: 'bal_verte', p: [-2.95, 0, 4.2, -2.25], a: 'Rit', applaudit: 1, luxe: 1 },
+      { h: 'bal_habit_h', p: [-3.55, 0, 3.22, 0.75], a: 'Discute', applaudit: 1, luxe: 1 }, { h: 'bal_verte', p: [-2.72, 0, 3.30, -0.9], a: 'Rit', applaudit: 1, luxe: 1 },
       { h: 'bal_habit_g', p: [-1.75, 0, -7.1, 0.3], a: 'Attente', applaudit: 1, luxe: 1 }, { h: 'bal_grise', p: [-1.5, 0, -6.25, -2.9], a: 'Discute', applaudit: 1, luxe: 1 }],
     sieges: [[4.6, -1.45, -PI / 2], [4.6, 1.45, -PI / 2], [-4.6, 1.45, PI / 2], [-4.6, 1.95, PI / 2]] },
 };
@@ -40,7 +43,7 @@ export function brancherFete(monde) {
   const charge = new GLTFLoader(); charge.setMeshoptDecoder(MeshoptDecoder); const pause = (ms = 25) => new Promise((r) => setTimeout(r, ms));
   let env = null; const lumiere = (m) => { m.envMap = env; m.envMapIntensity = 0.42; m.needsUpdate = true; return m; };
   const U = creerHumains({ base: HUM, niveau: tel ? 'moyen' : 'haut', greffe: lumiere });
-  let acteurs = [], couples = [], prog = null, nomProg = '', mobilier = null, enCours = null, pret = false, choixVisiteur = null;
+  let acteurs = [], couples = [], prog = null, nomProg = '', mobilier = null, decor = null, enCours = null, pret = false, choixVisiteur = null;
 
   // ---- ombres de contact
   let ombre = null; const geoO = new THREE.CircleGeometry(0.42, 20).rotateX(-PI / 2);
@@ -56,9 +59,10 @@ export function brancherFete(monde) {
     const H = await U.creer(s.h, DAME.test(s.h) ? 'f' : 'h'), A = { s, H: [H], x: s.p[0], y: s.p[1], z: s.p[2], yaw: s.p[3], v: 0, acc: 0, dist: 9, r: 0.3, halte: 3, wp: 0, state: '' }; A.holder = new THREE.Group(); A.holder.add(H.groupe);
     const noms = new Set(['Attente', s.a || 'Attente']); if (s.applaudit) noms.add('Applaudit'); if (s.sert) noms.add('Sert'); for (const n of noms) await H.clip(n);
     H.sq.repos(); H.sq.doigts('l', H.ref, 1); H.sq.doigts('r', H.ref, 1); A.mixer = new THREE.AnimationMixer(H.racine); A.actions = {}; for (const [n, c] of Object.entries(H.clips)) if (c) A.actions[n] = A.mixer.clipAction(c);
-    if (s.sert) { A.tray = plateau(); A.holder.add(A.tray); H.jupe.jRayon.value = 0.15; }
+    if (s.sert || s.plateau) { A.tray = plateau(); A.holder.add(A.tray); H.jupe.jRayon.value = 0.15; }
     if (s.a === 'Violoniste') { violon = violon || charge.loadAsync(HUM + 'violon.glb'); const o = cloner((await violon).scene), os = {}, L = []; H.racine.traverse((b) => { if (b.isBone) os[b.name] = b; }); o.traverse((m) => { if (m.isMesh) L.push(m); }); L.forEach((m) => { m.frustumCulled = false; m.material = lumiere(m.material.clone()); H.racine.add(m); if (m.isSkinnedMesh) m.bind(new THREE.Skeleton(m.skeleton.bones.map((b) => os[b.name] || os.head), m.skeleton.boneInverses), m.bindMatrix); }); }
     if (/Assis|Pianiste/.test(s.a || '')) { A.assise = true; const u = H.jupe; if (H.genre === 'h') u.jRayon.value = 0.12; u.jAssis.value.set(1, H.sq.L.thigh_l, 0, 0); u.jSiege.value.set(0.45, 0.2); }
+    if (s.ouvre != null) { A.lame = couteau(lumiere); A.coquille = huitre(); A.holder.add(A.lame, A.coquille); }
     ombrer(H, A.assise); jouer(A, s.a || 'Attente', 0); A.cur.time = Math.random() * A.cur.getClip().duration; A.mixer.update(0); poser(A); A.holder.position.set(A.x, A.y, A.z); A.holder.rotation.y = A.yaw; return A;
   }
   function jouer(A, n, f = 0.4) { const a = A.actions[n] || A.actions.Attente; if (!a || a === A.cur) return; a.reset().setEffectiveWeight(1).play(); if (A.cur) { if (f) A.cur.crossFadeTo(a, f, false); else A.cur.stop(); } A.cur = a; A.anim = n; }
@@ -66,9 +70,17 @@ export function brancherFete(monde) {
   function poser(A) { // après l'animation : mains, jupe, basques, ombres, plateau
     const H = A.H[0], S = H.sq; S.fk();
     if (A.tray) { const k = S.g('upperarm_l').P0.y / 1.42; _a.set(0.20 * k, 1.17 * k, 0.33 * k); S.bras('l', _a, _b.set(-0.35, 0.05, 1), _c.set(0, 1, 0), W(0.5, -1, -0.2)); S.plier('l', H.ref, [6, 8, 6], 0, 0.3); A.tray.position.set(_a.x, _a.y + 0.022, _a.z); const w = 0.012 * Math.sin(A.cur.time / A.cur.getClip().duration * 6.283) * (A.v > 0.1 ? 6 : 1); _a.set(-0.225 * k, 0.80 * k, 0.05 + w); S.bras('r', _a, _b.set(0.03, -1, 0.10), _c.set(1, 0, 0), W(-0.25, 0, -1)); S.plier('r', H.ref, [14, 20, 14], 8, 0.7); }
+    if (A.lame) ecailler(A, S, H);
     if (A.assise && !/Pianiste|Applaudit/.test(A.anim)) { const p = S.g('pelvis').P; if (H.genre === 'f') { S.bras('l', W(p.x + 0.035, p.y + 0.135, p.z + 0.215), W(-0.8, -0.06, 0.55), W(0, -1, 0.15), W(0.7, -1, -0.6)); S.bras('r', W(p.x - 0.03, p.y + 0.158, p.z + 0.235), W(0.8, -0.06, 0.5), W(0, -1, 0.15), W(-0.7, -1, -0.6)); } else ['l', 'r'].forEach((s) => { const g = s === 'l' ? 1 : -1, a = S.g('thigh_' + s).P, k = S.g('calf_' + s).P; S.bras(s, a.clone().lerp(k, 0.62).add(W(0, 0.098, 0)), W(-0.25 * g, -0.12, 1), W(0, -1, 0), W(0.8 * g, -0.7, -0.5)); }); ['l', 'r'].forEach((s) => S.plier(s, H.ref, [12, 16, 10], 8, 0.8)); }
     H.jambes(); suivreOmbres(H); if (H.genre === 'h' && S.i.pans_l1 != null) basques(H, A.v > 0.1 ? 0.5 : 0, 0.6 * Math.sin(A.x * 7 + t * 1.1), 0, A.assise);
   }
+  let geoH = null; const huitre = () => { if (!geoH) { geoH = new THREE.SphereGeometry(0.045, 14, 9); const q = geoH.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), y = q.getY(i), z = q.getZ(i), a = Math.atan2(z, x), k = 1 + 0.09 * Math.sin(a * 5) + 0.05 * Math.sin(a * 13); q.setXYZ(i, x * k * 1.15, y * 0.36 + 0.0025 * Math.sin(x * 260), z * k * 0.88); } geoH.computeVertexNormals(); } return new THREE.Mesh(geoH, lumiere(new THREE.MeshStandardMaterial({ color: 0x8b8573, roughness: 0.86 }))); };
+  // L'écailler : l'huître tenue de la main gauche au-dessus de la table, la lame entre à la charnière, fait levier, il pose et reprend (6 s).
+  function ecailler(A, S, H) { const c = (t + A.s.ouvre) % 6.2, k = S.g('upperarm_l').P0.y / 1.42, entre = lisse(c, 0.7, 1.5) - lisse(c, 3.3, 3.8), force = c > 1.5 && c < 2.6 ? Math.sin(t * 17) * 0.005 : 0, tour = lisse(c, 2.6, 3.0) - lisse(c, 3.3, 3.7), prend = lisse(c, 3.9, 4.6) - lisse(c, 5.3, 6.0), ch = (S.g('head').b.getWorldPosition(_h2), 0); void ch;
+    S.tourner('spine_03', X_, 7); S.tourner('neck_01', X_, 13); S.tourner('head', X_, 12 - 5 * prend);
+    const g = _a.set(0.075 + 0.17 * prend, (1.035 - 0.085 * prend) * k, 0.31 + 0.03 * prend); S.bras('l', g, _b.set(-0.62, 0.05, 0.75), _c.set(0.25, 0.95, -0.15), W(0.9, -0.8, -0.35)); S.plier('l', H.ref, [22, 34, 22], 14, 0.8); A.coquille.position.set(g.x - 0.012, g.y + 0.026, g.z + 0.008); A.coquille.rotation.set(0.1, 0.5, 0.12); A.coquille.visible = !(c > 4.4 && c < 5.1);
+    const d = 0.115 - 0.050 * entre + force, m = _a.set(g.x * (1 - prend) + 0.075 * prend - d - 0.012, 1.066 * k + 0.012 * tour, 0.315); S.bras('r', m, _b.set(0.80, 0.02, 0.45), _c.set(0.15, -0.85 + 0.5 * tour, 0.35), W(-0.9, -0.7, -0.3)); S.plier('r', H.ref, [46, 58, 36], 26, 0.9); A.lame.position.set(m.x + 0.022, m.y - 0.012, m.z + 0.012); A.lame.rotation.set(tour * 0.9, 0, -PI / 2); }
+  const X_ = V(1, 0, 0), _h2 = V();
   function servir(A, dt) { // le garçon : d'un point à l'autre, il s'arrête devant les invités et devant le visiteur
     const L = A.s.sert, w = L[A.wp], dx = w[0] - A.x, dz = w[1] - A.z, d = Math.hypot(dx, dz), ex = walker.pos.x - A.x, ez = walker.pos.z - A.z, e = Math.hypot(ex, ez), gene = e < 1.15 && (ex * Math.sin(A.yaw) + ez * Math.cos(A.yaw)) > 0.2 * e && Math.abs(walker.pos.y - Y0) < 1; let vise = 0;
     if (A.halte > 0) { A.halte -= dt; if (w[2] != null) A.yaw += borne(wrap(w[2] - A.yaw), -2.5 * dt, 2.5 * dt); if (A.halte <= 0) A.wp = (A.wp + 1) % L.length; } else if (d < 0.12) { if (w[3]) A.halte = w[3] * (0.8 + Math.random() * 0.6); else A.wp = (A.wp + 1) % L.length; }
@@ -90,12 +102,12 @@ export function brancherFete(monde) {
   }
 
   // ---- mise en place d'un programme
-  const nettoyer = () => { for (const A of [...acteurs, ...couples]) { if (A.mixer) A.mixer.stopAllAction(); A.H.forEach((H) => H.liberer()); A.holder.removeFromParent(); } acteurs = []; couples = []; if (mobilier) { mobilier.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); mobilier.removeFromParent(); mobilier = null; } collisions.retirer('fete'); pret = false; };
+  const nettoyer = () => { for (const A of [...acteurs, ...couples]) { if (A.mixer) A.mixer.stopAllAction(); A.H.forEach((H) => H.liberer()); A.holder.removeFromParent(); } acteurs = []; couples = []; if (mobilier) { mobilier.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); mobilier.removeFromParent(); mobilier = null; } if (decor) { decor.traverse((o) => { if (o.isMesh) o.geometry.dispose(); }); decor.removeFromParent(); decor = null; } collisions.retirer('fete'); pret = false; };
   async function monter(nom) {
     if (nom === nomProg) return enCours; quitter(true); nomProg = nom; const P = PROGRAMME[nom]; nettoyer(); prog = P; const moi = nom, abandon = () => nomProg !== moi; titrer();
     return enCours = (async () => {
       const q = pieces.bal; q.g.traverse((o) => { if (!env && o.isMesh && o.material.envMap) env = o.material.envMap; });
-      const mob = (await charge.loadAsync(MOB + P.mobilier)).scene; if (abandon()) return; if (P.preparer) P.preparer(mob); mob.traverse((o) => { if (o.isMesh) lumiere(o.material); }); mobilier = new THREE.Group(); mobilier.add(mob); G.add(mobilier); G.updateMatrixWorld(true); collisions.ajouter('fete', buildCollider([mobilier], null)); fusionner(mobilier);
+      const mob = (await charge.loadAsync(MOB + P.mobilier)).scene; if (abandon()) return; if (P.preparer) P.preparer(mob); let table = null; if (P.table) { table = tableHuitres({ lumiere, tel }); table.position.fromArray(P.table); decor = decorMarine({ lumiere, tel }); } mob.traverse((o) => { if (o.isMesh) lumiere(o.material); }); mobilier = new THREE.Group(); mobilier.add(mob); G.add(mobilier); const plein = new THREE.Group(); plein.add(mob); if (table) { const b = new THREE.Mesh(table.userData.solide); b.position.copy(table.position); plein.add(b); } mobilier.add(plein); G.updateMatrixWorld(true); collisions.ajouter('fete', buildCollider([plein], null)); if (table) plein.children[1].removeFromParent(); fusionner(mobilier); if (table) { mobilier.add(table); G.add(decor); G.updateMatrixWorld(true); }
       // le premier couple, le pianiste, puis tout le monde : on rend la main entre deux arrivées
       const C = (P.couples || []).filter((c) => !(tel && c[2])), n = Math.max(1, C.length - 1), F = P.gens.filter((s) => !(tel && s.luxe)), file = []; C.forEach((c, i) => file.push(async () => { const [m, f] = await Promise.all([U.creer(c[0], 'h'), U.creer(c[1], 'f')]), A = { i, H: [m, f], C: creerCouple(m, f, { temps: TEMPS, graine: i * 1.7 }), chemin: cheminDe(P.piste, i, n), holder: new THREE.Group(), r: 0.62, y: 0, x: 0, z: 0, acc: 0, dist: 9 }; A.holder.add(A.C.G); [m, f].forEach((H) => ombrer(H)); A.C.maj(u * TEMPS, A.chemin, 0, 1); if (abandon()) return [m, f].forEach((H) => H.liberer()); couples.push(A); G.add(A.holder); }));
       F.forEach((s, i) => file.splice(Math.min(file.length, 1 + i * 2), 0, async () => { const A = await figurant(s); if (abandon()) return A.H[0].liberer(); acteurs.push(A); G.add(A.holder); }));
@@ -148,7 +160,7 @@ export function brancherFete(monde) {
     if (!nomProg) { attente += dt; if (dedans || (etat.vie && attente > 3) || attente > 45) monter(auProgramme()).catch((e) => etat.erreurs.push('fête : ' + e.message)); return; }
     G.visible = q.g.visible; B.hidden = !dedans; if (!dedans) { I.hidden = true; annonce = false; if (mode) quitter(true); }
     if (!G.visible) return; if (tI > 0 && (tI -= dt) <= 0) I.hidden = true; if (dedans && !annonce && prog) { annonce = true; dire(titre, prog.note, 9); peindre(); }
-    if (prog.danse) battre(dt); regler(dt); if (mode) { camera.updateMatrixWorld(); } _m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _f.setFromProjectionMatrix(_m); const cam = camera.position;
+    if (decor) decor.userData.maj(t); if (prog.danse) battre(dt); regler(dt); if (mode) { camera.updateMatrixWorld(); } _m.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse); _f.setFromProjectionMatrix(_m); const cam = camera.position;
     for (const A of couples) { const c = A.chemin(u * TEMPS); A.x = c.x; A.z = c.z; _s.center.set(A.x, Y0 + 0.9, A.z); _s.radius = 1.5; const moi = soi && soi.A === A, on = moi || _f.intersectsSphere(_s); A.dist = _s.center.distanceTo(cam); A.holder.visible = on; A.acc += dt; if (!on) { A.acc = Math.min(A.acc, 0.1); continue; } if (!moi && tel && A.dist > 3.5 && (image + A.i) % 2) continue; A.C.maj(u * TEMPS, A.chemin, Math.min(A.acc, 0.1), Math.min(1, allure)); A.H.forEach(suivreOmbres); A.acc = 0; }
     acteurs.forEach((A, i) => { if (A.s.sert) { servir(A, dt); A.holder.position.set(A.x, A.y, A.z); A.holder.rotation.y = A.yaw; } _s.center.set(A.x, Y0 + A.y + 0.9, A.z); _s.radius = 1.2; const on = _f.intersectsSphere(_s); A.dist = _s.center.distanceTo(cam); A.holder.visible = on; A.acc += dt; if (!on) return; if ((image + i) % (A.dist < 3.5 && !tel ? 1 : A.dist < 6 ? 2 : 3)) return; A.mixer.update(Math.min(A.acc, 0.25)); A.acc = 0; poser(A); });
     if ((tD += dt) > 0.15) { tD = 0; detail(); } if (mode) conduire(dt);

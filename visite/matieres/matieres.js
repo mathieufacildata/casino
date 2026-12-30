@@ -22,7 +22,7 @@ const T = {
   nickel: [0.15, 1, 0.5, '#cfccc4', 1, 1.763, 0.188],
   zinc: [0.52, 0.92, 0.6, '#a3a7a6', 1, 2.534, 0.344],
   dorure: [0.34, 0.85, 0.8, '#c69a45', 1, 2.506, 0.335],
-  fonte: [0.36, 0, 0.9, '#1d2620', 1, 2.938, 0.413],
+  fonte: [0.36, 0, 0.9, '#1d2620', 1, 2.933, 0.407],
   marbre: [0.62, 0, 0.15, '#e6e1d6', 1, 3.1, 0.181],
   pierre: [0.8, 0, 1.0, '#c2b394', 1, 3.02, 0.86],
   enduit: [1.2, 0, 0.8, '#e2d5b8', 1, 2.279, 0.88],
@@ -98,7 +98,8 @@ export function marquer(g, nom, fil = 'y') { const n = g.attributes.position.cou
 
 /** Objets du lot « objets » (attribut _MAT) : pose la matière multiple partagée. */
 let commune = null;
-export function adopter(o) { o.traverse((q) => { const a = q.isMesh && q.geometry.attributes._mat; if (!a) return; q.geometry.setAttribute('aMat', a); q.geometry.deleteAttribute('_mat'); q.material = commune || (commune = multiple({ side: THREE.DoubleSide })); }); return o; }
+let vitre = null;
+export function adopter(o) { o.traverse((q) => { const a = q.isMesh && q.geometry.attributes._mat; if (!a) return; if (/^Verre/.test(q.name)) { q.geometry.deleteAttribute('_mat'); q.material = vitre || (vitre = verre({ corps: 0.14, bord: 0.65 })); q.castShadow = false; q.renderOrder = 2; return; } q.geometry.setAttribute('aMat', a); q.geometry.deleteAttribute('_mat'); q.material = commune || (commune = multiple({ side: THREE.DoubleSide })); }); return o; }
 
 // ---- verre : transparent de face, réfléchissant sur les bords, éclats jamais effacés par la transparence. Pas de passe supplémentaire.
 export function vitrer(m, o = {}) { const { corps = 0.10, bord = 0.75 } = o; if (m.userData.matiere) return m; m.userData.matiere = 'verre'; Object.assign(m, { roughness: 0.04, metalness: 0, transparent: true, opacity: corps, depthWrite: false, side: THREE.DoubleSide, map: null }); const avant = m.onBeforeCompile, cle = m.customProgramCacheKey();

@@ -2,8 +2,8 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -330, x1: 330, z0: -345, z1: 215 }, E = 1.7;
-const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c']]; // Casino, Guignol, Observatoire, Rue
+const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -330, x1: 330, z0: -545, z1: 215 }, E = 1.7;
+const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const VITESSES = { pied: [2.1, 4], velo: [5.2, 7] };
 export function brancherDeplacements(monde, WALK) {
   const { scene, camera, walker, collisions, etat, aller } = monde, stage = document.getElementById('stage'), $ = (i) => document.getElementById(i);
@@ -13,15 +13,16 @@ export function brancherDeplacements(monde, WALK) {
   const radar = document.createElement('button'); radar.id = 'radar'; radar.type = 'button'; radar.setAttribute('aria-label', 'Ouvrir le plan de la ville'); const rc = document.createElement('canvas'); rc.width = rc.height = 224; radar.append(rc);
   const bV = document.createElement('button'); bV.id = 'bVelo'; bV.type = 'button'; bV.textContent = 'À vélo';
   const carte = document.createElement('section'); carte.id = 'carte'; carte.hidden = true; carte.innerHTML = '<header><b>Touche l’endroit où tu veux aller</b><button type="button">Fermer</button></header><div id="vue"></div><div id="msgC" role="status"></div>';
-  stage.append(radar, bV, carte); const vue = carte.querySelector('#vue'), msg = carte.querySelector('#msgC'), AIDE = 'Plan de 1896, domaine public. C : casino, G : Guignol, O : observatoire, R : rue. En couleur : ce qu’on peut visiter. Plus clair : pas encore construit.';
+  stage.append(radar, bV, carte); const vue = carte.querySelector('#vue'), msg = carte.querySelector('#msgC'), AIDE = 'Plan de 1896, domaine public. C : casino, G : Guignol, O : observatoire, R : rue, P : plage. En couleur : ce qu’on peut visiter. Plus clair : pas encore construit.';
   // ---- fond de plan
   const W = (Z.x1 - Z.x0) * E, H = (Z.z1 - Z.z0) * E, fond = document.createElement('canvas'); fond.width = W; fond.height = H; const f = fond.getContext('2d'), X = (x) => (x - Z.x0) * E, Y = (z) => (z - Z.z0) * E;
   function peindre(img) {
     f.setTransform(1, 0, 0, 1, 0, 0); f.fillStyle = '#cbb994'; f.fillRect(0, 0, W, H);
     if (img) { const c = Math.cos(Q[1]) * Q[0] * E, s = Math.sin(Q[1]) * Q[0] * E; f.setTransform(c, s, -s, c, X(Q[2]), Y(Q[3])); f.drawImage(img, 0, 0); f.setTransform(1, 0, 0, 1, 0, 0); }
-    const parc = new Path2D(); parc.ellipse(X(20), Y(35), 125 * E, 105 * E, 0, 0, 7); parc.moveTo(X(-180), Y(-52)); parc.arc(X(-201.5), Y(-51.8), 21 * E, 0, 7); const clair = new Path2D(); clair.rect(0, 0, W, H); clair.addPath(parc); clair.rect(X(-16), Y(-330), 32 * E, 262 * E); f.fillStyle = 'rgba(247,240,224,.55)'; f.fill(clair, 'evenodd');
+    const parc = new Path2D(); parc.ellipse(X(20), Y(35), 125 * E, 105 * E, 0, 0, 7); parc.moveTo(X(-180), Y(-52)); parc.arc(X(-201.5), Y(-51.8), 21 * E, 0, 7); const clair = new Path2D(); clair.rect(0, 0, W, H); clair.addPath(parc); clair.rect(X(-60), Y(-545), 170 * E, 477 * E); f.fillStyle = 'rgba(247,240,224,.55)'; f.fill(clair, 'evenodd');
     f.fillStyle = '#e9d3a4'; f.fillRect(X(-5), Y(-330), 10 * E, 248 * E); f.fillStyle = '#b4705a'; f.fillRect(X(-15), Y(-330), 9 * E, 240 * E); f.fillRect(X(6), Y(-330), 9 * E, 240 * E); f.fillStyle = '#e9d3a4'; for (const z of [-262, -150]) f.fillRect(X(-16), Y(z) - 5 * E, 32 * E, 10 * E);
-    f.fillStyle = '#2a211c'; f.font = `600 ${8 * E}px system-ui`; f.textAlign = 'center'; f.save(); f.translate(X(24), Y(-210)); f.rotate(Math.PI / 2); f.fillText('Rue du Casino', 0, 0); f.restore(); f.fillText('vers la plage', X(0), Y(-334)); f.fillText('Guignol', X(38), Y(30)); f.fillText('Observatoire', X(-201), Y(-66)); f.beginPath(); f.arc(X(-201.5), Y(-51.8), 12 * E, 0, 7); f.lineWidth = 5; f.strokeStyle = '#1f7a55'; f.stroke();
+    f.fillStyle = '#2a211c'; f.font = `600 ${8 * E}px system-ui`; f.textAlign = 'center'; f.save(); f.translate(X(24), Y(-210)); f.rotate(Math.PI / 2); f.fillText('Rue du Casino', 0, 0); f.restore(); f.fillStyle = '#e9d3a4'; f.fillRect(X(-5), Y(-414), 10 * E, 90 * E); f.fillRect(X(-60), Y(-422), 170 * E, 11 * E); f.fillStyle = '#b4705a'; f.fillRect(X(-15), Y(-408), 9 * E, 78 * E); f.fillRect(X(6), Y(-408), 9 * E, 78 * E); f.fillStyle = '#6f7f8f'; f.fillRect(X(14), Y(-470), 62 * E, 24 * E);
+    f.fillStyle = '#f2e2b0'; f.fillRect(X(-330), Y(-516), 660 * E, 34 * E); f.fillStyle = '#8fbfd2'; f.fillRect(X(-330), Y(-545), 660 * E, 31 * E); f.fillStyle = '#2a211c'; f.fillText('Grand Hôtel', X(45), Y(-436)); f.fillText('La plage', X(0), Y(-496)); f.fillText('Boulevard de la Plage', X(62), Y(-405)); f.fillText('Guignol', X(38), Y(30)); f.fillText('Observatoire', X(-201), Y(-66)); f.beginPath(); f.arc(X(-201.5), Y(-51.8), 12 * E, 0, 7); f.lineWidth = 5; f.strokeStyle = '#1f7a55'; f.stroke();
   }
   peindre(null); const im = new Image(); im.onload = () => peindre(im); im.src = new URL('../img/plan-1896.webp', import.meta.url).href;
   // ---- grand plan
@@ -37,7 +38,9 @@ export function brancherDeplacements(monde, WALK) {
   function allerA(x, z) {
     if (Math.abs(x) < 17 && z > -18 && z < 15) { aller('passages'); return true; }
     const ob = etat.parc && etat.parc.observatoire; if (ob && (Math.hypot(x - ob.x, z - ob.z) < 32 || Math.hypot(x + 201.5, z + 51.8) < 32)) { walker.pos.y = ob.y + 0.2; walker.teleport(ob.x, ob.z, -0.5, ob.y + 0.2); if (aVelo) monter(false); walker.state.pitch = -0.1; return true; }
-    const enRue = z < -84; if (enRue && (Math.abs(x) > 18 || z < -326)) return false; if (!enRue && Math.hypot((x - 20) / 135, (z - 35) / 115) > 1 && !(Math.abs(x) < 25 && z < 0)) return false;
+    const mer = z < -326; if (mer) { if (x < -62 || x > 112 || z < -512) return false; const pose = () => { for (let r = 0; r < 24; r += 1) for (let k = 0; k < (r ? 12 : 1); k++) { const a = k * Math.PI / 6 + r, u = x + r * Math.cos(a), v = z + r * Math.sin(a), y = collisions.floor(u, -12, v, 16); if (y == null || y < -26.2) continue; p.set(u, y, v); if (collisions.free(p, WALK.radius + 0.05, 0.25 + WALK.radius + 0.1, 1.5)) { walker.pos.y = y + 0.02; walker.teleport(u, v, z < -470 ? 2.6 : 0, y + 0.02); walker.state.pitch = 0; return true; } } return false; };
+      if (pose()) return true; walker.pos.y = -20; walker.teleport(0, -400, 0, -20); let n = 0; const t = setInterval(() => { if (pose() || ++n > 360) clearInterval(t); }, 500); dire('On descend vers la plage…'); return true; }
+    const enRue = z < -84; if (enRue && Math.abs(x) > 18) return false; if (!enRue && Math.hypot((x - 20) / 135, (z - 35) / 115) > 1 && !(Math.abs(x) < 25 && z < 0)) return false;
     if (enRue && !(etat.rue && etat.rue.pret)) { walker.pos.y = -21.6; walker.teleport(Math.max(-3, Math.min(3, x)), z, walker.state.yaw, -21.6); return true; }
     for (let r = 0; r < 14; r += 0.8) for (let k = 0; k < (r ? 12 : 1); k++) { const a = k * Math.PI / 6 + r, u = x + r * Math.cos(a), v = z + r * Math.sin(a), y = libre(u, v); if (y != null) { walker.pos.y = y + 0.02; walker.teleport(u, v, walker.state.yaw, y + 0.02); walker.state.pitch = 0; return true; } }
     return false;
