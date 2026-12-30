@@ -1,20 +1,65 @@
-// matiere.js — matières de la rue : patine, relief de la chaussée, lumière indirecte. Commun à rue.js (page seule) et à rue-module.js (rue branchée au casino).
-const INT = /^(interieur|bois_sombre|bocal|boite|marbre_int|laiton)/;
-/** Patine (UV1) et lumière indirecte cuite. gi : { value } commun, réglable par la page d'accueil. */
-export const creerPatch = ({ patine, relief, gi }) => (m) => {
-  const dedans = INT.test(m.name) ? 0.62 : m.name === 'rideau' ? 0.75 : 1.22;
+// matiere.js — matières de la rue. Commun à rue.js (page seule) et à rue-module.js (rue branchée au casino).
+// Patine et lumière indirecte cuites (UV1), relief de la chaussée, puis de près : salissures, coulures, grain, pièces vues en profondeur derrière les vitres, reflet de la façade d'en face.
+import * as THREE from 'three';
+const INT = /^(interieur|bois_sombre|bocal|boite|marbre_int|laiton)/, MUR = /^(enduit|brique|pierre)/, BOIS = /^(bois|planches)/, SOL = /^(trottoir|chaussee|bordure|caniveau|terre)/;
+const BRUIT = `
+  float h21( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }
+  float bruit( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( h21( i ), h21( i + vec2( 1, 0 ) ), f.x ), mix( h21( i + vec2( 0, 1 ) ), h21( i + vec2( 1, 1 ) ), f.x ), f.y ); }`;
+// Pièce feinte : le rayon du regard est suivi dans une boîte de 3,4 m ; étagères garnies et comptoir pour une boutique, papier peint et meuble pour un logis. ÉVOCATION.
+const PIECE = `
+  vec3 article( vec2 c ) { float a = h21( c * 1.7 ); return a < 0.2 ? vec3( 0.40, 0.17, 0.11 ) : a < 0.38 ? vec3( 0.62, 0.52, 0.33 ) : a < 0.55 ? vec3( 0.17, 0.27, 0.20 ) : a < 0.72 ? vec3( 0.66, 0.62, 0.52 ) : a < 0.86 ? vec3( 0.20, 0.25, 0.36 ) : vec3( 0.52, 0.34, 0.13 ); }
+  // marchandises : bouteilles, bocaux, boîtes, sacs, par familles sur chaque tablette, avec des vides
+  vec4 rayon( vec2 p, float pas, float gr ) { float e = floor( p.y / pas ), y = p.y - e * pas; if ( y < 0.026 ) return vec4( 0.17, 0.10, 0.06, 1.0 ); float fam = h21( vec2( floor( p.x / 0.9 ), e * 3.0 + gr ) ), l = fam < 0.35 ? 0.095 : fam < 0.65 ? 0.17 : 0.27; vec2 c = vec2( floor( p.x / l ), e + gr ); float lx = abs( fract( p.x / l ) - 0.5 ), v = h21( c + 7.0 ); if ( v < ( fam < 0.35 ? 0.08 : 0.30 ) ) return vec4( 0.0 ); y -= 0.026; float ht = pas * ( fam < 0.35 ? 0.66 : fam < 0.65 ? 0.46 : 0.34 + 0.26 * v ); if ( y > ht ) return vec4( 0.0 );
+    vec3 col; if ( fam < 0.35 ) { if ( lx > ( y > ht * 0.62 ? 0.13 : 0.36 ) ) return vec4( 0.0 ); col = h21( vec2( floor( p.x / 0.9 ), gr ) ) < 0.5 ? vec3( 0.10, 0.15, 0.08 ) : vec3( 0.24, 0.11, 0.05 ); if ( y > ht * 0.18 && y < ht * 0.45 ) col = vec3( 0.52, 0.47, 0.36 ); }
+    else if ( fam < 0.65 ) { if ( lx > 0.40 ) return vec4( 0.0 ); col = y > ht * 0.84 ? vec3( 0.42, 0.32, 0.18 ) : article( vec2( floor( c.x / 2.0 ), c.y ) ) * 0.8; } else { if ( lx > 0.47 ) return vec4( 0.0 ); col = article( c ) * 0.75; if ( abs( y - ht * 0.5 ) < ht * 0.16 ) col = col * 0.5 + 0.22; }
+    return vec4( col * ( 1.12 - 0.9 * lx ), 1.0 ); }
+  vec3 piece( vec3 P, vec3 V, vec3 N, float shop ) {
+    vec3 T = normalize( cross( vec3( 0, 1, 0 ), N ) ); float u = dot( P, T ) + 400.0, et = step( 3.45, P.y ), y = P.y - et * 3.45, W = 3.4, H = 3.3, D = mix( 3.4, 4.4, shop ), c = floor( u / W ) + 13.0 * et, x = fract( u / W ) * W; vec3 d = vec3( dot( V, T ), V.y, max( - dot( V, N ), 0.04 ) );
+    vec3 bois = vec3( 0.23, 0.13, 0.075 ), papier = mix( mix( vec3( 0.46, 0.40, 0.29 ), vec3( 0.30, 0.36, 0.30 ), h21( vec2( c, 3.0 ) ) ), vec3( 0.46, 0.27, 0.22 ), step( 0.7, h21( vec2( c, 9.0 ) ) ) );
+    if ( shop > 1.5 ) { for ( int i = 0; i < 2; i ++ ) { float t = ( 1.0 + 1.3 * float( i ) ) / d.z; vec2 q = vec2( u + 0.8 * float( i ), y ) + d.xy * t; float m = fract( q.x / 1.7 ) * 1.7 - 0.85; if ( abs( m ) < 0.34 && q.y > 0.72 && q.y < 0.765 ) return vec3( 0.62, 0.60, 0.55 ); if ( abs( m ) < 0.03 && q.y > 0.0 && q.y < 0.72 ) return vec3( 0.05 ); float s1 = abs( abs( m ) - 0.58 ); if ( s1 < 0.17 && ( ( q.y > 0.44 && q.y < 0.475 ) || ( abs( s1 - 0.15 ) < 0.018 && q.y < 0.88 && q.y > 0.0 ) ) ) return vec3( 0.16, 0.08, 0.045 ); }
+      float t = D / d.z; vec2 q = vec2( u, y ) + d.xy * t; if ( q.y > 0.0 && q.y < H ) { float m = fract( q.x / 3.4 ); vec3 w = q.y < 1.05 ? vec3( 0.27, 0.14, 0.08 ) : vec3( 0.40, 0.33, 0.20 ); if ( q.y > 1.25 && q.y < 2.5 && m > 0.12 && m < 0.88 ) { w = vec3( 0.34, 0.38, 0.36 ) * ( 0.7 + 0.5 * bruit( q * 1.4 ) ); if ( q.y < 1.31 || q.y > 2.44 || m < 0.14 || m > 0.86 ) w = vec3( 0.50, 0.37, 0.13 ); } return w * 0.42; } }
+    else if ( shop > 0.5 ) { float t = 0.42 / d.z; vec2 q = vec2( u, y ) + d.xy * t; if ( q.y < 0.70 && q.y > 0.0 ) return bois * 1.6; vec4 r = rayon( vec2( q.x, q.y - 0.70 ), 0.46, c ); if ( shop < 1.5 && q.y > 0.70 && q.y < 1.16 && r.a > 0.5 ) return r.rgb * 1.5; t = 2.5 / d.z; q = vec2( u, y ) + d.xy * t; if ( q.y < 1.0 && q.y > 0.0 && t < ( d.x > 0.0 ? ( W - x ) / d.x : - x / min( d.x, -1e-4 ) ) ) return bois * ( q.y > 0.94 ? 1.9 : 0.9 ); }
+    else { float t = 2.7 / d.z; vec2 q = vec2( x, y ) + d.xy * t; float mx = 0.5 + 1.6 * h21( vec2( c, 5.0 ) ); if ( abs( q.x - mx ) < 0.62 && q.y < 1.05 + 0.9 * step( 0.5, h21( vec2( c, 6.0 ) ) ) && q.y > 0.0 ) return bois * 0.62; }
+    float tx = d.x > 0.0 ? ( W - x ) / d.x : - x / min( d.x, -1e-4 ), ty = d.y > 0.0 ? ( H - y ) / d.y : - y / min( d.y, -1e-4 ), tz = D / d.z, t = min( tx, min( ty, tz ) ); vec3 h = vec3( x, y, 0.0 ) + d * t, col;
+    if ( t == ty ) col = d.y > 0.0 ? vec3( 0.52, 0.48, 0.40 ) : bois * ( 1.25 + 0.3 * step( 0.5, fract( h.x * 4.0 ) ) );
+    else { vec2 m = t == tz ? vec2( h.x, h.y ) : vec2( h.z, h.y ); col = papier; if ( shop > 0.5 ) { vec4 r = rayon( m + vec2( c * 3.0, 0.0 ), 0.40, c + 4.0 ); col = r.a > 0.5 ? r.rgb : bois * 0.7; } else { col *= 0.90 + 0.10 * step( 0.5, fract( m.x * 5.0 ) ); if ( m.y < 0.85 ) col = bois * 1.1; vec2 k = abs( m - vec2( 1.7, 1.75 ) ); if ( k.x < 0.30 && k.y < 0.24 ) col = k.x < 0.25 && k.y < 0.19 ? vec3( 0.20, 0.24, 0.20 ) : vec3( 0.45, 0.33, 0.12 ); } }
+    return col * ( 0.16 + 0.95 * exp( - h.z * 0.62 ) ); }`;
+
+/** gi : { value } commun, réglable par la page d'accueil ; orig : place de la rue dans le monde. */
+export const creerPatch = ({ patine, relief, gi, orig = new THREE.Vector3() }) => (m) => {
+  const n = m.name, dedans = INT.test(n) ? 0.62 : n === 'rideau' ? 0.8 : 1.22, vue = /^piece_/.test(n), sorte = vue ? 'v' : MUR.test(n) ? 'm' : BOIS.test(n) ? 'b' : n === 'chaussee' ? 'r' : SOL.test(n) ? 's' : 'x';
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.tPatine = { value: patine }; sh.uniforms.tRelief = { value: relief }; sh.uniforms.gi = gi; sh.uniforms.giK = { value: dedans };
+    Object.assign(sh.uniforms, { tPatine: { value: patine }, tRelief: { value: relief }, gi, giK: { value: dedans }, uOrig: { value: orig } });
+    sh.vertexShader = 'varying vec3 vPm; uniform vec3 uOrig;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vPm = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz - uOrig;');
+    const sale = sorte === 'm' ? `{ vec3 g = normalize( cross( dFdx( vPm ), dFdy( vPm ) ) ); float u = abs( g.x ) > abs( g.z ) ? vPm.z : vPm.x, y = vPm.y, a = bruit( vec2( u, y ) * 1.1 ), b = bruit( vec2( u * 7.0, y * 0.45 ) ), f = bruit( vec2( u, y ) * 23.0 );
+          diffuseColor.rgb *= 0.86 + 0.16 * a + 0.10 * f; diffuseColor.rgb *= 1.0 - 0.20 * smoothstep( 0.58, 0.86, b ) * smoothstep( 0.2, 1.4, y );
+          float pied = smoothstep( 0.95, 0.05, y + 0.55 * bruit( vec2( u * 1.6, 3.0 ) ) ); diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.60, 0.54, 0.43 ), 0.72 * pied ); diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.66, 0.72, 0.55 ), 0.55 * pied * smoothstep( 0.5, 0.8, bruit( vec2( u * 3.0, y * 4.0 ) ) ) ); }`
+      : sorte === 'b' ? `{ float u = vPm.x + vPm.z, y = vPm.y, f = bruit( vec2( u * 60.0, y * 5.0 ) ), e = bruit( vec2( u * 55.0, y * 22.0 ) ) * ( 0.55 + 0.6 * bruit( vec2( u * 2.0, y * 1.3 ) ) ); diffuseColor.rgb *= 0.84 + 0.24 * f; diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.30, 0.25, 0.19 ), 0.45 * smoothstep( 0.80, 0.88, e ) * smoothstep( 2.6, 0.3, y ) ); }`
+      : sorte === 's' || sorte === 'r' ? `{ vec2 q = vPm.xz; float a = bruit( q * 0.7 ), b = bruit( q * 5.0 ), t = smoothstep( 0.62, 0.80, bruit( q * 1.9 + 7.0 ) ); diffuseColor.rgb *= 0.84 + 0.20 * a + 0.12 * b; diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.70, 0.66, 0.59 ), 0.4 * t );
+          ${n === 'trottoir' ? 'float r = abs( q.x ), c = smoothstep( 0.9, 0.0, abs( r - 3.0 ) ); diffuseColor.rgb = mix( diffuseColor.rgb, diffuseColor.rgb * vec3( 0.66, 0.60, 0.50 ), 0.5 * c * b );' : ''} }` : '';
+    const grain = /[mbs]/.test(sorte) ? `{ float dv = length( vViewPosition ); if ( dv < 7.0 ) { vec3 q = vPm * ${sorte === 'b' ? 'vec3( 34.0, 9.0, 34.0 )' : '30.0'}; vec2 a = vec2( q.x + q.z, ${sorte === 's' ? 'q.z * 1.7' : 'q.y'} ); float h0 = bruit( a ) + 0.5 * bruit( a * 2.3 ), hx = bruit( a + vec2( 0.35, 0.0 ) ) + 0.5 * bruit( ( a + vec2( 0.35, 0.0 ) ) * 2.3 ), hy = bruit( a + vec2( 0.0, 0.35 ) ) + 0.5 * bruit( ( a + vec2( 0.0, 0.35 ) ) * 2.3 ); vec3 tx = normalize( dFdx( vViewPosition ) ), ty = normalize( dFdy( vViewPosition ) ); normal = normalize( normal + ( tx * ( hx - h0 ) + ty * ( hy - h0 ) ) * ${sorte === 'b' ? '0.22' : '0.30'} * smoothstep( 7.0, 2.0, dv ) ); } }` : '';
     sh.fragmentShader = sh.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D tPatine, tRelief; uniform float gi, giK;')
-      .replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_AOMAP\n diffuseColor.rgb *= texture2D( tPatine, vAoMapUv ).rgb;\n' + (m.name === 'chaussee' ? ' { vec2 e0 = texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0; diffuseColor.rgb *= clamp( 1.0 + 1.5 * dot( e0, vec2( 0.3, -0.8 ) ), 0.74, 1.28 ); }\n' : '') + '#endif')
-      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + (m.name === 'chaussee' ? `\n { vec2 e = ( texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0 ) * 1.2; normal = normalize( normal + ( viewMatrix * vec4( e.y, 0.0, - e.x, 0.0 ) ).xyz ); }` : ''))
-      .replace('#include <aomap_fragment>', `#ifdef USE_AOMAP
+      .replace('#include <common>', '#include <common>\nuniform sampler2D tPatine, tRelief; uniform float gi, giK; uniform vec3 uOrig; varying vec3 vPm;\n' + BRUIT + (vue ? PIECE : ''))
+      .replace('#include <map_fragment>', '#include <map_fragment>\n#ifdef USE_AOMAP\n' + (vue ? ` { vec3 g = normalize( cross( dFdx( vPm ), dFdy( vPm ) ) ), V = normalize( vPm + uOrig - cameraPosition ); if ( dot( g, V ) > 0.0 ) g = - g; g.y = 0.0; diffuseColor.rgb = piece( vPm, V, normalize( g ), ${n === 'piece_boutique' ? '1.0' : n === 'piece_cafe' ? '2.0' : '0.0'} ); }\n` : ' diffuseColor.rgb *= texture2D( tPatine, vAoMapUv ).rgb;\n' + sale + (sorte === 'r' ? ' { vec2 e0 = texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0; diffuseColor.rgb *= clamp( 1.0 + 1.5 * dot( e0, vec2( 0.3, -0.8 ) ), 0.74, 1.28 ); }\n' : '')) + '\n#endif')
+      .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + grain + (sorte === 'r' ? `\n { vec2 e = ( texture2D( tRelief, vAoMapUv ).xy * 2.0 - 1.0 ) * 1.2; normal = normalize( normal + ( viewMatrix * vec4( e.y, 0.0, - e.x, 0.0 ) ).xyz ); }` : ''))
+      .replace('#include <aomap_fragment>', vue ? 'reflectedLight.directDiffuse = vec3( 0.0 ); reflectedLight.directSpecular = vec3( 0.0 ); reflectedLight.indirectSpecular = vec3( 0.0 ); reflectedLight.indirectDiffuse = diffuseColor.rgb * gi * 0.85;' : `#ifdef USE_AOMAP
         vec3 giT = texture2D( aoMap, vAoMapUv ).rgb; giT = giT * giT * gi * giK;
         vec3 nW = inverseTransformDirection( normal, viewMatrix );
         reflectedLight.indirectDiffuse = material.diffuseColor * giT * ( 1.0 + 0.35 * nW.y * ( 1.0 - abs( nW.y ) * 0.4 ) );
         reflectedLight.indirectSpecular *= clamp( dot( giT, vec3( 0.45 ) ) * 1.3, 0.0, 1.0 );
       #endif`);
   };
-  m.customProgramCacheKey = () => (m.name === 'chaussee' ? 'patineR' : 'patine');
+  m.customProgramCacheKey = () => 'rue2-' + sorte + (n === 'trottoir' ? 't' : n === 'piece_boutique' ? 'b' : n === 'piece_cafe' ? 'c' : '');
 };
+/** Vitre : on voit la pièce de face ; de biais, le ciel et la façade d'en face se reflètent. Verre d'époque légèrement ondulé. */
+export function vitre(m, gi, orig = new THREE.Vector3()) {
+  m.transparent = true; m.depthWrite = false; m.roughness = 0.04; m.metalness = 0; m.color.set(0x0b0d0c);
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { gi, uOrig: { value: orig } }); sh.vertexShader = 'varying vec3 vPm; uniform vec3 uOrig;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vPm = ( modelMatrix * vec4( transformed, 1.0 ) ).xyz - uOrig;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float gi; uniform vec3 uOrig; varying vec3 vPm;\n' + BRUIT).replace('#include <opaque_fragment>', `
+      { vec3 g = normalize( cross( dFdx( vPm ), dFdy( vPm ) ) ), V = normalize( vPm + uOrig - cameraPosition ); if ( dot( g, V ) > 0.0 ) g = - g; float u = vPm.x + vPm.z; g = normalize( g + 0.035 * vec3( bruit( vec2( u * 3.0, vPm.y * 4.0 ) ) - 0.5, bruit( vec2( u * 2.0 + 9.0, vPm.y * 3.0 ) ) - 0.5, bruit( vec2( u * 3.0 + 5.0, vPm.y * 2.0 ) ) - 0.5 ) );
+        vec3 R = reflect( V, g ); float c = clamp( - dot( V, g ), 0.0, 1.0 ), F = 0.045 + 0.955 * pow( 1.0 - c, 4.0 ); vec3 Q = vPm + R * ( 9.5 / max( length( R.xz ), 0.05 ) ); float toit = 7.0 + 1.6 * floor( 3.0 * h21( vec2( floor( ( Q.x + Q.z ) / 9.0 ), 2.0 ) ) );
+        vec3 ciel = mix( vec3( 0.80, 0.88, 1.0 ), vec3( 0.42, 0.58, 0.85 ), clamp( R.y, 0.0, 1.0 ) ) * 1.7, mur = vec3( 0.62, 0.55, 0.44 ) * ( 0.65 + 0.5 * h21( vec2( floor( ( Q.x + Q.z ) / 9.0 ), 8.0 ) ) ); float fx = fract( ( Q.x + Q.z ) / 3.1 ), fy = fract( Q.y / 3.3 ); if ( fx > 0.34 && fx < 0.66 && fy > 0.28 && fy < 0.80 ) mur *= 0.38; vec3 refl = Q.y < 0.0 ? vec3( 0.50, 0.43, 0.32 ) : mix( mur, ciel, smoothstep( toit - 0.2, toit + 0.2, Q.y ) );
+        float sale = 0.05 + 0.07 * bruit( vec2( u, vPm.y ) * 2.5 ); outgoingLight = outgoingLight * 0.5 + refl * gi * F + vec3( 0.55, 0.50, 0.42 ) * gi * sale; diffuseColor.a = clamp( F * 1.25 + sale, 0.08, 0.95 ); outgoingLight /= max( diffuseColor.a, 0.12 ) * 1.0; outgoingLight = min( outgoingLight, vec3( 60.0 ) ); }
+      #include <opaque_fragment>`); };
+  m.customProgramCacheKey = () => 'rue2-vitre';
+}

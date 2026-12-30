@@ -8,7 +8,10 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { creerGens } from './gens.js';
-import { creerPatch } from './matiere.js';
+import { creerPatch, vitre } from './matiere.js';
+import { planter } from './arbres.js';
+import { poserVelos } from './figurants.js';
+import { sol } from './ballet.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const P = new URLSearchParams(location.search); for (const [k, v] of Object.entries(window.RUE || {})) if (!P.has(k)) P.set(k, v);      // visite.html fixe ses réglages ici
@@ -36,7 +39,7 @@ if ('backgroundIntensity' in scene) scene.backgroundIntensity = 0.75;
 const soleil = new THREE.DirectionalLight(new THREE.Color().setRGB(...ciel.couleur_soleil), ciel.force_soleil);
 const sd = B(ciel.soleil_dir).normalize();
 scene.add(soleil, soleil.target);
-soleil.castShadow = true; soleil.shadow.mapSize.set(Q.ombre, Q.ombre); soleil.shadow.bias = -0.00012; soleil.shadow.normalBias = 0.03;
+soleil.castShadow = true; soleil.shadow.mapSize.set(Q.ombre, Q.ombre); soleil.shadow.bias = TEL ? -0.0009 : -0.00012; soleil.shadow.normalBias = TEL ? 0.09 : 0.03;      // carte d'ombre légère : sans cette marge, le sol et les murs se couvrent de fines stries
 const cibleOmbre = (centre, demi) => {             // cadre d'ombre autour du promeneur
   soleil.target.position.copy(centre); soleil.position.copy(centre).addScaledVector(sd, 120);
   const c = soleil.shadow.camera; c.left = -demi; c.right = demi; c.top = demi; c.bottom = -demi; c.near = 60; c.far = 190; c.updateProjectionMatrix();
@@ -55,7 +58,8 @@ gltf.scene.traverse((o) => {
   o.castShadow = !m.transparent; o.receiveShadow = true;
   for (const k of ['map', 'normalMap', 'roughnessMap', 'aoMap']) if (m[k]) m[k].anisotropy = aniso;
   if (m.aoMap && !m.userData.fait) { patch(m); m.userData.fait = true; }
-  if (m.name === 'Vitrage' || m.name === 'Lanterne') { m.depthWrite = false; m.envMapIntensity = 1.0; m.roughness = 0.02; m.metalness = 0.0; o.renderOrder = 2; o.castShadow = false; }
+  if (m.name === 'Vitrage') { if (!m.userData.fait) { m.userData.fait = true; vitre(m, gi); } o.renderOrder = 2; o.castShadow = false; }
+  if (m.name === 'Lanterne') { m.depthWrite = false; m.envMapIntensity = 1.0; m.roughness = 0.02; m.metalness = 0.0; o.renderOrder = 2; o.castShadow = false; }
   m.shadowSide = THREE.DoubleSide;      // sinon la lumière fuit derrière les murs dos au soleil
 });
 scene.add(gltf.scene);
@@ -72,7 +76,8 @@ if (P.get('fond')) {
   for (const n of ['Reverberes', 'Nappes_aiguilles', 'Pavillon_mi_pente'])      // pavillon : refait d'après LL 62 (bas_de_rue.py)
     { const o = ter.scene.getObjectByName(n); if (o) o.removeFromParent(); }
   const g = new THREE.Group(); g.position.copy(pos); scene.add(g); g.add(ter.scene);
-  for (const n of ['Haies']) { const o = arb.scene.getObjectByName(n); if (o) g.add(o); }
+  const RUE_SEULE = P.get('arbres') === '1'; if (RUE_SEULE) { pl.instances = []; ter.scene.visible = false; const pv = gltf.scene.getObjectByName('Pavillon_1905'); if (pv) pv.visible = false; } /* vue vers la plage : l'appareil est dans la pente, seuls comptent les arbres de la rue */
+  for (const n of RUE_SEULE ? [] : ['Haies']) { const o = arb.scene.getObjectByName(n); if (o) g.add(o); }
   const ete = await new THREE.TextureLoader().loadAsync(F + 'feuillage_ete.png').catch(() => null); if (ete) { ete.flipY = false; ete.colorSpace = THREE.SRGBColorSpace; ete.wrapS = ete.wrapT = THREE.RepeatWrapping; ete.anisotropy = 8; }      // la rue est en été
   const par = {};
   for (const i of pl.instances) if (i.pos[2] < 12 && i.pos[2] > -90 && Math.abs(i.pos[0]) < 95 && !(i.pos[2] > -26 && Math.abs(i.pos[0]) < 20) && !/Herbe|Fleurs|Pomme|Fougere|Bruyere|Rosier/.test(i.modele)) (par[i.modele] ??= []).push(i);
@@ -103,10 +108,10 @@ if (P.get('fond')) {
   { // talus entièrement planté et grands arbres qui encadrent la rue (LL 62, PP 17) ; chaque plante est posée sur le terrain par lancer de rayon
     let gr = 77; const al = () => (gr = gr * 16807 % 2147483647) / 2147483647, sol3 = ter.scene.getObjectByName('Terrain'), ray = new THREE.Raycaster(); g.updateMatrixWorld(true); const plus = {};
     const poser = (nom, x, s, e) => { if (Math.abs(x) < 5.6 && s < -193 && s > -205) return; ray.set(new THREE.Vector3(x, 90, -s), new THREE.Vector3(0, -1, 0)); const h = ray.intersectObject(sol3, true)[0]; if (h) (plus[nom] ??= []).push([x, h.point.y - 0.15, -s, al() * 6.28, e * (0.8 + 0.45 * al())]); };
-    for (let s = -181; s > -236; s -= 2.6) for (let x = -25; x <= 25; x += 2.7) poser(['Arbuste_01', 'Arbuste_03', 'Arbousier_02', 'Arbuste_02', 'Arbuste_03'][Math.floor(al() * 5)], x + al() * 1.6 - 0.8, s + al() * 1.6 - 0.8, s < -226 ? 0.62 : 1.0);
-    for (let s = -183; s > -240; s -= 5.5) for (const c of [-1, 1]) for (const x of [15, 22, 30, 39]) poser(['Chene_01', 'Feuillu_01', 'Pin_02', 'Chene_02', 'Feuillu_01'][Math.floor(al() * 5)], c * (x + al() * 4 - 2 + (s < -225 ? 14 : 0)), s + al() * 4 - 2, c < 0 ? 1.35 : 1.05);
+    if (!RUE_SEULE) for (let s = -181; s > -236; s -= 2.6) for (let x = -25; x <= 25; x += 2.7) poser(['Arbuste_01', 'Arbuste_03', 'Arbousier_02', 'Arbuste_02', 'Arbuste_03'][Math.floor(al() * 5)], x + al() * 1.6 - 0.8, s + al() * 1.6 - 0.8, s < -226 ? 0.62 : 1.0);
+    if (!RUE_SEULE) for (let s = -183; s > -240; s -= 5.5) for (const c of [-1, 1]) for (const x of [15, 22, 30, 39]) poser(['Chene_01', 'Feuillu_01', 'Pin_02', 'Chene_02', 'Feuillu_01'][Math.floor(al() * 5)], c * (x + al() * 4 - 2 + (s < -225 ? 14 : 0)), s + al() * 4 - 2, c < 0 ? 1.35 : 1.05);
     for (const [nom, li] of Object.entries(plus)) { const src = arb.scene.getObjectByName(nom + '_LOD1') || arb.scene.getObjectByName(nom + '_LOD2') || arb.scene.getObjectByName(nom + '_LOD0'); if (!src) continue; src.updateWorldMatrix(true, true); src.traverse((o) => { if (!o.isMesh) return; const im = new THREE.InstancedMesh(o.geometry, o.material, li.length); im.frustumCulled = false; li.forEach((i, j) => { q.setFromAxisAngle(up, i[3]); M.compose(new THREE.Vector3(i[0], i[1], i[2]), q, new THREE.Vector3(i[4], i[4], i[4])).multiply(o.matrixWorld); im.setMatrixAt(j, M); }); scene.add(im); }); } }
-  for (const a of sc.arbres || []) { const src = arb.scene.getObjectByName(a.modele + '_LOD0') || arb.scene.getObjectByName(a.modele + '_LOD1') || arb.scene.getObjectByName(a.modele + '_LOD2'); if (!src) continue; const o = src.clone(true), h = new THREE.Group(); o.traverse((m) => { if (m.isMesh) { m.castShadow = m.receiveShadow = true; m.frustumCulled = false; } }); h.position.set(a.t, a.z, -a.s); h.rotation.y = a.rot; h.scale.setScalar(a.ech); h.add(o); scene.add(h); }
+  scene.add(planter(sc.arbres || [], arb.scene, P.get('q') === 'bas' ? ['_LOD1', '_LOD2', '_LOD0'] : ['_LOD0', '_LOD1']));
 }
 scene.fog = new THREE.FogExp2(new THREE.Color(0.62, 0.68, 0.74), 0.00085);      // air marin : léger voile sur les lointains
 // reflets de la rue dans les vitres : une capture cubique au milieu de la chaussée
@@ -132,12 +137,13 @@ const setCam = (nom) => {
   camera.position.copy(B(c.pos)); camera.lookAt(B(c.vise));
   camera.fov = 2 * Math.atan((c.capteur_mm / camera.aspect) / 2 / c.focale_mm) * 180 / Math.PI; const w_ = innerWidth, h_ = innerHeight; if (c.centre) camera.setViewOffset(w_, h_, (0.5 - c.centre[0]) * w_, (0.5 - c.centre[1]) * h_, w_, h_); else camera.clearViewOffset();      // objectif décentré, comme une chambre photographique : verticales droites
   camera.updateProjectionMatrix();
-  cibleOmbre(new THREE.Vector3(0, 3, camera.position.z + 26), 40);
+  cibleOmbre(new THREE.Vector3(0, 3, camera.position.z + (nom === 'plage' ? -62 : nom === 'pianos' ? -26 : 26)), nom === 'plage' ? 52 : 40);
 };
 renderer.info.autoReset = false;
 const rendre = () => { renderer.info.reset(); composer ? composer.render() : renderer.render(scene, camera); };
 setCam(P.get('cam') || 'carte05');
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); composer && composer.setSize(innerWidth, innerHeight); rendre(); });
+await poserVelos(sc.velos || [], scene, sol).catch((e) => console.error('vélos', e));
 // ---- les gens : ?gens=0 pour une rue vide, ?t=secondes pour choisir le moment
 let gens = null;
 if (P.get('gens') !== '0' && !VISITE) { gens = await creerGens({ scene, profil: P.get('q') || 'film', libreJson: await fetch('libre.json').then((r) => r.json()), debut: +(P.get('t') || 40), moment: P.get('moment'), cameras: sc.cameras }); const ch = gens.charger(camera.position); if (P.has('fixe')) await ch; }

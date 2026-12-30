@@ -2,6 +2,7 @@
 // Ordre des économies (COORDINATION § 27) : résolution interne, puis personnages proches, puis distances. Remontée lente.
 import * as THREE from 'three';
 import { buildCollider, createWalker } from './walk.js';
+import { poseVoiture } from './ballet.js';
 export const LIEUX = [ // s de la rue (sud négatif) ; certitude dite au visiteur
   { de: 5, a: 90, nom: 'Rue du Casino, vers la plage', note: 'maisons : évocation' }, { de: -7, a: 5, nom: 'Croisement du cours Lamarque', note: 'pharmacie et café : d’après une carte postale' }, { de: -43, a: -7, nom: 'Rue du Casino', note: 'façades : évocation' },
   { de: -74.5, a: -43, nom: 'La maison à arcades, le magasin de pianos', note: 'attesté par une carte postale' }, { de: -87, a: -74.5, nom: 'Croisement du cours Tartas', note: 'tracé attesté' }, { de: -128, a: -87, nom: 'Rue du Casino', note: 'façades : évocation' }, { de: -200, a: -128, nom: 'Au pied de la dune', note: 'boutiques d’après trois cartes postales' }];
@@ -14,7 +15,7 @@ export async function collisions(url = 'collision.bin') {
 /** Personnes et voitures présentes, en repère du monde : le promeneur les contourne. */
 export function obstacles(foules) {
   const L = []; for (const G of foules) { if (!G || G.dort) continue; for (const F of G.acteurs) { const a = F.a; if (a.visible && !a.voiture) L.push({ x: a.t, z: -a.s, y: 0, r: 0.26 }); }
-    const v = G.ballet && G.voiture.pret && G.ballet.V; if (v && v.visible) for (const o of [-1.6, -0.6, 0.4, 1.4, 2.4]) L.push({ x: v.voie, z: -(v.s + o * v.sens), y: 0, r: 0.75 });
+    const v = G.ballet && G.voiture.pret && G.ballet.V; if (v && v.visible) for (const o of [-1.6, -0.6, 0.4, 1.4, 2.4]) { const w = poseVoiture(v, -o); L.push({ x: w.t, z: -w.s, y: 0, r: 0.75 }); }
     for (const c of G.fixes || []) L.push(c); } return L;
 }
 
