@@ -3,13 +3,13 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
-import { buildCollider, buildNavGrid } from '../../../../casino/js/walk.js';
-import { creerScenes } from '../../../../scenes/scenes.js';
-import { creerTroupe } from '../../../../scenes/acteurs.js';
-import { ancresGuignol } from '../../../../scenes/donnees/public.js';
-import chute from '../../../../scenes/donnees/chute.js';
-import cerceau from '../../../../scenes/donnees/cerceau.js';
-import guignol from '../../../../scenes/donnees/guignol.js';
+import { buildCollider, buildNavGrid } from '../../../../casino/js/walk.js?v=12301523';
+import { creerScenes } from '../../../../scenes/scenes.js?v=12301523';
+import { creerTroupe } from '../../../../scenes/acteurs.js?v=12301523';
+import { ancresGuignol } from '../../../../scenes/donnees/public.js?v=12301523';
+import chute from '../../../../scenes/donnees/chute.js?v=12301523';
+import cerceau from '../../../../scenes/donnees/cerceau.js?v=12301523';
+import guignol from '../../../../scenes/donnees/guignol.js?v=12301523';
 
 // Scènes livrées une par une : une scène non contrôlée reste coupée. Essai : &scenes=tout dans l'adresse.
 const OUVERT = new Proxy({ caleche: false, rue: false, passages: false }, { get: (o, k) => o[k] || /[?&]scenes=tout/.test(location.search) });
@@ -68,11 +68,11 @@ export async function donnerVie(monde) {
   function obstacles() { const L = []; for (const p of gens) if (!p.failed) L.push({ get x() { return p.A.x; }, set x(v) { p.ecart = p.ecart || { x: 0, z: 0 }; p.ecart.x += v - p.A.x; p.A.x = v; }, get z() { return p.A.z; }, set z(v) { p.ecart = p.ecart || { x: 0, z: 0 }; p.ecart.z += v - p.A.z; p.A.z = v; }, y: p.A.y, r: 0.28, state: 'marche' }); for (const S of [...SC.actives, ...SG.actives, ...SJ.actives]) { for (const A of S.liste) if (!A.regie && !A.rendu) L.push({ x: A.x, y: A.y, z: A.z, r: A.enfant ? 0.24 : 0.28, state: '' }); if (S.objets.velo && !S.objets.velo.cavalier) L.push({ x: S.objets.velo.P.x, y: 0, z: S.objets.velo.P.z, r: 0.35, state: '' }); } return L; }
   // La rue a ses propres figurants (monde.js) : on ajoute les nôtres aux siens, on ne les remplace pas.
   // Cafés : module séparé, chargé seulement quand le visiteur s'en approche.
-  let cafes = null, demande = false; const versCafes = () => { if (demande || !monde.pieces.cafe_est || !monde.pieces.cafe_ouest) return; if (!(/^cafe_|^passages|^cercle/.test(etat.lieu) || (walker.pos.y < 2.5 && walker.pos.y > -5 && Math.hypot(walker.pos.x, walker.pos.z + 13) < 24))) return; demande = true; import('./vie-cafes.js').then((m) => m.donnerVieCafes(monde, { tel, dire, tache, conduire: (place, f) => conduire(null, place, f), bouton, relais: (e) => SC.relayer(e) })).then((c) => { cafes = c; }).catch((e) => { etat.erreurs.push('cafés : ' + e.message); console.error(e); }); };
+  let cafes = null, demande = false; const versCafes = () => { if (demande || !monde.pieces.cafe_est || !monde.pieces.cafe_ouest) return; if (!(/^cafe_|^passages|^cercle/.test(etat.lieu) || (walker.pos.y < 2.5 && walker.pos.y > -5 && Math.hypot(walker.pos.x, walker.pos.z + 13) < 24))) return; demande = true; import('./vie-cafes.js?v=12301523').then((m) => m.donnerVieCafes(monde, { tel, dire, tache, conduire: (place, f) => conduire(null, place, f), bouton, relais: (e) => SC.relayer(e) })).then((c) => { cafes = c; }).catch((e) => { etat.erreurs.push('cafés : ' + e.message); console.error(e); }); };
   // Calèche au pied de la dune : chargée quand on descend les lacets (ou par la rue).
-  let caleche = null, demandeC = null; const versCaleche = (force) => { if (!OUVERT.caleche || demandeC || !(force || (etat.lieu === 'parc' && walker.pos.z < -46 && walker.pos.z > -190))) return demandeC; return (demandeC = import('./vie-caleche.js').then((m) => m.donnerCaleche(monde, { troupe, tel, dire, relais: (e) => SC.relayer(e), racine: RACINE })).then((c) => (caleche = c)).catch((e) => { etat.erreurs.push('calèche : ' + e.message); console.error(e); })); };
+  let caleche = null, demandeC = null; const versCaleche = (force) => { if (!OUVERT.caleche || demandeC || !(force || (etat.lieu === 'parc' && walker.pos.z < -46 && walker.pos.z > -190))) return demandeC; return (demandeC = import('./vie-caleche.js?v=12301523').then((m) => m.donnerCaleche(monde, { troupe, tel, dire, relais: (e) => SC.relayer(e), racine: RACINE })).then((c) => (caleche = c)).catch((e) => { etat.erreurs.push('calèche : ' + e.message); console.error(e); })); };
   // Rue au pied de la dune : chargée dans la descente.
-  let rue = null, demandeR = null; const versRue = () => { if (!OUVERT.rue || demandeR || walker.pos.z > -50 || walker.pos.z < -190 || walker.pos.y > -7 || !etat.rue || !etat.rue.pret) return; demandeR = import('./vie-rue.js').then((m) => m.donnerRue(monde, { troupe, tel, dire, relais: (e) => SC.relayer(e), racine: RACINE, passages: OUVERT.passages, calecheActive: () => !!(caleche && caleche.active && caleche.Vo.visible) })).then((r) => { rue = r; const v = async () => { await conduire(null, r.vue, async () => {}); }; bouton('Voir la queue au pain', v, 'dune'); }).catch((e) => { etat.erreurs.push('vie de la rue : ' + e.message); console.error(e); }); };
+  let rue = null, demandeR = null; const versRue = () => { if (!OUVERT.rue || demandeR || walker.pos.z > -50 || walker.pos.z < -190 || walker.pos.y > -7 || !etat.rue || !etat.rue.pret) return; demandeR = import('./vie-rue.js?v=12301523').then((m) => m.donnerRue(monde, { troupe, tel, dire, relais: (e) => SC.relayer(e), racine: RACINE, passages: OUVERT.passages, calecheActive: () => !!(caleche && caleche.active && caleche.Vo.visible) })).then((r) => { rue = r; const v = async () => { await conduire(null, r.vue, async () => {}); }; bouton('Voir la queue au pain', v, 'dune'); }).catch((e) => { etat.erreurs.push('vie de la rue : ' + e.message); console.error(e); }); };
   walker.setPlace(collisions, null, () => { const R = etat.rue && etat.rue.obstacles ? etat.rue.obstacles() || [] : []; const O = gr.visible ? R.concat(obstacles()) : R; return O.concat(cafes ? cafes.obstacles() : [], caleche ? caleche.obstacles() : [], rue ? rue.obstacles() : []); });
 
   function maj(dt) { dt = Math.min(dt, 0.1); t += dt; image++; const dehors = (etat.lieu === 'parc' || etat.lieu === 'galerie') && walker.pos.y > -12; // pas dans les salles ni en bas, dans la rue

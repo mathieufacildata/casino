@@ -7,12 +7,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerPatch, vitre } from './matiere.js';
-import { creerGens } from './gens.js';
-import { planter, matiereFeuille } from './arbres.js';
-import { obstacles, LIEUX } from './visite.js';
-import { poserVelos } from './figurants.js';
-import { sol } from './ballet.js';
+import { creerPatch, vitre } from './matiere.js?v=12301523';
+import { creerGens } from './gens.js?v=12301523';
+import { creerMaisons } from './maisons/maisons.js?v=12301523';
+import { dz } from './pente.js?v=12301523';
+import { planter, matiereFeuille } from './arbres.js?v=12301523';
+import { obstacles, LIEUX } from './visite.js?v=12301523';
+import { poserVelos, poserBacs } from './figurants.js?v=12301523';
+import { sol } from './ballet.js?v=12301523';
 export const POSE = { x: 0, y: -21.70, z: -262.4 }, PIED = -84;      // rue : t = x, s = -(z + 262,4)
 export const versRue = (p) => ({ t: p.x - POSE.x, s: -(p.z - POSE.z), h: p.y - POSE.y });
 
@@ -29,16 +31,17 @@ export function creerRue({ scene, renderer, q = 'bas', base = '', parc = null, g
     R.sc = sc; R.lib = lib; patine.colorSpace = THREE.SRGBColorSpace; patine.flipY = relief.flipY = false; patine.anisotropy = relief.anisotropy = 4; gi.value = ciel.gi_echelle * force; const patch = creerPatch({ patine, relief, gi, orig: G.position }), vus = new Set();
     gl.scene.traverse((o) => { if (!o.isMesh) return; const m = o.material; o.castShadow = !m.transparent; o.receiveShadow = true; if (vus.has(m)) return; vus.add(m); if (m.aoMap) patch(m); if (m.name === 'Vitrage') { vitre(m, gi, G.position); o.renderOrder = 2; } if (m.name === 'Lanterne') { m.depthWrite = false; m.roughness = 0.02; o.renderOrder = 2; } for (const k of ['map', 'normalMap', 'aoMap']) if (m[k]) m[k].anisotropy = tel ? 2 : 8; m.shadowSide = THREE.DoubleSide; });
     gl.scene.traverse((o) => { if (o.isMesh && /^(Vitrage|Lanterne)$/.test(o.material.name)) o.castShadow = false; }); const pav = gl.scene.getObjectByName('Pavillon_1905'); if (pav) pav.visible = false;      // dans le parc, le pavillon à mi-pente est celui du lot paysage
-    G.add(gl.scene); const a = new Int16Array(col), P = new Float32Array(a.length); for (let i = 0; i < a.length; i++) P[i] = a[i] / 100; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); R.maille = new THREE.Mesh(g, new THREE.MeshBasicMaterial()); R.maille.name = 'Rue_collisions'; R.maille.position.copy(G.position); R.maille.updateMatrixWorld(true);
+    G.visible = false; G.add(gl.scene); const a = new Int16Array(col), P = new Float32Array(a.length); for (let i = 0; i < a.length; i++) P[i] = a[i] / 100; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); R.maille = new THREE.Mesh(g, new THREE.MeshBasicMaterial()); R.maille.name = 'Rue_collisions'; R.maille.position.copy(G.position); R.maille.updateMatrixWorld(true);
     new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(base + 'fond_tel/arbres.glb').then(async (ar) => { const ete = await new THREE.TextureLoader().loadAsync(base + 'fond_tel/feuillage_ete.png'); ete.flipY = false; ete.colorSpace = THREE.SRGBColorSpace; ete.wrapS = ete.wrapT = THREE.RepeatWrapping; ete.anisotropy = 4;
       ar.scene.traverse((o) => { if (o.isMesh && /Feuillage/.test(o.material.name)) matiereFeuille(o.material, ete); }); G.add(planter(sc.arbres || [], ar.scene, ['_LOD1', '_LOD2', '_LOD0'])); G.updateMatrixWorld(true); }).catch((e) => { R.erreurs.push('arbres : ' + e.message); });
-    poserVelos(sc.velos || [], G, sol).then(() => G.updateMatrixWorld(true)).catch((e) => R.erreurs.push('vélos : ' + e.message));
+    poserBacs(sc.bacs || [], G, sol).catch((e) => R.erreurs.push('bacs : ' + e.message)); poserVelos(sc.velos || [], G, sol).then(() => G.updateMatrixWorld(true)).catch((e) => R.erreurs.push('vélos : ' + e.message));
+    try { R.maisons = await creerMaisons({ parent: G, base: base + 'maisons/', tel, gi, dz, orig: G.position }); } catch (e) { R.erreurs.push('maisons : ' + e.message); console.error('maisons', e); } /* avant R.pret : jamais de rue sans ses maisons */
     G.updateMatrixWorld(true); R.pret = true; attente.splice(0).forEach((f) => f(R.maille)); }
   const lance = {}; const naitre = (k, camL) => { if (lance[k]) return; lance[k] = true; creerGens({ scene: G, base: base + 'gens/', profil: q, libreJson: R.lib, debut: 40, moment: k === 'bas' ? 'pp17' : null, cameras: R.sc.cameras }).then((f) => { foules[k] = f; return f.charger(camL); }).catch((e) => { R.erreurs.push('gens ' + k + ' : ' + e.message); console.error(e); }); };
   R.quandPrete = (f) => { if (R.pret) f(R.maille); else attente.push(f); };
-  R.dansLaRue = (p) => p.z < PIED + 2 && p.y < -18; R.obstacles = () => (R.dansLaRue(R._p || { z: 0, y: 0 }) ? obstacles([foules.haut, foules.bas]).map((o) => ({ ...o, x: o.x + POSE.x, y: POSE.y, z: o.z + POSE.z })) : []);
+  R.dansLaRue = (p) => p.z < PIED + 2 && p.y < -18; R.obstacles = () => (R.dansLaRue(R._p || { z: 0, y: 0 }) ? obstacles([foules.haut, foules.bas], [...(R.sc?.encombrants || []), ...(R.sc?.bacs || [])]).map((o) => ({ ...o, x: o.x + POSE.x, y: POSE.y, z: o.z + POSE.z })) : []);
   R.lieu = (p) => { const { s } = versRue(p), l = R.dansLaRue(p) && LIEUX.find((x) => s >= x.de && s < x.a); return l ? { nom: l.nom, note: l.note } : null; }; R.economie = (n) => { for (const f of Object.values(foules)) if (f) f.economie(n); };
-  R.maj = (dt, camera, p) => { R._p = p; if (!R.enCours && p.z < seuil) charger().catch((e) => { R.erreurs.push(e.message); console.error('rue', e); }); if (!R.pret) return; G.visible = p.z < -22; if (!G.visible) return; const { t, s, h } = versRue(p); cam.copy(camera.position).sub(G.position);
+  R.maj = (dt, camera, p) => { R._p = p; if (!R.enCours && p.z < seuil) charger().catch((e) => { R.erreurs.push(e.message); console.error('rue', e); }); if (!R.pret) return; G.visible = p.z < -22; if (!G.visible) return; if (R.maisons) R.maisons.maj(camera); const { t, s, h } = versRue(p); cam.copy(camera.position).sub(G.position);
     if (s > -75 && h < 6) naitre('haut', cam); if (h < 16) naitre('bas', cam); if (foules.haut) { foules.haut.dormir(s < -112 || h > 8); foules.haut.ballet.visiteur = { t, s }; } if (foules.bas) foules.bas.dormir(s > -72 || h > 18); for (const f of Object.values(foules)) if (f && !f.dort) f.maj(dt, camera); };
   return R;
 }

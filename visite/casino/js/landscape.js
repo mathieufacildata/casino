@@ -7,8 +7,8 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { choisirQualite } from './rendu.js';
-import { creerCiel } from './ciel-parc.js';
+import { choisirQualite } from './rendu.js?v=12301523';
+import { creerCiel } from './ciel-parc.js?v=12301523';
 
 const NIVEAU = choisirQualite(new URLSearchParams(location.search));
 const REG = {

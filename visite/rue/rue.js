@@ -7,11 +7,14 @@ import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
-import { creerGens } from './gens.js';
-import { creerPatch, vitre } from './matiere.js';
-import { planter } from './arbres.js';
-import { poserVelos } from './figurants.js';
-import { sol } from './ballet.js';
+import { creerGens } from './gens.js?v=12301523';
+import { creerMaisons } from './maisons/maisons.js?v=12301523';
+import { creerPatch, vitre } from './matiere.js?v=12301523';
+import { planter } from './arbres.js?v=12301523';
+import { poserVelos, poserBacs } from './figurants.js?v=12301523';
+import { sol } from './ballet.js?v=12301523';
+import { dz } from './pente.js?v=12301523';
+window.__dz = dz;
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 const P = new URLSearchParams(location.search); for (const [k, v] of Object.entries(window.RUE || {})) if (!P.has(k)) P.set(k, v);      // visite.html fixe ses réglages ici
@@ -63,6 +66,7 @@ gltf.scene.traverse((o) => {
   m.shadowSide = THREE.DoubleSide;      // sinon la lumière fuit derrière les murs dos au soleil
 });
 scene.add(gltf.scene);
+const maisons = await creerMaisons({ parent: scene, tel: TEL, gi, dz });
 if (P.get('casino')) {
   try { const c = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(P.get('casino')); c.scene.position.copy(B(sc.casino.pos)); scene.add(c.scene);
     c.scene.traverse((o) => { if (!o.isMesh) return; const m = o.material; // façade nord à l'ombre : on lui rend la chaleur du sol ensoleillé ; bandes et coupoles gardent leur couleur
@@ -140,19 +144,19 @@ const setCam = (nom) => {
   cibleOmbre(new THREE.Vector3(0, 3, camera.position.z + (nom === 'plage' ? -62 : nom === 'pianos' ? -26 : 26)), nom === 'plage' ? 52 : 40);
 };
 renderer.info.autoReset = false;
-const rendre = () => { renderer.info.reset(); composer ? composer.render() : renderer.render(scene, camera); };
+const rendre = () => { renderer.info.reset(); maisons.maj(camera); composer ? composer.render() : renderer.render(scene, camera); };
 setCam(P.get('cam') || 'carte05');
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); composer && composer.setSize(innerWidth, innerHeight); rendre(); });
-await poserVelos(sc.velos || [], scene, sol).catch((e) => console.error('vélos', e));
+await poserBacs(sc.bacs || [], scene, sol).catch((e) => console.error('bacs', e)); await poserVelos(sc.velos || [], scene, sol).catch((e) => console.error('vélos', e));
 // ---- les gens : ?gens=0 pour une rue vide, ?t=secondes pour choisir le moment
 let gens = null;
 if (P.get('gens') !== '0' && !VISITE) { gens = await creerGens({ scene, profil: P.get('q') || 'film', libreJson: await fetch('libre.json').then((r) => r.json()), debut: +(P.get('t') || 40), moment: P.get('moment'), cameras: sc.cameras }); const ch = gens.charger(camera.position); if (P.has('fixe')) await ch; }
 // ---- visite à pied (visite.html) : foule du haut de la rue d'abord, moment du bas de la rue quand on en approche
 if (VISITE) {
-  const { brancherVisite } = await import('./visite.js'), $ = (i) => document.getElementById(i), lib = await fetch('libre.json').then((r) => r.json()), tel = P.get('q') === 'bas', Fo = { haut: null, bas: null }, en = {};
+  const { brancherVisite } = await import('./visite.js?v=12301523'), $ = (i) => document.getElementById(i), lib = await fetch('libre.json').then((r) => r.json()), tel = P.get('q') === 'bas', Fo = { haut: null, bas: null }, en = {};
   const naitre = (k) => { if (en[k]) return; en[k] = true; creerGens({ scene, profil: P.get('q'), libreJson: lib, debut: 40, moment: k === 'bas' ? 'pp17' : null, cameras: sc.cameras }).then((g) => { Fo[k] = g; g.charger(camera.position).catch((e) => console.error('gens', k, e)); }).catch((e) => console.error('gens', k, e)); };
   const ombre = (c) => { cibleOmbre(c, tel ? 32 : 40); renderer.shadowMap.needsUpdate = true; };
-  const V = await brancherVisite({ scene, camera, renderer, composer, foules: () => [Fo.haut, Fo.bas], ombre, tel, pad: $('pad'), knob: $('knob'), depart: P.get('depart'), lieu: (l) => { if ($('lieu')) { $('lieu').textContent = l.nom; $('note').textContent = l.note; } },
+  const V = await brancherVisite({ scene, camera, renderer, composer, foules: () => [Fo.haut, Fo.bas], ombre, tel, pad: $('pad'), knob: $('knob'), depart: P.get('depart'), encombrants: sc.encombrants, lieu: (l) => { if ($('lieu')) { $('lieu').textContent = l.nom; $('note').textContent = l.note; } },
     reveiller: (s) => { if (s > -75) naitre('haut'); if (s < -78) naitre('bas'); if (Fo.haut) Fo.haut.dormir(s < -112); if (Fo.bas) Fo.bas.dormir(s > -72); } });
   document.querySelectorAll('[data-va]').forEach((b) => { b.onclick = () => V.aller(b.dataset.va); });
   let t0 = performance.now(), n = 0; const tour = (t) => { const dt = Math.min(0.1, Math.max(0, (t - t0) / 1000)); t0 = t; V.maj(dt); for (const g of [Fo.haut, Fo.bas]) if (g && !g.dort) g.maj(dt, camera); rendre(); if (++n === 3) { window.__pret = true; $('attente')?.classList.add('fini'); } if (!document.hidden) V.regler(dt); requestAnimationFrame(tour); };
@@ -183,5 +187,5 @@ const boucle = (t) => {
   if (images === 3) window.__pret = true;
   requestAnimationFrame(boucle);
 };
-window.__rue = { gens, THREE, scene, camera, renderer, setCam, rendre, sc, modele: gltf.scene, info: () => renderer.info.render };
+window.__rue = { maisons, gens, THREE, scene, camera, renderer, setCam, rendre, sc, modele: gltf.scene, info: () => renderer.info.render };
 if (P.has('fixe')) { window.__image = async (n, avance = 0) => { setCam(n); if (gens) { for (let k = 0; k < 12; k++) gens.maj(1 / 30, camera, true); for (let k = 0; k < avance * 15; k++) gens.maj(1 / 15, camera, true); await gens.attendreA(); gens.maj(1 / 30, camera, true); } rendre(); return renderer.domElement.toDataURL('image/png'); }; window.__pret = true; } else if (!VISITE) requestAnimationFrame(boucle);

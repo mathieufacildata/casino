@@ -1,9 +1,9 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12301523').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js';
-import { creerPhonographe } from './phonographe.js';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12301523';
+import { creerPhonographe } from './phonographe.js?v=12301523';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers
@@ -148,7 +148,7 @@ export function brancherSon(monde, opt = {}) {
     S.setPlace(walker.pos.y < -12 ? 'rue' : LIEUX[etat.lieu] ? etat.lieu : 'parc'); h += dt; if ((tV += dt) > 0.4) { tV = 0; S.setWeather({ vent: 0.42 + 0.2 * Math.sin(h * 0.21) + 0.14 * Math.sin(h * 0.53 + 1), pluie: 0 }); large.opts.gain = posMer(); }
     for (const m of mobiles) m.lire(m.position, dt); if (parcFait) { const P = { pins: [], feuillus: [] }; for (const o of porteurs) viser(o, dt, P[o.t]); }
     { const o = passe, p = o.position, T = walker.pos.y < -12 ? TRAJETS.rue : TRAJETS.parc; if (T !== o.T) { o.T = T; o.attente = 3; } if (o.attente > 0) { p.set(T[0], T[1], T[2]); o.attente -= dt; } else { p.z -= o.v * dt; if (p.z < T[3]) o.attente = 15 + 30 * alea(); }
-      passeS.opts.gain = o.attente > 0 ? 0 : borne((Math.hypot(p.x - walker.pos.x, p.z - walker.pos.z) - 35) / 15, 0, 1) * borne((T[2] - p.z) / 15, 0, 1) * borne((p.z - T[3]) / 15, 0, 1); }
+      passeS.opts.gain = 1 || o.attente > 0 ? 0 : /* plus aucun attelage entendu sans être vu : le son suivra les vraies calèches */ borne((Math.hypot(p.x - walker.pos.x, p.z - walker.pos.z) - 35) / 15, 0, 1) * borne((T[2] - p.z) / 15, 0, 1) * borne((p.z - T[3]) / 15, 0, 1); }
     if (a) { rouler(dt, true); bob = st.bob; yp = walker.pos.y; } else { rouler(dt, false); marcher(); }
     const chez = etat.lieu.startsWith('cafe') ? 'cafe_est' : etat.lieu, e = chez === 'cafe_est' && etat.lieu === 'cafe_est' ? null : cloison('cafe_est', walker.pos.y < -12 ? 'rue' : etat.lieu === 'cafe_ouest' ? 'passages' : etat.lieu);
     // Une seule musique à la fois : le phonographe du visiteur, sinon la salle où l'on est, sinon la plus proche.

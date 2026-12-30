@@ -3,8 +3,8 @@
 // Évocation : visages, couleurs des vêtements, et le jeu lui-même (illisible sur PP 17).
 import * as THREE from 'three';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import * as OBJETS from '../objets/pose.js'; // charrette, bicyclette, cheval (lot « objets »)
-import { creerJeu } from './jeu.js';
+import * as OBJETS from '../objets/pose.js?v=12301523'; // charrette, bicyclette, cheval (lot « objets »)
+import { creerJeu } from './jeu.js?v=12301523';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI, X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1);
 
 // ---- poses : appliquées par-dessus le clip d'attente, donc la respiration et les petits balancements restent
@@ -44,8 +44,8 @@ export const MOMENTS = {
     { nom: 'garcon_marin', vu: [0.434, 0.857], vers: 130, jeu: 1, c: '#75706a', ech: 1.06, garde: 1 }, { nom: 'garcon_marin', vu: [0.538, 0.862], vers: 236, c: '#45434a', ech: 1.02, jeu: 1, tete: 1 }, { nom: 'fillette', vu: [0.556, 0.846], vers: 205, c: '#4c4650', ech: 0.98, jeu: 1 }, { nom: 'garcon_marin', vu: [0.588, 0.864], vers: 228, c: '#a89f8d', ech: 1.0, jeu: 1, garde: 1 },
     { nom: 'garcon_marin', vu: [0.632, 0.866], vers: 238, c: '#5b5550', ech: 1.0, jeu: 1, tete: 1 }, { nom: 'officier', vu: [0.668, 0.892], vers: 262, c: '#57504b', ech: 0.86, pose: 'hanches', chapeau: 'melon' }, { nom: 'medecin', pos: [-3.30, -141.62], vers: 262, pose: 'adosse', chapeau: 'melon' },
     { nom: 'vieille_dame_noir', vu: [0.858, 0.862], vers: 215, geste: 'Attente' }, { nom: 'fillette', vu: [0.955, 0.965], vers: 205, c: '#cfc6b6', ech: 0.86 }, { nom: 'fleuriste', pos: [4.2, -140.9], vers: 125, c: '#c8bfae' },
-    { nom: 'fillette', va: [[-0.9, -152.5], [-0.6, -171]], v: 0.95, c: '#d8d0c2' }, { nom: 'fillette', va: [[-0.35, -152.5], [-0.05, -171]], v: 0.95, c: '#3d3a42' }, { nom: 'garcon_marin', va: [[0.55, -171], [0.2, -146]], v: 1.25, c: '#3d3c44' }, { nom: 'fillette', va: [[-2.3, -147], [-2.3, -168]], v: 0.8, c: '#b9ae9c' }, { nom: 'dame_jeune', va: [[-2.6, -174], [-3.9, -154]], v: 0.8 }, { nom: 'monsieur_canotier', va: [[3.42, -172], [3.42, -153.2]], v: 1.1 }],
-  charrettes: [{ pos: [1.75, -157.5], cap: 2, robe: 'noir', charge: 'sacs' }], bras: [{ pos: [4.62, -155.4], cap: 0 }], velo: [[2.45, -166.0, 8]] },
+    { nom: 'fillette', va: [[-0.9, -152.5], [-0.6, -171]], v: 0.95, c: '#d8d0c2' }, { nom: 'fillette', va: [[-0.35, -152.5], [-0.05, -171]], v: 0.95, c: '#3d3a42' }, { nom: 'garcon_marin', va: [[0.55, -171], [0.2, -146]], v: 1.25, c: '#3d3c44' }, { nom: 'fillette', va: [[-2.3, -147], [-2.3, -168]], v: 0.8, c: '#b9ae9c' }, { nom: 'dame_jeune', va: [[-2.6, -174], [-3.9, -154]], v: 0.8 }, { nom: 'monsieur_canotier', va: [[4.25, -172], [4.25, -158.6]], v: 1.1 }],
+  charrettes: [{ pos: [1.75, -157.5], cap: 2, robe: 'noir', charge: 'sacs' }], bras: [{ pos: [4.05, -155.6], cap: 0 }], velo: [[2.45, -166.0, 8]] },
 };
 export function auSol(c, asp, x, y) { const f = c.focale_mm / c.capteur_mm, d = c.pos[2] * f * asp / (y - c.centre[1]), F = [c.vise[0] - c.pos[0], c.vise[1] - c.pos[1]], n = Math.hypot(...F), u = [F[0] / n, F[1] / n], l = (x - c.centre[0]) * d / f; return [c.pos[0] + u[0] * d + u[1] * l, c.pos[1] + u[1] * d - u[0] * l]; }
 
@@ -59,6 +59,7 @@ function charrette(charge, graine = 1) { let r = graine * 7919; const al = (a, b
   if (charge === 'caisses') for (let i = 0; i < 11; i++) boite(g, M.caisse, al(0.42, 0.55), 0.28, al(0.36, 0.5), -0.3 + 0.6 * (i % 2), h + 0.16 + 0.29 * Math.floor(i / 6), -1.05 + 0.5 * (Math.floor(i / 2) % 3) + al(-0.03, 0.03), 0, al(-0.06, 0.06)); else { const n = charge === 'sacs' ? 9 : 34; for (let i = 0; i < n; i++) { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 9), charge === 'sacs' ? M.sac : M.foin); o.position.set(al(-0.36, 0.36), h + al(0.16, charge === 'sacs' ? 0.5 : 0.95), al(-1.05, 0.95)); o.scale.set(al(0.22, 0.32), al(0.14, 0.2), al(0.28, 0.42)); o.rotation.y = al(0, 3); o.castShadow = o.receiveShadow = true; g.add(o); } if (charge === 'foin') { const n2 = 700, P = []; for (let i = 0; i < n2; i++) { const a = V(al(-0.62, 0.62), h + al(0.2, 1.12), al(-1.35, 1.25)), d = V(al(-1, 1), al(-0.7, 0.5), al(-1, 1)).normalize().multiplyScalar(0.16), q = V(0.006, 0.006, 0); P.push(...a.toArray(), ...a.clone().add(d).toArray(), ...a.clone().add(q).toArray()); } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); b.computeVertexNormals(); const f = M.foin.clone(); f.side = THREE.DoubleSide; g.add(new THREE.Mesh(b, f)); } }
   return g; }
 /** Bicyclette vers 1900 (équipe objets), appuyée : penche autour de la ligne des pneus. cap : 0 = avant vers le nord. */
+export async function poserBacs(liste, racine, sol) { for (const v of liste) { const o = await OBJETS.objet('oranger'); o.scale.setScalar(0.8); o.position.set(v.t, sol(v.t, v.s), -v.s); racine.add(o); } }
 export async function poserVelos(liste, racine, sol) { for (const v of liste) { const o = await OBJETS.objet('velo_1900'), h = new THREE.Group(); o.rotation.z = v.penche; h.add(o); h.position.set(v.t, sol(v.t, v.s), -v.s); h.rotation.y = -v.cap * PI / 180; racine.add(h); } }
 
 /** Peuple le moment choisi. monter(a, clips) vient de gens.js ; rend une fonction maj(dt) */

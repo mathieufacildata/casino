@@ -1,9 +1,9 @@
 // personnage.js — les personnages que le visiteur peut incarner : fiche, modèle, choix mémorisé. Sert à l'accueil, à la troisième personne, au vélo et aux dialogues.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Squelette } from '../../../../casino/js/humains.js';
-import { charger, Marcheur, ALLURES } from '../../../../scenes/demarche.js';
-import { creerJupe } from '../../../../scenes/jupe.js';
+import { Squelette } from '../../../../casino/js/humains.js?v=12301523';
+import { charger, Marcheur, ALLURES } from '../../../../scenes/demarche.js?v=12301523';
+import { creerJupe } from '../../../../scenes/jupe.js?v=12301523';
 const MODELES = new URL('../../../../scenes/modeles/', import.meta.url).href, L = new GLTFLoader();
 // nom : à l'écran ; adresse : façon dont les habitants lui parlent ; yeux : hauteur du regard (m). Prénoms et phrases : à relire par l'équipe missions.
 export const PERSONNAGES = {
