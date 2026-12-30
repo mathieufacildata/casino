@@ -3,6 +3,8 @@
 #p{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:#f4ecdfe6;border-radius:12px;padding:8px}#p b{font-weight:600;margin-right:2px}
 button{font:inherit;min-height:40px;padding:0 12px;border:1px solid #9b8b77;border-radius:9px;background:#fff;color:inherit}button[aria-pressed=true]{background:#5a3b22;color:#fff}.g{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
 #p{font-size:13px}#p button{padding:0 9px;min-height:38px}#m{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;background:#f4ecdfe6;border-radius:12px;padding:8px 12px;font-variant-numeric:tabular-nums}#m strong{font-size:22px}body.nu #p,body.nu #m{display:none}#c{position:fixed;top:max(8px,env(safe-area-inset-top));right:8px;max-width:36vw;font-size:9px;background:#f4ecdfcc;border-radius:10px;padding:6px 8px}body.nu #c{display:none}</style>
+<script>function erreur(t){var m=document.getElementById('m');if(m)m.innerHTML='<b>La page n’a pas pu démarrer</b><br><span style="font-size:12px">'+String(t).slice(0,220).replace(/</g,'&lt;')+'</span>'}
+addEventListener('error',function(e){erreur(e.message||'fichier introuvable')});addEventListener('unhandledrejection',function(e){erreur(e.reason&&e.reason.message||e.reason)});</script>
 <script type="importmap">{"imports":{"three":"./three/build/three.module.min.js","three/addons/":"./three/examples/jsm/"}}</script></head><body>
 <div id="m">Chargement…</div><div id="p"></div><div id="c">Page d’essai. Personnages imaginaires, créés avec l’aide de l’IA. Corps : MakeHuman (CC0). Tissus : ambientCG (CC0). Moteur : three.js (MIT).</div>
 <script type="module">
