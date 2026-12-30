@@ -378,6 +378,18 @@
    "licence": "création du projet, équivalent CC0",
    "octets": 102863
   },
+  "charrette_bras": {
+   "contenu": "charrette à bras poussée (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 34788
+  },
+  "balai": {
+   "contenu": "coup de balai de bruyère (synthèse)",
+   "source": "synthese",
+   "licence": "création du projet, équivalent CC0",
+   "octets": 26429
+  },
   "trois_coups": {
    "contenu": "les trois coups du brigadier sur le plancher (synthèse)",
    "source": "synthese",
@@ -394,7 +406,7 @@
    "contenu": "bâton de marionnette (synthèse)",
    "source": "synthese",
    "licence": "création du projet, équivalent CC0",
-   "octets": 14412
+   "octets": 14674
   },
   "horloge": {
    "contenu": "pendule de cheminée (synthèse)",
@@ -415,7 +427,7 @@
    "octets": 27735
   },
   "rumeur_rue": {
-   "contenu": "rumeur de rue commerçante : passants à distance (sans siwis)",
+   "contenu": "rumeur indistincte de passants : voix seules, aucun sabot ni roue (sans siwis)",
    "source": "kokoro",
    "licence": "Apache-2.0",
    "octets": 205629
@@ -454,7 +466,7 @@
    "contenu": "eau de la fontaine ou de la carafe qui goutte sur le sucre (synthèse)",
    "source": "synthese",
    "licence": "création du projet, équivalent CC0",
-   "octets": 40535
+   "octets": 40796
   },
   "murmure": {
    "contenu": "murmure indistinct de quelques personnes (voix de synthèse, sans siwis)",
