@@ -1,7 +1,7 @@
 // ville-loin.js — la ville vue d'en haut : maisons générées d'après leurs emprises. Une seule matière.
 // Attributs : uv (façade : travées, niveaux ; toit : mètres), aF = (genre, hasard, fenêtres). genres : 0 mur, 1 tuile, 2 ardoise, 3 uni, 4 zinc.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12301643';
+import { hasard } from './kit.js?v=12301654';
 const c8 = (r, g, b) => [r, g, b].map((v) => Math.pow(v / 255, 2.2));
 const MURS = [[212, 202, 182], [204, 190, 164], [218, 210, 194], [200, 178, 146], [194, 162, 134], [188, 174, 152], [208, 194, 174], [166, 110, 86], [176, 128, 102], [206, 200, 186], [190, 182, 168], [196, 170, 156]].map((c) => c8(...c));
 const TUILES = [[150, 92, 70], [160, 106, 82], [138, 86, 68], [168, 124, 98], [122, 80, 66], [150, 116, 98], [132, 108, 92], [158, 98, 72]].map((c) => c8(...c)), ARDOISES = [[82, 86, 90], [94, 96, 98], [74, 77, 82]].map((c) => c8(...c)), BOIS = [[238, 232, 218], [120, 72, 48], [92, 110, 92], [214, 206, 190], [150, 60, 48]].map((c) => c8(...c));
@@ -74,7 +74,7 @@ export function matiereVille(U) {
           diffuseColor.rgb = mix(diffuseColor.rgb, min(vec3(.72), diffuseColor.rgb * 1.22), k.x * k.y * .7); diffuseColor.rgb = mix(diffuseColor.rgb, volet, clamp(vo, 0., 1.) * .9);
           vec3 v = mix(vec3(.030, .036, .042), vec3(.30, .28, .24), .4 * step(q.y, .5) * vl_h(c + 3.)); v = mix(v, vec3(.55), .7 * (1. - smoothstep(0., .02 + w.x, abs(q.x - .5)))); diffuseColor.rgb = mix(diffuseColor.rgb, mix(v, volet, max(ferme, po * .8)), f); vit_ = f * (1. - ferme) * (1. - po); bri_ = mix(.9, .25, vit_); } }
       else if (g < 1.5) { float n = vl_b(vPm.xz * .55 + s * 9.), n2 = vl_b(vU * vec2(4.6, 2.6)), o = 1. - clamp(fwidth(vU.x) * 3.2, 0., 1.), l = abs(fract(vU.x * 4.6) - .5), p = fract(vU.y * 2.9); diffuseColor.rgb *= .74 + .36 * n + .26 * (n2 - .5); diffuseColor.rgb *= mix(1., .66 + .62 * l + .16 * smoothstep(0., .2, p), o); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.13, .13, .085), .42 * smoothstep(.55, .9, vl_b(vPm.xz * .23 + 5.))); }
-      else if (g < 2.5) { float o = 1. - clamp(fwidth(vU.y) * 4., 0., 1.); diffuseColor.rgb *= .80 + .22 * vl_b(vPm.xz * .4) + .22 * (vl_b(vU * vec2(5., 7.) + s * 40.) - .5); diffuseColor.rgb *= mix(1., .80 + .25 * smoothstep(0., .25, fract(vU.y * 4.5)), o); bri_ = .55; }
+      else if (g < 2.5) { float o = 1. - clamp(fwidth(vU.y) * 4., 0., 1.); diffuseColor.rgb *= .80 + .22 * vl_b(vPm.xz * .4) + .22 * (vl_b(vU * vec2(5., 7.) + s * 40.) - .5); diffuseColor.rgb *= mix(1., .80 + .25 * smoothstep(0., .25, fract(vU.y * 4.5)), o); bri_ = .88; diffuseColor.rgb *= vec3(.88, .84, .74); }
       else if (g < 3.5) diffuseColor.rgb *= .9 + .16 * vl_b(vPm.xy * 1.3 + vPm.z); else { diffuseColor.rgb *= .82 + .3 * vl_b(vPm.xz * .5); bri_ = .5; } }`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = bri_;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vit_ * uNuit * vec3(2.2, 1.3, .55) * step(.45, vl_h(floor(vU) + vF.y * 13.));').replace('#include <opaque_fragment>', 'outgoingLight = vl_brume(outgoingLight, length(vPm - cameraPosition));\n#include <opaque_fragment>'); };
   m.customProgramCacheKey = () => 'ville-loin'; return m;

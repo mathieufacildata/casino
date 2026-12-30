@@ -2,7 +2,7 @@
 // Fond : plan de la Ville d'Hiver, 1896 (Wikimedia Commons, « Parc de Casino.png », domaine public), calé par paysage/src/plan1904.py : pixels -> mètres de la page.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCycliste } from './cycliste.js?v=12301643';
+import { creerCycliste } from './cycliste.js?v=12301654';
 const Q = [0.4718345, -0.1899883, -317.26625, -108.83696], Z = { x0: -400, x1: 330, z0: -545, z1: 440 }, E = 1.7;
 const REPERES = [[0, 0, 'C', '#a3341f'], [17.5, 28, 'G', '#1f7a55'], [-201.5, -51.8, 'O', '#2c5f9e'], [0, -165, 'R', '#8a5a1c'], [0, -490, 'P', '#1c6f8a']]; // Casino, Guignol, Observatoire, Rue, Plage
 const PORTES_VILLE = (c, u, v, r) => { c.fillStyle = '#1f4d3a'; c.beginPath(); c.arc(u, v, r, 0, 7); c.fill(); c.lineWidth = r * 0.14; c.strokeStyle = '#fff4df'; c.stroke(); c.lineWidth = r * 0.2; c.beginPath(); c.moveTo(u - r * 0.45, v + r * 0.5); c.lineTo(u - r * 0.45, v - r * 0.1); c.arc(u, v - r * 0.1, r * 0.45, Math.PI, 0); c.lineTo(u + r * 0.45, v + r * 0.5); c.stroke(); }; /* repère « porte » du parc, carte et radar */
@@ -41,7 +41,7 @@ export function brancherDeplacements(monde, WALK) {
   function allerA(x, z) {
     for (const q of (etat.ville && etat.ville.portes) || []) if (Math.hypot(x - q.seuil[0], z - q.seuil[1]) < 8) { const y = libre(q.x, q.z); if (y != null) { walker.pos.y = y + 0.02; walker.teleport(q.x, q.z, q.cap, y + 0.02); walker.state.pitch = 0.05; dire(q.nom); return true; } }
     if (Math.abs(x) < 17 && z > -18 && z < 15) { aller('passages'); return true; }
-    const ob = etat.parc && etat.parc.observatoire; if (ob && (Math.hypot(x - ob.x, z - ob.z) < 32 || Math.hypot(x + 201.5, z + 51.8) < 32)) { walker.pos.y = ob.y + 0.2; walker.teleport(ob.x, ob.z, -0.5, ob.y + 0.2); if (aVelo) monter(false); walker.state.pitch = -0.1; return true; }
+    const ob = etat.parc && etat.parc.observatoire; if (ob && (Math.hypot(x - ob.x, z - ob.z) < 32 || Math.hypot(x + 201.5, z + 51.8) < 32)) { walker.pos.y = ob.y + 0.2; walker.teleport(ob.x, ob.z, ob.cap ?? -0.5, ob.y + 0.2); if (aVelo) monter(false); walker.state.pitch = -0.1; return true; }
     const mer = z < -326; if (mer) { if (x < -62 || x > 112 || z < -512) return false; 
       const but = z < -470 ? 'plage' : z < -430 ? 'hotel' : 'boulevard'; let fini = false;
       const poser = () => { const A = etat.front && etat.front.pret && etat.front.arrivees && etat.front.arrivees[but]; if (!A || fini) return fini; fini = true; walker.pos.y = A.y; walker.teleport(A.x, A.z, A.cap, A.y); walker.state.pitch = 0; return true; };

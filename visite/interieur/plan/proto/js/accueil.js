@@ -2,7 +2,7 @@
 // Un seul <button> dans #aide, « Entrer » : c'est lui que son.js écoute pour lancer le son. Les cartes sont des boutons radio.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { PERSONNAGES, creerCorps, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301643';
+import { PERSONNAGES, creerCorps, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12301654';
 const boite = document.getElementById('aide'), IDS = Object.keys(PERSONNAGES).filter((k) => !PERSONNAGES[k].menu);
 if (boite) {
   const aideT = matchMedia('(pointer:coarse)').matches ? 'Pouce gauche pour marcher, pouce droit pour regarder.' : 'Flèches ou ZQSD pour marcher, souris pour regarder, C pour changer de vue.';

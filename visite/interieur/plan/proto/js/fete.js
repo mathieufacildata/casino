@@ -1,19 +1,19 @@
 // La fête dans la Salle Mauresque : bal (concert et banquet à la suite). Module séparé (lot « intégration humains », /home/claude/fete).
 // Branché par deux lignes de monde.js :
-//   import('./fete.js?v=12301643').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
+//   import('./fete.js?v=12301654').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
 //   if (etat.fete) etat.fete.maj(dt);                                                      // à chaque image, après etat.vie
 // Personnages : casino/js/humains.js et casino/models/humains/ (niveaux a, b, c). Rien n'est chargé tant que la salle et la vie du parc ne sont pas prêtes.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { buildCollider } from '../../../../casino/js/walk.js?v=12301643';
-import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12301643';
-import { fusionner } from './fusion.js?v=12301643';
-import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12301643';
-import { creerDanse } from './fete-danse.js?v=12301643';
-import { PERSONNAGES } from './personnage.js?v=12301643';
-import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12301643';
+import { buildCollider } from '../../../../casino/js/walk.js?v=12301654';
+import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12301654';
+import { fusionner } from './fusion.js?v=12301654';
+import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12301654';
+import { creerDanse } from './fete-danse.js?v=12301654';
+import { PERSONNAGES } from './personnage.js?v=12301654';
+import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12301654';
 
 const ICI = import.meta.url, HUM = new URL('../../../../casino/models/humains/', ICI).href, MOB = new URL('../../../fete/', ICI).href;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y0 = 3.714;
@@ -206,7 +206,7 @@ export function brancherFete(monde) {
   // ---- à chaque image
   const _f = new THREE.Frustum(), _m = new THREE.Matrix4(), _s = new THREE.Sphere(); let image = 0, tD = 0, annonce = false, attente = 0;
   const auProgramme = () => { if (choixVisiteur) return choixVisiteur; const h = +new Date().toLocaleString('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', hour12: false }) % 24; return (HEURES.find(([, a, b]) => h >= a && h < b) || HEURES[0])[0]; };
-  let repos = 0; function approcher(dt) { repos -= dt; if (repos > 0 || !prog || !prog.danse || elle() || enfant() || !(I.hidden || I.classList.contains('l'))) return; const A = proche(); if (A && Math.hypot(A.x - walker.pos.x, A.z - walker.pos.z) < 1.75) { repos = 30; dire('Une dame regarde la piste', 'Elle bat la mesure du bout du pied.', 8, [['L’inviter à danser', () => inviter(A)], ['La saluer', null, 's']]); } }
+  let repos = 0; function approcher(dt) { repos -= dt; if (repos > 0 || !prog || !prog.danse || elle() || enfant() || !(I.hidden || reduire > 0 || I.classList.contains('l'))) return; const A = proche(); if (A && Math.hypot(A.x - walker.pos.x, A.z - walker.pos.z) < 1.75) { repos = 30; dire('Une dame regarde la piste', 'Elle bat la mesure du bout du pied.', 8, [['L’inviter à danser', () => inviter(A)], ['La saluer', null, 's']]); } }
   function maj(dt) {
     dt = Math.min(dt, 0.1); t += dt; image++; const q = pieces.bal, dedans = etat.lieu === 'bal'; if (!q) return;
     if (!nomProg) { attente += dt; if (dedans || (etat.vie && attente > 3) || attente > 45) monter(auProgramme()).catch((e) => etat.erreurs.push('fête : ' + e.message)); return; }

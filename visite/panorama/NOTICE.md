@@ -15,3 +15,8 @@ Dans `deplacements.js`, `allerA` :
 `?pano=0` coupe tout. Soir : `pano.nuit(1)`.
 Le module retire l'ancienne tour et masque les lointains provisoires du parc. Il n'écrit dans aucun fichier des autres équipes.
 Crédits à afficher : « Voies, bâti daté et relief : BD TOPO et RGE ALTI, © IGN, Licence Ouverte 2.0 » ; « Centre-ville : © les contributeurs OpenStreetMap, ODbL » ; « Plan : Marcel Ormières, 1896 ».
+
+Ce que le module change en mémoire chez les autres, sans toucher à leurs fichiers :
+- parc : 31 pins sont réduits dans l'axe tour-casino, avant les collisions, sinon le casino est caché (bloc « Échappée », à supprimer pour revenir en arrière) ;
+- rue : tant que le visiteur est en haut (caméra au-dessus de y = -8), les objets « Nord », « Quartier_est », « Quartier_ouest » et les matières Eau et Rive sont cachés, puis rendus en bas ;
+- plan de coupe de la caméra : porté à 14 km en haut, rendu en bas.

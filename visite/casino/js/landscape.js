@@ -7,9 +7,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { choisirQualite } from './rendu.js?v=12301643';
-import { creerCiel } from './ciel-parc.js?v=12301643';
-import { creerFeuilles, GLSL_CEL, GLSL_FONDU } from './feuilles3d.js?v=12301643';
+import { choisirQualite } from './rendu.js?v=12301654';
+import { creerCiel } from './ciel-parc.js?v=12301654';
+import { creerFeuilles, GLSL_CEL, GLSL_FONDU, GLSL_BRUIT } from './feuilles3d.js?v=12301654';
 
 const NIVEAU = choisirQualite(new URLSearchParams(location.search));
 const REG = {
@@ -68,13 +68,13 @@ export async function loadLandscape(base = 'models/paysage/', renderer = null) {
         float wsway = _wind.x * (sin(uTime * 0.9 + wph) * 0.5 + sin(uTime * 1.7 + wph * 1.3) * 0.25) * uWind * 0.35, wflex = _wind.y * sin(uTime * 2.3 + wph * 2.0) * uWind * 0.12, wflut = _wind.z * sin(uTime * 7.0 + wph * 5.0 + position.y * 3.0) * uWind * 0.03;
         transformed += vec3(wsway + wflex + wflut, wflut * 0.5, (wsway + wflex) * 0.6 + wflut);`);
     if (!res) return; alphaNet(sh, res);
-    if (rameaux) sh.fragmentShader = `uniform float uR3d;\n${GLSL_CEL}\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n if (uR3d > 0.0 && aRameau(vMapUv)) { ${GLSL_FONDU} if (ign3d >= loin3d) discard; }`);
+    if (rameaux) sh.fragmentShader = `uniform float uR3d;\n${GLSL_CEL}\n${GLSL_BRUIT}\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\n if (uR3d > 0.0 && aRameau(vMapUv)) { ${GLSL_FONDU} if (ign3d >= loin3d) discard; }`);
     sh.fragmentShader = 'uniform vec3 uSunDirV;\nuniform vec3 uSunCol;\n' + sh.fragmentShader.replace('#include <lights_fragment_end>', `
         #include <lights_fragment_end>
         { float ao_ = dot(vColor.rgb, vec3(0.333)), omb_ = clamp(dot(reflectedLight.directDiffuse, vec3(1.0)) * 4.0, 0.0, 1.0);
           reflectedLight.directDiffuse += diffuseColor.rgb * uSunCol * ${trans.toFixed(2)} * pow(max(dot(-normal, uSunDirV), 0.0), 1.5) * mix(0.35, 1.0, omb_);
           reflectedLight.directSpecular *= ${brillant.toFixed(2)}; reflectedLight.indirectDiffuse *= mix(0.5, 1.0, smoothstep(0.4, 0.85, ao_)); reflectedLight.indirectSpecular *= ${(brillant * 0.6).toFixed(2)}; }`);
-  }; m.customProgramCacheKey = () => 'parc-f' + res + trans + brillant + rameaux; };
+  }; m.customProgramCacheKey = () => 'parc-g' + res + trans + brillant + rameaux; };
   const decoupe = (m, seuil) => { m.transparent = false; m.alphaToCoverage = true; m.alphaTest = seuil; m.side = m.shadowSide = THREE.DoubleSide; };
   if (mats.Feuillage) { const m = mats.Feuillage; decoupe(m, 0.6); m.color.set(0xffecca); m.roughness = 0.85; if (REG.relief) { m.normalMap = C('feuillage_nrm', false); m.normalScale = new THREE.Vector2(0.8, 0.8); } feuille(m, REG.jeu === 'tel' ? 1024 : 2048, 0.35, 0.06, true); }
   if (mats.Plantes) { const m = mats.Plantes; decoupe(m, 0.45); m.roughness = 1; feuille(m, REG.jeu === 'tel' ? 512 : 1024, 0.5, 0.0); }       // aucun reflet : c'est lui qui donnait l'air de plastique
