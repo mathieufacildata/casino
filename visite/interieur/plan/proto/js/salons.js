@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { creerHumains, basques } from '../../../../casino/js/humains.js?v=12311419';
+import { creerHumains, basques } from '../../../../casino/js/humains.js?v=12311432';
 
 const HUM = new URL('../../../../casino/models/humains/', import.meta.url).href, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), X_ = V(1, 0, 0), Y_ = V(0, 1, 0), Z_ = V(0, 0, 1);
 const DAME = /^(bal_(noire|ciel|verte|grise|nuit|corail|perle|paille|rose|eau|mauve|ivoire)|dame_|sal_(plongeuse|preposee))/;

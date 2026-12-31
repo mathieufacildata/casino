@@ -1,8 +1,8 @@
 // paysage-loin.js — sol peint d'après les voies, pins en images, forêt, bassin et rives lointaines.
 // ATTESTÉ : voies (BD TOPO, plan de 1896), altitudes (RGE ALTI, © IGN). PROBABLE : tracé simplifié des rives. ÉVOCATION : chaque arbre, chaque jardin, bancs de sable.
 import * as THREE from 'three';
-import { hasard } from './kit.js?v=12311419';
-import { BRUIT, BRUME } from './ville-loin.js?v=12311419';
+import { hasard } from './kit.js?v=12311432';
+import { BRUIT, BRUME } from './ville-loin.js?v=12311432';
 export const MER = -24.4;
 const dans = (P, x, z) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) r = !r; } return r; };
 const ss = THREE.MathUtils.smoothstep;

@@ -1,0 +1,875 @@
+{
+ "meta": {
+  "version": 1,
+  "titre": "La septième valse",
+  "fiction": "Histoire et personnages inventés. Lieux, métiers et usages d’après documents.",
+  "jour": "jeudi 5 octobre 1905"
+ },
+ "invitation": {
+  "texte": "Un carnet oublié sur un banc, près de Guignol",
+  "long": "Un carnet de bal traîne sur un banc, près de Guignol. À qui est-il ? Rien ne presse : la promenade continue sans lui.",
+  "aller": {
+   "x": 8,
+   "z": 36
+  }
+ },
+ "etapes": [
+  {
+   "id": "carnet",
+   "titre": "Le carnet du banc",
+   "objectif": "Ouvre le carnet oublié près de Guignol.",
+   "ou": "Le parc, devant Guignol",
+   "aller": {
+    "x": 8,
+    "z": 36
+   },
+   "indice": "carnet"
+  },
+  {
+   "id": "lecture",
+   "titre": "Le crayon perdu",
+   "objectif": "Le crayon du carnet manque. Au salon de lecture, on garde les objets trouvés.",
+   "ou": "Casino, salon de lecture",
+   "aller": {
+    "salle": "lecture"
+   },
+   "indice": "gant"
+  },
+  {
+   "id": "cercle",
+   "titre": "Le chiffre sept",
+   "objectif": "Septième danse, numéro sept ? Au cercle, un cheval porte ce numéro.",
+   "ou": "Casino, cercle de jeux",
+   "aller": {
+    "salle": "cercle"
+   },
+   "indice": "sept"
+  },
+  {
+   "id": "cafe",
+   "titre": "Le buvard",
+   "objectif": "Au café du casino, quelqu’un a écrit une lettre difficile.",
+   "ou": "Casino, café côté est",
+   "aller": {
+    "salle": "cafe_est"
+   },
+   "indice": "buvard"
+  },
+  {
+   "id": "observatoire",
+   "titre": "La voile au losange",
+   "objectif": "Cherche la voile du dessin depuis l’observatoire.",
+   "ou": "Observatoire Sainte-Cécile",
+   "aller": {
+    "x": -201.5,
+    "z": -51.8
+   },
+   "indice": "voile"
+  },
+  {
+   "id": "rue",
+   "titre": "Le brin jaune",
+   "objectif": "Demande à la fleuriste de la rue du Casino d’où vient le brin séché.",
+   "ou": "Rue du Casino, chez Adèle",
+   "aller": {
+    "x": -1.4,
+    "z": -280.6
+   },
+   "indice": "immortelle"
+  },
+  {
+   "id": "plage",
+   "titre": "« Comme moi »",
+   "objectif": "« Comme moi » : sur la plage, les barques ont aussi un nom.",
+   "ou": "La plage",
+   "aller": {
+    "x": -14,
+    "z": -496
+   },
+   "indice": "planches"
+  },
+  {
+   "id": "deduction",
+   "titre": "Ta réponse",
+   "objectif": "Tu as de quoi répondre : ouvre ton carnet et donne ta solution.",
+   "ou": "Dans ton carnet"
+  },
+  {
+   "id": "rendre",
+   "titre": "Rendre le carnet",
+   "objectif": "Rends le carnet : à Hortense, à Gabriel, à Honoré le portier, ou à son banc.",
+   "ou": "Au bal, devant le casino, ou près de Guignol",
+   "aller": {
+    "salle": "bal"
+   }
+  }
+ ],
+ "pistes": [
+  "lecture",
+  "cercle",
+  "cafe",
+  "observatoire",
+  "rue",
+  "plage"
+ ],
+ "assez": 4,
+ "indices": {
+  "carnet": {
+   "titre": "Un carnet de bal",
+   "album": "kiosque-1899",
+   "dessin": "carnet",
+   "texte": "Couverture de nacre, écriture au crayon gris. Le petit crayon manque. Sept danses pour ce soir. La septième n’a pas de nom : une voile à losange, et « comme moi ». Entre deux pages, un brin jaune, séché."
+  },
+  "pose": {
+   "titre": "Posé, pas perdu",
+   "texte": "Le montreur l’a vu : une main gantée a posé le carnet sur le banc, tourné vers l’allée. On voulait que quelqu’un le trouve."
+  },
+  "gant": {
+   "titre": "Le gant orphelin",
+   "album": "perron-1887",
+   "dessin": "gant",
+   "texte": "Main gauche, chevreau, taille six. Dans l’index, une trace de crayon gris. Sa propriétaire cache un crayon dans son gant."
+  },
+  "noemie": {
+   "titre": "Ce que dit Noémie",
+   "texte": "Madame Vauclair prend du sept et demi. Le gant est à quelqu’un de plus jeune, qui écrit debout et ne veut pas qu’on le voie."
+  },
+  "gazette": {
+   "titre": "La chronique du passant",
+   "dessin": "gazette",
+   "texte": "« Un passant » a remarqué un jeune officier qui annonce son départ à tout le monde, sauf à sa famille. Il écrit qu’un bal peut laisser à quelqu’un le temps de parler."
+  },
+  "hippolyte": {
+   "titre": "L’avis d’Hippolyte",
+   "texte": "« Un passant » serait une passante : elle regarde, elle attend, elle coupe."
+  },
+  "sept": {
+   "titre": "Le sept de madame Vauclair",
+   "album": "petits-chevaux",
+   "dessin": "carton",
+   "texte": "Madame Vauclair joue le sept chaque soir. Ses croix sont au crayon mauve. Est-ce vraiment le même sept ?"
+  },
+  "baptistin": {
+   "titre": "Ce que dit Baptistin",
+   "texte": "« Au jeu, on note un numéro. Dans un carnet, on note quelqu’un. » Et madame Vauclair n’écrit qu’en mauve."
+  },
+  "fonteneau": {
+   "titre": "Les danses de Fonteneau",
+   "texte": "M. F., c’est lui : la première et la cinquième. La septième lui a été refusée. Elle était « promise »."
+  },
+  "buvard": {
+   "titre": "Le buvard du café",
+   "album": "casino-1899",
+   "dessin": "buvard",
+   "texte": "À l’envers, on lit : « Cousine, j’embarque lundi. Je n’ose pas le dire à table. G. »"
+  },
+  "garcon": {
+   "titre": "La lettre déchirée",
+   "texte": "Un officier a écrit trois fois la même phrase, puis tout déchiré. À la table de la glace, une demoiselle prenait des notes. Elle l’a vu."
+  },
+  "depart": {
+   "titre": "Lundi",
+   "texte": "Gabriel, l’enseigne de vaisseau, repart lundi. Il l’a dit au garçon, au chien et à la marée. Pas à sa famille."
+  },
+  "voile": {
+   "titre": "Trois voiles sur le Bassin",
+   "album": "plan-1904",
+   "dessin": "voiles",
+   "texte": "Voile blanche : numéro 7. Voile rayée : numéro 12. Voile rouille, avec une pièce en losange : numéro 31."
+  },
+  "immortelle": {
+   "titre": "Une immortelle des dunes",
+   "album": "rue-du-casino",
+   "dessin": "ardoise",
+   "texte": "Le brin jaune ne s’achète pas : il se ramasse dans le sable. L’immortelle garde sa couleur en séchant. On l’offre à qui s’en va."
+  },
+  "planches": {
+   "titre": "Les noms des barques",
+   "album": "jetee",
+   "dessin": "planches",
+   "texte": "7, Eulalie. 12, Mariette. 31, Hortense. Chaque barque porte le nom de sa marraine."
+  },
+  "justin": {
+   "titre": "Le losange recousu",
+   "texte": "Deux enfants ont recousu la voile, autrefois. Le garçon est devenu marin."
+  }
+ },
+ "objets": [
+  {
+   "id": "carnet",
+   "forme": "carnet",
+   "support": "banc",
+   "pres": {
+    "type": "parc",
+    "x": 9.3,
+    "z": 37.4,
+    "cap": 0.5
+   },
+   "action": "Regarder le carnet",
+   "donne": "carnet"
+  },
+  {
+   "id": "gant",
+   "forme": "gant",
+   "support": "gueridon",
+   "pres": {
+    "type": "salle",
+    "salle": "lecture",
+    "x": -8.2,
+    "y": 3.72,
+    "z": -3.6,
+    "cap": 0.6
+   },
+   "action": "Regarder le gant",
+   "donne": "gant"
+  },
+  {
+   "id": "gazette",
+   "forme": "journal",
+   "support": "gueridon",
+   "pres": {
+    "type": "salle",
+    "salle": "lecture",
+    "x": -12.6,
+    "y": 3.72,
+    "z": -5.6,
+    "cap": -0.4
+   },
+   "action": "Lire la chronique",
+   "donne": "gazette"
+  },
+  {
+   "id": "carton",
+   "forme": "carton",
+   "support": "gueridon",
+   "pres": {
+    "type": "salle",
+    "salle": "cercle",
+    "x": -6.65,
+    "y": 0.014,
+    "z": -3.2,
+    "cap": -0.9
+   },
+   "action": "Regarder le carton",
+   "donne": "sept"
+  },
+  {
+   "id": "buvard",
+   "forme": "buvard",
+   "support": "gueridon",
+   "pres": {
+    "type": "salle",
+    "salle": "cafe_est",
+    "x": 7.6,
+    "y": 0.014,
+    "z": -11.2,
+    "cap": 0.3
+   },
+   "action": "Regarder le buvard",
+   "donne": "buvard"
+  },
+  {
+   "id": "longuevue",
+   "forme": "longuevue",
+   "support": "",
+   "pres": {
+    "type": "observatoire",
+    "dx": 0.4,
+    "dz": -0.35
+   },
+   "action": "Regarder dans la longue-vue",
+   "donne": "voile"
+  },
+  {
+   "id": "ardoise",
+   "forme": "ardoise",
+   "support": "caisse",
+   "pres": {
+    "type": "rue",
+    "x": -2.6,
+    "y": -21.7,
+    "z": -279.6,
+    "cap": 1.2
+   },
+   "action": "Lire l’ardoise",
+   "donne": "immortelle"
+  },
+  {
+   "id": "planches",
+   "forme": "planches",
+   "support": "",
+   "pres": {
+    "type": "plage",
+    "dx": -2.2,
+    "dz": -4.2,
+    "cap": 0.3
+   },
+   "action": "Regarder les planches",
+   "donne": "planches"
+  }
+ ],
+ "temoins": [
+  {
+   "id": "sosthene",
+   "qui": [
+    "sosthene"
+   ],
+   "nom": "Sosthène",
+   "action": "Montrer le carnet à Sosthène",
+   "donne": "pose",
+   "texte": "Ce carnet-là ? Une main gantée l’a posé sur le banc, avant la séance. Posé, pas laissé tomber : on l’a même tourné vers l’allée.",
+   "choix": [
+    [
+     "Vous avez vu son visage ?",
+     "Un chapeau, une ombre, et un pas pressé. Guignol l’a mieux vue que moi. Mais lui, il brode."
+    ],
+    [
+     "Posé exprès, alors ?",
+     "On ne tourne pas un objet perdu vers les passants. On l’avait mis là pour quelqu’un. Et ce quelqu’un est passé sans le voir."
+    ]
+   ]
+  },
+  {
+   "id": "noemie",
+   "qui": [
+    "noemie"
+   ],
+   "nom": "Noémie",
+   "action": "Montrer le carnet à Noémie",
+   "donne": "noemie",
+   "texte": "Votre carnet a perdu son crayon ? Mon gant, lui, a gardé la trace du sien. Regardez dans l’index : de la mine grise.",
+   "si": [
+    {
+     "cle": "gant_noemie",
+     "texte": "Vous revenez pour mon gant ? Il a parlé, depuis. Regardez dans l’index : de la mine grise. La même que dans votre carnet."
+    }
+   ],
+   "choix": [
+    [
+     "Ce gant est à madame Vauclair ?",
+     "Madame Vauclair prend du sept et demi, et elle ne se dégante que pour les cartes. Cherchez plus jeune, plus fine, plus pressée."
+    ],
+    [
+     "Qui cache un crayon dans son gant ?",
+     "Quelqu’un qui écrit debout, au milieu du monde, et ne veut pas qu’on le voie. Les dames déclarent leurs fourrures. Leurs phrases, rarement."
+    ]
+   ]
+  },
+  {
+   "id": "hippolyte",
+   "qui": [
+    "hippolyte"
+   ],
+   "nom": "Hippolyte",
+   "action": "Demander l’avis d’Hippolyte",
+   "donne": "hippolyte",
+   "avec": {
+    "indices": [
+     "gazette"
+    ]
+   },
+   "texte": "“Un passant” ? Une passante, oui. Un monsieur aurait donné l’heure, le prix du café et son avis sur la marine. Celle-ci regarde, attend, et coupe.",
+   "choix": [
+    [
+     "Pourquoi signer comme un homme ?",
+     "Parce qu’on lui répond “cher monsieur, continuez”. À “chère mademoiselle”, on répond “c’est charmant”. Et l’on ne publie pas."
+    ],
+    [
+     "Écrit-elle bien ?",
+     "J’ai corrigé des copies pendant trente ans. Ici, je n’ai trouvé qu’une virgule de trop. Je la lui laisse : elle respire à cet endroit-là."
+    ]
+   ]
+  },
+  {
+   "id": "baptistin",
+   "qui": [
+    "baptistin",
+    "octave"
+   ],
+   "nom": "Au cercle",
+   "action": "Demander qui joue le sept",
+   "donne": "baptistin",
+   "texte": "Le sept ? Madame Vauclair, tous les soirs. Elle parle au cheval, il ne répond pas. Ils s’entendent très bien.",
+   "enfant": "Restez de ce côté du tapis : la table est pour les grandes personnes, la réponse est pour tout le monde. Le sept, c’est madame Vauclair, tous les soirs.",
+   "choix": [
+    [
+     "La septième valse, ce serait un pari ?",
+     "Un pari s’écrit d’avance, une danse aussi. Mais au jeu, on note un numéro. Dans un carnet, on note quelqu’un."
+    ],
+    [
+     "Écrit-elle au crayon gris ?",
+     "Elle ? Crayon mauve, encre mauve, humeur mauve. Si vos lignes sont grises, elles ne sont pas d’elle."
+    ]
+   ]
+  },
+  {
+   "id": "fonteneau",
+   "qui": [
+    "fonteneau"
+   ],
+   "nom": "Monsieur Fonteneau",
+   "action": "Montrer le carnet à Fonteneau",
+   "donne": "fonteneau",
+   "texte": "“M. F.”, c’est moi. La première et la cinquième. J’avais demandé la septième. “Promise”, m’a-t-on dit.",
+   "choix": [
+    [
+     "Promise à qui ?",
+     "On ne me l’a pas dit. Mais elle avait le sourire qu’on garde pour les quais de gare. J’en ai conclu que ce n’était pas pour moi."
+    ],
+    [
+     "Qui est cette danseuse ?",
+     "Un homme du monde ne nomme pas. Surtout quand il a marché deux fois sur la même robe."
+    ]
+   ]
+  },
+  {
+   "id": "garcon",
+   "qui": [
+    "firmin",
+    "prosper"
+   ],
+   "nom": "Au café",
+   "action": "Demander qui a écrit ici",
+   "donne": "garcon",
+   "texte": "Un officier. Trois feuilles, trois fois la même phrase. Il a tout déchiré et gardé l’enveloppe vide. J’essuie les tables, je ne les lis pas.",
+   "choix": [
+    [
+     "Que disait la phrase ?",
+     "Demandez au buvard. Il répète tout, mais à l’envers. C’est sa façon d’être discret."
+    ],
+    [
+     "Quelqu’un d’autre l’a vu ?",
+     "Une demoiselle, à la table de la glace. Elle notait. Quand il est sorti, elle a posé son crayon, et elle a regardé la chaise vide un long moment."
+    ]
+   ]
+  },
+  {
+   "id": "adele",
+   "qui": [
+    "adele"
+   ],
+   "nom": "Adèle",
+   "action": "Montrer le brin à Adèle",
+   "donne": "immortelle",
+   "texte": "Ça ? Une immortelle des dunes. Froissez-la : elle sent les épices et l’été. Je n’en vends pas. Elle pousse dans le sable, pour rien.",
+   "choix": [
+    [
+     "Que veut-elle dire, dans un carnet ?",
+     "Qu’elle ne fane pas. On la donne à ceux qui partent, pour qu’ils retrouvent la même couleur en revenant. C’est moins cher qu’un portrait."
+    ],
+    [
+     "Madame Vauclair en voulait-elle ?",
+     "Des asters mauves, “discrets”, par brassées. Pour ramasser celle-ci, il faut se mettre à genoux dans le sable. Je ne l’y vois pas."
+    ]
+   ]
+  },
+  {
+   "id": "justin",
+   "qui": [
+    "justin"
+   ],
+   "nom": "Justin",
+   "action": "Montrer le dessin à Justin",
+   "donne": "justin",
+   "texte": "Trois barques, trois marraines. L’une compte les enfants, l’autre les huîtres, la dernière compte ses mots.",
+   "choix": [
+    [
+     "Et la voile au losange ?",
+     "Un accroc. Deux enfants l’ont recousue, avec du fil à pêche et beaucoup de discussions. Le garçon est devenu marin. La petite, je ne sais pas : elle ne dit jamais tout."
+    ],
+    [
+     "C’est vous qu’on attend au bal ?",
+     "Moi ? À huit heures, je dors. La marée ne danse pas, et elle se lève à quatre heures."
+    ]
+   ]
+  }
+ ],
+ "cles": [
+  {
+   "cle": "gabriel_part",
+   "donne": "depart"
+  },
+  {
+   "cle": "lettres_oubliees",
+   "donne": "garcon"
+  }
+ ],
+ "visites": [
+  {
+   "type": "cafe",
+   "donne": "garcon"
+  }
+ ],
+ "deduction": {
+  "intro": "Croise tes indices, puis réponds. Tu peux te tromper : on relit, et l’on recommence.",
+  "questions": [
+   {
+    "id": "qui",
+    "question": "À qui est ce carnet ?",
+    "bonne": "hortense",
+    "reponses": [
+     {
+      "id": "vauclair",
+      "texte": "À madame Vauclair",
+      "contre": "Madame Vauclair écrit en mauve. Et à la quatrième danse, la propriétaire est assise « avec ma tante »."
+     },
+     {
+      "id": "eulalie",
+      "texte": "À Eulalie, l’institutrice",
+      "contre": "La barque Eulalie porte le 7, et sa voile est blanche. Regarde encore le dessin du carnet."
+     },
+     {
+      "id": "mariette",
+      "texte": "À Mariette, la parqueuse",
+      "contre": "La barque Mariette porte le 12, voile rayée. Et des gants de chevreau, pour trier des huîtres ?"
+     },
+     {
+      "id": "hortense",
+      "texte": "À Hortense, une demoiselle de Bordeaux"
+     }
+    ]
+   },
+   {
+    "id": "pour",
+    "question": "À qui la septième valse est-elle promise ?",
+    "bonne": "gabriel",
+    "reponses": [
+     {
+      "id": "fonteneau",
+      "texte": "À monsieur Fonteneau",
+      "contre": "Il a déjà deux danses, sous ses initiales. Pourquoi un dessin, cette fois ?"
+     },
+     {
+      "id": "gabriel",
+      "texte": "À Gabriel, l’enseigne de vaisseau"
+     },
+     {
+      "id": "justin",
+      "texte": "À Justin, le marin-pêcheur",
+      "contre": "Justin dort à huit heures. Et ce n’est pas lui qui a recousu la voile."
+     },
+     {
+      "id": "cheval",
+      "texte": "Au cheval numéro sept",
+      "contre": "Un cheval de plomb valse mal. Au cercle, les croix sont mauves ; ici, tout est gris."
+     }
+    ]
+   },
+   {
+    "id": "pourquoi",
+    "question": "Pourquoi n’y a-t-il pas de nom ?",
+    "bonne": "sait",
+    "reponses": [
+     {
+      "id": "oubli",
+      "texte": "Elle a oublié de le noter",
+      "contre": "On n’oublie pas un nom en prenant le temps de dessiner une voile. Et le carnet était posé exprès."
+     },
+     {
+      "id": "pari",
+      "texte": "C’est un pari qu’elle cache",
+      "contre": "Le sept du cercle est à sa tante. Dans un carnet, on note quelqu’un, pas un numéro."
+     },
+     {
+      "id": "sait",
+      "texte": "Elle sait qu’il part, et lui laisse le temps de le dire"
+     }
+    ]
+   }
+  ],
+  "reussite": "Tout se tient. Hortense a posé le carnet sur leur banc d’enfance, pour Gabriel. Il est passé sans le voir. À toi de le remettre en route.",
+  "album": "perron-1899"
+ },
+ "fins": [
+  {
+   "id": "hortense",
+   "qui": [
+    "hortense"
+   ],
+   "nom": "Hortense Vauclair",
+   "action": "Rendre le carnet à Hortense",
+   "texte": "Vous l’avez lu ? Tout ? Je l’avais posé sur notre banc. Petits, nous y regardions Guignol. Il passe devant chaque matin. Il ne regarde plus les bancs.",
+   "choix": [
+    [
+     "Dites-lui que vous savez.",
+     "Il perdrait son courage avant de l’avoir trouvé. Non. Je laisserai le carnet ouvert sur ma chaise, à la septième. S’il sait encore lire une voile, il viendra."
+    ],
+    [
+     "Voulez-vous que je le lui porte ?",
+     "Non. Un message porté deux fois devient une commission. Mais restez, ce soir. Il faut un témoin aux choses qu’on ne dit pas."
+    ]
+   ],
+   "epilogue": "À la septième danse, un officier a traversé la salle. Lundi, sur le quai, toute la famille était là."
+  },
+  {
+   "id": "gabriel",
+   "qui": [
+    "gabriel"
+   ],
+   "nom": "Gabriel Daste",
+   "action": "Donner le carnet à Gabriel",
+   "texte": "La voile au losange… C’est moi qui ai cousu cette pièce. J’avais neuf ans, et de très mauvais points. “Comme moi” : la barque s’appelle Hortense. Elle sait, pour lundi.",
+   "choix": [
+    [
+     "Elle vous laisse le temps de le dire.",
+     "Sept danses. C’est juste assez pour trouver une phrase. J’en ai déjà déchiré trois."
+    ],
+    [
+     "Savez-vous valser, au moins ?",
+     "J’ai deux pieds gauches et quatre jours. Elle a choisi la dernière danse : l’orchestre sera fatigué, on ne m’en voudra pas."
+    ]
+   ],
+   "epilogue": "Il a dansé, mal, et il a parlé, bien. Lundi, sur le quai, toute la famille était là."
+  },
+  {
+   "id": "honore",
+   "qui": [
+    "honore"
+   ],
+   "nom": "Honoré, le portier",
+   "action": "Confier le carnet à Honoré",
+   "texte": "Un carnet ? Sans nom ? Je n’ai donc rien à lire, et c’est très bien ainsi. Je le mets avec les parapluies.",
+   "choix": [
+    [
+     "Il est pour l’officier.",
+     "Il réclame un parapluie chaque fois qu’il ne sait pas quoi dire. Je le lui tendrai avec le sien. Il croira l’avoir trouvé tout seul. C’est mieux."
+    ],
+    [
+     "Il est à la demoiselle.",
+     "Elle me dira merci sans me regarder, puis elle me regardera. C’est ainsi que l’on sait qu’un objet comptait."
+    ]
+   ],
+   "epilogue": "Le carnet a retrouvé son chemin entre deux parapluies. Lundi, sur le quai, toute la famille était là."
+  },
+  {
+   "id": "banc",
+   "qui": [],
+   "nom": "Le banc",
+   "action": "Reposer le carnet ici",
+   "choix": [],
+   "texte": "Tu ouvres le carnet à la septième danse et tu le tournes vers l’allée. Cette fois, quelqu’un veille à ce qu’il soit vu : toi.",
+   "epilogue": "Un officier s’est arrêté devant le banc. Il a lu, il a ri, il est parti vers le bal. Lundi, sur le quai, toute la famille était là."
+  }
+ ],
+ "album_fin": "autochrome-1920",
+ "cle_fin": "enquete_fin",
+ "echos": [
+  {
+   "qui": "vauclair",
+   "texte": "On me dit que la septième valse n’était pas un cheval. À mon âge, on confond volontiers ce qui tourne. Merci de n’avoir rien crié."
+  },
+  {
+   "qui": "noemie",
+   "texte": "Le gant est parti. Elle a glissé la main dedans sans un mot, crayon compris. Le mois de juin est enfin terminé."
+  },
+  {
+   "qui": "justin",
+   "texte": "La barque au losange sort lundi matin. Nous accompagnerons le petit jusqu’à la passe. Il ne le sait pas : gardez cela pour vous."
+  }
+ ],
+ "album": [
+  {
+   "id": "kiosque-1899",
+   "statut": "photo",
+   "titre": "Le parc et son kiosque",
+   "date": "octobre 1899",
+   "legende": "Le casino vu du parc, derrière le kiosque à musique. En bas à gauche, quelqu’un traverse l’image.",
+   "source": "Eugène Trutat (1840-1910). BnF, Gallica ; Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Ouvre le carnet du banc"
+  },
+  {
+   "id": "perron-1887",
+   "statut": "photo",
+   "titre": "Le grand escalier",
+   "date": "8 avril 1887",
+   "legende": "Le casino et son grand escalier, dix-huit ans avant notre histoire. Sans doute le côté de la ville ; ce n’est pas certain.",
+   "source": "René Desclée (1868-1953). Médiathèque du patrimoine et de la photographie ; Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Suis la piste du crayon"
+  },
+  {
+   "id": "petits-chevaux",
+   "statut": "photo",
+   "titre": "Une table de petits chevaux",
+   "date": "vers 1900",
+   "legende": "À Pau, au Palais d’Hiver. Aucune photo de la table d’Arcachon n’est connue de nous : celle-ci montre le même jeu.",
+   "source": "Labouche frères, Toulouse. BnF, Gallica ; Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Suis la piste du sept"
+  },
+  {
+   "id": "casino-1899",
+   "statut": "photo",
+   "titre": "Le casino de la forêt",
+   "date": "7 octobre 1899",
+   "legende": "On l’appelait aussi « casino de la forêt », pour le distinguer de celui de la plage.",
+   "source": "Eugène Trutat (1840-1910). BnF, Gallica ; Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Lis le buvard du café"
+  },
+  {
+   "id": "plan-1904",
+   "statut": "photo",
+   "titre": "Le parc vu en plan",
+   "date": "avant 1904",
+   "legende": "Le casino, le kiosque, la serre et les allées. L’observatoire est en haut à gauche.",
+   "source": "Auteur inconnu. Wikimedia Commons, « Parc de Casino »",
+   "licence": "Domaine public",
+   "comment": "Regarde le Bassin depuis l’observatoire"
+  },
+  {
+   "id": "rue-du-casino",
+   "statut": "photo",
+   "titre": "La rue du Casino",
+   "date": "avant mai 1907",
+   "legende": "Au bout de la rue, sur la dune, le casino. Carte postale colorisée à l’époque.",
+   "source": "L.L., éditeur. Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Retrouve l’origine du brin jaune"
+  },
+  {
+   "id": "jetee",
+   "statut": "photo",
+   "titre": "La jetée",
+   "date": "entre 1900 et 1920",
+   "legende": "Des promeneurs, des réverbères et les barques à l’ancre. Carte postale colorisée à l’époque.",
+   "source": "Auteur anonyme. Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Lis les noms des barques"
+  },
+  {
+   "id": "perron-1899",
+   "statut": "photo",
+   "titre": "Le perron à double rampe",
+   "date": "octobre 1899",
+   "legende": "Côté ville : deux rampes se rejoignent sous le porche. C’est par là que l’on arrive de la rue du Casino.",
+   "source": "Eugène Trutat (1840-1910). BnF, Gallica ; Wikimedia Commons",
+   "licence": "Domaine public",
+   "comment": "Trouve la solution de l’enquête"
+  },
+  {
+   "id": "autochrome-1920",
+   "statut": "photo",
+   "titre": "Le casino en vraies couleurs",
+   "date": "22 juin 1920",
+   "legende": "Une plaque autochrome : les couleurs sont celles du jour, prises par l’appareil.",
+   "source": "Fernand Cuville (1887-1927). Archives de la Planète, musée Albert-Kahn ; Wikimedia Commons",
+   "licence": "CC0",
+   "comment": "Rends le carnet de bal"
+  },
+  {
+   "id": "villa-stella",
+   "statut": "photo",
+   "titre": "La villa Stella, en relief",
+   "date": "entre 1862 et 1876",
+   "legende": "Deux images presque pareilles : dans une visionneuse, elles donnaient le relief.",
+   "source": "J. A., éditeur. Rijksmuseum ; Wikimedia Commons",
+   "licence": "CC0",
+   "comment": "Aide trois commerçants",
+   "si": {
+    "quetes": 3
+   }
+  },
+  {
+   "id": "q-jouets",
+   "titre": "L’ours de Célestine",
+   "legende": "Au Paradis des Enfants : l’ours, les soldats et le cheval à bascule.",
+   "comment": "Aide Célestine",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-glacier",
+   "titre": "La sorbetière de Barnabé",
+   "legende": "Chez le glacier : la sorbetière, la glace et le sel.",
+   "comment": "Aide Barnabé",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-chaussures",
+   "titre": "La bottine à boutons",
+   "legende": "Chez Apolline : bottines sur le comptoir, boîtes jusqu’au plafond.",
+   "comment": "Aide Apolline",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-modes",
+   "titre": "Le chapeau du concert",
+   "legende": "Chez Hermance : des chapeaux jusqu’au plafond, et un éventail.",
+   "comment": "Aide Hermance",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-tailleur",
+   "titre": "L’atelier d’Ambroise",
+   "legende": "Chez Ambroise : coupons de drap, cravates et melons.",
+   "comment": "Aide Ambroise",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-mercerie",
+   "titre": "Le tiroir aux boutons",
+   "legende": "Chez Léocadie : bobines, laines et cartons à boutons.",
+   "comment": "Aide Léocadie",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-brocante",
+   "titre": "La pendule de Fulgence",
+   "legende": "Chez Fulgence : vaisselle, pendules et marines un peu penchées.",
+   "comment": "Aide Fulgence",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-patisserie",
+   "titre": "La pièce montée de samedi",
+   "legende": "Chez Zélie : brioches, bonbons, et la pièce montée au bout du marbre.",
+   "comment": "Aide Zélie",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-horloger",
+   "titre": "L’établi de Cyprien",
+   "legende": "Chez Cyprien : vingt pendules qui se disputent.",
+   "comment": "Aide Cyprien",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
+   "id": "q-bijoutier",
+   "titre": "Les écrins d’Ursule",
+   "legende": "Chez Ursule : colliers, écrins et pendules noires.",
+   "comment": "Aide Ursule",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  }
+ ]
+}

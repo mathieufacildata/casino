@@ -2,11 +2,11 @@
 // conformes de casino/js, non modifiées), conduits par ballet.js. Accessoires (canne, ombrelle, sacoche, paniers, plateau) faits ici.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerHumains, basques } from './humains/humains_v2.js?v=12311419';
-import { creerBallet, grille, sol, poseVoiture } from './ballet.js?v=12311419';
-import { figurer } from './figurants.js?v=12311419';
-import { charger as chargerDemarche, Marcheur, Relais } from '../scenes/demarche.js?v=12311419'; // équipe démarche
-import { adopter } from '../matieres/matieres.js?v=12311419'; // calèche du lot « objets »
+import { creerHumains, basques } from './humains/humains_v2.js?v=12311432';
+import { creerBallet, grille, sol, poseVoiture } from './ballet.js?v=12311432';
+import { figurer } from './figurants.js?v=12311432';
+import { charger as chargerDemarche, Marcheur, Relais } from '../scenes/demarche.js?v=12311432'; // équipe démarche
+import { adopter } from '../matieres/matieres.js?v=12311432'; // calèche du lot « objets »
 const V = (x, y, z) => new THREE.Vector3(x, y, z), PI = Math.PI;
 export const PROFILS = { // nombre de modèles « près » et leur distance, passage au modèle lointain, cadence des lointains, personnes présentes
   film: { niveau: 'film', pres: 12, dPres: 9, loin: 16, saut: 1 }, haut: { niveau: 'haut', pres: 2, dPres: 3.4, loin: 9, saut: 2 },
@@ -69,7 +69,7 @@ export async function creerGens({ scene, base = 'gens/', profil = 'haut', libreJ
     if (F.pose) { const w = F.poids ?? 1, S_ = H.sq; F.pose(S_, H, F.a.tps || 0); if (w < 1) { S_.os.forEach((o, i) => { _pv.copy(F.sv[i][0]).lerp(o.b.position, w); _pq.copy(F.sv[i][1]).slerp(o.b.quaternion, w); o.b.position.copy(_pv); o.b.quaternion.copy(_pq); }); S_.fk(); } } if (F.acc_) for (const f of F.acc_) f(); if (F.jupe) H.jambes(); if (H.sq.g('pans_l1')) basques(H, F.a.v > 0.1 ? 0.5 : 0, F.a.v > 0.1 ? 0.6 * Math.sin(F.cur ? F.cur.time * 5 : 0) : 0, 0, !!F.assise);
     if (F.assise && F.anim !== 'Cocher') { const S = H.sq; ['l', 'r'].forEach((s) => { const g = s === 'l' ? 1 : -1, a = S.g('thigh_' + s).P, k = S.g('calf_' + s).P; if (F.anim === 'Assis_discute' && s === 'r') return; S.bras(s, a.clone().lerp(k, 0.62).add(V(0, 0.098, 0)), V(-0.25 * g, -0.12, 1), V(0, -1, 0), V(0.8 * g, -0.7, -0.5)); S.plier(s, H.ref, [12, 16, 10], 8, 0.8); }); } }
   // ---- voiture de louage
-  const Vo = { g: new THREE.Group(), pret: false }; Vo.g.name = 'Voiture_de_louage'; racine.add(Vo.g); if (!moment) import('../objets/pose.js?v=12311419').then((m) => m.rue(racine, sol, { tout: true })).catch((e) => console.error('borne', e)); const L = new GLTFLoader();
+  const Vo = { g: new THREE.Group(), pret: false }; Vo.g.name = 'Voiture_de_louage'; racine.add(Vo.g); if (!moment) import('../objets/pose.js?v=12311432').then((m) => m.rue(racine, sol, { tout: true })).catch((e) => console.error('borne', e)); const L = new GLTFLoader();
   async function voiture() { const [ca, ch] = await Promise.all([L.loadAsync(new URL(`../objets/glb/caleche${/bas/.test(profil) || matchMedia('(pointer: coarse)').matches ? '_lod2' : '_lod1'}.glb`, import.meta.url).href).then((g) => (adopter(g.scene), g)), L.loadAsync(new URL('../objets/glb/cheval.glb', import.meta.url).href)]); Vo.g.add(ca.scene, ch.scene); ch.scene.position.z = 2.55; [ca.scene, ch.scene].forEach((s) => s.traverse((m) => { if (m.isMesh) { m.castShadow = pf.ombres !== false; m.receiveShadow = true; m.frustumCulled = false; if (!/^M_/.test(m.material.name)) m.material.envMapIntensity = envMapIntensity; } })); Vo.m1 = new THREE.AnimationMixer(ca.scene); Vo.m2 = new THREE.AnimationMixer(ch.scene); Vo.roule = Vo.m1.clipAction(ca.animations[0]); Vo.roule.play(); Vo.ch = Object.fromEntries(ch.animations.map((c) => [c.name, Vo.m2.clipAction(c)])); for (const n in Vo.ch) { Vo.ch[n].play(); Vo.ch[n].setEffectiveWeight(n === 'Pas' ? 1 : 0); }
     const o = new THREE.Mesh(geo, mOmbre); o.scale.set(2.2, 1, 5.6); o.position.set(0, 0.02, 0.9); Vo.g.add(o); Vo.pret = true; const siege = new THREE.Group(); siege.position.set(0, 0.85, 0.85); Vo.g.add(siege); await monter({ g: { nom: 'cocher', genre: 'h', geste: 'Cocher' }, t: 0, s: 0, z: 0, yaw: 0, v: 0, visible: true, voiture: true, geste: 'Cocher' }, ['Cocher'], siege); }
   // ---- chargement : un personnage à la fois, les plus proches de la caméra d'abord

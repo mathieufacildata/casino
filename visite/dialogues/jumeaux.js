@@ -1,6 +1,6 @@
 // jumeaux.js — le jumeau d'un commerce d'aujourd'hui : le commerçant répond avec les vraies informations du magasin (jumeaux.json), jamais avec une invention.
 // Sans serveur : la question est comprise ici (mots, fautes, sons), la réponse est une fiche rédigée et sourcée. Ce qui n'est pas dans la fiche : « je ne sais pas », et l'on dit où demander.
-import { nu, proche } from './parole.js?v=12311419';
+import { nu, proche } from './parole.js?v=12311432';
 const VIDES = new Set('je tu il elle on nous vous le la les l un une des de du d a au aux et ou en y ce c cette ces se me te que qu est es suis sont ai as avez j m t s n moi toi pour avec dans sur pas ne si plus bien tres fait faire peut peux pouvez puis veux voudrais quoi qui avoir etre votre vos mon ma mes chez comme'.split(' '));
 // mots qui ne disent pas de QUOI l'on parle : ils appuient une fiche, ils ne suffisent jamais à la choisir
 const VAGUES = new Set('vendez vendre vente choix gamme maison origine origines boisson special local locaux annee recommandez conseillez conseil ici'.split(' '));

@@ -4,9 +4,9 @@
 // Attesté : la salle servait aux concerts ; concert de la fête du 5 août 1904. Évocation : programme, formation, musiciens (de fiction), annonces.
 // Événement : window 'visite:fait' { type: 'concert', morceau } à la fin d'un morceau écouté en entier.
 import * as THREE from 'three';
-import { instrument, archet, feuillet, pupitre, COTES } from './fete-instruments.js?v=12311419';
-import { basques } from '../../../../casino/js/humains.js?v=12311419';
-import { creerCorps } from './personnage.js?v=12311419';
+import { instrument, archet, feuillet, pupitre, COTES } from './fete-instruments.js?v=12311432';
+import { basques } from '../../../../casino/js/humains.js?v=12311432';
+import { creerCorps } from './personnage.js?v=12311432';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = () => new THREE.Quaternion(), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const X = V(1, 0, 0), Y = V(0, 1, 0), Z = V(0, 0, 1), SONS = new URL('../../../../son/concert/', import.meta.url).href, PIANO = new URL('../../../../objets/glb/piano_1900_', import.meta.url).href, SC = 0.75;
 export const MORCEAUX = [

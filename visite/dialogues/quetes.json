@@ -1,0 +1,477 @@
+{
+ "mode_d_emploi": {
+  "a_quoi_ca_sert": "Une entrée par magasin. Pour changer une quête, modifier son texte ici : aucun code à toucher.",
+  "qui": "identifiant du gérant (rue/boutiques/gerants.json ou rues/gerants.json)",
+  "texte": "ce que dit le gérant pour commencer, 220 signes au plus",
+  "gestes": "une à trois épreuves, dans l’ordre",
+  "geste_choix": {
+   "type": "choix",
+   "question": "la question",
+   "reponses": [
+    "deux à quatre réponses"
+   ],
+   "bonne": "rang de la bonne réponse, en comptant à partir de 0",
+   "indice": "dit après une erreur, sans pénalité"
+  },
+  "geste_relier": {
+   "type": "relier",
+   "question": "{x} est remplacé par le premier mot de chaque paire",
+   "paires": [
+    [
+     "Moka",
+     "Du Yémen"
+    ]
+   ],
+   "indice": "…"
+  },
+  "geste_ordre": {
+   "type": "ordre",
+   "question": "…",
+   "etapes": [
+    "les gestes du métier, écrits dans le bon ordre : le jeu les mélange"
+   ],
+   "indice": "…"
+  },
+  "fin": "ce que dit le gérant quand c’est réussi",
+  "savoir": "une chose vraie sur le métier, vérifiée par le commerçant",
+  "album": "image gagnée : son identifiant dans « album » de enquete.json",
+  "vrai_commercant": "Remplir commercant (nom, adresse, site) seulement avec son accord écrit : une ligne « Aujourd’hui » s’affiche alors dans le carnet."
+ },
+ "quetes": [
+  {
+   "id": "jouets",
+   "qui": [
+    "celestine"
+   ],
+   "nom": "Célestine",
+   "metier": "Marchande de jouets",
+   "magasin": "NE5",
+   "ou": "Rue du Casino, vers la plage",
+   "aller": {
+    "x": 2.6,
+    "z": -362.9,
+    "cap": -1.571
+   },
+   "action": "Aider Célestine à ranger",
+   "texte": "Un étourdi a mélangé mes étiquettes. Dites-moi de quoi chacun est fait, et tout le monde retrouvera sa place.",
+   "gestes": [
+    {
+     "type": "relier",
+     "question": "De quoi est fait celui-ci : {x} ?",
+     "paires": [
+      [
+       "l’ours",
+       "De mohair, bourré de paille de bois"
+      ],
+      [
+       "le petit soldat",
+       "De plomb peint"
+      ],
+      [
+       "le visage de la poupée",
+       "De porcelaine sans émail"
+      ]
+     ],
+     "indice": "Touchez du bout du doigt : le poil, le métal ou le froid ?"
+    }
+   ],
+   "fin": "Parfait. L’ours est arrivé d’Allemagne il y a peu. Il ne dit rien, mais je crois qu’il est content de sa place.",
+   "savoir": "L’ours en peluche est tout neuf en 1905 : il est né vers 1902-1903, en Allemagne et en Amérique presque en même temps.",
+   "source_savoir": "Connaissance générale, à relire",
+   "album": "q-jouets"
+  },
+  {
+   "id": "glacier",
+   "qui": [
+    "barnabe"
+   ],
+   "nom": "Barnabé",
+   "metier": "Glacier",
+   "magasin": "NO4a",
+   "ou": "Rue du Casino, vers la plage",
+   "aller": {
+    "x": -2.6,
+    "z": -356.4,
+    "cap": 1.571
+   },
+   "action": "Aider Barnabé à tourner un sorbet",
+   "texte": "Il me faut un sorbet au citron et je n’ai que deux bras. Donnez-moi l’ordre, je donne le muscle.",
+   "gestes": [
+    {
+     "type": "ordre",
+     "question": "Que fait-on maintenant ?",
+     "etapes": [
+      "Casser la glace au maillet",
+      "La mêler de gros sel",
+      "Tourner la sorbetière"
+     ],
+     "indice": "Pas encore. Sans froid autour, on ne tourne que du jus de citron."
+    },
+    {
+     "type": "choix",
+     "question": "Et pourquoi du sel, à votre avis ?",
+     "reponses": [
+      "Pour donner du goût",
+      "Pour descendre au-dessous de zéro",
+      "Pour garder la glace propre"
+     ],
+     "bonne": 1,
+     "indice": "Le sel ne touche jamais le sorbet. Il ne travaille qu’autour."
+    }
+   ],
+   "fin": "Voilà un sorbet. Il ne cache rien, il pique un peu : c’est un sorbet honnête.",
+   "savoir": "Le sel fait fondre la glace, et ce mélange devient plus froid que la glace seule : bien au-dessous de zéro. C’est ainsi que l’on glaçait avant les machines.",
+   "source_savoir": "Physique des mélanges réfrigérants",
+   "album": "q-glacier"
+  },
+  {
+   "id": "chaussures",
+   "qui": [
+    "apolline"
+   ],
+   "nom": "Apolline",
+   "metier": "Marchande de chaussures",
+   "magasin": "E3",
+   "ou": "Rue du Casino, au milieu",
+   "aller": {
+    "x": 2.6,
+    "z": -300.8,
+    "cap": -1.571
+   },
+   "action": "Aider Apolline à mesurer un pied",
+   "texte": "Une dame jure qu’elle chausse du trente-huit. Son pied, lui, n’a rien juré. Aidez-moi à compter.",
+   "gestes": [
+    {
+     "type": "choix",
+     "question": "Il faut une forme de vingt-six centimètres. Une pointure vaut deux tiers de centimètre. Alors ?",
+     "reponses": [
+      "Trente-huit",
+      "Trente-neuf",
+      "Quarante et un"
+     ],
+     "bonne": 1,
+     "indice": "Vingt-six centimètres, cela fait vingt-six fois une pointure et demie."
+    },
+    {
+     "type": "choix",
+     "question": "Et pour fermer dix boutons si serrés ?",
+     "reponses": [
+      "Avec les ongles",
+      "Avec un petit crochet",
+      "Avec une épingle à chapeau"
+     ],
+     "bonne": 1,
+     "indice": "L’outil passe dans la boutonnière, attrape le bouton et revient avec."
+    }
+   ],
+   "fin": "Trente-neuf. Je lui dirai que le modèle “chausse petit”. Personne n’aura menti, pas même la bottine.",
+   "savoir": "La pointure française compte en « points de Paris » : deux tiers de centimètre chacun. Une forme de 26 cm donne 26 × 1,5 = 39.",
+   "source_savoir": "Système de pointure français (point de Paris)",
+   "album": "q-chaussures"
+  },
+  {
+   "id": "modes",
+   "qui": [
+    "hermance"
+   ],
+   "nom": "Hermance",
+   "metier": "Modiste",
+   "magasin": "E4",
+   "ou": "Rue du Casino, au milieu",
+   "aller": {
+    "x": 2.6,
+    "z": -314.4,
+    "cap": -1.571
+   },
+   "action": "Aider Hermance à finir un chapeau",
+   "texte": "Trois chapeaux avant le concert, et mon apprentie est amoureuse : elle pose les fleurs avant le bord. Rappelez-moi l’ordre, à voix haute.",
+   "gestes": [
+    {
+     "type": "ordre",
+     "question": "Que fait-on maintenant ?",
+     "etapes": [
+      "Assouplir le feutre à la vapeur",
+      "Le mouler sur la forme de bois",
+      "Border et coudre le ruban",
+      "Poser les fleurs"
+     ],
+     "indice": "Non : on ne garnit pas ce qui n’a pas encore de forme."
+    }
+   ],
+   "fin": "Voilà. Un chapeau, c’est de la vapeur, du bois et de la patience. Les fleurs ne sont que la signature.",
+   "savoir": "Le feutre s’assouplit à la vapeur, puis se tend sur une forme de bois où il sèche. La garniture vient en dernier : c’est elle qui change avec la mode.",
+   "source_savoir": "Connaissance générale du métier, à relire avec une modiste",
+   "album": "q-modes"
+  },
+  {
+   "id": "tailleur",
+   "qui": [
+    "ambroise"
+   ],
+   "nom": "Ambroise",
+   "metier": "Tailleur pour hommes",
+   "magasin": "O2",
+   "ou": "Rue du Casino, au milieu",
+   "aller": {
+    "x": -2.6,
+    "z": -294.8,
+    "cap": 1.571
+   },
+   "action": "Aider Ambroise à préparer un veston",
+   "texte": "Un client pressé veut son veston sans essayage. Expliquez-lui l’ordre des choses. Venant de vous, il écoutera peut-être.",
+   "gestes": [
+    {
+     "type": "ordre",
+     "question": "Par quoi continue-t-on ?",
+     "etapes": [
+      "Tracer à la craie et couper large",
+      "Assembler à grands points de fil blanc",
+      "Essayer sur le client"
+     ],
+     "indice": "Doucement : ce qui est coupé ne se recoupe que plus court."
+    },
+    {
+     "type": "choix",
+     "question": "À quoi sert ce gros fil blanc ?",
+     "reponses": [
+      "À décorer",
+      "À tenir le temps de l’essayage",
+      "À marquer la taille"
+     ],
+     "bonne": 1,
+     "indice": "On le retire toujours avant de livrer."
+    }
+   ],
+   "fin": "Vous voyez, il ne dit plus rien. C’est le début de l’élégance.",
+   "savoir": "Ce faufil s’appelle le bâti. Il tient le vêtement le temps de l’essayage et s’enlève d’un geste. De là vient l’expression « cousu de fil blanc » : trop visible.",
+   "source_savoir": "Connaissance générale du métier ; expression courante",
+   "album": "q-tailleur"
+  },
+  {
+   "id": "mercerie",
+   "qui": [
+    "leocadie"
+   ],
+   "nom": "Léocadie",
+   "metier": "Mercière",
+   "magasin": "SO7b",
+   "ou": "Rue du Casino, au pied de la dune",
+   "aller": {
+    "x": -2.6,
+    "z": -148.6,
+    "cap": 1.571
+   },
+   "action": "Aider Léocadie à trier ses boutons",
+   "texte": "Mon mari en était à onze mille quand il a renversé le tiroir. Commençons par trois.",
+   "gestes": [
+    {
+     "type": "relier",
+     "question": "D’où vient ce bouton : {x} ?",
+     "paires": [
+      [
+       "la nacre",
+       "De l’intérieur d’un coquillage"
+      ],
+      [
+       "le corozo",
+       "De la graine d’un palmier"
+      ],
+      [
+       "la corne",
+       "Du front d’une bête à cornes"
+      ]
+     ],
+     "indice": "L’un vient de la mer, l’un pousse, l’autre a brouté."
+    }
+   ],
+   "fin": "Merci. Il en reste dix mille neuf cent quatre-vingt-dix-sept. Rien ne presse.",
+   "savoir": "Le corozo, graine d’un palmier d’Amérique, est si dur et si blanc qu’on le nommait « ivoire végétal ». Vers 1900, on en faisait des boutons par millions.",
+   "source_savoir": "Connaissance générale, à relire",
+   "album": "q-mercerie"
+  },
+  {
+   "id": "brocante",
+   "qui": [
+    "fulgence"
+   ],
+   "nom": "Fulgence",
+   "metier": "Marchand d’antiquités",
+   "magasin": "SE6b",
+   "ou": "Rue du Casino, au pied de la dune",
+   "aller": {
+    "x": 2.6,
+    "z": -138.9,
+    "cap": -1.571
+   },
+   "action": "Aider Fulgence à juger un tiroir",
+   "texte": "On me vend deux commodes “de l’arrière-grand-père”. L’une des deux exagère. Regardons les tiroirs : ils parlent quand on les retourne.",
+   "gestes": [
+    {
+     "type": "choix",
+     "question": "Où regarder d’abord ?",
+     "reponses": [
+      "La couleur du vernis",
+      "Les coins, là où les planches s’emboîtent",
+      "La propreté des poignées"
+     ],
+     "bonne": 1,
+     "indice": "Un vernis se refait en une matinée. Un assemblage, non."
+    },
+    {
+     "type": "choix",
+     "question": "Laquelle est la plus ancienne ?",
+     "reponses": [
+      "Celle aux queues-d’aronde toutes pareilles",
+      "Celle aux queues-d’aronde un peu inégales"
+     ],
+     "bonne": 1,
+     "indice": "Une main n’est jamais une machine. C’est même à cela qu’on la reconnaît."
+    }
+   ],
+   "fin": "L’inégale, oui. Les défauts sont les papiers d’identité des choses. Des gens aussi, mais on se fâche.",
+   "savoir": "Des queues-d’aronde un peu irrégulières trahissent la scie et le ciseau à main. Très régulières, elles sortent souvent d’une machine, de la fin du XIXe siècle.",
+   "source_savoir": "Connaissance générale, à relire avec un antiquaire",
+   "album": "q-brocante"
+  },
+  {
+   "id": "patisserie",
+   "qui": [
+    "zelie"
+   ],
+   "nom": "Zélie",
+   "metier": "Pâtissière",
+   "magasin": "SO6",
+   "ou": "Rue du Casino, au pied de la dune",
+   "aller": {
+    "x": -2.6,
+    "z": -167.1,
+    "cap": 1.571
+   },
+   "action": "Aider Zélie à monter les choux",
+   "texte": "La pièce montée penche. Le marié aussi, mais lui, c’est l’émotion. Aidez-moi à la recommencer dans l’ordre.",
+   "gestes": [
+    {
+     "type": "ordre",
+     "question": "Et maintenant ?",
+     "etapes": [
+      "Garnir les choux de crème",
+      "Les tremper dans le caramel",
+      "Les coller en cône"
+     ],
+     "indice": "Attention : un caramel n’attend pas. Il faut que tout soit prêt avant lui."
+    },
+    {
+     "type": "choix",
+     "question": "Pourquoi la monter le jour même ?",
+     "reponses": [
+      "L’air humide ramollit le caramel",
+      "Les choux continuent de gonfler",
+      "La crème durcit trop vite"
+     ],
+     "bonne": 0,
+     "indice": "Pensez au bord de mer, et à ce que devient un bonbon oublié sur une fenêtre."
+    }
+   ],
+   "fin": "Elle tient. Droite comme un notaire. Samedi, on dira “c’est trop beau pour y toucher”, et il n’en restera rien.",
+   "savoir": "Le caramel est la colle du croquembouche. Le sucre cuit attire l’humidité de l’air : au bord de la mer, il faut monter tard et servir tôt.",
+   "source_savoir": "Connaissance générale du métier",
+   "album": "q-patisserie"
+  },
+  {
+   "id": "horloger",
+   "qui": [
+    "rc_bn04"
+   ],
+   "nom": "Cyprien",
+   "metier": "Horloger bijoutier",
+   "magasin": "BN04",
+   "ou": "Boulevard de la Plage",
+   "aller": {
+    "rues": "boulevard",
+    "x": 209.2,
+    "z": -428.1
+   },
+   "action": "Aider Cyprien à remonter une montre",
+   "texte": "Une montre arrêtée, trois pièces sur mon drap. Dites-moi ce que fait chacune, et nous saurons laquelle boude.",
+   "gestes": [
+    {
+     "type": "relier",
+     "question": "Que fait {x} ?",
+     "paires": [
+      [
+       "le ressort",
+       "Il donne la force"
+      ],
+      [
+       "l’échappement",
+       "Il la laisse passer cran par cran"
+      ],
+      [
+       "le balancier",
+       "Il bat la mesure"
+      ]
+     ],
+     "indice": "Une montre, c’est une force, un portier et un métronome."
+    },
+    {
+     "type": "choix",
+     "question": "Un voyageur se plaint : dans la gare, l’horloge retarde sur celle de la rue. Est-elle cassée ?",
+     "reponses": [
+      "Oui, il faut la réparer",
+      "Non, c’est voulu : cinq minutes pour les retardataires"
+     ],
+     "bonne": 1,
+     "indice": "Toutes les gares de France ont la même “panne”. C’est louche."
+    }
+   ],
+   "fin": "Elle repart. Écoutez : elle a pris l’accent des dix-neuf autres.",
+   "savoir": "Pour que personne ne rate son train, les départs se faisaient cinq minutes après l’heure de Paris. La France passe à l’heure de Greenwich le 9 mars 1911.",
+   "source_savoir": "Loi du 9 mars 1911 ; histoire des chemins de fer",
+   "album": "q-horloger",
+   "ordinateur": true
+  },
+  {
+   "id": "bijoutier",
+   "qui": [
+    "rc_bs03"
+   ],
+   "nom": "Ursule",
+   "metier": "Bijoutière",
+   "magasin": "BS03",
+   "ou": "Boulevard de la Plage",
+   "aller": {
+    "rues": "boulevard",
+    "x": 50.2,
+    "z": -396.9
+   },
+   "action": "Aider Ursule à lire des poinçons",
+   "texte": "Trois bijoux d’héritage, trois petits animaux gravés dedans. Prenez la loupe et présentez-les-moi.",
+   "gestes": [
+    {
+     "type": "relier",
+     "question": "Que dit ce poinçon : {x} ?",
+     "paires": [
+      [
+       "une tête d’aigle",
+       "De l’or, contrôlé en France"
+      ],
+      [
+       "un crabe",
+       "De l’argent, contrôlé en France"
+      ],
+      [
+       "un hibou",
+       "Un bijou venu d’ailleurs"
+      ]
+     ],
+     "indice": "Le noble oiseau garde le métal noble. L’oiseau de nuit garde ce dont on ignore le voyage."
+    }
+   ],
+   "fin": "Un aigle, un crabe, un hibou. Les familles racontent ce qu’elles veulent, le poinçon, lui, a prêté serment.",
+   "savoir": "Un poinçon de garantie certifie le titre du métal. La tête d’aigle marque l’or depuis 1838, le crabe l’argent, et le hibou les ouvrages d’origine inconnue ou étrangère depuis 1893.",
+   "source_savoir": "Poinçons de garantie français",
+   "album": "q-bijoutier",
+   "ordinateur": true
+  }
+ ]
+}
