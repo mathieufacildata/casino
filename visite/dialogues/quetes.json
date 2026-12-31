@@ -49,7 +49,7 @@
    "ou": "Rue du Casino, vers la plage",
    "aller": {
     "x": 2.6,
-    "z": -362.9,
+    "z": -371.6,
     "cap": -1.571
    },
    "action": "Aider Célestine à ranger",
@@ -87,11 +87,11 @@
    ],
    "nom": "Barnabé",
    "metier": "Glacier",
-   "magasin": "NO4a",
+   "magasin": "NO7a",
    "ou": "Rue du Casino, vers la plage",
    "aller": {
     "x": -2.6,
-    "z": -356.4,
+    "z": -379.4,
     "cap": 1.571
    },
    "action": "Aider Barnabé à tourner un sorbet",
@@ -135,7 +135,7 @@
    "ou": "Rue du Casino, au milieu",
    "aller": {
     "x": 2.6,
-    "z": -300.8,
+    "z": -303.4,
     "cap": -1.571
    },
    "action": "Aider Apolline à mesurer un pied",
@@ -180,7 +180,7 @@
    "ou": "Rue du Casino, au milieu",
    "aller": {
     "x": 2.6,
-    "z": -314.4,
+    "z": -315.7,
     "cap": -1.571
    },
    "action": "Aider Hermance à finir un chapeau",
@@ -210,11 +210,11 @@
    ],
    "nom": "Ambroise",
    "metier": "Tailleur pour hommes",
-   "magasin": "O2",
+   "magasin": "O1c",
    "ou": "Rue du Casino, au milieu",
    "aller": {
     "x": -2.6,
-    "z": -294.8,
+    "z": -287.1,
     "cap": 1.571
    },
    "action": "Aider Ambroise à préparer un veston",
@@ -258,7 +258,7 @@
    "ou": "Rue du Casino, au pied de la dune",
    "aller": {
     "x": -2.6,
-    "z": -148.6,
+    "z": -145.6,
     "cap": 1.571
    },
    "action": "Aider Léocadie à trier ses boutons",
@@ -296,11 +296,11 @@
    ],
    "nom": "Fulgence",
    "metier": "Marchand d’antiquités",
-   "magasin": "SE6b",
+   "magasin": "SE44",
    "ou": "Rue du Casino, au pied de la dune",
    "aller": {
     "x": 2.6,
-    "z": -138.9,
+    "z": -165.4,
     "cap": -1.571
    },
    "action": "Aider Fulgence à juger un tiroir",
@@ -340,11 +340,11 @@
    ],
    "nom": "Zélie",
    "metier": "Pâtissière",
-   "magasin": "SO6",
+   "magasin": "SO37",
    "ou": "Rue du Casino, au pied de la dune",
    "aller": {
     "x": -2.6,
-    "z": -167.1,
+    "z": -167.9,
     "cap": 1.571
    },
    "action": "Aider Zélie à monter les choux",

@@ -2,11 +2,11 @@
 // Rien n'est chargé avant que le visiteur s'approche. Places : ancres de l'équipe plan (interieur/plan/ETAT.md), lues dans les pièces, rien en dur.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { buildNavGrid } from '../../../../casino/js/walk.js?v=12311432';
-import { creerScenes } from '../../../../scenes/scenes.js?v=12311432';
-import { creerTroupe } from '../../../../scenes/acteurs.js?v=12311432';
-import absinthe from '../../../../scenes/donnees/absinthe.js?v=12311432';
-import comptoir from '../../../../scenes/donnees/comptoir.js?v=12311432';
+import { buildNavGrid } from '../../../../casino/js/walk.js?v=12311545';
+import { creerScenes } from '../../../../scenes/scenes.js?v=12311545';
+import { creerTroupe } from '../../../../scenes/acteurs.js?v=12311545';
+import absinthe from '../../../../scenes/donnees/absinthe.js?v=12311545';
+import comptoir from '../../../../scenes/donnees/comptoir.js?v=12311545';
 
 const RACINE = new URL('../../../../', import.meta.url).href, M = RACINE + 'scenes/modeles/', PI = Math.PI;
 const V = { h: { Marche: 0.9 }, f: { Marche: 0.886 } }, loin = (n, g) => ({ url: `${M}${n}_lod2.glb`, lib: `${M}anim_${g === 'f' ? 'femme' : 'homme'}.glb`, genre: g, adapte: true, vitesses: V[g] });

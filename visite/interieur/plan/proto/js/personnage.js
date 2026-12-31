@@ -1,11 +1,11 @@
 // personnage.js — les personnages que le visiteur peut incarner : fiche, modèle, choix mémorisé. Sert à l'accueil, à la troisième personne, au vélo et aux dialogues.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { Squelette } from '../../../../casino/js/humains.js?v=12311432';
-import { charger, Marcheur, ALLURES, trouverEmbout } from '../../../../scenes/demarche.js?v=12311432';
-import { creerJupe } from '../../../../scenes/jupe.js?v=12311432';
-import * as PEAU from '../../../../scenes/neufs/peau.js?v=12311432';
-import { creerJupe as creerJupeNeuve } from '../../../../scenes/neufs/jupe.js?v=12311432';
+import { Squelette } from '../../../../casino/js/humains.js?v=12311545';
+import { charger, Marcheur, ALLURES, trouverEmbout } from '../../../../scenes/demarche.js?v=12311545';
+import { creerJupe } from '../../../../scenes/jupe.js?v=12311545';
+import * as PEAU from '../../../../scenes/neufs/peau.js?v=12311545';
+import { creerJupe as creerJupeNeuve } from '../../../../scenes/neufs/jupe.js?v=12311545';
 const MODELES = new URL('../../../../scenes/modeles/', import.meta.url).href, L = new GLTFLoader();
 // nom : à l'écran ; adresse : façon dont les habitants lui parlent ; yeux : hauteur du regard (m). Prénoms et phrases : à relire par l'équipe missions.
 export const PERSONNAGES = {

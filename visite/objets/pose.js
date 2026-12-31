@@ -2,7 +2,7 @@
 // parc(L, o) remplace bancs, becs de gaz et orangers d'origine ; objet(nom, o) rend un THREE.LOD à placer soi-même ; maj(camera) à chaque image.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { adopter } from '../matieres/matieres.js?v=12311432';
+import { adopter } from '../matieres/matieres.js?v=12311545';
 const TEL = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600, G = new GLTFLoader(), faits = {}, semis = [], P = new THREE.Vector3(), V0 = new THREE.Vector3(1e9, 0, 0);
 const DIST = { banc: [5, 22], reverbere: [6, 26], oranger: [6, 24], borne_fontaine: [4, 18], tonneau: [4, 16], caisses: [4, 18], etal: [5, 20], panier: [3, 11], manne: [3, 11], lanterne: [2, 8], charrette: [6, 24], stele: [5, 18], charrette_bras: [5, 20], velo_1900: [5, 40] };
 const fichier = (n, l) => new URL(`./glb/${n}${['', '_lod1', '_lod2'][l]}.glb`, import.meta.url).href;
@@ -48,7 +48,7 @@ export function robe(m, c) { if (!c || !/^Pelage/.test(m.name)) return m; const 
 /** Charrette de livraison ; charge : 'caisses' | 'sacs' | 'foin'. cocher : le foin est repoussé pour laisser la place du siège. */
 export async function charrette(charge, cocher = false) { const g = await objet('charrette', { cache: ['caisses', 'sacs', 'foin'].filter((k) => k !== charge).map((k) => 'Charge_' + k) }); if (cocher) g.traverse((o) => { if (o.name === 'Charge_foin') { o.scale.z = 0.70; o.position.z = -0.36; } }); return g; }
 /** Étals, tonneaux, caisses et borne-fontaine de la rue, aux places de portion.py : [objet, côté, s le long de la rue, distance au mur, angle]. À appeler quand la rue ne porte plus ses versions d'origine ; tant que ce n'est pas fait, seule la borne est posée. */
-const RUE = [['borne_fontaine', 'E', 9.6, 0.36, 0], ['tonneau', 'O', 18.6, 0.45, 0], ['tonneau', 'O', 17.9, 0.48, 1.9], ['etal', 'O', 27.4, 0.5, 0], ['etal', 'O', -12.4, 0.5, 0], ['caisses', 'O', 43.5, 0.42, 0], ['caisses', 'O', 25.2, 0.42, 0], ['caisses', 'E', 19.4, 0.4, 0], ['caisses', 'O', 34.2, 0.42, 0], ['caisses', 'E', -10.5, 0.42, 0], ['caisses', 'O', -16.0, 0.45, 0], ['caisses', 'E', -21.0, 0.45, 0], ['manne', 'O', -10.6, 0.5, 0], ['panier', 'O', 21.4, 0.9, 0]];
+const RUE = [['borne_fontaine', 'E', 9.6, 0.36, 0], ['tonneau', 'O', 18.6, 0.45, 0], ['tonneau', 'O', 17.9, 0.48, 1.9], ['etal', 'O', 27.4, 0.5, 0], ['etal', 'O', -12.4, 0.5, 0], ['caisses', 'O', 43.5, 0.42, 0], ['caisses', 'E', -10.5, 0.42, 0], ['caisses', 'O', -16.0, 0.45, 0], ['manne', 'O', -10.6, 0.5, 0], ['panier', 'O', 21.4, 0.9, 0]];
 export async function rue(racine, sol, { mur = 4.8, tout = false } = {}) { for (const [n, c, s, d, a] of RUE) { if (!tout && n !== 'borne_fontaine') continue; const o = await objet(n), t = (c === 'E' ? 1 : -1) * (mur - d); o.position.set(t, sol(t, s), -s); o.rotation.y = (c === 'E' ? -Math.PI / 2 : Math.PI / 2) + a; racine.add(o); } }
 
 /** Stèle des remerciements. texte : { titre, lignes: [...], pied } (./stele-texte.json) ; la gravure est dessinée à l'exécution, donc remplaçable : g.userData.graver(nouveauTexte). */

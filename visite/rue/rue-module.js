@@ -7,14 +7,14 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerPatch, vitre } from './matiere.js?v=12311432';
-import { creerGens } from './gens.js?v=12311432';
-import { creerMaisons } from './maisons/maisons.js?v=12311432';
-import { dz } from './pente.js?v=12311432';
-import { planter, matiereFeuille } from './arbres.js?v=12311432';
-import { obstacles, LIEUX } from './visite.js?v=12311432';
-import { poserVelos, poserBacs } from './figurants.js?v=12311432';
-import { sol } from './ballet.js?v=12311432';
+import { creerPatch, vitre } from './matiere.js?v=12311545';
+import { creerGens } from './gens.js?v=12311545';
+import { creerMaisons } from './maisons/maisons.js?v=12311545';
+import { dz } from './pente.js?v=12311545';
+import { planter, matiereFeuille } from './arbres.js?v=12311545';
+import { obstacles, LIEUX } from './visite.js?v=12311545';
+import { poserVelos, poserBacs } from './figurants.js?v=12311545';
+import { sol } from './ballet.js?v=12311545';
 export const POSE = { x: 0, y: -21.70, z: -262.4 }, PIED = -84;      // rue : t = x, s = -(z + 262,4)
 export const versRue = (p) => ({ t: p.x - POSE.x, s: -(p.z - POSE.z), h: p.y - POSE.y });
 
@@ -36,7 +36,7 @@ export function creerRue({ scene, renderer, q = 'bas', base = '', parc = null, g
       ar.scene.traverse((o) => { if (o.isMesh && /Feuillage/.test(o.material.name)) matiereFeuille(o.material, ete); }); G.add(planter(sc.arbres || [], ar.scene, ['_LOD1', '_LOD2', '_LOD0'])); G.updateMatrixWorld(true); }).catch((e) => { R.erreurs.push('arbres : ' + e.message); });
     poserBacs(sc.bacs || [], G, sol).catch((e) => R.erreurs.push('bacs : ' + e.message)); poserVelos(sc.velos || [], G, sol).then(() => G.updateMatrixWorld(true)).catch((e) => R.erreurs.push('vélos : ' + e.message));
     try { R.maisons = await creerMaisons({ parent: G, base: base + 'maisons/', tel, gi, dz, orig: G.position, sauf: ['NE3', 'NO3'] /* elles bouchaient la rue Jehenne */ }); } catch (e) { R.erreurs.push('maisons : ' + e.message); console.error('maisons', e); } /* avant R.pret : jamais de rue sans ses maisons */
-    if (R.maisons && R.maisons.boutiques) try { R.maisons.boutiques.percer(R.maille, ['NE4', 'NE5', 'E3', 'E4', 'O2', 'NO4', 'SE5', 'SO6', 'SO7b']); R.maille.updateMatrixWorld(true); } catch (e) { R.erreurs.push('boutiques : ' + e.message); } /* portes ouvertes, sols et meubles des magasins */
+    if (R.maisons && R.maisons.boutiques) try { R.maisons.boutiques.percer(R.maille, [] /* collision.bin est refait avec les maisons recalées */); R.maille.updateMatrixWorld(true); } catch (e) { R.erreurs.push('boutiques : ' + e.message); } /* portes ouvertes, sols et meubles des magasins */
     G.updateMatrixWorld(true); R.pret = true; attente.splice(0).forEach((f) => f(R.maille)); }
   const lance = {}; const naitre = (k, camL) => { if (lance[k]) return; lance[k] = true; creerGens({ scene: G, base: base + 'gens/', profil: q, libreJson: R.lib, debut: 40, moment: k === 'bas' ? 'pp17' : null, cameras: R.sc.cameras }).then((f) => { foules[k] = f; return f.charger(camL); }).catch((e) => { R.erreurs.push('gens ' + k + ' : ' + e.message); console.error(e); }); };
   R.quandPrete = (f) => { if (R.pret) f(R.maille); else attente.push(f); };

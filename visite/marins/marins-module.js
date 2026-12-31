@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { creerGens, FICHES_THIERS } from './marins-gens.js?v=12311432';
+import { creerGens, FICHES_THIERS } from './marins-gens.js?v=12311545';
 const O = { x: -676.6, y: -21.7, z: -262.4 - 195.0 }, ANG = -3.915 * Math.PI / 180;   // départ de la jetée (IGN) ; l'axe jetée-église est tourné de 3,9° par rapport à la rue du Casino
 const CA = Math.cos(ANG), SA = Math.sin(ANG), mondeDe = (x, y) => [O.x + x * CA - y * SA, O.z - x * SA - y * CA], localDe = (X, Z) => { const a = X - O.x, b = Z - O.z; return [a * CA - b * SA, -(a * SA + b * CA)]; };
 const THIERS = { t: 289, s0: 231, L: 170, w: 3, h: 1.0 };

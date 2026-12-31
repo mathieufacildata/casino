@@ -1,11 +1,11 @@
 // visite.js — la rue à pied : promeneur de la page du casino (walk.js, copie conforme), collisions légères, réglage automatique de la qualité.
 // Ordre des économies (COORDINATION § 27) : résolution interne, puis personnages proches, puis distances. Remontée lente.
 import * as THREE from 'three';
-import { buildCollider, createWalker } from './walk.js?v=12311432';
-import { poseVoiture } from './ballet.js?v=12311432';
+import { buildCollider, createWalker } from './walk.js?v=12311545';
+import { poseVoiture } from './ballet.js?v=12311545';
 export const LIEUX = [ // s de la rue (sud négatif) ; certitude dite au visiteur
-  { de: 5, a: 90, nom: 'Rue du Casino, vers la plage', note: 'maisons : évocation' }, { de: -7, a: 5, nom: 'Croisement du cours Lamarque', note: 'pharmacie et café : d’après une carte postale' }, { de: -43, a: -7, nom: 'Rue du Casino', note: 'façades : évocation' },
-  { de: -74.5, a: -43, nom: 'La maison à arcades, le magasin de pianos', note: 'attesté par une carte postale' }, { de: -87, a: -74.5, nom: 'Croisement du cours Tartas', note: 'tracé attesté' }, { de: -128, a: -87, nom: 'Rue du Casino', note: 'façades : évocation' }, { de: -200, a: -128, nom: 'Au pied de la dune', note: 'boutiques d’après trois cartes postales' }];
+  { de: 5, a: 90, nom: 'Rue du Casino, vers la plage', note: 'maisons : évocation' }, { de: -7, a: 5, nom: 'Croisement du cours Lamarque', note: 'pharmacie et galerie : d’après une carte postale ; métiers : ceux d’aujourd’hui, évoqués' }, { de: -43, a: -7, nom: 'Rue du Casino', note: 'façades : évocation' },
+  { de: -74.5, a: -43, nom: 'La maison à arcades, le magasin de pianos', note: 'attesté par une carte postale' }, { de: -87, a: -74.5, nom: 'Croisement du cours Tartas', note: 'tracé attesté' }, { de: -128, a: -87, nom: 'Rue du Casino', note: 'façades : évocation' }, { de: -200, a: -128, nom: 'Au pied de la dune', note: 'balcon, auvent et pignon rayé : d’après des cartes postales ; magasins : évocation' }];
 export const DEPARTS = { cours: { t: 0.6, s: 34, yaw: Math.PI, nom: 'Le cours Lamarque' }, pianos: { t: -2.0, s: -84, yaw: -0.35, nom: 'Le magasin de pianos' }, dune: { t: 0.4, s: -122, yaw: Math.PI, nom: 'Le bas de la rue' } };
 
 export async function collisions(url = 'collision.bin') {

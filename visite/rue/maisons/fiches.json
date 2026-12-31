@@ -1,275 +1,46 @@
 [
  {
-  "id": "NE1",
+  "id": "NE8",
   "O": [
    4.8,
-   64.4,
-   0.0
-  ],
-  "W": 8.600000000000009,
-  "D": 12,
-  "cote": "E",
-  "s": [
-   55.8,
-   64.4
-  ],
-  "H": 8.2,
-  "forme": "maison de commerçant à étage, pierre et enduit, balcon de fonte et banne blanche : composition de BR 294 (maisons de gauche)",
-  "certitude": "évocation",
-  "source": "BR 294",
-  "lot": 1,
-  "portes": [
-   3.07,
-   6.35
-  ],
-  "tri": [
-   6684,
-   3022,
-   774
-  ]
- },
- {
-  "id": "NE2",
-  "O": [
-   4.8,
-   74.0,
-   0.0
-  ],
-  "W": 9.599999999999994,
-  "D": 12,
-  "cote": "E",
-  "s": [
-   64.4,
-   74.0
-  ],
-  "H": 4.65,
-  "forme": "maison basse de bourg à génoise et contrevents pleins, le type le plus ancien de la rue (toits bas de la carte 41)",
-  "certitude": "évocation",
-  "source": "carte 41 (volumes)",
-  "lot": 1,
-  "portes": [
-   4.85
-  ],
-  "tri": [
-   6776,
-   1462,
-   500
-  ]
- },
- {
-  "id": "E4",
-  "O": [
-   4.8,
-   55.8,
-   0.0
-  ],
-  "W": 14.299999999999997,
-  "D": 15,
-  "cote": "E",
-  "s": [
-   41.5,
-   55.8
-  ],
-  "H": 8.5,
-  "forme": "maison bourgeoise double : boutique et logis, brique à chaînes et encadrements de pierre harpés (vocabulaire de l'immeuble de brique de la carte 05)",
-  "certitude": "évocation",
-  "source": "carte 05 ; typologie.md",
-  "lot": 1,
-  "portes": [
-   3.78,
-   10.45
-  ],
-  "tri": [
-   11964,
-   5096,
-   1232
-  ]
- },
- {
-  "id": "SO2",
-  "O": [
-   -4.8,
-   -40.0,
-   0.0
-  ],
-  "W": 10.0,
-  "D": 12,
-  "cote": "O",
-  "s": [
-   -40.0,
-   -30.0
-  ],
-  "H": 8.3,
-  "forme": "maison de brique et pierre à travées jumelées, magasin à devanture vert sombre",
-  "certitude": "évocation",
-  "source": "cartes 05, 04",
-  "lot": 1,
-  "portes": [
-   4.05,
-   8.85
-  ],
-  "tri": [
-   8000,
-   4032,
-   838
-  ]
- },
- {
-  "id": "SO6",
-  "O": [
-   -4.8,
-   -97.9,
+   134.5,
    0.0
   ],
   "W": 11.400000000000006,
   "D": 11,
-  "cote": "O",
-  "s": [
-   -97.9,
-   -86.5
-  ],
-  "H": 11.46,
-  "forme": "maison à pignon sur rue, rives à dentelle, balcon de bois, comble habité (types des cartes 03, 04 et BR 42)",
-  "certitude": "évocation",
-  "source": "cartes 03, 04 ; BR 42",
-  "lot": 1,
-  "portes": [
-   2.62,
-   5.7
-  ],
-  "tri": [
-   14490,
-   7083,
-   1755
-  ]
- },
- {
-  "id": "NE3",
-  "O": [
-   4.8,
-   89.5,
-   0.0
-  ],
-  "W": 15.5,
-  "D": 12,
   "cote": "E",
   "s": [
-   74.0,
-   89.5
+   123.1,
+   134.5
   ],
-  "H": 11.9,
-  "forme": "maison de rapport à deux étages : rez-de-chaussée à refends et deux magasins, balcon filant, toit d'ardoise à lucarnes (modénature de la carte 06)",
-  "certitude": "évocation",
-  "source": "carte 06",
+  "H": 8.6,
+  "forme": "première maison de gauche de la carte BR 294, près du boulevard : grand magasin à colonnettes, balcon de fonte ornée, long égout de tuiles",
+  "certitude": "d'après photographie",
+  "source": "BR 294",
   "lot": 2,
   "portes": [
-   3.45,
-   12.05
+   4.85,
+   10.3
   ],
   "tri": [
-   16642,
-   6003,
-   1533
-  ]
- },
- {
-  "id": "NE4",
-  "O": [
-   4.8,
-   97.0,
-   0.0
-  ],
-  "W": 7.5,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   89.5,
-   97.0
-  ],
-  "H": 9.9,
-  "forme": "maison étroite à pignon sur rue et magasin de modes",
-  "certitude": "évocation",
-  "source": "cartes 04, BR 294",
-  "lot": 2,
-  "portes": [
-   2.8,
-   6.2
-  ],
-  "tri": [
-   6874,
-   3563,
-   857
-  ]
- },
- {
-  "id": "NE5",
-  "O": [
-   4.8,
-   104.4,
-   0.0
-  ],
-  "W": 7.400000000000006,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   97.0,
-   104.4
-  ],
-  "H": 7.75,
-  "forme": "maison à glycine, comme à gauche de la carte 04, et magasin de jouets au rez-de-chaussée (placé d'après le commerce actuel)",
-  "certitude": "évocation",
-  "source": "carte 04",
-  "lot": 2,
-  "portes": [
-   3.87
-  ],
-  "tri": [
-   5661,
-   2340,
-   632
-  ]
- },
- {
-  "id": "NE6",
-  "O": [
-   4.8,
-   116.6,
-   0.0
-  ],
-  "W": 12.199999999999989,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   104.4,
-   116.6
-  ],
-  "H": 8.0,
-  "forme": "maison rayée brique et pierre, avant-corps à pignon : les bandes sont attestées au pied de la dune (cartes 40 et 43)",
-  "certitude": "évocation",
-  "source": "cartes 40, 43",
-  "lot": 2,
-  "portes": [
-   6.1
-  ],
-  "tri": [
-   9261,
-   3740,
-   1056
+   9136,
+   3802,
+   914
   ]
  },
  {
   "id": "NE7",
   "O": [
    4.8,
-   126.6,
+   123.1,
    0.0
   ],
   "W": 10.0,
   "D": 11,
   "cote": "E",
   "s": [
-   116.6,
-   126.6
+   113.1,
+   123.1
   ],
   "H": 8.45,
   "forme": "seconde maison de gauche de la carte BR 294 : balcons de fonte séparés sur consoles, contrevents, magasins à bannes blanches, panneau « ... LOUER ... » en drapeau",
@@ -282,287 +53,197 @@
    6.66
   ],
   "tri": [
-   8508,
-   3792,
+   8498,
+   3782,
    866
   ]
  },
  {
-  "id": "NE8",
+  "id": "NE5",
   "O": [
    4.8,
-   138.0,
+   113.1,
    0.0
   ],
-  "W": 11.400000000000006,
+  "W": 7.5,
   "D": 11,
   "cote": "E",
   "s": [
-   126.6,
-   138.0
+   105.6,
+   113.1
   ],
-  "H": 8.6,
-  "forme": "première maison de gauche de la carte BR 294, près du boulevard : grand magasin à colonnettes, balcon de fonte ornée, long égout de tuiles",
-  "certitude": "d'après photographie",
-  "source": "BR 294",
+  "H": 7.75,
+  "forme": "maison à glycine, comme à gauche de la carte 04, et magasin de jouets au rez-de-chaussée (placé d'après le commerce actuel)",
+  "certitude": "évocation",
+  "source": "carte 04",
   "lot": 2,
   "portes": [
-   4.85,
-   10.3
+   3.92
   ],
   "tri": [
-   9130,
-   3796,
-   898
+   5589,
+   2318,
+   610
   ]
  },
  {
-  "id": "NO1",
-  "O": [
-   -4.8,
-   52.1,
-   0.0
-  ],
-  "W": 10.899999999999999,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   52.1,
-   63.0
-  ],
-  "H": 8.15,
-  "forme": "maison d'enduit rose à débit de tabac",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 3,
-  "portes": [
-   2.95,
-   5.75
-  ],
-  "tri": [
-   7023,
-   3066,
-   992
-  ]
- },
- {
-  "id": "NO2",
-  "O": [
-   -4.8,
-   63.0,
-   0.0
-  ],
-  "W": 11.0,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   63.0,
-   74.0
-  ],
-  "H": 8.7,
-  "forme": "maison bourgeoise en pierre de taille, baies à corniche, sans boutique, balustrade en couronnement",
-  "certitude": "évocation",
-  "source": "typologie.md ; carte 06",
-  "lot": 3,
-  "portes": [
-   5.5
-  ],
-  "tri": [
-   12292,
-   3580,
-   912
-  ]
- },
- {
-  "id": "NO3",
-  "O": [
-   -4.8,
-   74.0,
-   0.0
-  ],
-  "W": 11.299999999999997,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   74.0,
-   85.3
-  ],
-  "H": 11.52,
-  "forme": "grande maison à pignon, étage de brique, pans de bois au comble (silhouette de la maison de droite de BR 42)",
-  "certitude": "évocation",
-  "source": "BR 42",
-  "lot": 3,
-  "portes": [
-   2.95,
-   6.2,
-   9.99
-  ],
-  "tri": [
-   8858,
-   4249,
-   1137
-  ]
- },
- {
-  "id": "NO4",
-  "O": [
-   -4.8,
-   85.3,
-   0.0
-  ],
-  "W": 11.600000000000009,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   85.3,
-   96.9
-  ],
-  "H": 4.75,
-  "forme": "deux maisons basses de bourg sous un même toit canal, charcuterie et marchand de glaces (placé d'après le commerce actuel)",
-  "certitude": "évocation",
-  "source": "carte 41",
-  "lot": 3,
-  "portes": [
-   3.03,
-   8.7
-  ],
-  "tri": [
-   8781,
-   2433,
-   659
-  ]
- },
- {
-  "id": "NO5",
-  "O": [
-   -4.8,
-   96.9,
-   0.0
-  ],
-  "W": 11.099999999999994,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   96.9,
-   108.0
-  ],
-  "H": 7.95,
-  "forme": "maison à galerie de bois sur toute la façade, avancée du toit portée par des poteaux (type colonial du quartier)",
-  "certitude": "évocation",
-  "source": "cartes 05, 44",
-  "lot": 3,
-  "portes": [
-   5.85
-  ],
-  "tri": [
-   12162,
-   5474,
-   1106
-  ]
- },
- {
-  "id": "NO6",
-  "O": [
-   -4.8,
-   108.0,
-   0.0
-  ],
-  "W": 9.5,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   108.0,
-   117.5
-  ],
-  "H": 8.3,
-  "forme": "boulangerie de quartier à façade gris perle",
-  "certitude": "évocation",
-  "source": "commerces-1900 B (boulangerie au n° 4, emplacement supposé)",
-  "lot": 3,
-  "portes": [
-   3.9,
-   8.3
-  ],
-  "tri": [
-   7914,
-   3271,
-   995
-  ]
- },
- {
-  "id": "NO7",
-  "O": [
-   -4.8,
-   117.5,
-   0.0
-  ],
-  "W": 10.699999999999989,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   117.5,
-   128.2
-  ],
-  "H": 8.3,
-  "forme": "maison de brique à deux magasins jumeaux et porte centrale",
-  "certitude": "évocation",
-  "source": "cartes 05, BR 294",
-  "lot": 3,
-  "portes": [
-   1.26,
-   5.35,
-   9.44
-  ],
-  "tri": [
-   9723,
-   4918,
-   1144
-  ]
- },
- {
-  "id": "NO8",
-  "O": [
-   -4.8,
-   128.2,
-   0.0
-  ],
-  "W": 9.800000000000011,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   128.2,
-   138.0
-  ],
-  "H": 8.4,
-  "forme": "maison de brique à ouvertures harpées de la carte BR 294 (à droite, premier pâté de maisons après le boulevard), inscription peinte MEUBLES SIEGES TENTURES LOCATION",
-  "certitude": "d'après photographie",
-  "source": "BR 294 ; carte 41",
-  "lot": 3,
-  "portes": [
-   4.03,
-   8.5
-  ],
-  "tri": [
-   9597,
-   4702,
-   1022
-  ]
- },
- {
-  "id": "E3",
+  "id": "NE6",
   "O": [
    4.8,
-   41.5,
+   105.6,
+   0.0
+  ],
+  "W": 13.5,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   92.1,
+   105.6
+  ],
+  "H": 8.0,
+  "forme": "maison rayée brique et pierre, avant-corps à pignon : les bandes sont attestées au pied de la dune (cartes 40 et 43)",
+  "certitude": "évocation",
+  "source": "cartes 40, 43",
+  "lot": 2,
+  "portes": [
+   6.75
+  ],
+  "tri": [
+   9251,
+   3730,
+   1056
+  ]
+ },
+ {
+  "id": "NE4",
+  "O": [
+   4.8,
+   92.1,
+   0.0
+  ],
+  "W": 7.5,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   84.6,
+   92.1
+  ],
+  "H": 10.46,
+  "forme": "maison étroite à pignon sur rue et magasin de modes",
+  "certitude": "évocation",
+  "source": "cartes 04, BR 294",
+  "lot": 2,
+  "portes": [
+   2.8,
+   6.2
+  ],
+  "tri": [
+   6864,
+   3553,
+   857
+  ]
+ },
+ {
+  "id": "NE2",
+  "O": [
+   4.8,
+   74.8,
+   0.0
+  ],
+  "W": 9.599999999999994,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   65.2,
+   74.8
+  ],
+  "H": 4.65,
+  "forme": "maison basse de bourg à génoise et contrevents pleins, le type le plus ancien de la rue (toits bas de la carte 41)",
+  "certitude": "évocation",
+  "source": "carte 41 (volumes)",
+  "lot": 1,
+  "portes": [
+   4.85
+  ],
+  "tri": [
+   6766,
+   1452,
+   500
+  ]
+ },
+ {
+  "id": "NE1",
+  "O": [
+   4.8,
+   65.2,
+   0.0
+  ],
+  "W": 8.600000000000001,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   56.6,
+   65.2
+  ],
+  "H": 8.2,
+  "forme": "maison de commerçant à étage, pierre et enduit, balcon de fonte et banne blanche : composition de BR 294 (maisons de gauche)",
+  "certitude": "évocation",
+  "source": "BR 294",
+  "lot": 1,
+  "portes": [
+   3.07,
+   6.35
+  ],
+  "tri": [
+   6672,
+   3010,
+   772
+  ]
+ },
+ {
+  "id": "E4",
+  "O": [
+   4.8,
+   56.6,
    0.0
   ],
   "W": 12.5,
   "D": 15,
   "cote": "E",
   "s": [
-   29.0,
-   41.5
+   44.1,
+   56.6
   ],
-  "H": 12.1,
+  "H": 8.5,
+  "forme": "maison bourgeoise double : boutique et logis, brique à chaînes et encadrements de pierre harpés (vocabulaire de l'immeuble de brique de la carte 05)",
+  "certitude": "évocation",
+  "source": "carte 05 ; typologie.md",
+  "lot": 1,
+  "portes": [
+   3.3,
+   9.13
+  ],
+  "tri": [
+   11964,
+   5096,
+   1232
+  ]
+ },
+ {
+  "id": "E3",
+  "O": [
+   4.8,
+   44.1,
+   0.0
+  ],
+  "W": 12.5,
+  "D": 15,
+  "cote": "E",
+  "s": [
+   31.6,
+   44.1
+  ],
+  "H": 13.04,
   "forme": "grand chalet de ville à pignon débordant et balcon de bois découpé (types des cartes 04 et 06)",
   "certitude": "évocation",
   "source": "cartes 04, 06",
@@ -578,570 +259,18 @@
   ]
  },
  {
-  "id": "O2",
-  "O": [
-   -4.8,
-   28.6,
-   0.0
-  ],
-  "W": 11.600000000000001,
-  "D": 15,
-  "cote": "O",
-  "s": [
-   28.6,
-   40.2
-  ],
-  "H": 8.45,
-  "forme": "maison de brique à chaînes de pierre et travée centrale en saillie (carte 05)",
-  "certitude": "évocation",
-  "source": "carte 05",
-  "lot": 4,
-  "portes": [
-   3.84,
-   5.8
-  ],
-  "tri": [
-   11757,
-   5077,
-   1057
-  ]
- },
- {
-  "id": "O3",
-  "O": [
-   -4.8,
-   40.2,
-   0.0
-  ],
-  "W": 11.899999999999999,
-  "D": 15,
-  "cote": "O",
-  "s": [
-   40.2,
-   52.1
-  ],
-  "H": 8.35,
-  "forme": "magasin à deux devantures sous une maison d'enduit crème, contrevents bleu passé",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 4,
-  "portes": [
-   3.1,
-   5.95,
-   8.82
-  ],
-  "tri": [
-   8856,
-   3688,
-   1066
-  ]
- },
- {
-  "id": "SE1",
-  "O": [
-   4.8,
-   -6.5,
-   0.0
-  ],
-  "W": 19.5,
-  "D": 12,
-  "cote": "E",
-  "s": [
-   -26.0,
-   -6.5
-  ],
-  "H": 8.45,
-  "forme": "angle sud-est du cours Lamarque : BOUCHERIE AGRICOLE en face de la pharmacie (carte 06) ; dessin de la maison évoqué",
-  "certitude": "d'après photographie (enseigne)",
-  "source": "carte 06",
-  "lot": 4,
-  "portes": [
-   4.45,
-   9.15,
-   16.0
-  ],
-  "tri": [
-   22182,
-   8020,
-   2412
-  ]
- },
- {
-  "id": "SO1",
-  "O": [
-   -4.8,
-   -18.3,
-   0.0
-  ],
-  "W": 12.0,
-  "D": 14,
-  "cote": "O",
-  "s": [
-   -18.3,
-   -6.3
-  ],
-  "H": 8.35,
-  "forme": "immeuble d'angle rayé brique et pierre de la carte 05 : jambages harpés, hautes souches bicolores, toit d'ardoise à croupes",
-  "certitude": "d'après photographie",
-  "source": "carte 05",
-  "lot": 4,
-  "portes": [
-   3.08,
-   6.1
-  ],
-  "tri": [
-   15574,
-   7690,
-   1664
-  ]
- },
- {
-  "id": "SO1b",
-  "O": [
-   -4.8,
-   -30.0,
-   0.0
-  ],
-  "W": 11.7,
-  "D": 12,
-  "cote": "O",
-  "s": [
-   -30.0,
-   -18.3
-  ],
-  "H": 8.25,
-  "forme": "maison d'enduit ocre à grand balcon de fer et cordonnerie",
-  "certitude": "évocation",
-  "source": "cartes 04, 05",
-  "lot": 4,
-  "portes": [
-   1.75,
-   6.09
-  ],
-  "tri": [
-   7247,
-   3268,
-   768
-  ]
- },
- {
-  "id": "SE2",
-  "O": [
-   4.8,
-   -26.0,
-   0.0
-  ],
-  "W": 7.0,
-  "D": 12,
-  "cote": "E",
-  "s": [
-   -33.0,
-   -26.0
-  ],
-  "H": 8.0,
-  "forme": "maison à deux travées, brique apparente et bow-window de bois",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 5,
-  "portes": [
-   1.35
-  ],
-  "tri": [
-   3831,
-   1830,
-   570
-  ]
- },
- {
-  "id": "SE2b",
-  "O": [
-   4.8,
-   -33.0,
-   0.0
-  ],
-  "W": 7.0,
-  "D": 12,
-  "cote": "E",
-  "s": [
-   -40.0,
-   -33.0
-  ],
-  "H": 4.8,
-  "forme": "maison basse à lucarne-pignon, boutique de fruits sous banne",
-  "certitude": "évocation",
-  "source": "carte 41 (volumes)",
-  "lot": 5,
-  "portes": [
-   2.68,
-   6.05
-  ],
-  "tri": [
-   2897,
-   1556,
-   486
-  ]
- },
- {
-  "id": "SE3",
-  "O": [
-   4.8,
-   -40.0,
-   0.0
-  ],
-  "W": 3.8999999999999986,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   -43.9,
-   -40.0
-  ],
-  "H": 10.5,
-  "forme": "la plus étroite de la rue : une travée, deux étages",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 5,
-  "portes": [
-   1.05
-  ],
-  "tri": [
-   4880,
-   1982,
-   572
-  ]
- },
- {
-  "id": "SO3",
-  "O": [
-   -4.8,
-   -49.2,
-   0.0
-  ],
-  "W": 9.200000000000003,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -49.2,
-   -40.0
-  ],
-  "H": 10.68,
-  "forme": "herboristerie à étage de bois et brique, face aux arcades (BR 42, postérieure à 1913 : architecture seulement)",
-  "certitude": "évocation",
-  "source": "BR 42",
-  "lot": 5,
-  "portes": [
-   3.62,
-   7.7
-  ],
-  "tri": [
-   6180,
-   2733,
-   837
-  ]
- },
- {
-  "id": "SO4",
-  "O": [
-   -4.8,
-   -59.8,
-   0.0
-  ],
-  "W": 10.599999999999994,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -59.8,
-   -49.2
-  ],
-  "H": 8.25,
-  "forme": "maison crème à trois travées, balcon continu et magasin de meubles",
-  "certitude": "évocation",
-  "source": "carte 04",
-  "lot": 5,
-  "portes": [
-   4.25,
-   9.1
-  ],
-  "tri": [
-   8078,
-   3108,
-   692
-  ]
- },
- {
-  "id": "SO5",
-  "O": [
-   -4.8,
-   -66.5,
-   0.0
-  ],
-  "W": 6.700000000000003,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -66.5,
-   -59.8
-  ],
-  "H": 4.6,
-  "forme": "petite maison basse à perron, avec sa porte charretière",
-  "certitude": "évocation",
-  "source": "carte 41",
-  "lot": 6,
-  "portes": [
-   2.4
-  ],
-  "tri": [
-   4778,
-   1146,
-   412
-  ]
- },
- {
-  "id": "SO5b",
-  "O": [
-   -4.8,
-   -74.4,
-   0.0
-  ],
-  "W": 7.900000000000006,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -74.4,
-   -66.5
-  ],
-  "H": 8.3,
-  "forme": "maison d'angle du cours Tartas, enduit et brique, café de quartier sans nom",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 6,
-  "portes": [
-   3.25,
-   6.8
-  ],
-  "tri": [
-   11375,
-   5588,
-   1306
-  ]
- },
- {
-  "id": "SE4",
-  "O": [
-   4.8,
-   -86.5,
-   0.0
-  ],
-  "W": 11.599999999999994,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   -98.1,
-   -86.5
-  ],
-  "H": 8.3,
-  "forme": "maison d'angle du cours Tartas, enduit blanc, contrevents verts, magasin de nouveautés",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 6,
-  "portes": [
-   5.93,
-   10.3
-  ],
-  "tri": [
-   14686,
-   5194,
-   1634
-  ]
- },
- {
-  "id": "SE5",
-  "O": [
-   4.8,
-   -98.1,
-   0.0
-  ],
-  "W": 11.100000000000009,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   -109.2,
-   -98.1
-  ],
-  "H": 8.0,
-  "forme": "maison à galerie et pignon latéral, deux petits magasins (n° 46 : épicerie de quartier citée vers 1900-1910)",
-  "certitude": "évocation",
-  "source": "cartes 04, 44",
-  "lot": 6,
-  "portes": [
-   3.08,
-   5.55,
-   8.98
-  ],
-  "tri": [
-   13828,
-   6980,
-   1610
-  ]
- },
- {
-  "id": "SE6",
-  "O": [
-   4.8,
-   -116.5,
-   0.0
-  ],
-  "W": 10.5,
-  "D": 11,
-  "cote": "E",
-  "s": [
-   -127.0,
-   -116.5
-  ],
-  "H": 10.85,
-  "forme": "maison à deux étages, enduit ocre rose, balcons étagés",
-  "certitude": "évocation",
-  "source": "typologie.md ; LL 62",
-  "lot": 6,
-  "portes": [
-   3.54,
-   5.25,
-   7.04
-  ],
-  "tri": [
-   16928,
-   6628,
-   1724
-  ]
- },
- {
-  "id": "SO7",
-  "O": [
-   -4.8,
-   -108.0,
-   0.0
-  ],
-  "W": 10.099999999999994,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -108.0,
-   -97.9
-  ],
-  "H": 8.25,
-  "forme": "maison grise à parements de brique, quincaillier",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 7,
-  "portes": [
-   1.3,
-   5.29
-  ],
-  "tri": [
-   8142,
-   3986,
-   934
-  ]
- },
- {
-  "id": "SO7b",
-  "O": [
-   -4.8,
-   -118.0,
-   0.0
-  ],
-  "W": 10.0,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -118.0,
-   -108.0
-  ],
-  "H": 10.95,
-  "forme": "chalet étroit à deux pignons jumeaux, mercerie (placée d'après le commerce actuel)",
-  "certitude": "évocation",
-  "source": "cartes 04, 15",
-  "lot": 7,
-  "portes": [
-   4.2,
-   8.9
-  ],
-  "tri": [
-   7710,
-   3267,
-   1043
-  ]
- },
- {
-  "id": "RO1",
-  "O": [
-   -4.8,
-   -126.0,
-   0.0
-  ],
-  "W": 8.0,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -126.0,
-   -118.0
-  ],
-  "H": 7.8,
-  "forme": "petite maison à étage, enduit crème, magasin de souvenirs",
-  "certitude": "évocation",
-  "source": "typologie.md",
-  "lot": 7,
-  "portes": [
-   3.3,
-   7.0
-  ],
-  "tri": [
-   5119,
-   2204,
-   628
-  ]
- },
- {
-  "id": "RO2",
-  "O": [
-   -4.8,
-   -132.95,
-   0.0
-  ],
-  "W": 6.949999999999989,
-  "D": 11,
-  "cote": "O",
-  "s": [
-   -132.95,
-   -126.0
-  ],
-  "H": 7.9,
-  "forme": "maison de brique à une boutique, avant les baraques du bas de la rue",
-  "certitude": "évocation",
-  "source": "LL 62 (voisinage)",
-  "lot": 7,
-  "portes": [
-   1.15,
-   4.75
-  ],
-  "tri": [
-   5913,
-   3050,
-   720
-  ]
- },
- {
   "id": "E2",
   "O": [
    4.8,
-   29.0,
+   31.6,
    0.0
   ],
-  "W": 8.7,
+  "W": 8.5,
   "D": 15,
   "cote": "E",
   "s": [
-   20.3,
-   29.0
+   23.1,
+   31.6
   ],
   "H": 8.55,
   "forme": "maison du coiffeur (carte 05) : baie de boutique, haut soubassement de pierre à soupiraux, fenêtres étroites, enseigne en drapeau « COIFFEUR »",
@@ -1149,28 +278,28 @@
   "source": "carte 05",
   "lot": 7,
   "portes": [
-   3.34,
-   7.55
+   3.26,
+   7.38
   ],
   "tri": [
-   7994,
-   3140,
-   780
+   8028,
+   3174,
+   782
   ]
  },
  {
   "id": "E1",
   "O": [
    4.8,
-   20.3,
+   23.1,
    0.0
   ],
   "W": 15.200000000000001,
   "D": 15.9,
   "cote": "E",
   "s": [
-   5.1,
-   20.3
+   7.9,
+   23.1
   ],
   "H": 8.9,
   "forme": "PHARMACIE NORMALE, F. Laurent (carte 06, v. 1908-1912), sans la surélévation de 1914-1915 : pierre, trumeaux de brique, balcon filant portant l'enseigne, grandes glaces",
@@ -1178,13 +307,211 @@
   "source": "carte 06 ; perimetre.md [PH][NS]",
   "lot": 8,
   "portes": [
-   8.0,
-   11.8
+   7.6
   ],
   "tri": [
-   25761,
-   8753,
-   2387
+   26461,
+   9109,
+   2369
+  ]
+ },
+ {
+  "id": "SE1",
+  "O": [
+   4.8,
+   -4.5,
+   0.0
+  ],
+  "W": 9.3,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   -13.8,
+   -4.5
+  ],
+  "H": 8.45,
+  "forme": "angle sud-est du cours Lamarque, même modénature que l'ancienne maison d'angle ; biscuiterie. L'enseigne BOUCHERIE AGRICOLE de la carte 06 (attestée) cède la place au métier d'aujourd'hui",
+  "certitude": "évocation",
+  "source": "carte 06 (modénature) ; cadastre",
+  "lot": 9,
+  "portes": [
+   4.1,
+   8.55
+  ],
+  "tri": [
+   15944,
+   5857,
+   1699
+  ]
+ },
+ {
+  "id": "SE1b",
+  "O": [
+   4.8,
+   -13.8,
+   0.0
+  ],
+  "W": 6.300000000000001,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   -20.1,
+   -13.8
+  ],
+  "H": 7.95,
+  "forme": "maison de logis à deux travées, contrevents gris-vert",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   1.2
+  ],
+  "tri": [
+   5580,
+   2760,
+   568
+  ]
+ },
+ {
+  "id": "SE1c",
+  "O": [
+   4.8,
+   -20.1,
+   0.0
+  ],
+  "W": 2.8999999999999986,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -23.0,
+   -20.1
+  ],
+  "H": 10.35,
+  "forme": "la plus étroite de la rue : le salon du coiffeur, une glace, une porte, une chambre au-dessus",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.16
+  ],
+  "tri": [
+   3217,
+   1398,
+   678
+  ]
+ },
+ {
+  "id": "SE2",
+  "O": [
+   4.8,
+   -23.0,
+   0.0
+  ],
+  "W": 6.199999999999999,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   -29.2,
+   -23.0
+  ],
+  "H": 8.0,
+  "forme": "maison à deux travées, brique apparente et bow-window de bois",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 5,
+  "portes": [
+   0.89,
+   4.02
+  ],
+  "tri": [
+   4311,
+   2226,
+   696
+  ]
+ },
+ {
+  "id": "SE2b",
+  "O": [
+   4.8,
+   -29.2,
+   0.0
+  ],
+  "W": 7.900000000000002,
+  "D": 12,
+  "cote": "E",
+  "s": [
+   -37.1,
+   -29.2
+  ],
+  "H": 4.8,
+  "forme": "maison basse à lucarne-pignon, boutique de fruits sous banne",
+  "certitude": "évocation",
+  "source": "carte 41 (volumes)",
+  "lot": 5,
+  "portes": [
+   3.02,
+   6.83
+  ],
+  "tri": [
+   2887,
+   1546,
+   486
+  ]
+ },
+ {
+  "id": "SE3",
+  "O": [
+   4.8,
+   -37.1,
+   0.0
+  ],
+  "W": 4.100000000000001,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -41.2,
+   -37.1
+  ],
+  "H": 10.5,
+  "forme": "la plus étroite de la rue : une travée, deux étages",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 5,
+  "portes": [
+   1.1
+  ],
+  "tri": [
+   4870,
+   1972,
+   572
+  ]
+ },
+ {
+  "id": "SE3b",
+  "O": [
+   4.8,
+   -41.2,
+   0.0
+  ],
+  "W": 2.6999999999999957,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -43.9,
+   -41.2
+  ],
+  "H": 7.6,
+  "forme": "reste visible de la parcelle voisine de la maison à arcades (la maison attestée déborde de 4,3 m sur cette parcelle)",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   1.35
+  ],
+  "tri": [
+   1421,
+   602,
+   276
   ]
  },
  {
@@ -1210,37 +537,266 @@
    13.99
   ],
   "tri": [
-   36441,
-   13425,
-   5688
+   36453,
+   13437,
+   5700
   ]
  },
  {
-  "id": "O1",
+  "id": "SE4",
   "O": [
-   -4.8,
-   5.7,
+   4.8,
+   -83.5,
    0.0
   ],
-  "W": 22.900000000000002,
-  "D": 15,
-  "cote": "O",
+  "W": 10.900000000000006,
+  "D": 11,
+  "cote": "E",
   "s": [
-   5.7,
-   28.6
+   -94.4,
+   -83.5
   ],
-  "H": 13.0,
-  "forme": "Café des Prévoyants de l'Avenir : véranda fermée au rez-de-chaussée, galerie vitrée sur poteaux à l'étage (texte et carte 05) ; géométrie de l'équipe rue",
-  "certitude": "attesté vers 1910, probable en 1905",
-  "source": "carte 05 ; perimetre.md [NS]",
-  "lot": 8,
+  "H": 8.3,
+  "forme": "maison d'angle du cours Tartas, enduit blanc, contrevents verts, magasin de nouveautés",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 6,
   "portes": [
-   11.45
+   5.57,
+   9.68
   ],
   "tri": [
-   33042,
-   10228,
-   2898
+   14688,
+   5196,
+   1636
+  ]
+ },
+ {
+  "id": "SE44",
+  "O": [
+   4.8,
+   -94.4,
+   0.0
+  ],
+  "W": 3.3999999999999915,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -97.8,
+   -94.4
+  ],
+  "H": 8.3,
+  "forme": "maison d'une seule travée, brique et enduit : achat et vente d'objets d'occasion",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.61
+  ],
+  "tri": [
+   2501,
+   1246,
+   460
+  ]
+ },
+ {
+  "id": "SE5",
+  "O": [
+   4.8,
+   -97.8,
+   0.0
+  ],
+  "W": 11.100000000000009,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -108.9,
+   -97.8
+  ],
+  "H": 8.6,
+  "forme": "maison à galerie, lucarnes et grande devanture à deux glaces : brûlerie de café, thés, chocolats, liqueurs (n° 46 : épicerie de quartier citée vers 1900-1910 ; décor évoqué)",
+  "certitude": "évocation",
+  "source": "cartes 04, 44 ; photos du client pour les activités",
+  "lot": 6,
+  "portes": [
+   0.95,
+   6.3
+  ],
+  "tri": [
+   20304,
+   9048,
+   2114
+  ]
+ },
+ {
+  "id": "SE48",
+  "O": [
+   4.8,
+   -112.9,
+   0.0
+  ],
+  "W": 5.099999999999994,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -118.0,
+   -112.9
+  ],
+  "H": 9.22,
+  "forme": "petite maison d'angle à pignon, café et table du quartier",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.55
+  ],
+  "tri": [
+   9454,
+   4973,
+   1283
+  ]
+ },
+ {
+  "id": "SE6",
+  "O": [
+   4.8,
+   -118.0,
+   0.0
+  ],
+  "W": 9.099999999999994,
+  "D": 11,
+  "cote": "E",
+  "s": [
+   -127.1,
+   -118.0
+  ],
+  "H": 10.85,
+  "forme": "maison à deux étages, enduit ocre rose, balcons étagés",
+  "certitude": "évocation",
+  "source": "typologie.md ; LL 62",
+  "lot": 6,
+  "portes": [
+   3.07,
+   4.55,
+   6.1
+  ],
+  "tri": [
+   10348,
+   4180,
+   1024
+  ]
+ },
+ {
+  "id": "SE52",
+  "O": [
+   4.8,
+   -127.1,
+   0.0
+  ],
+  "W": 9.800000000000011,
+  "D": 10,
+  "cote": "E",
+  "s": [
+   -136.9,
+   -127.1
+  ],
+  "H": 7.75,
+  "forme": "maison à balcon continu et banne rayée (cartes 33, 34 : balcon, banne et volume), remise sur sa parcelle ; magasin de parfumerie évoqué",
+  "certitude": "évocation",
+  "source": "cartes 33, 34 ; cadastre",
+  "lot": 9,
+  "portes": [
+   4.2,
+   8.85
+  ],
+  "tri": [
+   8015,
+   3262,
+   720
+  ]
+ },
+ {
+  "id": "SE54",
+  "O": [
+   4.8,
+   -136.9,
+   0.0
+  ],
+  "W": 4.799999999999983,
+  "D": 10,
+  "cote": "E",
+  "s": [
+   -141.7,
+   -136.9
+  ],
+  "H": 7.75,
+  "forme": "fin de la maison à balcon continu (cartes 33, 34), à l'angle de la rue de traverse",
+  "certitude": "évocation",
+  "source": "cartes 33, 34 ; cadastre",
+  "lot": 9,
+  "portes": [
+   1.2
+  ],
+  "tri": [
+   8555,
+   3334,
+   842
+  ]
+ },
+ {
+  "id": "BE2",
+  "O": [
+   4.8,
+   -149.9,
+   0.0
+  ],
+  "W": 8.900000000000006,
+  "D": 9,
+  "cote": "E",
+  "s": [
+   -158.8,
+   -149.9
+  ],
+  "H": 7.0,
+  "forme": "maison basse à long toit de tuile, derrière la rue de traverse (LL 62)",
+  "certitude": "d'après photographie (silhouette)",
+  "source": "LL 62 ; PP 17",
+  "lot": 8,
+  "portes": [
+   1.7
+  ],
+  "tri": [
+   6509,
+   2804,
+   798
+  ]
+ },
+ {
+  "id": "BE3",
+  "O": [
+   4.8,
+   -158.8,
+   0.0
+  ],
+  "W": 7.0,
+  "D": 10,
+  "cote": "E",
+  "s": [
+   -165.8,
+   -158.8
+  ],
+  "H": 7.9,
+  "forme": "façade à chaînes rayées brique et pierre, balcon filant (LL 62)",
+  "certitude": "d'après photographie",
+  "source": "LL 62",
+  "lot": 8,
+  "portes": [
+   1.75
+  ],
+  "tri": [
+   5267,
+   1980,
+   634
   ]
  },
  {
@@ -1272,59 +828,809 @@
   ]
  },
  {
-  "id": "BE2",
+  "id": "NO8",
   "O": [
-   4.8,
-   -152.0,
+   -4.8,
+   124.6,
    0.0
   ],
-  "W": 6.800000000000011,
-  "D": 9,
-  "cote": "E",
+  "W": 9.800000000000011,
+  "D": 11,
+  "cote": "O",
   "s": [
-   -158.8,
-   -152.0
+   124.6,
+   134.4
   ],
-  "H": 7.0,
-  "forme": "maison basse à long toit de tuile, derrière la rue de traverse (LL 62)",
-  "certitude": "d'après photographie (silhouette)",
-  "source": "LL 62 ; PP 17",
-  "lot": 8,
+  "H": 8.4,
+  "forme": "maison de brique à ouvertures harpées de la carte BR 294 (à droite, premier pâté de maisons après le boulevard), inscription peinte MEUBLES SIEGES TENTURES LOCATION",
+  "certitude": "d'après photographie",
+  "source": "BR 294 ; carte 41",
+  "lot": 3,
   "portes": [
-   1.7
+   4.03,
+   8.5
   ],
   "tri": [
-   4512,
-   1998,
-   584
+   9983,
+   4906,
+   1176
   ]
  },
  {
-  "id": "BE3",
+  "id": "NO7",
   "O": [
-   4.8,
-   -158.8,
+   -4.8,
+   114.2,
    0.0
   ],
-  "W": 7.0,
-  "D": 10,
-  "cote": "E",
+  "W": 10.399999999999991,
+  "D": 11,
+  "cote": "O",
   "s": [
-   -165.8,
-   -158.8
+   114.2,
+   124.6
   ],
-  "H": 7.9,
-  "forme": "façade à chaînes rayées brique et pierre, balcon filant (LL 62)",
-  "certitude": "d'après photographie",
-  "source": "LL 62",
-  "lot": 8,
+  "H": 8.3,
+  "forme": "maison de brique à deux magasins jumeaux et porte centrale",
+  "certitude": "évocation",
+  "source": "cartes 05, BR 294",
+  "lot": 3,
   "portes": [
-   1.75
+   2.8,
+   2.8,
+   2.8,
+   2.8,
+   6.0,
+   9.9
   ],
   "tri": [
-   5277,
-   1990,
-   634
+   9805,
+   4948,
+   1174
+  ]
+ },
+ {
+  "id": "NO6",
+  "O": [
+   -4.8,
+   109.4,
+   0.0
+  ],
+  "W": 4.799999999999997,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   109.4,
+   114.2
+  ],
+  "H": 8.0,
+  "forme": "maison étroite gris perle à bow-window : salon de thé",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.49
+  ],
+  "tri": [
+   3236,
+   1737,
+   525
+  ]
+ },
+ {
+  "id": "NOp",
+  "O": [
+   -4.8,
+   107.5,
+   0.0
+  ],
+  "W": 1.9000000000000057,
+  "D": 1.6,
+  "cote": "O",
+  "s": [
+   107.5,
+   109.4
+  ],
+  "H": 4.3,
+  "forme": "mur de clôture et porte du passage qui mène au fond de l'îlot",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   0.95
+  ],
+  "tri": [
+   847,
+   440,
+   146
+  ]
+ },
+ {
+  "id": "NO5",
+  "O": [
+   -4.8,
+   96.2,
+   0.0
+  ],
+  "W": 11.299999999999997,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   96.2,
+   107.5
+  ],
+  "H": 7.95,
+  "forme": "maison à galerie de bois sur toute la façade, avancée du toit portée par des poteaux (type colonial du quartier)",
+  "certitude": "évocation",
+  "source": "cartes 05, 44",
+  "lot": 3,
+  "portes": [
+   5.96
+  ],
+  "tri": [
+   12152,
+   5464,
+   1106
+  ]
+ },
+ {
+  "id": "NO4",
+  "O": [
+   -4.8,
+   84.7,
+   0.0
+  ],
+  "W": 11.5,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   84.7,
+   96.2
+  ],
+  "H": 4.75,
+  "forme": "deux maisons basses de bourg sous un même toit canal, charcuterie et marchand de glaces (placé d'après le commerce actuel)",
+  "certitude": "évocation",
+  "source": "carte 41",
+  "lot": 3,
+  "portes": [
+   3.0,
+   8.62
+  ],
+  "tri": [
+   8799,
+   2541,
+   707
+  ]
+ },
+ {
+  "id": "NO9",
+  "O": [
+   -4.8,
+   68.8,
+   0.0
+  ],
+  "W": 5.700000000000003,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   68.8,
+   74.5
+  ],
+  "H": 8.5,
+  "forme": "petite maison de pierre à balustrade, deux travées (modénature de l'ancienne maison bourgeoise)",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   1.5
+  ],
+  "tri": [
+   8180,
+   2666,
+   632
+  ]
+ },
+ {
+  "id": "NO1",
+  "O": [
+   -4.8,
+   59.9,
+   0.0
+  ],
+  "W": 8.899999999999999,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   59.9,
+   68.8
+  ],
+  "H": 8.15,
+  "forme": "maison d'enduit rose à grande devanture : souvenirs, chapeaux de paille et mode de plage",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   3.75,
+   8.0
+  ],
+  "tri": [
+   6743,
+   2970,
+   894
+  ]
+ },
+ {
+  "id": "NO13",
+  "O": [
+   -4.8,
+   54.4,
+   0.0
+  ],
+  "W": 5.5,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   54.4,
+   59.9
+  ],
+  "H": 8.25,
+  "forme": "maison étroite à bow-window de bois et devanture bleu nuit : opticien",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.75
+  ],
+  "tri": [
+   4765,
+   2373,
+   885
+  ]
+ },
+ {
+  "id": "O3",
+  "O": [
+   -4.8,
+   42.6,
+   0.0
+  ],
+  "W": 11.799999999999997,
+  "D": 15,
+  "cote": "O",
+  "s": [
+   42.6,
+   54.4
+  ],
+  "H": 8.35,
+  "forme": "magasin à deux devantures sous une maison d'enduit crème, contrevents bleu passé",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 4,
+  "portes": [
+   3.08,
+   5.9,
+   8.75
+  ],
+  "tri": [
+   8900,
+   3710,
+   1080
+  ]
+ },
+ {
+  "id": "O2",
+  "O": [
+   -4.8,
+   30.9,
+   0.0
+  ],
+  "W": 11.700000000000003,
+  "D": 15,
+  "cote": "O",
+  "s": [
+   30.9,
+   42.6
+  ],
+  "H": 8.45,
+  "forme": "maison de brique à chaînes de pierre et travée centrale en saillie (carte 05)",
+  "certitude": "évocation",
+  "source": "carte 05",
+  "lot": 4,
+  "portes": [
+   3.87,
+   5.85
+  ],
+  "tri": [
+   12235,
+   5263,
+   1217
+  ]
+ },
+ {
+  "id": "O1",
+  "O": [
+   -4.8,
+   8.3,
+   0.0
+  ],
+  "W": 22.599999999999998,
+  "D": 15,
+  "cote": "O",
+  "s": [
+   8.3,
+   30.9
+  ],
+  "H": 13.0,
+  "forme": "maison du café des Prévoyants de l'Avenir (texte et carte 05) : étage, galerie vitrée, balcon et poteaux gardés ; la véranda du rez-de-chaussée est remplacée par trois devantures aux métiers d'aujourd'hui",
+  "certitude": "étage : attesté vers 1910 ; rez-de-chaussée : évocation",
+  "source": "carte 05 ; perimetre.md [NS]",
+  "lot": 8,
+  "portes": [
+   3.82,
+   11.02,
+   16.4
+  ],
+  "tri": [
+   33494,
+   17616,
+   14992
+  ]
+ },
+ {
+  "id": "SO1",
+  "O": [
+   -4.8,
+   -16.3,
+   0.0
+  ],
+  "W": 12.0,
+  "D": 14,
+  "cote": "O",
+  "s": [
+   -16.3,
+   -4.3
+  ],
+  "H": 8.35,
+  "forme": "immeuble d'angle rayé brique et pierre de la carte 05 : jambages harpés, hautes souches bicolores, toit d'ardoise à croupes",
+  "certitude": "d'après photographie",
+  "source": "carte 05",
+  "lot": 4,
+  "portes": [
+   3.08,
+   6.1
+  ],
+  "tri": [
+   15574,
+   7690,
+   1664
+  ]
+ },
+ {
+  "id": "SO1b",
+  "O": [
+   -4.8,
+   -29.6,
+   0.0
+  ],
+  "W": 13.3,
+  "D": 12,
+  "cote": "O",
+  "s": [
+   -29.6,
+   -16.3
+  ],
+  "H": 8.25,
+  "forme": "maison d'enduit ocre à grand balcon de fer et cordonnerie",
+  "certitude": "évocation",
+  "source": "cartes 04, 05",
+  "lot": 4,
+  "portes": [
+   1.99,
+   6.92
+  ],
+  "tri": [
+   7247,
+   3268,
+   768
+  ]
+ },
+ {
+  "id": "SO2",
+  "O": [
+   -4.8,
+   -42.0,
+   0.0
+  ],
+  "W": 12.399999999999999,
+  "D": 14,
+  "cote": "O",
+  "s": [
+   -42.0,
+   -29.6
+  ],
+  "H": 8.8,
+  "forme": "le grand bazar : large magasin à verrière d'étage, colonnettes de fonte et boules dorées",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   6.2
+  ],
+  "tri": [
+   11956,
+   3560,
+   1266
+  ]
+ },
+ {
+  "id": "SO4",
+  "O": [
+   -4.8,
+   -54.0,
+   0.0
+  ],
+  "W": 12.0,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -54.0,
+   -42.0
+  ],
+  "H": 8.25,
+  "forme": "maison crème à trois travées, balcon continu et magasin de meubles",
+  "certitude": "évocation",
+  "source": "carte 04",
+  "lot": 5,
+  "portes": [
+   4.81,
+   10.3
+  ],
+  "tri": [
+   8112,
+   3142,
+   694
+  ]
+ },
+ {
+  "id": "SO31",
+  "O": [
+   -4.8,
+   -61.4,
+   0.0
+  ],
+  "W": 7.399999999999999,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -61.4,
+   -54.0
+  ],
+  "H": 10.46,
+  "forme": "maison étroite à étage de bois et pignon sur rue (types de la carte BR 42) : modes pour dames",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   3.05,
+   6.55
+  ],
+  "tri": [
+   6144,
+   2643,
+   799
+  ]
+ },
+ {
+  "id": "SO5b",
+  "O": [
+   -4.8,
+   -71.6,
+   0.0
+  ],
+  "W": 10.199999999999996,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -71.6,
+   -61.4
+  ],
+  "H": 8.3,
+  "forme": "maison d'angle du cours Tartas, enduit et brique, magasin sans enseigne (aucun commerce relevé ici aujourd'hui)",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 6,
+  "portes": [
+   3.25,
+   6.8
+  ],
+  "tri": [
+   13344,
+   6412,
+   1486
+  ]
+ },
+ {
+  "id": "SO6",
+  "O": [
+   -4.8,
+   -93.7,
+   0.0
+  ],
+  "W": 10.200000000000003,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -93.7,
+   -83.5
+  ],
+  "H": 11.75,
+  "forme": "maison à pignon sur rue, rives à dentelle, balcon de bois, comble habité (types des cartes 03, 04 et BR 42)",
+  "certitude": "évocation",
+  "source": "cartes 03, 04 ; BR 42",
+  "lot": 1,
+  "portes": [
+   2.34,
+   5.1
+  ],
+  "tri": [
+   14522,
+   7115,
+   1755
+  ]
+ },
+ {
+  "id": "SO37",
+  "O": [
+   -4.8,
+   -97.5,
+   0.0
+  ],
+  "W": 3.799999999999997,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -97.5,
+   -93.7
+  ],
+  "H": 10.75,
+  "forme": "maison d'une travée, enduit crème, devanture ivoire et or : pâtisserie",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.96
+  ],
+  "tri": [
+   3217,
+   1312,
+   516
+  ]
+ },
+ {
+  "id": "SO39",
+  "O": [
+   -4.8,
+   -103.0,
+   0.0
+  ],
+  "W": 5.5,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -103.0,
+   -97.5
+  ],
+  "H": 8.25,
+  "forme": "maison étroite de brique à chaînes de pierre : vêtements",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.85
+  ],
+  "tri": [
+   5276,
+   2336,
+   520
+  ]
+ },
+ {
+  "id": "SO7",
+  "O": [
+   -4.8,
+   -111.4,
+   0.0
+  ],
+  "W": 8.400000000000006,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -111.4,
+   -103.0
+  ],
+  "H": 8.25,
+  "forme": "maison de logis grise à parements de brique (aucun commerce relevé aujourd'hui)",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 7,
+  "portes": [
+   1.08
+  ],
+  "tri": [
+   8778,
+   4488,
+   938
+  ]
+ },
+ {
+  "id": "SO7b",
+  "O": [
+   -4.8,
+   -120.7,
+   0.0
+  ],
+  "W": 9.299999999999997,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -120.7,
+   -111.4
+  ],
+  "H": 11.37,
+  "forme": "chalet étroit à deux pignons jumeaux, mercerie (placée d'après le commerce actuel)",
+  "certitude": "évocation",
+  "source": "cartes 04, 15",
+  "lot": 7,
+  "portes": [
+   3.91,
+   8.28
+  ],
+  "tri": [
+   7710,
+   3267,
+   1043
+  ]
+ },
+ {
+  "id": "RO1",
+  "O": [
+   -4.8,
+   -129.1,
+   0.0
+  ],
+  "W": 8.399999999999991,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -129.1,
+   -120.7
+  ],
+  "H": 7.8,
+  "forme": "petite maison à étage, enduit crème, magasin de souvenirs",
+  "certitude": "évocation",
+  "source": "typologie.md",
+  "lot": 7,
+  "portes": [
+   3.46,
+   7.35
+  ],
+  "tri": [
+   5107,
+   2192,
+   626
+  ]
+ },
+ {
+  "id": "RO43",
+  "O": [
+   -4.8,
+   -134.5,
+   0.0
+  ],
+  "W": 5.400000000000006,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -134.5,
+   -129.1
+  ],
+  "H": 8.45,
+  "forme": "maison étroite au goût du casino mauresque voisin : arcs outrepassés de brique et de pierre, merlons, faïences ; table orientale",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   2.7
+  ],
+  "tri": [
+   3142,
+   2148,
+   1090
+  ]
+ },
+ {
+  "id": "RO45",
+  "O": [
+   -4.8,
+   -140.0,
+   0.0
+  ],
+  "W": 5.5,
+  "D": 11,
+  "cote": "O",
+  "s": [
+   -140.0,
+   -134.5
+  ],
+  "H": 7.9,
+  "forme": "maison d'angle de la rue de traverse ; pignon sud à larges bandes, attesté par les cartes 39, 40 et 43, ici ramené en façade sur la parcelle",
+  "certitude": "évocation",
+  "source": "cartes 39, 40, 43 (pignon rayé) ; cadastre",
+  "lot": 9,
+  "portes": [
+   1.4
+  ],
+  "tri": [
+   6896,
+   3004,
+   794
+  ]
+ },
+ {
+  "id": "HUI",
+  "O": [
+   -4.8,
+   -148.35,
+   0.0
+  ],
+  "W": 8.199999999999989,
+  "D": 5.3,
+  "cote": "O",
+  "s": [
+   -148.35,
+   -140.15
+  ],
+  "H": 13.0,
+  "forme": "boutiques basses à auvent et dépôt d'huîtres (LL 62) : moitié gardée, à l'emplacement de la rue de traverse d'aujourd'hui",
+  "certitude": "d'après photographie",
+  "source": "LL 62",
+  "lot": 9,
+  "portes": [
+   4.1
+  ],
+  "tri": [
+   2406,
+   1208,
+   194
+  ]
+ },
+ {
+  "id": "BO47",
+  "O": [
+   -4.8,
+   -160.55,
+   0.0
+  ],
+  "W": 12.150000000000006,
+  "D": 12,
+  "cote": "O",
+  "s": [
+   -160.55,
+   -148.4
+  ],
+  "H": 8.45,
+  "forme": "boulangerie de quartier : maison d'enduit blond à chaînes de brique, devanture de noyer et or, gerbe dorée",
+  "certitude": "évocation",
+  "source": "cadastre actuel (emprise) ; typologie de la rue",
+  "lot": 9,
+  "portes": [
+   4.6,
+   10.5
+  ],
+  "tri": [
+   9746,
+   4681,
+   1079
   ]
  }
 ]
