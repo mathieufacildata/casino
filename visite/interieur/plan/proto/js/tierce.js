@@ -1,7 +1,7 @@
 // tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
 // Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
 import * as THREE from 'three';
-import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12310042';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12311407';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
 
@@ -29,6 +29,9 @@ export function brancherTierce(monde) {
       if (pe) { pe.getWorldPosition(_a).applyMatrix4(inv); const B = S.g('ball_' + s).P0, A = S.g('foot_' + s).P0; _a.x = Math.sign(_a.x || g) * Math.max(Math.abs(_a.x), 0.10); const inc = 0.22, off = V(0, A.y, A.z - B.z).applyAxisAngle(X, inc); S.ik('thigh_' + s, 'calf_' + s, 'foot_' + s, _a.clone().add(off).add(V(0, 0.03, 0)), V(g * 0.12, 0.1, 1)); S.setQ('foot_' + s, new THREE.Quaternion().setFromAxisAngle(X, inc).multiply(S.g('foot_' + s).Q0)); } }
     P.J && P.J.maj(dt); return true; }
   const _q = new THREE.Quaternion(); let mien = false; const brutal = (p, P) => { const d = Math.hypot(p.x - (P.ax ?? p.x), p.z - (P.az ?? p.z)); P.ax = p.x; P.az = p.z; return d > 1e-4; }; // le visiteur avance-t-il à cette image ?
+  // Le pied ne vise une surface plus haute que si l'on peut vraiment y monter : place libre au-dessus, et surface large. Sinon plinthe, socle, barreau de chaise ou pied de table
+  // soulevaient les deux pieds, et le bassin avec : le personnage lévitait dès qu'il s'approchait d'un meuble (client, 31/12).
+  const marchable = (x, y, z) => { if (!collisions.free(_c.set(x, y, z), 0.12, 0.27, 1.3)) return false; for (let i = 0; i < 4; i++) { const a = i * Math.PI / 4, c = Math.cos(a) * 0.3, s = Math.sin(a) * 0.3, f = (g) => { const h = collisions.floor(x + c * g, y + 0.12, z + s * g, 0.24); return h != null && Math.abs(h - y) < 0.1; }; if (f(1) && f(-1)) return true; } return false; };
   // ---- caméra
   let k = actif ? 1 : 0, dist = 0, etroit = 0, large = 1, cy = null, hy = 0; const tete = V(), but = V();
   const touche = (ax, ay, az, bx, by, bz) => collisions.blocked(ax, ay, az, bx, by, bz);
@@ -47,7 +50,7 @@ export function brancherTierce(monde) {
     if (v3 && !aVelo && k > 0.4) { const f = !P.v || P.sens === 'av' ? 1 : P.sens === 're' ? 0.62 : 0.55, enf = PERSONNAGES[qui].genre === 'e' ? 0.85 : 1; P.elan = Math.min(1, Math.max(0.45, brutal(p, P, dt) ? (P.elan || 0.45) + dt / 0.35 : 0.45)); WALK.speed = 1.55 * enf * f * P.elan; WALK.run = P.sens === 'av' ? 3.3 * enf * P.elan : WALK.speed; mien = true; } else if (mien) { mien = false; if (!aVelo) { WALK.speed = 2.1; WALK.run = 4; } }
     { const c = etat.depl && etat.depl.cycliste; if (c && c.racine) c.racine.visible = !(v3 && k > 0.02); } // le corps vu à la première personne (équipe humains) laisse la place au personnage choisi
     if (aVelo) chevaucher(dt); else { const S = P.S; P.mx.update(dt); S.fk(); if (P.v > 0.12) for (const s of ['l', 'r']) S.plier(s, P.ref, [15, 22, 15], 9, 0.75);
-      P.M.maj(dt, { x: P.cx, y: p.y, z: P.cz, yaw: P.yaw, dir: P.dir || 0, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => { const f = collisions.floor(x, y + 0.22, z, 0.8); return f == null || Math.abs(f - p.y) > 0.24 ? p.y : f; } }); P.holder.position.set(P.cx, p.y, P.cz); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }
+      P.M.maj(dt, { x: P.cx, y: p.y, z: P.cz, yaw: P.yaw, dir: P.dir || 0, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => { const f = collisions.floor(x, y + 0.22, z, 0.8); return f == null || Math.abs(f - p.y) > 0.24 || (f > p.y + 0.025 && !marchable(x, f, z)) ? p.y : f; } }); P.holder.position.set(P.cx, p.y, P.cz); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }
     // la caméra : hauteur amortie (marches), recul amorti, jamais à travers un mur
     const h = aVelo ? P.epaule + 0.15 : P.epaule; if (cy == null) cy = p.y; cy += (p.y - cy) * Math.min(1, dt * 7); hy += ((aVelo ? 0.12 : 0) - hy) * Math.min(1, dt * 4); const pi = borne(st.pitch, -1.1, 0.9), cp = Math.cos(pi), fx = -Math.sin(st.yaw) * cp, fy = Math.sin(pi), fz = -Math.cos(st.yaw) * cp, rx = Math.cos(st.yaw), rz = -Math.sin(st.yaw);
     tete.set(aVelo ? p.x : P.cx, cy + h + 0.12, aVelo ? p.z : P.cz); const voulu = DOS + (aVelo ? 0.7 : 0); // de la tête : en arrière, au-dessus de l'épaule, un peu à droite

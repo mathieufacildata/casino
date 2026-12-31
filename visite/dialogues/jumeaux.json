@@ -1,0 +1,600 @@
+{
+"note": "Commerces d’aujourd’hui, rue du Maréchal de Lattre de Tassigny (ancienne rue du Casino). Métiers et numéros relevés le 31/12/2026 ; aucun nom.",
+"themes": {
+"cafe": "Café, thé, cave",
+"manger": "Boire et manger",
+"douceur": "Glaces et douceurs",
+"mode": "Mode",
+"chausse": "Chaussures",
+"enfant": "Enfants",
+"maison": "Maison et brocante",
+"cadeau": "Cadeaux et livres",
+"soin": "Santé et beauté",
+"service": "Services"
+},
+"commerces": [
+{
+"num": "1-3",
+"t": -1,
+"s": 124.5,
+"metier": "Confiserie et glaces",
+"themes": [
+"douceur"
+],
+"parcelle": "AE 241",
+"front": [
+109.4,
+134.4
+],
+"maison": "NO7",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "5",
+"t": -1,
+"s": 117.3,
+"metier": "Glacier",
+"themes": [
+"douceur"
+],
+"parcelle": "AE 241",
+"front": [
+109.4,
+134.4
+],
+"maison": "NO6",
+"entrer": "NO4a",
+"jumeau": null
+},
+{
+"num": "5 bis",
+"t": -1,
+"s": 111,
+"metier": "Café et brunch",
+"themes": [
+"manger"
+],
+"parcelle": "AE 241",
+"front": [
+109.4,
+134.4
+],
+"maison": "NO6",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "7",
+"t": -1,
+"s": 93.6,
+"metier": "Cadeaux, livres et voyage",
+"themes": [
+"cadeau"
+],
+"parcelle": null,
+"front": null,
+"maison": "NO4",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "11",
+"t": -1,
+"s": 67,
+"metier": "Souvenirs et mode du Bassin",
+"themes": [
+"cadeau",
+"mode"
+],
+"parcelle": "AE 952",
+"front": [
+59.9,
+68.8
+],
+"maison": "NO2",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "13",
+"t": -1,
+"s": 57,
+"metier": "Optique et audition",
+"themes": [
+"soin"
+],
+"parcelle": "AE 1066",
+"front": [
+54.4,
+59.9
+],
+"maison": "NO1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "15",
+"t": -1,
+"s": 48.2,
+"metier": "Vêtements",
+"themes": [
+"mode"
+],
+"parcelle": "AE 295",
+"front": [
+42.6,
+54.4
+],
+"maison": "O3",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "17",
+"t": -1,
+"s": 36.3,
+"metier": "Glacier",
+"themes": [
+"douceur"
+],
+"parcelle": "AE 866",
+"front": [
+30.9,
+42.6
+],
+"maison": "O2",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "19",
+"t": -1,
+"s": 24,
+"metier": "Mode homme",
+"themes": [
+"mode"
+],
+"parcelle": "AE 293",
+"front": [
+8.3,
+30.9
+],
+"maison": "O1",
+"entrer": "O2",
+"jumeau": null
+},
+{
+"num": "21",
+"t": -1,
+"s": 18,
+"metier": "Restaurant, tapas",
+"themes": [
+"manger"
+],
+"parcelle": "AE 293",
+"front": [
+8.3,
+30.9
+],
+"maison": "O1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "49, cours Lamarque",
+"t": -1,
+"s": 10.5,
+"metier": "Librairie",
+"themes": [
+"cadeau"
+],
+"parcelle": "AE 293",
+"front": [
+8.3,
+30.9
+],
+"maison": "O1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "25",
+"t": -1,
+"s": -5.8,
+"metier": "Supermarché",
+"themes": [
+"maison"
+],
+"parcelle": "AE 500",
+"front": [
+-42.0,
+-3.8
+],
+"maison": "SO1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "29",
+"t": -1,
+"s": -48,
+"metier": "Bistrot",
+"themes": [
+"manger"
+],
+"parcelle": "AE 501",
+"front": [
+-54.0,
+-42.0
+],
+"maison": "SO3",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "31",
+"t": -1,
+"s": -59.3,
+"metier": "Mode femme",
+"themes": [
+"mode"
+],
+"parcelle": "AE 502",
+"front": [
+-61.4,
+-54.0
+],
+"maison": "SO5",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "35",
+"t": -1,
+"s": -89.5,
+"metier": "Bistrot",
+"themes": [
+"manger"
+],
+"parcelle": "AE 537",
+"front": [
+-93.7,
+-83.5
+],
+"maison": "SO6",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "37",
+"t": -1,
+"s": -95.6,
+"metier": "Pâtisserie",
+"themes": [
+"douceur"
+],
+"parcelle": "AE 536",
+"front": [
+-97.5,
+-93.7
+],
+"maison": "SO6",
+"entrer": "SO6",
+"jumeau": null
+},
+{
+"num": "39",
+"t": -1,
+"s": -100.2,
+"metier": "Vêtements",
+"themes": [
+"mode"
+],
+"parcelle": "AE 535",
+"front": [
+-103.0,
+-97.5
+],
+"maison": "SO7",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "41",
+"t": -1,
+"s": -115.6,
+"metier": "Mercerie",
+"themes": [
+"mode",
+"maison"
+],
+"parcelle": "AE 533",
+"front": [
+-120.7,
+-111.4
+],
+"maison": "SO7b",
+"entrer": "SO7b",
+"jumeau": null
+},
+{
+"num": "43 bis",
+"t": -1,
+"s": -133.5,
+"metier": "Restaurant oriental",
+"themes": [
+"manger"
+],
+"parcelle": "AE 531",
+"front": [
+-134.5,
+-129.1
+],
+"maison": "RO2",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "47",
+"t": -1,
+"s": -156.6,
+"metier": "Boulangerie",
+"themes": [
+"douceur",
+"manger"
+],
+"parcelle": "AE 689",
+"front": [
+-166.1,
+-148.0
+],
+"maison": null,
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "6",
+"t": 1,
+"s": 109.3,
+"metier": "Mode et jouets d’enfant",
+"themes": [
+"enfant"
+],
+"parcelle": "AE 240",
+"front": [
+84.6,
+134.5
+],
+"maison": "NE6",
+"entrer": "NE5",
+"jumeau": null
+},
+{
+"num": "12",
+"t": 1,
+"s": 52.6,
+"metier": "Mode et bijoux",
+"themes": [
+"mode"
+],
+"parcelle": "AE 300",
+"front": [
+44.1,
+56.6
+],
+"maison": "E4",
+"entrer": "E4",
+"jumeau": null
+},
+{
+"num": "14",
+"t": 1,
+"s": 37.7,
+"metier": "Chaussures",
+"themes": [
+"chausse"
+],
+"parcelle": "AE 301",
+"front": [
+31.6,
+44.1
+],
+"maison": "E3",
+"entrer": "E3",
+"jumeau": null
+},
+{
+"num": "16",
+"t": 1,
+"s": 29,
+"metier": "Restaurant de viande",
+"themes": [
+"manger"
+],
+"parcelle": "AE 302",
+"front": [
+23.0,
+31.6
+],
+"maison": "E2",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "20",
+"t": 1,
+"s": 15.2,
+"metier": "Pharmacie",
+"themes": [
+"soin"
+],
+"parcelle": "AE 303",
+"front": [
+7.9,
+23.0
+],
+"maison": "E1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "24",
+"t": 1,
+"s": -12.7,
+"metier": "Biscuits",
+"themes": [
+"douceur"
+],
+"parcelle": "AE 499",
+"front": [
+-13.8,
+-4.0
+],
+"maison": "SE1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "26",
+"t": 1,
+"s": -21.5,
+"metier": "Coiffeur",
+"themes": [
+"soin"
+],
+"parcelle": "AE 497",
+"front": [
+-23.0,
+-20.1
+],
+"maison": "SE1",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "28",
+"t": 1,
+"s": -26.7,
+"metier": "Crêperie",
+"themes": [
+"manger",
+"douceur"
+],
+"parcelle": "AE 496",
+"front": [
+-29.2,
+-23.0
+],
+"maison": "SE2",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "38",
+"t": 1,
+"s": -57.2,
+"metier": "Décoration",
+"themes": [
+"maison"
+],
+"parcelle": "AE 491",
+"front": [
+-71.7,
+-48.2
+],
+"maison": "ARC",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "42",
+"t": 1,
+"s": -89.2,
+"metier": "Agence immobilière",
+"themes": [
+"service"
+],
+"parcelle": "AE 538",
+"front": [
+-94.4,
+-83.5
+],
+"maison": "SE4",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "44",
+"t": 1,
+"s": -96.1,
+"metier": "Dépôt-vente",
+"themes": [
+"maison",
+"mode"
+],
+"parcelle": "AE 539",
+"front": [
+-97.8,
+-94.4
+],
+"maison": "SE4",
+"entrer": "SE6b",
+"jumeau": null
+},
+{
+"num": "46",
+"t": 1,
+"s": -102.7,
+"metier": "Torréfacteur, thés, spiritueux",
+"themes": [
+"cafe",
+"douceur",
+"cadeau"
+],
+"parcelle": "AE 540",
+"front": [
+-107.4,
+-97.8
+],
+"maison": "SE5",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "48",
+"t": 1,
+"s": -115.5,
+"metier": "Café-restaurant",
+"themes": [
+"manger"
+],
+"parcelle": "AE 555",
+"front": [
+-118.0,
+-112.9
+],
+"maison": "SE6",
+"entrer": null,
+"jumeau": null
+},
+{
+"num": "52",
+"t": 1,
+"s": -133,
+"metier": "Institut de beauté",
+"themes": [
+"soin"
+],
+"parcelle": "AE 557",
+"front": [
+-136.9,
+-127.1
+],
+"maison": null,
+"entrer": null,
+"jumeau": null
+}
+],
+"magasins": {}
+}

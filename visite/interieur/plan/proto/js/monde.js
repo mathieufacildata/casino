@@ -2,26 +2,26 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { buildCollider, createWalker, WALK } from '../../../../casino/js/walk.js?v=12310042';
-import { createRendu } from './rendu-piece.js?v=12310042';
-import { decouper } from './decoupe.js?v=12310042';
-import { assembler } from './collisions.js?v=12310042';
-import { PIECES, LIEUX, visibles, NON_SOLIDES, SOUS } from './pieces.js?v=12310042';
-import { creerPlan } from './plan.js?v=12310042';
-import { brancherDeplacements } from './deplacements.js?v=12310042'; // radar, clic sur la carte, vélo
-import { fusionner } from './fusion.js?v=12310042';
-import { creerEclairage } from './eclairage.js?v=12310042';
-import * as OBJETS from '../../../../objets/pose.js?v=12310042'; // bancs, becs de gaz, orangers (lot « objets »)
-import * as MATIERES from '../../../../matieres/appliquer.js?v=12310042'; // bois, métaux, verres, tissus (lot « objets »)
-import { creerRue } from '../../../../rue/rue-module.js?v=12310042'; // la rue du Casino (lot ville-gen)
-import { creerVilleHiver } from '../../../../ville-hiver/ville-hiver-module.js?v=12310042'; let ville = null;
-import { creerPanorama } from '../../../../panorama/panorama-module.js?v=12310042'; let pano = null;
+import { buildCollider, createWalker, WALK } from '../../../../casino/js/walk.js?v=12311407';
+import { createRendu } from './rendu-piece.js?v=12311407';
+import { decouper } from './decoupe.js?v=12311407';
+import { assembler } from './collisions.js?v=12311407';
+import { PIECES, LIEUX, visibles, NON_SOLIDES, SOUS } from './pieces.js?v=12311407';
+import { creerPlan } from './plan.js?v=12311407';
+import { brancherDeplacements } from './deplacements.js?v=12311407'; // radar, clic sur la carte, vélo
+import { fusionner } from './fusion.js?v=12311407';
+import { creerEclairage } from './eclairage.js?v=12311407';
+import * as OBJETS from '../../../../objets/pose.js?v=12311407'; // bancs, becs de gaz, orangers (lot « objets »)
+import * as MATIERES from '../../../../matieres/appliquer.js?v=12311407'; // bois, métaux, verres, tissus (lot « objets »)
+import { creerRue } from '../../../../rue/rue-module.js?v=12311407'; // la rue du Casino (lot ville-gen)
+import { creerVilleHiver } from '../../../../ville-hiver/ville-hiver-module.js?v=12311407'; let ville = null;
+import { creerPanorama } from '../../../../panorama/panorama-module.js?v=12311407'; let pano = null;
 let rue = null;
-import { creerFront } from '../../../../front/front-module.js?v=12310042'; /* front de mer (lot front-de-mer) */
+import { creerFront } from '../../../../front/front-module.js?v=12311407'; /* front de mer (lot front-de-mer) */
 let front = null;
-import { creerMarins } from '../../../../marins/marins-module.js?v=12310042'; /* chapelle et croix des Marins, jetées (lot marins) */
+import { creerMarins } from '../../../../marins/marins-module.js?v=12311407'; /* chapelle et croix des Marins, jetées (lot marins) */
 let marins = null;
-import { creerRues } from '../../../../rues/rues-module.js?v=12310042'; /* rues commerçantes (lot rues-commercantes) */
+import { creerRues } from '../../../../rues/rues-module.js?v=12311407'; /* rues commerçantes (lot rues-commercantes) */
 let rues = null;
 
 const QS = new URLSearchParams(location.search), $ = (i) => document.getElementById(i), canvas = $('gl'), stage = $('stage');
@@ -125,19 +125,19 @@ function regler(now) { nF++; if (!tF) { tF = now; nF = 0; return; } if (now - tF
 async function lancer() {
   $('etatc').textContent = 'Le casino ouvre ses portes…'; scene.add(sol); sol.updateMatrixWorld(true); Object.keys(PIECES).forEach((n) => bouchon(n, true));
   if (QS.get('parc') === '1') try { // le vrai parc de l'équipe paysage, lu dans casino/ (jamais modifié)
-    const { loadLandscape } = await import('../../../../casino/js/landscape.js?v=12310042'), L = await loadLandscape('../../../casino/models/paysage/', renderer);
+    const { loadLandscape } = await import('../../../../casino/js/landscape.js?v=12311407'), L = await loadLandscape('../../../casino/models/paysage/', renderer);
     if (L) { sol.visible = false; /* le sol provisoire traversait celui du parc */ const lune = new THREE.DirectionalLight(0x9fb4ff, 0); scene.add(lune, L.root); const h = 34, S = new THREE.Vector3(-0.52, 0.56, 0.64).normalize(); EXPO.dehors = 0.32 * L.regler({ sun: soleil, moonL: lune, hemi: ciel, dirSoleil: S, dirLune: S, h, phase: 0.5, lune: 0, couvert: 0.1, brume: 0, mois: 6, fog: null }); scene.environment = L.env; MATIERES.parc(L.mats); OBJETS.parc(L, { sauf: (x, z) => QS.get('rue') !== '0' && Math.abs(x) < 14 && z < -83 }).then(async (r) => { const g = await OBJETS.stele(), y = L.height(-7, 47); g.position.set(-7, y, 47); g.rotation.y = -0.211; L.root.add(g); etat.stele = g; const k = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.8, 1.7)); k.position.set(-7, y + 0.9, 47); k.rotation.y = -0.211; k.updateMatrixWorld(true); collisions.ajouter('stele', buildCollider([k], null)); etat.mobilier = r; }).catch((e) => { etat.erreurs.push('mobilier : ' + e.message); console.error(e); }); scene.fog = null; scene.background = null; L.root.updateMatrixWorld(true); if (QS.get('ville') !== '0') try { ville = etat.ville = creerVilleHiver({ scene, renderer, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../ville-hiver/', parc: L }); await ville.preparer(); collisions.ajouter('ville-hiver', buildCollider([ville.maille], null)); L.root.traverse((o) => { const n = /^Terrain/.test(o.name) && o.isMesh && o.geometry.attributes.normal; if (!n) return; for (let i = 0; i < n.count; i++) { const d = Math.hypot(n.getX(i), n.getY(i), n.getZ(i)); if (!(d > 1e-3)) n.setXYZ(i, 0, 1, 0); } n.needsUpdate = true; }); } catch (e) { ville = etat.ville = null; etat.erreurs.push('ville : ' + e.message); } if (QS.get('pano') !== '0') try { pano = etat.pano = creerPanorama({ scene, renderer, camera, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../panorama/', parc: L, ville }); pano.collisions.forEach((m, i) => collisions.ajouter('observatoire' + i, buildCollider([m], null))); } catch (e) { pano = etat.pano = null; etat.erreurs.push('panorama : ' + e.message); } if (QS.get('rue') !== '0') { rue = creerRue({ scene, renderer, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../rue/', parc: L }); rue.degager(); rue.quandPrete((m) => collisions.ajouter('rue', buildCollider([m], null))); front = etat.front = creerFront({ scene, renderer, camera, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../front/', baseRue: '../../../rue/', parc: L, rue }); marins = etat.marins = creerMarins({ scene, renderer, camera, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../marins/', baseRue: '../../../rue/', etat, walker }); marins.quandPret((n, m) => collisions.ajouter(n, buildCollider([m], null))); front.quandPret((m) => { collisions.ajouter('rue', buildCollider([rue.maille], null)); collisions.ajouter('front', buildCollider([m], null)); }); etat.ouvrirRues = () => { if (rues) return; rues = etat.rues = creerRues({ scene, q: /haut|film/.test(principal.niveau) ? 'haut' : 'bas', base: '../../../rues/', baseRue: '../../../rue/', front, rue, parc: L }); rues.quandPret((m) => { collisions.ajouter('front', buildCollider([front.maille], null)); collisions.ajouter('rues', buildCollider([m], null)); }); }; if (QS.get('rues') === '1') etat.ouvrirRues(); /* rues commerçantes : chargées quand on les choisit sur la carte (poids à mesurer) */ } collisions.ajouter('parc', buildCollider(L.colliders, null, { skip: /^(Coupole|Figurant|Nappes|Lumiere|Arbres)/ })); scene.remove(sol); etat.parc = L; }
   } catch (e) { etat.erreurs.push('parc : ' + e.message); }
   if (!etat.parc) collisions.ajouter('parc', buildCollider([sol], null));
-  await batiment(); walker.setPlace(collisions, null, rue ? rue.obstacles : null); walker.enable(true); etat.pret = true; aller('parc'); etat.depl = brancherDeplacements(window.__monde, WALK); import('./tierce.js?v=12310042').then((m) => { etat.tierce = m.brancherTierce(window.__monde); }).catch((e) => etat.erreurs.push('tierce : ' + e.message)); import('./menu.js?v=12310042').then((m) => { etat.menu = m.brancherMenu(window.__monde); }).catch((e) => etat.erreurs.push('menu : ' + e.message)); $('etatc').textContent = ''; stage.dataset.pret = '1';
+  await batiment(); walker.setPlace(collisions, null, rue ? rue.obstacles : null); walker.enable(true); etat.pret = true; aller('parc'); etat.depl = brancherDeplacements(window.__monde, WALK); import('./tierce.js?v=12311407').then((m) => { etat.tierce = m.brancherTierce(window.__monde); }).catch((e) => etat.erreurs.push('tierce : ' + e.message)); import('./menu.js?v=12311407').then((m) => { etat.menu = m.brancherMenu(window.__monde); }).catch((e) => etat.erreurs.push('menu : ' + e.message)); $('etatc').textContent = ''; stage.dataset.pret = '1';
   for (const n of Object.keys(PIECES)) { try { await piece(n); } catch (e) { etat.erreurs.push(n + ' : ' + e.message); console.error(n, e); } plan.rafraichir(); }
   // la mise en route du post-traitement demande une cuisson active : on prend celle de la première pièce
-  const B = Object.values(pieces).map((p) => p.B).find(Boolean); if (B) principal.activer(B, new THREE.Vector3()); etat.complet = true; import('./vie.js?v=12310042').then((m) => m.donnerVie(window.__monde)).then((v) => { etat.vie = v; }).catch((e) => { etat.erreurs.push('vie : ' + e.message); console.error(e); }); window.__complet = true;
+  const B = Object.values(pieces).map((p) => p.B).find(Boolean); if (B) principal.activer(B, new THREE.Vector3()); etat.complet = true; import('./vie.js?v=12311407').then((m) => m.donnerVie(window.__monde)).then((v) => { etat.vie = v; }).catch((e) => { etat.erreurs.push('vie : ' + e.message); console.error(e); }); window.__complet = true;
 }
 renderer.setAnimationLoop((t) => { if (!etat.manuel) image(performance.now()); });
 window.__monde = { THREE, scene, camera, renderer, walker, etat, pieces, collisions, PIECES, LIEUX, aller, image, lieuDe, buildCollider, WALK, plan, perf, principal };
-import('./son.js?v=12310042').then((m) => { etat.son = m.brancherSon(window.__monde); }).catch((e) => { etat.erreurs.push('son : ' + e.message); console.error(e); }); // rien n'est lu avant le premier geste
-if (QS.get('dialogues') !== '0') import('../../../../dialogues/dialogues.js?v=12310042').then((m) => m.brancher(window.__monde)).then((d) => { etat.dialogues = d; }).catch((e) => { etat.erreurs.push('dialogues : ' + e.message); console.error(e); });
+import('./son.js?v=12311407').then((m) => { etat.son = m.brancherSon(window.__monde); }).catch((e) => { etat.erreurs.push('son : ' + e.message); console.error(e); }); // rien n'est lu avant le premier geste
+if (QS.get('dialogues') !== '0') import('../../../../dialogues/dialogues.js?v=12311407').then((m) => m.brancher(window.__monde)).then((d) => { etat.dialogues = d; }).catch((e) => { etat.erreurs.push('dialogues : ' + e.message); console.error(e); });
 lancer().catch((e) => { $('etatc').textContent = 'Chargement impossible.'; etat.erreurs.push(e.message); console.error(e); });
-if (QS.get('fete') !== '0') import('./fete.js?v=12310042').then((m) => { etat.fete = m.brancherFete(window.__monde); }).catch((e) => { etat.erreurs.push('fête : ' + e.message); console.error(e); }); // bal, concert, banquet dans la Salle Mauresque (lot « fête », /home/claude/fete)
-if (QS.get('salons') !== '0') import('./salons.js?v=12310042').then((m) => { etat.salons = m.peupler(window.__monde); }).catch((e) => { etat.erreurs.push('salons : ' + e.message); console.error(e); }); // gens des salles (lot « fête », /home/claude/fete)
+if (QS.get('fete') !== '0') import('./fete.js?v=12311407').then((m) => { etat.fete = m.brancherFete(window.__monde); }).catch((e) => { etat.erreurs.push('fête : ' + e.message); console.error(e); }); // bal, concert, banquet dans la Salle Mauresque (lot « fête », /home/claude/fete)
+if (QS.get('salons') !== '0') import('./salons.js?v=12311407').then((m) => { etat.salons = m.peupler(window.__monde); }).catch((e) => { etat.erreurs.push('salons : ' + e.message); console.error(e); }); // gens des salles (lot « fête », /home/claude/fete)

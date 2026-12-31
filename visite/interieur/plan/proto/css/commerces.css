@@ -1,0 +1,29 @@
+#stage .cmH{position:sticky;top:-1px;z-index:3;padding:2px 0 8px;background:var(--fond)}
+#stage .cmQ{width:100%;min-height:50px;padding:0 16px;border:2px solid var(--trait);border-radius:var(--rb);background:var(--carte);color:var(--texte);font:500 16px var(--corps)}
+#stage .cmT{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 8px;scrollbar-width:none}
+#stage .cmT::-webkit-scrollbar{display:none}
+#stage .cmT button{flex:none;display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 10px;border:2px solid var(--trait);border-radius:var(--rb);background:var(--carte);color:var(--texte);font:500 14px var(--corps);white-space:nowrap}
+#stage .cmT button:first-child{padding:0 16px}
+#stage .cmT button[aria-pressed=true]{background:var(--choisi);color:var(--sur-choisi);box-shadow:var(--relief)}
+#stage .cmT svg,#stage .cm svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#stage .cmN{margin:0;font-size:14px;color:var(--texte-2)}
+#stage .cmPlan{position:relative;margin:10px auto 16px;max-width:760px}
+#stage .cmR{position:absolute;inset:0 auto 0 50%;width:44px;margin-left:-22px;border:2px solid var(--trait);border-width:0 2px;background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(14,58,75,.16) 16px 26px) center/2px 100% no-repeat,#EAD9BC;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:12px 0}
+#stage[data-theme=soir] .cmR{background-color:#24345A}
+#stage .cmR span{writing-mode:vertical-rl;font:italic 600 14px var(--titre);color:var(--texte)}
+#stage .cm{display:flex;align-items:center;gap:9px;text-align:left;min-height:58px;padding:6px 10px 6px 7px;border:2px solid var(--trait);border-radius:12px;background:var(--carte);color:var(--texte);font:500 14px/1.2 var(--corps);cursor:pointer}
+#stage .cmPlan:not(.filtre) .cm{position:absolute;width:calc(50% - 30px);height:60px;overflow:hidden}
+#stage .cmPlan:not(.filtre) .ouest{left:0;border-right-width:7px;border-right-color:var(--c)}
+#stage .cmPlan:not(.filtre) .est{right:0;border-left-width:7px;border-left-color:var(--c)}
+#stage .cm i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff}
+#stage .cm b,#stage .cm small{display:block}#stage .cm b{font-weight:600}#stage .cm small{font-size:13px;color:var(--texte-2)}
+#stage .cm em{font-style:normal;font-weight:600}#stage .cm .oui{color:#18704A}#stage .cm .non{color:var(--alerte)}
+#stage[data-theme=soir] .cm .oui{color:#8FE0B8}
+#stage .cm[aria-expanded=true]{background:var(--choisi);color:var(--sur-choisi)}#stage .cm[aria-expanded=true] small{color:inherit}
+#stage .cmPlan.filtre .cmR{display:none}#stage .cmPlan.filtre .cmL{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:9px}
+#stage .cmF{position:sticky;bottom:6px;z-index:4;padding:14px 56px 14px 16px;border:2px solid var(--trait);border-top:8px solid var(--c);border-radius:var(--r);background:var(--carte);box-shadow:var(--ombre)}
+#stage .cmF[hidden]{display:none}#stage .cmF h3{margin:0 0 4px;font:var(--titre-s) 700 20px/1.2 var(--titre);color:var(--titre-c)}#stage .cmF p{margin:0 0 6px;font-size:14.5px}
+#stage .cmF .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:var(--texte);-webkit-mask:var(--i-croix) center/22px no-repeat;mask:var(--i-croix) center/22px no-repeat}
+#stage .cmB{display:flex;flex-wrap:wrap;gap:10px;margin:10px -40px 0 0}#stage#stage#stage .cmB .bouton.second{background:var(--carte);color:var(--texte)}#stage .cmB [disabled]{opacity:.45}
+#stage [data-i=commerce]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 10V20h16V10M3 9l2-5h14l2 5a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM10 20v-6h4v6'/%3E%3C/svg%3E")}
+@media(max-width:430px){#stage .cm{font-size:13px;padding:5px 6px;gap:6px}#stage .cm i{width:28px;height:28px}#stage .cm svg{width:17px;height:17px}#stage .cm small{font-size:12px}}

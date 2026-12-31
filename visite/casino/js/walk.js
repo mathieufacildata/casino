@@ -2,7 +2,7 @@
 // manette virtuelle tactile, clavier (touches physiques : ZQSD sur AZERTY = WASD sur QWERTY) et souris.
 // Contient aussi la grille de navigation (A*) utilisée par la foule (js/crowd.js).
 import * as THREE from 'three';
-import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12310042';
+import { MeshBVH } from './vendor/three-mesh-bvh.module.js?v=12311407';
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _box = new THREE.Box3(), _seg = new THREE.Line3(), _ray = new THREE.Ray();
 const _tp = new THREE.Vector3(), _cp = new THREE.Vector3(), _m = new THREE.Matrix4(), _I = new THREE.Matrix4();
@@ -226,6 +226,9 @@ export function createWalker(camera, dom, ui = {}) {
   }
   // Il faut la place d'un pied : au moins deux des quatre points voisins (13 cm) à la même hauteur, dont un vers l'avant ou l'arrière.
   function appui(x, z, y) { let n = 0; for (const [a, b] of [[0.13, 0], [-0.13, 0], [0, 0.13], [0, -0.13]]) { const f = collider.floor(x + a, y + 0.24, z + b, 0.4); if (f != null && Math.abs(f - y) < 0.24) n++; } return n >= 3; }
+  // Une marche est large ; un tabouret, une caisse, une borne ne le sont pas. Au-delà de 10 cm on ne monte que là où la surface s'étend de 32 cm des deux côtés, dans une direction au moins.
+  // Et l'on mesure depuis le sol où l'on a posé le pied, pas depuis la hauteur déjà gagnée : sinon, d'objet en objet, on finit en l'air (client, 31/12 : « il se met en lévitation »).
+  function large(x, z, y) { for (let k = 0; k < 8; k++) { const a = k * Math.PI / 8, c = Math.cos(a) * 0.32, s = Math.sin(a) * 0.32; let ok = true; for (const g of [1, -1]) { const f = collider.floor(x + c * g, y + 0.12, z + s * g, 0.24); if (f == null || Math.abs(f - y) > 0.1) { ok = false; break; } } if (ok) return true; } return false; }
   function sauter() { if (!st.enabled || st.air || !collider || pos.y < (st.solY ?? pos.y) - 0.1) return false; st.air = true; st.vy = 3.5; return true; } // 62 cm de haut, 0,7 s
   // Un pas de simulation. fwd/side dans [-1, 1], relatifs au regard. Renvoie la distance parcourue.
   function step(dt, fwd, side, fast) {
@@ -283,7 +286,7 @@ export function createWalker(camera, dom, ui = {}) {
     else if (st.air) { // saut (barre espace) : ballistique simple ; on retombe sur ce qu'il y a dessous
       if (st.vy > 0 && !collider.free(_pr.set(pos.x, pos.y + st.vy * dt, pos.z), WALK.radius - WALK.slack, LO, HI)) st.vy = 0; // plafond
       st.vy -= 9.8 * dt; pos.y += st.vy * dt; if (st.vy <= 0 && pos.y <= f) { pos.y = f; st.vy = 0; st.air = false; st.solY = f; } }
-    else if (f > pos.y + 0.06 && !appui(pos.x, pos.z, f)) { pos.x = ox; pos.z = oz; } // rebord étroit (bordure, piquet, dossier) : on ne monte pas dessus, on le contourne ou on saute
+    else if (f > pos.y + 0.06 && (!appui(pos.x, pos.z, f) || (f > pos.y + 0.1 && !(st.solY === f) && !large(pos.x, pos.z, f)))) { pos.x = ox; pos.z = oz; } // rebord étroit (bordure, piquet, dossier) : on ne monte pas dessus, on le contourne ou on saute
     else if (f >= pos.y - 0.02) { pos.y += (f - pos.y) * Math.min(1, dt * 14); st.vy = 0; st.grounded = true; st.solY = f; }
     else { st.vy -= 9.8 * dt; pos.y = Math.max(f, pos.y + st.vy * dt); if (pos.y === f) st.vy = 0; st.solY = f; }
     const moved = Math.hypot(pos.x - ox, pos.z - oz); st.moved += moved; st.speedNow = dt > 0 ? moved / dt : 0;

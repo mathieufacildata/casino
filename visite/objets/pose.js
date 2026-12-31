@@ -2,7 +2,7 @@
 // parc(L, o) remplace bancs, becs de gaz et orangers d'origine ; objet(nom, o) rend un THREE.LOD à placer soi-même ; maj(camera) à chaque image.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { adopter } from '../matieres/matieres.js?v=12310042';
+import { adopter } from '../matieres/matieres.js?v=12311407';
 const TEL = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 600, G = new GLTFLoader(), faits = {}, semis = [], P = new THREE.Vector3(), V0 = new THREE.Vector3(1e9, 0, 0);
 const DIST = { banc: [5, 22], reverbere: [6, 26], oranger: [6, 24], borne_fontaine: [4, 18], tonneau: [4, 16], caisses: [4, 18], etal: [5, 20], panier: [3, 11], manne: [3, 11], lanterne: [2, 8], charrette: [6, 24], stele: [5, 18], charrette_bras: [5, 20], velo_1900: [5, 40] };
 const fichier = (n, l) => new URL(`./glb/${n}${['', '_lod1', '_lod2'][l]}.glb`, import.meta.url).href;

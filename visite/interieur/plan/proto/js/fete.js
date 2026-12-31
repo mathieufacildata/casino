@@ -1,19 +1,19 @@
 // La fête dans la Salle Mauresque : bal (concert et banquet à la suite). Module séparé (lot « intégration humains », /home/claude/fete).
 // Branché par deux lignes de monde.js :
-//   import('./fete.js?v=12310042').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
+//   import('./fete.js?v=12311407').then((m) => { etat.fete = m.brancherFete(window.__monde); });      // à la fin du fichier, comme le son
 //   if (etat.fete) etat.fete.maj(dt);                                                      // à chaque image, après etat.vie
 // Personnages : casino/js/humains.js et casino/models/humains/ (niveaux a, b, c). Rien n'est chargé tant que la salle et la vie du parc ne sont pas prêtes.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloner } from 'three/addons/utils/SkeletonUtils.js';
-import { buildCollider } from '../../../../casino/js/walk.js?v=12310042';
-import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12310042';
-import { fusionner } from './fusion.js?v=12310042';
-import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12310042';
-import { creerDanse } from './fete-danse.js?v=12310042';
-import { PERSONNAGES } from './personnage.js?v=12310042';
-import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12310042';
+import { buildCollider } from '../../../../casino/js/walk.js?v=12311407';
+import { creerHumains, creerCouple, basques } from '../../../../casino/js/humains.js?v=12311407';
+import { fusionner } from './fusion.js?v=12311407';
+import { decorMarine, tableHuitres, couteau } from './fete-decor.js?v=12311407';
+import { creerDanse } from './fete-danse.js?v=12311407';
+import { PERSONNAGES } from './personnage.js?v=12311407';
+import { tablesBanquet, unVerre, COUVERTS } from './fete-table.js?v=12311407';
 
 const ICI = import.meta.url, HUM = new URL('../../../../casino/models/humains/', ICI).href, MOB = new URL('../../../fete/', ICI).href;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), PI = Math.PI, borne = THREE.MathUtils.clamp, lisse = THREE.MathUtils.smoothstep, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), Y0 = 3.714;
