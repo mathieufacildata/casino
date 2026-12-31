@@ -2,7 +2,7 @@
 // Repère de la portion : t = est (+) / ouest (-), s = nord ; mètres. Cap (yaw) : 0 = vers le sud (+Z de three), PI/2 = vers l'est.
 // Gens et métiers : sources dans ville-1900/vie-de-rue.md ; les rencontres elles-mêmes sont des évocations.
 const PI = Math.PI, clamp = (x, a, b) => Math.min(b, Math.max(a, x)), wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI));
-import { dz } from './pente.js?v=12311407';
+import { dz } from './pente.js?v=12311419';
 const cap = (dt, ds) => Math.atan2(dt, -ds);
 export const DC = 3.1, SUD = -90, NORD = 106;
 export const sol = (t, s) => solPlat(t, s) + dz(t, s);

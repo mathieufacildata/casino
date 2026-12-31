@@ -1,9 +1,9 @@
 // Le son de la visite : parc, rue, cafés, cercle, salles, pas du visiteur, bicyclette, phonographe. Moteur : son/v2/audio3d.js (lot « son »).
-// Branché par deux lignes de monde.js : import('./son.js?v=12311407').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
+// Branché par deux lignes de monde.js : import('./son.js?v=12311419').then((m) => { etat.son = m.brancherSon(window.__monde); }) et, à chaque image, etat.son.maj(dt).
 // Rien n'est chargé avant le premier geste. Chaque source est attachée à une chose de la visite (arbre, promeneur, table, comptoir, voiture…).
 import { Vector3, Box3 } from 'three';
-import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12311407';
-import { creerPhonographe } from './phonographe.js?v=12311407';
+import { createSoundscape } from '../../../../son/v2/audio3d.js?v=12311419';
+import { creerPhonographe } from './phonographe.js?v=12311419';
 const V = (x, y, z) => new Vector3(x, y, z), borne = (x, a, b) => Math.min(b, Math.max(a, x)), ETAGE = 3.714, REZ = 0.014, RUE = { y: -21.7, z: -262.4 };
 
 // ---- lieux (réverbération) et ce que laissent passer portes, baies, planchers
@@ -50,7 +50,7 @@ export function brancherSon(monde, opt = {}) {
   css.textContent = '/* styles : css/style.css */';
   const bouton = (id, html, titre, f, ou) => { const b = document.createElement('button'); b.type = 'button'; b.id = id; b.innerHTML = html; b.title = titre; b.setAttribute('aria-label', titre); b.onclick = f; ou.append(b); return b; };
   if (stage) { document.head.append(css); boite.id = 'sonB'; stage.append(boite); bs.son = bouton('bSon', COUPE, 'Son', () => allumer(!marche), boite); bs.phono = bouton('bPhono', PAVILLON + '<span>Phonographe</span>', 'Phonographe : musique de l’époque', () => { if (!marche) allumer(true); phono.basculer(); peindre(); }, boite); bs.clo = bouton('bSonnette', CLOCHE, 'Sonnette', () => sonner(), stage); bs.clo.hidden = true;
-    const bas = document.getElementById('bas'); if (bas) { const c = document.createElement('div'); c.innerHTML = `Sons : « Oculus Audio Pack 01 », Oculus VR, CC BY 4.0, modifiés ; Kenney, OwlishMedia. <a style="color:inherit" target="_blank" rel="noopener" href="${new URL('../../../../son/v2/credits.html', import.meta.url).href}">Tous les crédits des sons</a>`; bas.append(c); } }
+    const bas = document.getElementById('bas'); if (bas) { const c = document.createElement('div'); c.innerHTML = `Concert : Brahms par The U.S. Army Strings (domaine public) ; Chopin par Musopen (CC0) ; Saint-Saëns, Fauré et Gounod joués par ordinateur d’après les gravures libres du projet Mutopia (CC0), instruments Versilian Studios, Karoryfer et Splendid Grand Piano ; gestes du nocturne d’après R. Biolcati Rinaldi, CC BY-SA 4.0. Programme et musiciens : évocation. Sons : « Oculus Audio Pack 01 », Oculus VR, CC BY 4.0, modifiés ; Kenney, OwlishMedia. <a style="color:inherit" target="_blank" rel="noopener" href="${new URL('../../../../son/v2/credits.html', import.meta.url).href}">Tous les crédits des sons</a>`; bas.append(c); } }
   function peindre() { if (!bs.son) return; bs.son.innerHTML = marche ? MARCHE : COUPE; bs.son.setAttribute('aria-pressed', marche); bs.son.setAttribute('aria-label', marche ? 'Couper le son' : 'Mettre le son'); bs.phono.setAttribute('aria-pressed', marche && phono.actif); }
   function allumer(on, garder = true) { marche = on; voulu = on; if (garder) memo(on ? '1' : '0'); S.setEnabled(on); if (!on) { phono.arreter(); cafe.arreter(); } else reveil(); peindre(); }
   const reveil = () => { const c = S.context; if (marche && c && c.state !== 'running' && !opt.moteur) c.resume().catch(() => {}); };
@@ -145,7 +145,9 @@ export function brancherSon(monde, opt = {}) {
   // Pour l'équipe des salons : ce qui se joue au salon de musique. violon = vrai pendant la valse (piano et cordes), faux pendant la pièce pour piano seul ou la pause.
   const salonJoue = () => { const q = salon && salon.position(); return { joue: !!(marche && q && q.piste), violon: !!(marche && q && q.piste === 'valse'), piste: q ? q.piste : null, t: q ? q.t : 0 }; };
   /* attelage(objet, 'caleche' | 'charrette') : le son suit l'objet, se tait quand il est masqué ou à l'arrêt */
-  const api = { attelage, salonJoue, moteur: S, get orchestre() { return orchestre; }, pas: 0, dernierSol: '', allumer, phono, cafe, sonner, sol, solDehors, get marche() { return marche; }, maj(dt) {
+  /* fond(lieu, v) : niveau de la rumeur d'une salle (0 pendant un concert), null = niveau d'origine */
+  const fonds = {}, fond = (l, v) => { const f = LIEUX[l] && LIEUX[l].fond; if (!f) return; fonds[l] ??= f[1]; f[1] = v == null ? fonds[l] : v; };
+  const api = { fond, attelage, salonJoue, moteur: S, get orchestre() { return orchestre; }, pas: 0, dernierSol: '', allumer, phono, cafe, sonner, sol, solDehors, get marche() { return marche; }, maj(dt) {
     const a = !!(etat.depl && etat.depl.aVelo); if ((tU += dt) > 0.5 && bs.clo) { tU = 0; bs.clo.hidden = !a; const v = document.getElementById('vieB'), b = v && !v.hidden ? v.offsetTop + v.offsetHeight + 8 : 0; boite.style.top = Math.max(b, 122) + 'px'; }
     if (!marche) { bob = st.bob; yp = walker.pos.y; return; }
     if (etat.parc && !parcFait) semerParc(); if (!rueFaite && etat.rue) meubler(); if ((tL += dt) > 1) { tL = 0; accueillir(); }

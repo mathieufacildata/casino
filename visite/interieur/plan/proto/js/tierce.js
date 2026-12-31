@@ -1,7 +1,7 @@
 // tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
 // Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
 import * as THREE from 'three';
-import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12311407';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12311419';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
 

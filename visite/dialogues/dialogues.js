@@ -3,8 +3,8 @@
 //   creerDialogues({ … })        -> le moteur seul, pour une page d'essai ou un autre décor
 // Une « personne » : { id, modele, x, y, z, haut?, texteSeul?, figer(), tenir(dt, cible, parle), relacher() } ; id absent = passant anonyme (une phrase, pas de conversation).
 // Voix plus tard : option voix({ id, partie, texte }) -> { arreter() } ; partie = passant.0, ouverture, choix.0, fin, echo.<clé>. Le texte reste toujours affiché.
-import { creerParole, ENDROITS } from './parole.js?v=12311407';
-import { creerMicro } from './micro.js?v=12311407';
+import { creerParole, ENDROITS } from './parole.js?v=12311419';
+import { creerMicro } from './micro.js?v=12311419';
 const PRES = 4.2, LOIN = 5.6, VITE = 4.6, CLE = 'arcachon1905.dialogues.v1', PI = Math.PI;
 const tourner = (yaw, vise, pas) => { const e = Math.atan2(Math.sin(vise - yaw), Math.cos(vise - yaw)); return yaw + Math.max(-pas, Math.min(pas, e)); };
 
@@ -195,15 +195,15 @@ export async function brancher(monde, options = {}) {
   // Gens sans fiche : ajoutés aux tables sans être énumérables, pour ne pas fausser le compte des « rencontres » du menu.
   const cacher = (o, k, v) => Object.defineProperty(o, k, { value: v, enumerable: false, writable: true, configurable: true }), H = Object.fromEntries(habitants.habitants.map((h) => [h.id, h])), AN = dialogues.anonymes || {}; cacher(ids, '__fiches', anonymes.fiches); for (const [k, f] of Object.entries(anonymes.fiches)) { cacher(H, 'anon.' + k, { ...f, id: 'anon.' + k, liens: {} }); cacher(dialogues.dialogues, 'anon.' + k, { passant: AN[k] || AN[f.genre === 'f' ? 'dame_jeune' : 'monsieur_canotier'], ouverture: f.ouverture, choix: f.choix, fin: f.fin, echos: [] }); }
   const { etat, walker, camera } = monde, hote = document.getElementById('stage') || document.body, cache = () => ['plan', 'aide', 'menu'].some((i) => { const e = document.getElementById(i); return e && !e.hidden && e.getClientRects().length; }), noter = (e) => { const m = 'dialogues : ' + e.message; if (!etat.erreurs.includes(m)) { etat.erreurs.push(m); console.error(e); } };
-  let figures = null; import('./figures.js?v=12311407').then((m) => { figures = m.placerFigures(monde); }).catch(noter);
+  let figures = null; import('./figures.js?v=12311419').then((m) => { figures = m.placerFigures(monde); }).catch(noter);
   const sources = { rue: () => (etat.rue ? [...gensDeLaRue(etat.rue, ids), ...(etat.rue.maisons?.boutiques?.personnes() || []).map((p) => ({ ...p, id: ids[p.cle] ?? p.id }))] : []), plage: () => gensDeLaPlage(etat.front, ids), rues: () => (etat.rues ? etat.rues.personnes().map((p) => ({ ...p, id: ids[p.cle] ?? p.id })) : []), parc: () => (etat.vie ? gensDuParc(etat.vie, ids, camera) : []), bal: () => gensDuBal(etat.fete, ids), salons: () => gensDesSalons(etat.salons, ids), figures: () => (figures ? figures.personnes(ids) : []) };
   let D = null, service = null, lieux = null, voix = null; const aller = (l) => { const e = ENDROITS[l]; if (!e) return; if (e.salle && monde.aller) return monde.aller(e.salle); if (etat.depl && etat.depl.allerA) etat.depl.allerA(e.x, e.z); };
   const joueur = () => { const T = etat.tierce; if (!T || !T.PERSONNAGES) return null; const f = T.PERSONNAGES[T.qui]; return f ? { id: T.qui, titre: f.titre, genre: f.genre } : null; }, regard = () => { const p = walker.pos, y = walker.state.yaw; return { x: p.x, y: p.y, z: p.z, regard: [-Math.sin(y), -Math.cos(y)] }; };
-  try { const m = await import('./service.js?v=12311407'); service = m.creerService(monde, { surPret: (b) => D && D.pret(b), surFin: () => { if (D) D.etat.attente = null; } }); sources.cafes = () => service.personnes(ids); } catch (e) { noter(e); }
-  try { voix = (await import('./voix.js?v=12311407')).creerVoix(monde); voix.occupe = () => !!(D && D.etat.conv); } catch (e) { noter(e); }
-  let jumeaux = null; try { const [m, j] = await Promise.all([import('./jumeaux.js?v=12311407'), fetch(new URL('./jumeaux.json', import.meta.url)).then((r) => r.json())]); jumeaux = m.creerJumeaux(j); } catch (e) { noter(e); } etat.jumeaux = jumeaux;
+  try { const m = await import('./service.js?v=12311419'); service = m.creerService(monde, { surPret: (b) => D && D.pret(b), surFin: () => { if (D) D.etat.attente = null; } }); sources.cafes = () => service.personnes(ids); } catch (e) { noter(e); }
+  try { voix = (await import('./voix.js?v=12311419')).creerVoix(monde); voix.occupe = () => !!(D && D.etat.conv); } catch (e) { noter(e); }
+  let jumeaux = null; try { const [m, j] = await Promise.all([import('./jumeaux.js?v=12311419'), fetch(new URL('./jumeaux.json', import.meta.url)).then((r) => r.json())]); jumeaux = m.creerJumeaux(j); } catch (e) { noter(e); } etat.jumeaux = jumeaux;
   const parole = creerParole({ jumeaux, H, D: dialogues.dialogues, joueur, visiteur: regard, conduire: aller, service, gens: () => (D ? D._tous() : []), dire: (id, r) => D && D.afficher(id, r) }); etat.parole = parole;
-  try { const m = await import('./lieux.js?v=12311407'); lieux = m.creerLieux(monde, { dialogue: () => D, service, parole, joueur, noter }); } catch (e) { noter(e); }
+  try { const m = await import('./lieux.js?v=12311419'); lieux = m.creerLieux(monde, { dialogue: () => D, service, parole, joueur, noter }); } catch (e) { noter(e); }
   D = creerDialogues({ habitants, fiches: H, parole, service, conduire: aller, dialogues, hote, camera, pause: () => !!cache(), actions: () => (lieux ? lieux.actions() : []), jeu: lieux && lieux.jeu, voix: voix && ((q) => voix.dire(q)), libre: () => !cache() && !(etat.fete && etat.fete.mode), cadrer: creerCadrage(monde), joueur,
     visiteur: regard,
     personnes: () => { const bas = walker.pos.y < -12, L = []; for (const n of bas ? ['rue', 'rues', 'plage', 'figures'] : ['parc', 'cafes', 'bal', 'salons', 'figures']) if (sources[n]) try { L.push(...sources[n]()); } catch (e) { noter(e); } return L; }, ...options });
