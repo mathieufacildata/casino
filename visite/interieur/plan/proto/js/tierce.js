@@ -1,7 +1,7 @@
 // tierce.js — vue à la troisième personne : on voit son personnage, caméra derrière l'épaule (équipe démarche).
 // Lit walker.pos et walker.state, ne touche pas à la marche : il replace seulement la caméra, après deplacements.js. Bouton « Me voir », touche C.
 import * as THREE from 'three';
-import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=01020014';
+import { creerCorps, PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=01020051';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), wrap = (a) => a - 2 * Math.PI * Math.round(a / (2 * Math.PI)), borne = THREE.MathUtils.clamp, doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); };
 const DOS = 2.8, EPAULE = 0.5, COTE = 0.34; // mètres : recul, hauteur au-dessus de l'épaule, décalage de côté
 
@@ -47,7 +47,7 @@ export function brancherTierce(monde) {
     // Sens : devant, il se tourne vers où il va ; derrière, il recule ; sur le côté, il fait des pas chassés. Marges larges pour ne pas hésiter entre deux.
     if (!aVelo) { const vers = Math.atan2(P.vx, P.vz), dos = st.yaw + Math.PI, d = wrap(vers - dos), ad = Math.abs(d); if (P.v > 0.2) { const s = P.sens; P.sens = ad < (s === 'av' ? 1.2 : 0.95) ? 'av' : ad > (s === 're' ? 1.95 : 2.2) ? 're' : 'co'; const vise = P.sens === 'av' ? vers : P.sens === 're' ? vers + Math.PI : dos, e = wrap(vise - P.yaw), mx = (P.M.w < 0.5 ? 5 : 3.4) * dt; P.yaw += borne(e * (1 - Math.exp(-dt * 8)), -mx, mx); P.dir = wrap(vers - P.yaw); if (P.sens === 'av') P.dir = borne(P.dir, -1.05, 1.05); } }
     // Allure humaine quand on se voit marcher : 1,55 m/s, course 3,3 ; moins vite de côté et à reculons ; un tiers de seconde pour se lancer.
-    if (v3 && !aVelo && k > 0.4) { const f = !P.v || P.sens === 'av' ? 1 : P.sens === 're' ? 0.62 : 0.55, enf = PERSONNAGES[qui].genre === 'e' ? 0.85 : 1; P.elan = Math.min(1, Math.max(0.45, brutal(p, P, dt) ? (P.elan || 0.45) + dt / 0.35 : 0.45)); WALK.speed = 1.55 * enf * f * P.elan; WALK.run = P.sens === 'av' ? 3.3 * enf * P.elan : WALK.speed; mien = true; } else if (mien) { mien = false; if (!aVelo) { WALK.speed = 2.1; WALK.run = 4; } }
+    if (v3 && !aVelo && k > 0.4) { const f = !P.v || P.sens === 'av' ? 1 : P.sens === 're' ? 0.62 : 0.55, enf = { e: 0.82, f: 0.87 }[PERSONNAGES[qui].genre] || 0.95; P.elan = Math.min(1, Math.max(0.45, brutal(p, P, dt) ? (P.elan || 0.45) + dt / 0.35 : 0.45)); WALK.speed = 1.55 * enf * f * P.elan; WALK.run = P.sens === 'av' ? 3.3 * enf * P.elan : WALK.speed; mien = true; } else if (mien) { mien = false; if (!aVelo) { WALK.speed = 2.1; WALK.run = 4; } }
     { const c = etat.depl && etat.depl.cycliste; if (c && c.racine) c.racine.visible = !(v3 && k > 0.02); } // le corps vu à la première personne (équipe humains) laisse la place au personnage choisi
     if (aVelo) chevaucher(dt); else { const S = P.S; P.mx.update(dt); S.fk(); if (P.v > 0.12) for (const s of ['l', 'r']) S.plier(s, P.ref, [15, 22, 15], 9, 0.75);
       P.M.maj(dt, { x: P.cx, y: p.y, z: P.cz, yaw: P.yaw, dir: P.dir || 0, v: P.v, marche: P.v > 0.12, sol: (x, y, z) => { const f = collisions.floor(x, y + 0.22, z, 0.8); return f == null || Math.abs(f - p.y) > 0.24 || (f > p.y + 0.025 && !marchable(x, f, z)) ? p.y : f; } }); P.holder.position.set(P.cx, p.y, P.cz); P.holder.quaternion.setFromAxisAngle(Y, P.yaw); P.holder.updateMatrixWorld(true); if (P.J) P.J.maj(dt); }

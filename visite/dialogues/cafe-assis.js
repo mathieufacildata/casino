@@ -4,10 +4,10 @@
 // Événements émis sur window : 'visite:fait' { type:'cafe', boisson, lieu, personne, joueur } au verre fini ; { type:'cafe-reponse', cle, lieu, personne, joueur } pour une réponse qui porte un indice.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { creerCorps } from '../interieur/plan/proto/js/personnage.js?v=01020014';
-import { verreAbsinthe, verreSimple, cuillere, sucre, duLot } from '../scenes/objets.js?v=01020014';
-import { tasse, soucoupe } from './service.js?v=01020014';
-import * as T from './cafe-textes.js?v=01020014';
+import { creerCorps } from '../interieur/plan/proto/js/personnage.js?v=01020051';
+import { verreAbsinthe, verreSimple, cuillere, sucre, duLot } from '../scenes/objets.js?v=01020051';
+import { tasse, soucoupe } from './service.js?v=01020051';
+import * as T from './cafe-textes.js?v=01020051';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), QT = () => new THREE.Quaternion(), PI = Math.PI, borne = THREE.MathUtils.clamp, wrap = (a) => a - 2 * PI * Math.round(a / (2 * PI)), doux = (k) => { k = borne(k, 0, 1); return k * k * (3 - 2 * k); }, X = V(1, 0, 0), Y = V(0, 1, 0);
 const LOT = new URL('../objets/glb/table_cafe_lod1.glb', import.meta.url).href, FINI = Symbol('fini');
 // Tables rondes de la salle (nœuds Table_cafe_ronde_* des .glb) et leurs chaises : la seule donnée en dur, la fusion des mailles efface les noms.
