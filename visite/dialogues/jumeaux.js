@@ -1,6 +1,6 @@
 // jumeaux.js — le jumeau d'un commerce d'aujourd'hui : le commerçant répond avec les vraies informations du magasin (jumeaux.json), jamais avec une invention.
 // Sans serveur : la question est comprise ici (mots, fautes, sons), la réponse est une fiche rédigée et sourcée. Ce qui n'est pas dans la fiche : « je ne sais pas », et l'on dit où demander.
-import { nu, proche } from './parole.js?v=12311545';
+import { nu, proche } from './parole.js?v=01020014';
 const VIDES = new Set('je tu il elle on nous vous le la les l un une des de du d a au aux et ou en y ce c cette ces se me te que qu est es suis sont ai as avez j m t s n moi toi pour avec dans sur pas ne si plus bien tres fait faire peut peux pouvez puis veux voudrais quoi qui avoir etre votre vos mon ma mes chez comme'.split(' '));
 // mots qui ne disent pas de QUOI l'on parle : ils appuient une fiche, ils ne suffisent jamais à la choisir
 const VAGUES = new Set('vendez vendre vente choix gamme maison origine origines boisson special local locaux annee recommandez conseillez conseil ici'.split(' '));
@@ -32,7 +32,7 @@ export function creerJumeaux(donnees) {
     if (i === 'prix') return suite(F.prix || 'Les prix changent, je ne voudrais pas vous dire une bêtise : ils sont affichés au magasin.'); return null; }
   /** Rend une réponse de parole.js, ou null pour laisser parler le personnage. */
   function repondre(id, demande) { const F = de(id); if (!F) return null; if (typeof demande !== 'string') return demande.intention === 'jumeau' ? rendre(id, F, demande.valeurs.i) : null;
-    const W = nu(demande).split(' ').filter((w) => w && !VIDES.has(w)), T = ' ' + nu(demande) + ' '; if (!W.length) return null; const N = []; const jour = JOURS.findIndex((x) => W.some((w) => proche(w, x) > 0.8)); if (jour >= 0 && F.horaires) { const H = F.horaires[jour]; return { ...rendre(id, F, 'horaires'), texte: H.length ? `Le ${JOURS[jour]}, oui : ${H.map(([a, b]) => `de ${h(a)} à ${h(b)}`).join(' et ')}.` : `Non, le ${JOURS[jour]}, le magasin est fermé.` }; }
+    const W = nu(demande).split(' ').filter((w) => w && !VIDES.has(w)), T = ' ' + nu(demande) + ' '; if (!W.length) return null; const N = []; let jour = JOURS.findIndex((x) => W.some((w) => proche(w, x) > 0.8)); if (jour < 0 && /\bapres demain\b/.test(T)) jour = (maintenant().j + 2) % 7; else if (jour < 0 && /\bdemain\b/.test(T)) jour = (maintenant().j + 1) % 7; if (jour >= 0 && F.horaires) { const H = F.horaires[jour]; return { ...rendre(id, F, 'horaires'), texte: H.length ? `Le ${JOURS[jour]}, oui : ${H.map(([a, b]) => `de ${h(a)} à ${h(b)}`).join(' et ')}.` : `Non, le ${JOURS[jour]}, le magasin est fermé.` }; }
     F.fiches.forEach((f, i) => { let s = 0, v = 0;
       for (const m of f.mots) if (m.includes(' ') && T.includes(' ' + nu(m) + ' ')) s += 1.6;
       for (const w of W) { let b = 0, vague = false; for (const m of f.mots) { if (m.includes(' ')) continue; const q = proche(w, nu(m)); if (q <= 0.68) continue; const g = VAGUES.has(nu(m)), x = q * (g ? 0.4 : f.fort && f.fort.includes(m) ? 1.6 : 1); if (x > b) { b = x; vague = g; } } if (vague) v += b; else s += b; } if (s) s += v; else if (v && f.qui === id && !W.some((w) => !VAGUES.has(w))) s = 0.7 + v / 9; if (s) N.push([s + (f.qui === id ? 0.05 : 0), i]); });

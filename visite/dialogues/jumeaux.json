@@ -558,8 +558,8 @@
 -97.8
 ],
 "maison": "SE5",
-"entrer": null,
-"jumeau": null
+"entrer": "SE5",
+"jumeau": "SE5"
 },
 {
 "num": "48",
@@ -596,5 +596,632 @@
 "jumeau": null
 }
 ],
-"magasins": {}
+"magasins": {
+"SE5": {
+"id": "SE5",
+"metier": "Torréfacteur, thés, chocolats et spiritueux",
+"num": "46",
+"rue": "rue du Maréchal de Lattre de Tassigny, l’ancienne rue du Casino",
+"repere": "C’est au pied du parc Mauresque, après le cours Tartas en montant vers la dune.",
+"horaires": [
+[
+[
+10,
+13
+]
+],
+[],
+[
+[
+10,
+13
+],
+[
+15,
+19
+]
+],
+[
+[
+10,
+13
+],
+[
+15,
+19
+]
+],
+[
+[
+10,
+13
+],
+[
+15,
+19
+]
+],
+[
+[
+10,
+13
+],
+[
+15,
+19
+]
+],
+[
+[
+10,
+13
+],
+[
+15,
+19
+]
+]
+],
+"sourceHoraires": "Horaires donnés par le magasin sur son site, relevés le 31/12/2026.",
+"contact": "Le magasin répond par SMS et par mail : ses coordonnées sont sur son site internet. Pour un conseil, le mieux reste de passer.",
+"prix": "Les prix sont affichés au magasin. Ici, je peux vous dire ce qu’il y a, pas ce que cela coûte.",
+"personnes": [
+"onesime",
+"clemence",
+"albertine"
+],
+"accueil": {
+"onesime": "Bonjour ! Ici, on torréfie sur place. Café doux, café corsé, grains ou moulu : que cherchez-vous ?",
+"clemence": "Bonjour ! Les thés, les chocolats et les théières, c’est de mon côté. Que puis-je vous montrer ?",
+"albertine": "Bonjour ! Whiskies, rhums, idées de cadeaux : dites-moi pour qui, je vous dirai quoi."
+},
+"fiches": [
+{
+"id": "cafes",
+"qui": "onesime",
+"titre": "Quels cafés vendez-vous ?",
+"mots": [
+"cafe",
+"cafes",
+"grain",
+"grains",
+"origine",
+"origines",
+"vendez",
+"vente",
+"choix",
+"gamme",
+"pays"
+],
+"r": "Des cafés d’une seule origine : Brésil Bourbon jaune, moka Sidamo et moka Harrar d’Éthiopie, Inde Malabar « moussonné », Tanzanie. En bio : Mexique Altura, Guatemala, Saint-Domingue, Pérou. Et trois mélanges de la maison.",
+"suite": [
+"melanges",
+"choisir",
+"torref"
+],
+"fort": [],
+"note": ""
+},
+{
+"id": "melanges",
+"qui": "onesime",
+"titre": "Et vos mélanges ?",
+"mots": [
+"melange",
+"melanges",
+"assemblage",
+"italien",
+"continents",
+"maison"
+],
+"r": "Il y en a trois : le mélange maison, le mélange italien, et le mélange des trois continents. Le premier est celui que l’on goûte pour faire connaissance.",
+"suite": [
+"choisir",
+"mouture"
+],
+"fort": [],
+"note": ""
+},
+{
+"id": "choisir",
+"qui": "onesime",
+"titre": "Lequel me conseillez-vous ?",
+"mots": [
+"conseil",
+"conseiller",
+"conseillez",
+"lequel",
+"recommandez",
+"doux",
+"fort",
+"corse",
+"acide",
+"fruite",
+"gout",
+"prefere",
+"commencer"
+],
+"r": "Pour un café rond et doux, on part souvent sur un Brésil. Un moka d’Éthiopie est plus parfumé, plus vif. Un Malabar est très peu acide, avec du corps. Dites au comptoir comment vous le préparez : c’est ce qui change tout.",
+"suite": [
+"mouture"
+],
+"fort": [
+"doux",
+"fort",
+"corse",
+"acide",
+"lequel",
+"conseiller"
+],
+"note": "Repères généraux sur ces origines ; le magasin affine selon la récolte du moment."
+},
+{
+"id": "torref",
+"qui": "onesime",
+"titre": "Vous le torréfiez ici ?",
+"mots": [
+"torrefier",
+"torrefiez",
+"torrefaction",
+"torrefie",
+"torrefacteur",
+"griller",
+"grille",
+"brulerie",
+"frais",
+"fraicheur",
+"machine",
+"bruler"
+],
+"r": "Oui, sur place, chaque semaine, à l’entrée du magasin et devant tout le monde. C’est une torréfaction lente, artisanale. La machine verte que vous voyez là, c’est elle, habillée en 1905.",
+"suite": [
+"cafes",
+"histoire"
+],
+"fort": [
+"torrefier",
+"torrefiez",
+"torrefaction",
+"machine"
+],
+"note": ""
+},
+{
+"id": "mouture",
+"qui": "onesime",
+"titre": "Pouvez-vous le moudre ?",
+"mots": [
+"moudre",
+"moulu",
+"moulus",
+"mouture",
+"moulin",
+"moulez",
+"filtre",
+"expresso",
+"espresso",
+"piston",
+"italienne",
+"turc",
+"cafetiere",
+"percolateur"
+],
+"r": "Oui : huit moutures, du grain entier à la farine pour le café turc. Expresso, filtre papier, cafetière italienne, piston… Dites votre appareil, on règle le moulin.",
+"suite": [
+"capsules",
+"conserver"
+],
+"fort": [
+"moudre",
+"mouture",
+"moulu"
+],
+"note": ""
+},
+{
+"id": "capsules",
+"qui": "onesime",
+"titre": "Avez-vous des capsules ?",
+"mots": [
+"capsule",
+"capsules",
+"nespresso",
+"dosette",
+"dosettes"
+],
+"r": "Oui, des capsules remplies avec les cafés de la maison, pour les machines du type Nespresso. Demandez au comptoir lesquelles sont prêtes en ce moment.",
+"suite": [
+"mouture"
+],
+"fort": [
+"capsule",
+"capsules"
+],
+"note": ""
+},
+{
+"id": "deca",
+"qui": "onesime",
+"titre": "Un décaféiné ?",
+"mots": [
+"deca",
+"decafeine",
+"decafeines",
+"cafeine"
+],
+"r": "Oui, un décaféiné de Colombie, obtenu sans solvant.",
+"suite": [
+"cafes"
+],
+"fort": [
+"deca",
+"decafeine"
+],
+"note": ""
+},
+{
+"id": "bio",
+"qui": "onesime",
+"titre": "Vos cafés bio ?",
+"mots": [
+"bio",
+"biologique",
+"equitable"
+],
+"r": "Mexique Altura, Guatemala, Saint-Domingue, Pérou, selon les arrivages. Côté thés, il y a aussi une gamme bio.",
+"suite": [
+"cafes",
+"thes"
+],
+"fort": [
+"bio"
+],
+"note": ""
+},
+{
+"id": "conserver",
+"qui": "onesime",
+"titre": null,
+"mots": [
+"conserver",
+"garder",
+"conservation",
+"frigo",
+"boite"
+],
+"r": "Dans une boîte bien fermée, à l’abri de la lumière et de la chaleur, et plutôt en grains : moulu, il perd ses parfums en quelques jours.",
+"suite": [],
+"fort": [
+"conserver",
+"garder"
+],
+"note": "Conseil général."
+},
+{
+"id": "histoire",
+"qui": "onesime",
+"titre": "Depuis quand la maison existe-t-elle ?",
+"mots": [
+"histoire",
+"depuis",
+"ancien",
+"ancienne",
+"creation",
+"cree",
+"siecle",
+"annee",
+"longtemps",
+"fonde",
+"origine"
+],
+"r": "Depuis 1920. Plus de cent ans que cela sent le café au bas de la Ville d’Hiver. En 1905, il n’y avait donc pas encore la brûlerie : ce décor-là, nous l’avons imaginé pour vous.",
+"suite": [
+"torref"
+],
+"fort": [
+"histoire",
+"depuis"
+],
+"note": ""
+},
+{
+"id": "thes",
+"qui": "clemence",
+"titre": "Quels thés avez-vous ?",
+"mots": [
+"the",
+"thes",
+"vert",
+"noir",
+"blanc",
+"sencha",
+"darjeeling",
+"ceylan",
+"pu erh",
+"parfume",
+"choix",
+"gamme"
+],
+"r": "Plus de cent trente références : noirs, verts, blancs, Pu Erh, thés parfumés. Ils viennent de plusieurs grandes maisons de thé, et une petite série est assemblée ici même.",
+"suite": [
+"recettes",
+"tisanes",
+"theieres"
+],
+"fort": [],
+"note": ""
+},
+{
+"id": "recettes",
+"qui": "clemence",
+"titre": "Et vos recettes maison ?",
+"mots": [
+"recette",
+"recettes",
+"exclusivite",
+"special",
+"signature",
+"arcachon",
+"mimosas",
+"jetee"
+],
+"r": "Une dizaine de thés que l’on ne trouve qu’ici, assemblés au dernier moment pour qu’ils restent frais. Leurs noms racontent le Bassin : demandez-les au comptoir.",
+"suite": [
+"thes",
+"offrir"
+],
+"fort": [
+"recette",
+"recettes"
+],
+"note": ""
+},
+{
+"id": "tisanes",
+"qui": "clemence",
+"titre": "Et sans théine ?",
+"mots": [
+"infusion",
+"infusions",
+"tisane",
+"tisanes",
+"rooibos",
+"theine",
+"soir",
+"enfant",
+"camomille",
+"eau de fruits"
+],
+"r": "Des infusions, des rooibos et des eaux de fruits : trois familles à boire le soir sans arrière-pensée.",
+"suite": [
+"thes"
+],
+"fort": [
+"infusion",
+"tisane",
+"rooibos",
+"theine",
+"soir",
+"enfant"
+],
+"note": ""
+},
+{
+"id": "theieres",
+"qui": "clemence",
+"titre": "Vendez-vous des théières ?",
+"mots": [
+"theiere",
+"theieres",
+"tasse",
+"tasses",
+"mug",
+"porcelaine",
+"vaisselle",
+"fonte",
+"japonaise",
+"service",
+"accessoire",
+"accessoires",
+"anglaise"
+],
+"r": "Oui : porcelaine anglaise, fonte et céramique japonaises, et de la porcelaine de Saint-Pétersbourg, bleu de cobalt, peinte à la main. Celles de l’étagère, là-haut, leur font un clin d’œil.",
+"suite": [
+"offrir",
+"thes"
+],
+"fort": [
+"theiere",
+"theieres",
+"porcelaine",
+"vaisselle"
+],
+"note": ""
+},
+{
+"id": "chocolats",
+"qui": "clemence",
+"titre": "Et le chocolat ?",
+"mots": [
+"chocolat",
+"chocolats",
+"tablette",
+"tablettes",
+"cacao"
+],
+"r": "Toute l’année, surtout en tablettes et en barres, choisies chez de grands chocolatiers français.",
+"suite": [
+"miels",
+"offrir"
+],
+"fort": [
+"chocolat",
+"chocolats",
+"tablette"
+],
+"note": ""
+},
+{
+"id": "miels",
+"qui": "clemence",
+"titre": "Des miels, des confitures ?",
+"mots": [
+"miel",
+"miels",
+"confiture",
+"confitures",
+"arbousier",
+"douceur",
+"douceurs",
+"gourmandise",
+"sucre",
+"local",
+"locaux"
+],
+"r": "Des confitures artisanales, et des miels d’apiculteurs partenaires : arbousier, dunes, forêt des Landes. Le miel d’arbousier est le plus d’ici.",
+"suite": [
+"chocolats",
+"offrir"
+],
+"fort": [
+"miel",
+"miels",
+"confiture",
+"confitures"
+],
+"note": ""
+},
+{
+"id": "spiritueux",
+"qui": "albertine",
+"titre": "Quels alcools vendez-vous ?",
+"mots": [
+"alcool",
+"alcools",
+"spiritueux",
+"liqueur",
+"liqueurs",
+"bouteille",
+"bouteilles",
+"cave",
+"vendez",
+"boisson"
+],
+"r": "Le whisky d’abord, puis quelques rhums et quelques gins, et une bière artisanale de Bordeaux. Les petites séries changent souvent. Les étiquettes que vous voyez ici sont un décor de 1905.",
+"suite": [
+"whisky",
+"offrir"
+],
+"fort": [
+"alcool",
+"spiritueux",
+"alcools"
+],
+"note": "L’abus d’alcool est dangereux pour la santé. Vente interdite aux mineurs."
+},
+{
+"id": "whisky",
+"qui": "albertine",
+"titre": "Parlez-moi des whiskies",
+"mots": [
+"whisky",
+"whiskies",
+"ecosse",
+"ecossais",
+"japonais",
+"single",
+"malt",
+"tourbe"
+],
+"r": "D’Écosse, du Japon et de France, avec une préférence pour les mises en bouteille limitées. Il y a quelqu’un, au magasin, pour raconter la distillerie qui va avec.",
+"suite": [
+"rhum"
+],
+"fort": [
+"whisky",
+"whiskies"
+],
+"note": "L’abus d’alcool est dangereux pour la santé. Vente interdite aux mineurs."
+},
+{
+"id": "rhum",
+"qui": "albertine",
+"titre": "Du rhum, du gin ?",
+"mots": [
+"rhum",
+"rhums",
+"gin",
+"gins",
+"biere",
+"bieres"
+],
+"r": "Une sélection courte de rhums et de gins, et deux bières bordelaises : une brune au cacao et une blanche à la fleur de sureau.",
+"suite": [
+"whisky"
+],
+"fort": [
+"rhum",
+"gin",
+"biere"
+],
+"note": "L’abus d’alcool est dangereux pour la santé. Vente interdite aux mineurs."
+},
+{
+"id": "offrir",
+"qui": "albertine",
+"titre": "Je cherche un cadeau",
+"mots": [
+"cadeau",
+"cadeaux",
+"offrir",
+"noel",
+"anniversaire",
+"coffret",
+"idee",
+"idees",
+"panier"
+],
+"r": "Trois pistes : un thé maison avec une jolie tasse, un café d’origine avec une tablette de chocolat, ou une bouteille choisie avec le magasin. Pour un souvenir d’ici, le miel d’arbousier.",
+"suite": [
+"theieres",
+"miels",
+"whisky"
+],
+"fort": [
+"cadeau",
+"offrir",
+"cadeaux"
+],
+"note": ""
+},
+{
+"id": "commande",
+"qui": "albertine",
+"titre": "Peut-on commander en ligne ?",
+"mots": [
+"commander",
+"commande",
+"livraison",
+"livrer",
+"ligne",
+"internet",
+"expedier",
+"envoyer",
+"colis",
+"boutique"
+],
+"r": "Il existe une boutique en ligne pour les cafés et les thés. Son site annonce que les commandes sont suspendues pour le moment : vérifiez là-bas avant de compter dessus.",
+"suite": [],
+"fort": [
+"livraison",
+"ligne",
+"colis"
+],
+"note": ""
+}
+],
+"source": "Site officiel du magasin, relevé le 31/12/2026.",
+"releve": "31/12/2026"
+}
+}
 }

@@ -22,4 +22,4 @@ Fichiers : copies déjà enregistrées dans le projet le 29/12 et le 30/12/2026 
 - Gallica demande une licence pour la réutilisation **commerciale** de ses propres fichiers. L'œuvre est libre ; pour un usage marchand, citer la source et vérifier les conditions de la BnF pour les quatre images concernées.
 
 ## Rendus 3D du jeu (étiquetés « Rendu 3D du jeu »)
-
+q-jouets, q-glacier, q-cafe, q-chaussures, q-modes, q-tailleur, q-mercerie, q-brocante, q-patisserie, q-horloger, q-bijoutier : intérieurs des magasins inventés de la visite, pris par `outils/s_rendus.mjs` et `outils/s_rendus_bd.mjs`, exposition éclaircie. Droits : ceux du projet.

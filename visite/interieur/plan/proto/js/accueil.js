@@ -1,9 +1,9 @@
 // accueil.js : l'affiche d'entrée et « Qui veux-tu être ? ». Une carte par personnage jouable, dessiné dans son arche ; deux par deux sur téléphone, quatre de front ailleurs.
 // Un seul <button> dans #aide, « Entrer » : c'est lui que son.js écoute pour lancer le son. Les cartes sont des boutons radio. Remplace le contenu de #aide.
-import { AFFICHE, JAUGE } from './interface.js?v=12311545';
-import { portrait } from './dessins.js?v=12311545';
-import { PORTRAITS } from './portraits.js?v=12311545';
-import { PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=12311545';
+import { AFFICHE, JAUGE } from './interface.js?v=01020014';
+import { portrait } from './dessins.js?v=01020014';
+import { PORTRAITS } from './portraits.js?v=01020014';
+import { PERSONNAGES, visiteur, choisirVisiteur, souvenir } from './personnage.js?v=01020014';
 const boite = document.getElementById('aide'), TOUS = Object.keys(PERSONNAGES).filter((k) => !PERSONNAGES[k].menu), F = TOUS.filter((k) => PERSONNAGES[k].genre === 'f'), H = TOUS.filter((k) => PERSONNAGES[k].genre !== 'f');
 const IDS = []; for (let i = 0; i < Math.max(F.length, H.length); i++) { if (F[i]) IDS.push(F[i]); if (H[i]) IDS.push(H[i]); } // une femme, un homme, une femme, un homme
 if (boite) {

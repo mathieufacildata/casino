@@ -125,6 +125,59 @@
    "album": "q-glacier"
   },
   {
+   "id": "cafe",
+   "qui": [
+    "onesime"
+   ],
+   "nom": "Onésime",
+   "metier": "Épicier et torréfacteur",
+   "magasin": "SE5",
+   "ou": "Rue du Casino, au pied de la dune",
+   "aller": {
+    "x": 2.6,
+    "z": -158.3,
+    "cap": -1.571
+   },
+   "action": "Aider Onésime à trier ses cafés",
+   "texte": "Trois sacs sont arrivés de Bordeaux, et la pluie a mangé les étiquettes. Rendez-leur leur pays, je vous rendrai l’odeur.",
+   "gestes": [
+    {
+     "type": "relier",
+     "question": "D’où vient le {x} ?",
+     "paires": [
+      [
+       "santos",
+       "Du Brésil"
+      ],
+      [
+       "moka",
+       "Du Yémen"
+      ],
+      [
+       "java",
+       "D’une île des Indes néerlandaises"
+      ]
+     ],
+     "indice": "Un café porte souvent le nom du port qui l’a vu partir, ou de son île."
+    },
+    {
+     "type": "choix",
+     "question": "Une dame a une cafetière à filtre. Quelle mouture ?",
+     "reponses": [
+      "Fine comme de la farine",
+      "Moyenne, comme du sable sec",
+      "Des grains à peine cassés"
+     ],
+     "bonne": 1,
+     "indice": "Trop fine, elle bouche ou passe à travers. Trop grosse, l’eau court et n’emporte rien."
+    }
+   ],
+   "fin": "Vous avez le nez, et en plus vous écoutez. Le café chante deux fois : maintenant, vous saurez pourquoi on se tait.",
+   "savoir": "Santos et Moka sont deux ports ; Java est une île, aujourd’hui en Indonésie. La mouture règle la vitesse de l’eau : très fine à la turque, moyenne au filtre.",
+   "source_savoir": "Connaissance générale du métier, à relire avec un torréfacteur",
+   "album": "q-cafe"
+  },
+  {
    "id": "chaussures",
    "qui": [
     "apolline"

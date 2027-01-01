@@ -792,6 +792,16 @@
    "licence": "Évocation, magasin inventé"
   },
   {
+   "id": "q-cafe",
+   "titre": "Le comptoir d’Onésime",
+   "legende": "Chez Onésime : le moulin, les bocaux de grains et la grande balance.",
+   "comment": "Aide Onésime",
+   "statut": "rendu",
+   "date": "image de la visite",
+   "source": "Rendu 3D du jeu",
+   "licence": "Évocation, magasin inventé"
+  },
+  {
    "id": "q-chaussures",
    "titre": "La bottine à boutons",
    "legende": "Chez Apolline : bottines sur le comptoir, boîtes jusqu’au plafond.",

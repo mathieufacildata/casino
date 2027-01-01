@@ -53,7 +53,7 @@ const STATUT = { photo: 'Photo d’époque, libre de droits', ia: 'Image créée
 
 export async function brancher(monde) {
   const { etat, walker, aller: salle } = monde, base = new URL('./', import.meta.url), album = new URL('../album/', import.meta.url), stage = document.getElementById('stage'), lire = async (f) => { const r = await fetch(new URL(f, base)); if (!r.ok) throw new Error(f + ' : ' + r.status); return r.json(); };
-  const [donnees, quetes, { DESSINS }, { creerObjets }] = await Promise.all([lire('enquete.json'), lire('quetes.json'), import('./enquete-dessins.js?v=12311545'), import('./enquete-objets.js?v=12311545')]); let coffre = null; try { coffre = window.localStorage; } catch { /* interdit */ }
+  const [donnees, quetes, { DESSINS }, { creerObjets }] = await Promise.all([lire('enquete.json'), lire('quetes.json'), import('./enquete-dessins.js?v=01020014'), import('./enquete-objets.js?v=01020014')]); let coffre = null; try { coffre = window.localStorage; } catch { /* interdit */ }
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }, ech = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]), css = el('style'); css.textContent = CSS; document.head.append(css);
   const G = () => etat.dialogues, enfant = () => { const T = etat.tierce, p = T && T.PERSONNAGES && T.PERSONNAGES[T.qui]; return !!p && p.genre === 'e'; }, tactile = matchMedia('(pointer:coarse)').matches && !/rues=1/.test(location.search), noter = (e) => { const m = 'enquête : ' + (e && e.message || e); if (!etat.erreurs.includes(m)) { etat.erreurs.push(m); console.error(e); } };
 

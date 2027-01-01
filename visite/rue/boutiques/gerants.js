@@ -1,6 +1,6 @@
 // gerants.js : la personne qui tient le magasin. Modèles et gestes du lot « humains » (rue/gens, rue/humains), non modifiés. ÉVOCATION : aucun visage réel.
 import * as THREE from 'three';
-import { creerHumains, basques } from '../humains/humains_v2.js?v=12311545';
+import { creerHumains, basques } from '../humains/humains_v2.js?v=01020014';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const PI = Math.PI, tourner = (y, v, p) => { const e = Math.atan2(Math.sin(v - y), Math.cos(v - y)); return y + Math.max(-p, Math.min(p, e)); };
 export function creerGerants({ magasins, groupe, base, tel, fiches }) {
@@ -8,7 +8,7 @@ export function creerGerants({ magasins, groupe, base, tel, fiches }) {
   for (const s of magasins) for (const k of Object.keys(fiches)) { if (k.split('#')[0] !== s.id || !s.ouvert || !s.gerant) continue; const f = fiches[k], po = f.poste || [0, 0, 0]; const t = new THREE.Group(); t.name = 'Gerant_' + k; t.position.set(s.gerant[0] + po[0], s.sol, s.gerant[1] + po[1]); t.rotation.y = (s.gerant[2] + po[2]) * PI / 180; t.visible = false; s.g.add(t); G.push({ s, f, t, k, yaw0: t.rotation.y, yaw: t.rotation.y, H: null, acc: 0, parle: false, tenu: false, geste: 'Attente' }); }
   // Personnages de la nouvelle filière (visages et mains MHR, scenes/neufs) : version proche pour la personne la plus près, version simple pour les autres.
   const L = new GLTFLoader(), NEUFS = new URL('../../scenes/neufs/', import.meta.url).href; const JOUR = new THREE.Color(0.60, 0.52, 0.44); let PEAU = null, JUPE = null;
-  async function naitreNeuf(g) { if (!PEAU) { [PEAU, JUPE] = await Promise.all([import('../../scenes/neufs/peau.js?v=12311545'), import('../../scenes/neufs/jupe.js?v=12311545')]); await PEAU.chargerDetails(NEUFS + 'tissus/', 8, ['batiste', 'drap', 'soie', 'coton', 'cuir', 'lin', 'toile']); }
+  async function naitreNeuf(g) { if (!PEAU) { [PEAU, JUPE] = await Promise.all([import('../../scenes/neufs/peau.js?v=01020014'), import('../../scenes/neufs/jupe.js?v=01020014')]); await PEAU.chargerDetails(NEUFS + 'tissus/', 8, ['batiste', 'drap', 'soie', 'coton', 'cuir', 'lin', 'toile']); }
     const [a, l] = await Promise.all([L.loadAsync(NEUFS + g.f.neuf + '_tel.glb'), L.loadAsync(NEUFS + g.f.neuf + '_lod2.glb')]), r = a.scene, os = {}, pres = [], src = [], loin = [], sq = new Map(); PEAU.habiller(r, {}); PEAU.rendreFidele(r);
     r.traverse((o) => { if (o.isBone) os[o.name] = o; else if (o.isMesh) pres.push(o); }); r.updateMatrixWorld(true); l.scene.updateMatrixWorld(true); l.scene.traverse((o) => { if (o.isSkinnedMesh) src.push(o); });
     for (const o of src) { let q = sq.get(o.skeleton); if (!q) { q = new THREE.Skeleton(o.skeleton.bones.map((b) => os[b.name]), o.skeleton.boneInverses); sq.set(o.skeleton, q); } const m = new THREE.SkinnedMesh(o.geometry, o.material); m.name = 'Loin_' + o.name; m.bind(q, o.bindMatrix); pres[0].parent.add(m); loin.push(m); }

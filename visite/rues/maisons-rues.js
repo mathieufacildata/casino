@@ -3,7 +3,7 @@
 // Repère : celui de la rue (x = t vers l'est, y = haut, z = -s). Mode d'emploi : A-LIRE-RUE.md.
 //   const M = await creerMaisons({ parent, base: 'maisons/', tel: true, gi });      M.maj(camera)  à chaque image ;      M.degager(objetRue) retire les anciennes façades
 import * as THREE from 'three';
-import { creerBoutiques } from './boutiques-rues.js?v=12311545';
+import { creerBoutiques } from './boutiques-rues.js?v=01020014';
 const V3 = THREE.Vector3;
 
 const BRUIT = `
